@@ -1,0 +1,231 @@
+/* Division Command – Mobile Optimierung */
+@media (max-width: 768px) {
+  html, body {
+    font-size: 14px;
+    overflow: auto;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  #app {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 10px;
+  }
+  .topbar h1 {
+    font-size: 14px;
+    letter-spacing: 0.08em;
+  }
+  .topbar .sp {
+    margin-left: 0;
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .table {
+    display: flex;
+    flex-direction: column;
+    grid-template-columns: none;
+  }
+  .table-side {
+    order: -1;
+    border-left: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 8px;
+    max-height: none;
+  }
+  .table-main {
+    padding: 6px;
+    gap: 4px;
+  }
+
+  /* Front: weniger Spalten auf Handy */
+  .front-line {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    min-height: 80px;
+  }
+  .front-line .slot {
+    min-height: 72px;
+    height: auto;
+  }
+  .front-line .slot img.art {
+    height: 40px;
+  }
+  .front-line .unit-name {
+    font-size: 9px;
+  }
+
+  .support-row .slot {
+    flex: 0 0 calc(33.333% - 6px);
+    width: calc(33.333% - 6px);
+    max-width: calc(33.333% - 6px);
+    min-height: 56px;
+  }
+
+  .nml-band {
+    gap: 2px;
+  }
+  .nml-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .nml-row .slot {
+    flex: 0 0 calc(33.333% - 6px);
+    min-height: 56px;
+  }
+
+  /* Hand */
+  .hand-dock {
+    position: sticky;
+    bottom: 0;
+    background: #120808f0;
+    padding: 6px 4px 10px;
+    z-index: 10;
+  }
+  .hand {
+    height: auto;
+    min-height: 100px;
+    gap: 4px;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+  .hand .card {
+    flex: 0 0 64px;
+    height: 110px;
+    margin-bottom: 0;
+    box-shadow: 0 2px 6px #0006;
+  }
+  .hand .card img.art {
+    height: 70px;
+  }
+
+  /* Title / Menüs */
+  #title-root {
+    overflow-y: auto;
+    align-items: flex-start;
+    padding-top: 20px;
+  }
+  .title-panel {
+    width: 94vw;
+    padding: 0 8px 40px;
+  }
+  .title-brand h1,
+  .title-panel h1,
+  .title-panel .page-title {
+    font-size: clamp(28px, 8vw, 42px);
+    letter-spacing: 0.1em;
+  }
+  .title-panel .menu button,
+  .title-panel .back,
+  .title-panel .menu a.media-dl {
+    padding: 14px 12px;
+    font-size: 15px;
+    min-height: 48px;
+  }
+
+  .kit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .kit-grid img,
+  .kit-grid button {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  /* Overlays / Modals */
+  .modal,
+  .inspect-modal {
+    width: 96vw;
+    max-height: 90vh;
+    margin: 4vh auto;
+    padding: 14px;
+  }
+  .inspect-modal img.hero {
+    max-height: 40vh;
+  }
+  .inspect-modal .acts button {
+    min-width: 0;
+    flex: 1 1 45%;
+  }
+
+  /* Buttons allgemein größer für Touch */
+  button {
+    min-height: 44px;
+    padding: 10px 12px;
+  }
+  .actions button {
+    padding: 12px 10px;
+  }
+
+  /* Log kleiner */
+  .log {
+    height: 120px;
+    font-size: 11px;
+  }
+
+  /* Hoverzoom aus auf Touch */
+  #hoverzoom {
+    display: none !important;
+  }
+
+  /* Side panel kompakter */
+  .table-side .panel {
+    padding: 6px;
+  }
+  .bomb-clock {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .front-line {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .support-row .slot,
+  .nml-row .slot {
+    flex: 0 0 calc(50% - 4px);
+    width: calc(50% - 4px);
+    max-width: calc(50% - 4px);
+  }
+  .hand .card {
+    flex: 0 0 58px;
+    height: 100px;
+  }
+  .title-panel .menu button {
+    font-size: 14px;
+    padding: 12px 8px;
+  }
+  .topbar h1 {
+    font-size: 13px;
+  }
+}
+
+/* Landscape Handy */
+@media (max-width: 900px) and (max-height: 500px) and (orientation: landscape) {
+  .topbar {
+    padding: 4px 8px;
+  }
+  .table-side {
+    max-height: 40vh;
+    overflow-y: auto;
+  }
+  .hand .card {
+    height: 80px;
+  }
+  .hand .card img.art {
+    height: 50px;
+  }
+}
