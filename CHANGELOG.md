@@ -4,6 +4,16 @@
 
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
+## 0.658 Alpha – 29.11.2026
+
+Handy-Optimierung (t350, Gewicht +0,001: Darstellung, keine Regeländerung). Spielregeln, Kartenwerte, Kartentexte und Balance sind unverändert; Desktop-Darstellung unverändert (alle neuen Regeln stecken in Media Queries für Handys).
+
+- **index.html vollständig:** Der Commit `7011e0df` („Include mobile.css in index.html“) hatte die Datei auf rund 100 Zeilen gekürzt (−1.900 Zeilen). Auf `main` stellte `88e6c3bd` sie aus `c2cb43e5` wieder her und fügte `<link rel="stylesheet" href="css/mobile.css?v=1">` nach `table-hud.css` ein. 0.658 behält die vollständige Datei (alle Skripte am Ende); Versionsanzeige und Cache-Buster (`mobile.css?v=t350`) sind aktualisiert.
+- **Tests `test_table_hud_t279.js` und `test_ui_table_t280b.js`:** Sie verlangen weiter, dass `table-hud.css` als letztes allgemeines Stylesheet lädt (HUD-Regeln sollen gelten). Danach darf nur `mobile.css` folgen, und nur wenn sie ausschließlich Media Queries enthält (Desktop unverändert; die Media-Query-Prüfung steht in t279).
+- **mobile.css ausgebaut:** Die Regeln des Nutzers galten am Tisch nicht (spätere, spezifischere Stylesheets und ein Höhenraster überschrieben sie; auf 390 px Breite war der Tisch nur 6 px hoch). Neu: Hochformat-Tisch mit Frontlinien in **3 Spalten** (Flanke links, Zentrum, Flanke rechts, je 3 Reihen), senkrecht scrollender Tisch, Support in einer wischbaren Zeile, feste **waagerecht scrollbare Handleiste** unten (Wischen scrollt, senkrecht nach oben ziehen spielt die Karte aus), **Befehlsleiste** (Zugende, Mulligan, Protokoll, Optionen, Weitere Befehle) mit mindestens 44 px hohen Knöpfen, Protokoll als Blatt über der Leiste (auf dem Handy standardmäßig aus), Querformat mit schmaler Befehlsspalte rechts.
+- **Menüs:** Offiziersakte, Erststart-Akte, Einzelspieler, LAN, Optionen, Bibliothek (Filter umbrechen, 2 Kartenspalten, Deck darunter) und Hilfe (Menü über dem Text) einspaltig ohne waagerechten Überlauf; Titel und Rangknöpfe auf Touch-Größe (44 px).
+- **Technik:** `app.js` blendet das Protokoll auf dem Handy beim ersten Start aus (`dc_log` leer). `sw.js` legt `css/mobile.css` in den Offline-Cache. `tests/test_table_hud_t279.js` angepasst (siehe oben). Neuer Test `tests/playwright_mobile_t350.mjs` (`npm run mobile-play`): Viewports 390×844, 360×740, 844×390 sowie Desktop 1280×720 und 1024×576; prüft Seitenüberlauf, 3 Spalten, Knopfhöhen, scrollbare Hand, Zugende im Fenster.
+
 ## 0.657 Alpha – 25.11.2026
 
 Alle fertigen Offiziersporträts im Spiel verknüpft, Offiziersakte für künftige Nationen vorbereitet (t349, Gewicht +0,002: spürbare Erweiterung). Spielregeln, Kartenwerte, Kartentexte und Balance sind unverändert. Keine neuen Bilddateien.

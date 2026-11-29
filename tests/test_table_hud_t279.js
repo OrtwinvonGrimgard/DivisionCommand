@@ -10,9 +10,37 @@ const html = fs.readFileSync(path.join(web, 'index.html'), 'utf8');
 const css = fs.readFileSync(path.join(web, 'css/table-hud.css'), 'utf8');
 const sw = fs.readFileSync(path.join(web, 'sw.js'), 'utf8');
 
-// Stylesheet zuletzt geladen und offline verfügbar
+// table-hud.css muss als letztes allgemeines Stylesheet laden, damit die HUD-Regeln gelten.
+// Danach darf nur mobile.css folgen, und nur wenn sie ausschließlich Media Queries enthält (Desktop unverändert).
 const links = [...html.matchAll(/<link rel="stylesheet" href="([^"?]+)/g)].map(m => m[1]);
-assert.equal(links[links.length - 1], 'css/table-hud.css', 'table-hud.css als letztes Stylesheet');
+const hudIdx = links.indexOf('css/table-hud.css');
+assert(hudIdx >= 0, 'table-hud.css eingebunden');
+const afterHud = links.slice(hudIdx + 1);
+assert(afterHud.every((h) => h === 'css/mobile.css'), 'nach table-hud.css nur mobile.css erlaubt, gefunden: ' + afterHud.join(', '));
+function cssOnlyMediaQueries(src) {
+  const noComments = src.replace(/\/\*[\s\S]*?\*\//g, '');
+  let i = 0, n = noComments.length;
+  while (i < n) {
+    while (i < n && /\s/.test(noComments[i])) i++;
+    if (i >= n) return true;
+    if (!noComments.startsWith('@media', i)) return false;
+    const brace = noComments.indexOf('{', i);
+    if (brace < 0) return false;
+    let depth = 1, j = brace + 1;
+    while (j < n && depth) {
+      const ch = noComments[j++];
+      if (ch === '{') depth++;
+      else if (ch === '}') depth--;
+    }
+    if (depth) return false;
+    i = j;
+  }
+  return true;
+}
+if (afterHud.includes('css/mobile.css')) {
+  const mobileCss = fs.readFileSync(path.join(web, 'css/mobile.css'), 'utf8');
+  assert(cssOnlyMediaQueries(mobileCss), 'mobile.css darf nur Media Queries enthalten (keine Desktop-Regeln außerhalb von @media)');
+}
 assert(sw.includes("'./css/table-hud.css'") && sw.includes("'divcmd-alpha49a'"), 'Offline-Cache alpha49a mit table-hud.css');
 assert(html.includes('js/ui/app.js?v=alpha49a'));
 

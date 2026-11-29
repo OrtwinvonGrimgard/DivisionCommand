@@ -29,6 +29,7 @@ const ASSETS = [
   './assets/ui/end-victory.webp',
   './assets/ui/end-defeat.webp',
   './css/ui-table.css',
+  './css/mobile.css',
   './assets/ui/corner-tr.svg',
   './assets/ui/corner-bl.svg',
   './assets/ui/corner-br.svg',

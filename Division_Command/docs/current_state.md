@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Stand dieser Übersicht** | 25.11.2026 (Berlin), nach t349 (alle fertigen Offiziersporträts im Spiel verknüpft, Offiziersakte für künftige Nationen vorbereitet; Version 0.657); Verfahren eingeführt in t286 |
-| **Version** | Alpha **0.657** (`Division_Command/VERSION`), Tag `v0.657` (25.11.2026, t349); davor `v0.655` (25.11.2026, t344/t345), davor `v0.653` (25.11.2026, t345), davor `v0.651` (25.11.2026, t345), davor `v0.649` (25.11.2026, t345), davor `v0.647` (24.11.2026, t345), davor `v0.645` (21.11.2026, t337), davor `v0.643` (21.11.2026, t336), davor `v0.641` (20.11.2026, t325), davor `v0.636` (20.11.2026, t318), davor `v0.626` (19.11.2026, t301), davor `v0.624` (18.11.2026, t300), davor `v0.619` (18.11.2026, t298), davor `v0.611` (18.11.2026, t296), davor `v0.610` = `b87e3858` (17.11.2026, t291); vorher `v0.6e` = `9a0f3e2d` (13.11.2026) |
+| **Stand dieser Übersicht** | 29.11.2026 (Berlin), nach t350 (Handy-Optimierung, `index.html` vollständig, `mobile.css` ausgebaut, `test_table_hud_t279.js` angepasst; Version 0.658); Verfahren eingeführt in t286 |
+| **Version** | Alpha **0.658** (`Division_Command/VERSION`), Tag `v0.658` (29.11.2026, t350); davor `v0.657` (25.11.2026, t349), davor `v0.655` (25.11.2026, t344/t345), davor `v0.653` (25.11.2026, t345), davor `v0.651` (25.11.2026, t345), davor `v0.649` (25.11.2026, t345), davor `v0.647` (24.11.2026, t345), davor `v0.645` (21.11.2026, t337), davor `v0.643` (21.11.2026, t336), davor `v0.641` (20.11.2026, t325), davor `v0.636` (20.11.2026, t318), davor `v0.626` (19.11.2026, t301), davor `v0.624` (18.11.2026, t300), davor `v0.619` (18.11.2026, t298), davor `v0.611` (18.11.2026, t296), davor `v0.610` = `b87e3858` (17.11.2026, t291); vorher `v0.6e` = `9a0f3e2d` (13.11.2026) |
 | **Versionsschema** | Seit 0.610. Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. 0.610 steht für den Umbau des Bot-Zugs (t291), 0.611 für einen Fix (Audio-Schleife, t296: +0,001), 0.619 für t298 (Doktrin-DEF echt +0,005, Überlast +0,002, Kampftext +0,001), 0.624 für t300 (Doktrin-Grobkorrektur +0,002, Balance-Gate +0,003), 0.626 für t301 (Etappensicherung +0,002), 0.636 für t318 (großer Grafikumbau aller Vorderseiten plus Editor-Funktion „Muster neu würfeln“, +0,010), 0.641 für t325 (Ölgemälde-Ketten der Offiziersporträts für Rothain und Karsk, +0,005), 0.643 für t336 (Ölgemälde-Ketten Averon, +0,002), 0.645 für t337 (Ölgemälde-Ketten Ossaria, +0,002), 0.647 für t345 (Ölgemälde-Ketten Sahr inkl. Mützen-Layer, +0,002), 0.649 für t345 (Mützen-Layer Rothain, +0,002), 0.651 für t345 (Mützen-Layer Averon, +0,002), 0.653 für t345 (Mützen-Layer Ossaria, +0,002), 0.655 für t344/t345 (Karsk-Neugenerierung inkl. Mützen-Layer, +0,002), 0.657 für t349 (Porträts vollständig verknüpft, Offiziersakte neu, +0,002). |
-| **Basis-Commit dieser Übersicht** | Tag `v0.657` auf `main` (t349; davor `v0.655` = t344/t345, davor `v0.653` = t345, davor `v0.651` = t345, davor `v0.649` = t345, davor `v0.647` = t345, davor `v0.645` = t337, davor `v0.643` = t336, davor `v0.641` = t325, davor `v0.636` = t318, davor `v0.626` = t301, davor `v0.624` = t300, `v0.619` = t298, `v0.611` = t296, davor `v0.610` = t291, davor `54eee9ce` = `v0.6e` plus Minen-Token und t286/t289, siehe [Zuletzt gemacht](#4-zuletzt-gemacht)) |
+| **Basis-Commit dieser Übersicht** | Tag `v0.658` auf `main` (t350; davor `v0.657` = t349, davor `v0.655` = t344/t345, davor `v0.653` = t345, davor `v0.651` = t345, davor `v0.649` = t345, davor `v0.647` = t345, davor `v0.645` = t337, davor `v0.643` = t336, davor `v0.641` = t325, davor `v0.636` = t318, davor `v0.626` = t301, davor `v0.624` = t300, `v0.619` = t298, `v0.611` = t296, davor `v0.610` = t291, davor `54eee9ce` = `v0.6e` plus Minen-Token und t286/t289, siehe [Zuletzt gemacht](#4-zuletzt-gemacht)) |
 | **Service-Worker-Cache** | `divcmd-alpha49a` (bei jeder Web-Änderung hochzählen) |
 | **Katalog** | 1.746 Karten-IDs, 16 Nationen, 36 Doktrinen; 1.746 Vorderseiten (Nachzählung 17.11.2026 über `scripts/nation_pools/load_game.js`) |
 | **Letzte dokumentierte Prozentwertung** | 67 % bis Early Access, Kernspiel 77 % (`entwicklung/STATUS_T271.md`, Stand t271). Seitdem **nicht neu bewertet**; die Bereichsgewichte stehen dort. |
@@ -154,10 +154,10 @@ Je Slice: **Umfang** (Ende zu Ende, von Daten über Engine bis Oberfläche), **S
 ### VS-07 Oberfläche: Menüs, Tisch, Bibliothek
 
 - **Umfang:** Titel, Menüs, Optionen, Deckbau, Bibliothek mit Blättern, Spieltisch mit Kopfleiste und Protokoll, 2,5D-Kamera, Rückfragen, Endbildschirm, Spielstand zurücksetzen.
-- **Status: in Arbeit.** Designsystem (t280), Tisch (t279), Bibliothek (t281), Handkarten bei 1024 px und abgeschnittene Knöpfe (t283) sind erledigt. Seit t291: Bot-Ticker oben links, Reaktionsfenster, Optionen „Bot-Tempo“ und „Reaktionsfenster“ (Spielablauf und im Spiel). Ereignisse werden über eine laufende Nummer erkannt; vorher gingen sie ab 80 Protokolleinträgen verloren. Offen ist die 2,5D-Ansicht auf echten Geräten.
+- **Status: in Arbeit.** Designsystem (t280), Tisch (t279), Bibliothek (t281), Handkarten bei 1024 px und abgeschnittene Knöpfe (t283) sind erledigt. Seit t291: Bot-Ticker oben links, Reaktionsfenster, Optionen „Bot-Tempo“ und „Reaktionsfenster“ (Spielablauf und im Spiel). Ereignisse werden über eine laufende Nummer erkannt; vorher gingen sie ab 80 Protokolleinträgen verloren. Seit 0.658 (t350): Handy-Layout in `mobile.css` (Frontlinien 3 Spalten, scrollbare Hand, Touch-Knöpfe, einspaltige Menüs); Desktop unverändert. Offen ist die 2,5D-Ansicht auf echten Geräten und ein Test der Handy-Ansicht auf echten Geräten.
 - **Code:** `web/index.html`, `web/css/`, `web/js/ui/` (u. a. `app.js`, `ui-screens.js`, `library.js`, `table-camera.js`, `end-screen.js`, `reset.js`).
 - **Docs:** `UI_DESIGN_T280.md`, `technik/TABLE_CAMERA.md`, `technik/UI_TEST_T256.md`.
-- **Gates:** `ui-play` (Seeds 31337, 1234), `botseq-play`, `layout-test` (6 Fenstergrößen, Überlauf und abgeschnittene Knöpfe), `screens-test` (75 Ansichten), `libzoom-play`, `reset-play`, `funcs-play`, Tests `test_ui_*`, `test_table_*`, `test_hud_pro`.
+- **Gates:** `ui-play` (Seeds 31337, 1234), `botseq-play`, `layout-test` (6 Fenstergrößen, Überlauf und abgeschnittene Knöpfe), `screens-test` (75 Ansichten), `mobile-play` (t350: 390×844, 360×740, 844×390, Desktop 1280×720 / 1024×576), `libzoom-play`, `reset-play`, `funcs-play`, Tests `test_ui_*`, `test_table_*`, `test_hud_pro`, `test_table_hud_t279`.
 - **Offen:** Playtest t297 (B4): Rückmeldung bei Fehlversuchen schwach – angreifbare Einheiten nicht hervorgehoben, kein Grund bei Fehlschlag („außer Reichweite“, „keine AP“), ungültige Ausrüstungsziele nicht ausgegraut, toter Code in `app.js` (Modal für `SUMMON_SICK`/`EXHAUSTED`). Protokoll-Schema 2 (Decks, Kampf-/SP-Ereignisse, Reaktionsfenster, Einstellungen) fehlt. 2,5D auf Zielgeräten testen (seit t271 offen). Der Verweis der Hilfe auf `STATUS_T271.md` zeigt seit t291 auf diese Datei.
 
 ### VS-08 Kartenfaces & Grafik, Porträts
@@ -169,6 +169,7 @@ Je Slice: **Umfang** (Ende zu Ende, von Daten über Engine bis Oberfläche), **S
 - **Gates:** `verify.py` (1024 × 1428, Texte, Motivpräsenz, Seed-Register, Renderer-Digest), `tests/test_tex_seeds_t315.py` (lokal; Determinismus, Muster je Typ verschieden), `test_graphics`, `test_card_faces_text`, `test_image_paths`.
 - **Offen:**
   - Alle 1.746 Karten haben ein eigenes Motiv (`test_graphics.js`: 0 ohne Motiv offen, Stand 25.11.2026). Die alte t258-Zahl von 650 vorläufigen Motiven ist überholt.
+  - Handy (Stand 0.658, t350): Hoch- und Querformat bedienbar (Tisch, Befehle, Hand, Menüs, Offiziersakte); geprüft per Headless-Test in 390×844, 360×740 und 844×390, Desktop unverändert. **Nicht geprüft** auf echten Geräten (Safe-Area, Tastatur, Doppeltipp/Langdruck zum Vergrößern von Karten). Die 2,5D-Ansicht (`body.dc-cam`) hat kein Handy-Layout. Die Bibliothek ist nutzbar (2 Kartenspalten), aber nicht fein abgestimmt.
   - Porträts (Stand 0.657, t349): Ölketten Rothain, Karsk, Averon, Ossaria und Sahr fertig **und im Spiel verknüpft**: 40 Ketten (4 Personen m1/m2/f1/f2 × 2 Uniformen je Nation), alle 16 Ränge, Mützen (je zwei Typen) und Narben (wange/braue/kiefer) als eigene Ebenen, zur Laufzeit per Canvas zusammengesetzt (2.040 Dateien). Datengetrieben: `scripts/portraits/build_portrait_manifest.js` erzeugt `web/js/data/portrait-manifest.js` aus den Nationsmanifesten; `web/js/ui/portraits.js` liest nur dieses Manifest. Offiziersakte (Erststart und Benutzer): Nation → Person → Uniform → Kopfbedeckung (ohne/Typ 1/Typ 2) → Narben, Rangvorschau über 16 Ränge; fehlende Optionen ausgegraut mit „folgt“. Steinmark, Vael, Vesper und „Altbestand“ (Jetzt) fallen auf die 72 Altporträts zurück, die übrigen 8 Nationen sind „folgt“. Alte Akten (`fNN-kampf-none`) werden migriert (Rothain/Karsk/Ossaria/Sahr-Gesichter → Ölkette der Nation). Der Bot-Gegner trägt ein Ölporträt. Test: `tests/test_portraits_t349.js` (in `npm test`). Neue Nation = Export nach `oel_ketten/<nation>/` + Manifest neu bauen. 11 Nationen offen, Portraitarbeit pausiert (t347u).
   - Das Minen-Token `web/assets/cards/MINE.png` wurde am 14.11.2026 manuell ersetzt; ob alle Verwendungen es korrekt darstellen, ist nicht eigens geprüft.
 
@@ -208,7 +209,7 @@ Je Slice: **Umfang** (Ende zu Ende, von Daten über Engine bis Oberfläche), **S
 - **Code:** `tests/`, `scripts/`, `package.json`, `package-lock.json`, `.github/workflows/ci.yml`.
 - **Docs:** `technik/CI.md`, `technik/UI_TEST_T256.md`, `technik/REPO_GROESSE_LFS_T283.md`, `technik/PLAYTEST_LOGS.md`.
 - **Offen:**
-  - CI deckt nur die schnellen Gates ab. Die Playwright-Browser-Gates (`ui-play`, `tutorial-play`, `reset-play`, `layout-test`, `screens-test`, `libzoom-play`, `lan-play`, `funcs-play`) und `smoke_sim 400` laufen nicht in der CI (Chromium, lange Laufzeit) und bleiben lokale Gates vor jedem Push. Mögliche spätere Erweiterung: ein Teil davon als eigener, manuell startbarer Job.
+  - CI deckt nur die schnellen Gates ab. Die Playwright-Browser-Gates (`ui-play`, `tutorial-play`, `reset-play`, `layout-test`, `screens-test`, `mobile-play`, `libzoom-play`, `lan-play`, `funcs-play`) und `smoke_sim 400` laufen nicht in der CI (Chromium, lange Laufzeit) und bleiben lokale Gates vor jedem Push. Mögliche spätere Erweiterung: ein Teil davon als eigener, manuell startbarer Job.
   - Repo-Größe: `.git` etwa 6,06 GiB (Bestandsaufnahme 25.11.2026), Kartenflächen etwa 1,5 GB, Audio etwa 0,55 GB. Plan (LFS nur für neue Commits, WAV nach OGG) steht in `technik/REPO_GROESSE_LFS_T283.md`; nicht umgesetzt, braucht Freigabe.
   - Technikschuld laut t282: `engine.js` (8.260 Zeilen) und `app.js` (3.523 Zeilen) sind große Einzeldateien; viele `!important` im CSS (t282: 2.394); JSDoc deckt etwa die Hälfte (t282, Heuristik).
   - Abdeckungslücken laut t282: HTTP-Endpunkte von `server.py` (seit t283 teilweise durch `test_server_t283.py`), `hand-drag`, `portraits`.
@@ -245,6 +246,7 @@ Quelle: Git-Log (`git log`), `CHANGELOG.md` und die Berichte unter `balance/` un
 
 | Datum | Version / Commit | Inhalt |
 |---|---|---|
+| 29.11.2026 | **0.658** (t350, Tag `v0.658`) | **Handy-Optimierung:** Der Nutzer hatte `web/css/mobile.css` ergänzt; sein zweiter Commit (`7011e0df`) kürzte `index.html` auf ~100 Zeilen. `88e6c3bd` stellte die Datei aus `c2cb43e5` vollständig wieder her und band `mobile.css` nach `table-hud.css` ein. `mobile.css` ausgebaut (Hochformat-Tisch mit Frontlinien in 3 Spalten, wischbare feste Handleiste, Befehlsleiste mit ≥ 44-px-Knöpfen, Protokoll als Blatt, Querformat-Variante, einspaltige Menüs/Offiziersakte/Bibliothek/Hilfe). Alles in Media Queries, Desktop unverändert. `tests/test_table_hud_t279.js` und `tests/test_ui_table_t280b.js` erlauben nach `table-hud.css` nur noch `mobile.css` (reine Media Queries). Neuer Test `tests/playwright_mobile_t350.mjs` (`npm run mobile-play`). Regeln und Kartenwerte unverändert. |
 | 25.11.2026 | **0.657** (t349, Tag `v0.657`) | **Porträts vollständig verknüpft:** 5 Nationen, 40 Ketten, 16 Ränge (neu: Oberfähnrich, Stabshauptmann, Generaloberst), Frauen, Zweituniform, Mützen- und Narbenebenen; Offiziersakte mit Nation/Person/Uniform/Kopfbedeckung/Narben und „folgt“ für fehlende Assets; Migration alter Akten; Bot-Gegner mit Ölporträt; `tests/test_portraits_t349.js`. Keine Regel- oder Kartenänderung. |
 | 25.11.2026 | **0.653** (t345, Tag `v0.653`) | **Mützen-Layer Ossaria:** Platte und Klage, je 4 Personen × 16 Ränge, Schirmmütze + Feldmütze als eigene Layer (Fit-Check). Bestand 40 Base-Ketten unverändert; Mützen-Layer jetzt bei Sahr, Rothain, Averon und Ossaria (je 256). 11 Nationen offen. Als Nächstes Karsk-Neugenerierung (t344). Verdrahtung unverändert. Cache unverändert `divcmd-alpha49a`. Regeln, Werte, Texte und Balance unverändert. Siehe [`technik/PORTRAIT_OEL_KETTEN.md`](technik/PORTRAIT_OEL_KETTEN.md). |
 | 25.11.2026 | **0.651** (t345, Tag `v0.651`) | **Mützen-Layer Averon:** Feld und Dienst, je 4 Personen × 16 Ränge, Schirmmütze + Feldmütze als eigene Layer (Fit-Check). Bestand 40 Base-Ketten unverändert; Mützen-Layer jetzt bei Sahr, Rothain und Averon (je 256). 11 Nationen offen. Mützen-Layer Ossaria und Karsk-Neugenerierung (t344) folgen. Verdrahtung unverändert. Cache unverändert `divcmd-alpha49a`. Regeln, Werte, Texte und Balance unverändert. Siehe [`technik/PORTRAIT_OEL_KETTEN.md`](technik/PORTRAIT_OEL_KETTEN.md). |
@@ -364,13 +366,34 @@ Die Reihenfolge folgt den „Offenen Punkten nach Priorität“ aus t271 und den
 | Smoke 400 | `node tests/smoke_sim.js 400` | zufällige Partien ohne Hänger |
 | Audit | `node scripts/balance/audit_text_engine_t265.js` | Kartentext gegen Engine |
 | **Balance-Gate** (seit t300) | `npm run balance-gate` | Nationen (Starter, Misch) und Doktrinen, Band 40–60 %, Ausnahmeliste; **Pflicht nach jeder Karten- oder Regeländerung und jeder Erweiterung**; Vergleichsstand nach gewollter Änderung mit `--update-baseline` erneuern |
-| Browser | `npm run ui-play` (Seeds 31337 und 1234), `botseq-play`, `tutorial-play`, `reset-play`, `layout-test`, `screens-test`, `libzoom-play`, `lan-play`, `funcs-play` | Oberfläche, Layout (6 Größen), 75 Ansichten, LAN, Funktionsdurchgang |
+| Browser | `npm run ui-play` (Seeds 31337 und 1234), `botseq-play`, `tutorial-play`, `reset-play`, `layout-test`, `screens-test`, `mobile-play`, `libzoom-play`, `lan-play`, `funcs-play` | Oberfläche, Layout (6 Größen), 75 Ansichten, Handy (t350), LAN, Funktionsdurchgang |
 
 **Bei reinen Doku-Änderungen** (wie t286) genügen `npm test` und `verify.py`.
 
 **CI (seit t289):** Auf GitHub laufen bei jedem Push/PR auf `main` automatisch `npm test`, `verify.py`, Fuzz und Audit (`.github/workflows/ci.yml`, [`technik/CI.md`](technik/CI.md)). Das ersetzt die lokalen Browser-Gates und `smoke 400` nicht; ein roter Lauf auf der Actions-Seite des Repos ist vor dem nächsten Push zu beheben.
 
-**Letzter Gate-Lauf (25.11.2026, t349, Version 0.657):** Grün (Box an diesem Tag ersetzt, Playwright/node_modules neu installiert):
+**Letzter Gate-Lauf (29.11.2026, t350, Version 0.658):** Grün (`run_gates_0658.sh`, Log `gates_0658.log`). Erster `npm test` rot: `test_ui_table_t280b.js` verlangte noch, dass `table-hud.css` das letzte Stylesheet ist; angepasst (nach `table-hud.css` nur `mobile.css`, reine Media Queries in t279). Einzeln wiederholt: grün. Alle übrigen Gates im ersten Lauf grün.
+
+- `npm test` (67 Dateien inkl. `test_portraits_t349.js`; `DC_VERSION`-Assertion auf 0.658), nach dem Test-Fix erneut grün
+- `verify.py` und `tests/test_tex_seeds_t315.py`
+- Fuzz 80 (80/80, 0 Fehler)
+- Smoke 400 (400/400, 0 Fehler)
+- Audit (`unreadParams` 0)
+- `balance-gate:quick` (grün, 0 Fehler, 15936 Partien). Volles Gate nicht gelaufen: keine Karten- oder Regeländerung.
+- `tutorial-play` (17/17)
+- `reset-play` (6/6)
+- `layout-test` (0 Befunde)
+- `screens-test` (0 Befunde, 75 Ansichten)
+- `mobile-play` (0 Probleme, 0 Fehler; 390×844, 360×740, 844×390, Desktop 1280×720 und 1024×576)
+- `libzoom-play` (33/0)
+- `lan-play` (8/0, 9 Züge)
+- `funcs-play` (5/5, Versionsanzeige 0.658)
+- `botseq-play` (`fail` leer)
+- `audio-play` (0 Schreibzugriffe in 3 s am Tisch, Version 0.658)
+- `ui-play` Seed 31337 (grün, `fail` leer)
+- `ui-play` Seed 1234 (grün, `fail` leer)
+
+**Gate-Lauf davor (25.11.2026, t349, Version 0.657):** Grün (Box an diesem Tag ersetzt, Playwright/node_modules neu installiert):
 
 - `npm test` (67 Dateien inkl. `test_portraits_t349.js`; `DC_VERSION`-Assertion auf 0.657), nach dem Layout-Fix erneut grün
 - `verify.py` und `tests/test_tex_seeds_t315.py`

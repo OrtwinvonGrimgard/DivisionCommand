@@ -331,7 +331,10 @@
     var bar = document.getElementById('log-drag');
     var btn = document.getElementById('btn-log');
     if (!win) return;
-    if (localStorage.getItem('dc_log') === '0') win.classList.add('off');
+    /* t350: auf dem Handy startet das Protokoll als Blatt über der Befehlsleiste ausgeblendet (Standard aus). */
+    var logPref = localStorage.getItem('dc_log');
+    var phoneLog = window.matchMedia && window.matchMedia('(max-width: 820px), (max-width: 940px) and (max-height: 500px)').matches;
+    if (logPref === '0' || (logPref === null && phoneLog)) win.classList.add('off');
     if (btn) btn.onclick = function () {
       win.classList.toggle('off');
       localStorage.setItem('dc_log', win.classList.contains('off') ? '0' : '1');
@@ -621,7 +624,7 @@
       eventPlaying = false; eventFlying = false;
       var ov = $('#overlay');
       if (ov) ov.style.display = 'none';
-      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.657 Alpha');
+      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.658 Alpha');
       window.dcTimerHold = true;
       render();
       // t256: Münzwurf erst nach dem Einblend-Countdown zeigen. Vorher lag er unter dem
@@ -3203,6 +3206,20 @@ document.querySelectorAll('#my-front .slot.empty, #my-support .slot.empty').forE
     b.hidden = !ok;
   }
   /* Gesamten Tisch aus dem Engine-Stand neu aufbauen. */
+    /* t350: Auf dem Handy scrollt der Tisch senkrecht; zu Beginn jedes Zuges zur eigenen Seite (Front, Support, Hand) springen. */
+    var phoneFocusKey = '';
+    function phoneFocusTable(st) {
+      try {
+        if (!window.matchMedia || !window.matchMedia('(max-width: 820px), (max-width: 940px) and (max-height: 500px)').matches) return;
+        var key = st.turn + ':' + st.active;
+        if (key === phoneFocusKey) return;
+        phoneFocusKey = key;
+        window.requestAnimationFrame(function () {
+          var tm = document.querySelector('#app .table-main');
+          if (tm && tm.scrollHeight > tm.clientHeight) tm.scrollTop = tm.scrollHeight;
+        });
+      } catch (eP) { if (typeof console !== 'undefined' && console.debug) console.debug('[dc] app.js: ignorierter Fehler', eP); }
+    }
     function render() { // Tisch neu zeichnen
     bindInspectGestures();
     if (!engine || !engine.state || !engine.state.players) return;
@@ -3214,6 +3231,7 @@ document.querySelectorAll('#my-front .slot.empty, #my-support .slot.empty').forE
     var me = st.players[viewer];
     var foe = st.players[viewer === 0 ? 1 : 0];
     $('#turnmeta').textContent = 'Zug ' + st.turn + ' · am Zug: ' + st.players[st.active].name + (st.winner != null ? ' · ENDE: ' + st.endReason : '');
+    phoneFocusTable(st);
     syncBombTimer();
     syncMulliganButton(viewer);
     // Startspieler Zug 1: Badge „(Start: N)“ nur, wenn ein AP-Abzug aktiv ist (seit t257 Standard 0 → kein Badge)

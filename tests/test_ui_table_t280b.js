@@ -17,11 +17,13 @@ const html = fs.readFileSync(path.join(WEB, 'index.html'), 'utf8');
 const sw = fs.readFileSync(path.join(WEB, 'sw.js'), 'utf8');
 const css = fs.readFileSync(path.join(WEB, 'css/ui-table.css'), 'utf8');
 
-// Reihenfolge: ui-table.css nach ui-screens.css, table-hud.css bleibt das letzte Stylesheet
+// Reihenfolge: ui-table.css nach ui-screens.css, table-hud.css als letztes allgemeines Stylesheet
+// (danach darf nur mobile.css folgen; die reine-Media-Query-Prüfung steht in test_table_hud_t279.js)
 const links = [...html.matchAll(/<link rel="stylesheet" href="([^"?]+)/g)].map((m) => m[1]);
 assert(links.indexOf('css/ui-screens.css') < links.indexOf('css/ui-table.css'), 'ui-table nach ui-screens');
-assert(links.indexOf('css/ui-table.css') < links.indexOf('css/table-hud.css'), 'table-hud bleibt zuletzt');
-assert.equal(links[links.length - 1], 'css/table-hud.css');
+assert(links.indexOf('css/ui-table.css') < links.indexOf('css/table-hud.css'), 'ui-table vor table-hud');
+const afterHud = links.slice(links.indexOf('css/table-hud.css') + 1);
+assert(afterHud.every((h) => h === 'css/mobile.css'), 'nach table-hud.css nur mobile.css, gefunden: ' + afterHud.join(', '));
 assert(sw.includes("'divcmd-alpha49a'") && html.includes('app.js?v=alpha49a'), 'Cache alpha49a');
 
 /** Bildgröße aus einem WebP-Kopf. */
