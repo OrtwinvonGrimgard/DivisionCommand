@@ -13,7 +13,7 @@
 
   var MAN = w.DC_PORTRAIT_MANIFEST || { base: 'assets/portraits/oel_ketten/', ranks: [], nations: [] };
   var BASE = MAN.base || 'assets/portraits/oel_ketten/';
-  var VER = '27';
+  var VER = '28';
 
   var FACES = [
     { id: 'f01', label: 'Vael 01', hint: 'schwarz, Ring' },

@@ -4,6 +4,16 @@
 
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
+## 0.660 Alpha – 03.12.2026
+
+Offiziersporträts für Steinmark (t353, Gewicht +0,002: neue Assets, keine Regeländerung). Spielregeln, Kartenwerte, Kartentexte und Balance sind unverändert.
+
+- **Steinmark-Ölketten:** 4 Personen (m1, m2, f1, f2) × 2 Uniformen (`koppel` = Koppelrock, `litze` = Litzenjacke) × 16 Ränge vom Fähnrich (≈19) bis zum Generalfeldmarschall (≈92) = 128 Basisbilder, dazu 24 Narbenebenen (Wange, Braue, Kiefer). Export nach `web/assets/portraits/oel_ketten/steinmark/` mit eigenem Manifest.
+- **Sichtbare Uniform-Aufwertung je Rang** nach der neuen Tabelle `docs/technik/PORTRAIT_RANG_AUFWERTUNG.md`: Kragenlitzen, Schulterstücke mit Schlüsselringen, Epauletten mit wachsender Kantille, Achselschnur/Fangschnur, ab Brigadegeneral Gold-Eichenlaub und runde Bruststerne (drei Schlüssel), Feldmarschall mit ochsenblutroter Schärpe und gekreuzten Marschallstäben, Generalfeldmarschall mit goldener Amtskette. Keine Kreuze, Adler oder Totenköpfe; geprüft per Kontaktbogen.
+- **Noch ohne Mützen-Layer:** In der Offiziersakte ist die Kopfbedeckung für Steinmark „folgt“ (barhaupt). Vael und Vesper zeigen weiter Altporträts.
+- **Werkzeuge:** `tools/portraits/oel/chain2_build.py` (Nation `steinmark`), `scripts/portraits/build_portrait_manifest.js` (Uniform-Labels Koppelrock/Litzenjacke). Manifest jetzt 6 Nationen, 2192 Dateien.
+- **Tests:** `tests/test_portraits_t349.js` erwartet 48 Ketten, 2192 Dateien, Steinmark ohne Mützen; Altporträt-Beispiel jetzt Vael. Versionsprüfungen auf 0.660. Service-Worker-Cache unverändert (`divcmd-alpha49a`), Porträt-Cache-Buster `VER 28`.
+
 ## 0.658 Alpha – 29.11.2026
 
 Handy-Optimierung (t350, Gewicht +0,001: Darstellung, keine Regeländerung). Spielregeln, Kartenwerte, Kartentexte und Balance sind unverändert; Desktop-Darstellung unverändert (alle neuen Regeln stecken in Media Queries für Handys).

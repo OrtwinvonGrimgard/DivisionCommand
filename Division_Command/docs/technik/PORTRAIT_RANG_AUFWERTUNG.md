@@ -1,0 +1,70 @@
+# Offiziersporträts – Rangstufen-Aufwertung der Uniform (t353)
+
+Stand: 03.12.2026. Gilt für alle Ölgemälde-Ketten ab Steinmark (v0.660) und für jede weitere Nation. Ergänzt [`PORTRAIT_OEL_KETTEN.md`](PORTRAIT_OEL_KETTEN.md) und die fünf Kleidergruppen in [`PORTRAIT_SYSTEM.md`](PORTRAIT_SYSTEM.md).
+
+**Nutzervorgabe (t353u):** Bei jedem Rangaufstieg wird die Uniform deutlich sichtbar aufgewertet – nicht nur ein Schulterstück getauscht. Im Kontaktbogen müssen Kadett → Kompanie → Stab → Generalität → Marschälle auf einen Blick unterscheidbar sein, und innerhalb einer Gruppe muss jede Stufe mindestens ein zusätzliches, aus Bogenentfernung sichtbares Merkmal tragen.
+
+## Grundregeln
+
+1. **Monoton, kumulativ.** Nichts fällt weg (Orden werden nie ausgetauscht, siehe PORTRAIT_SYSTEM). Jede Stufe = vorige Stufe + mindestens ein neues *großflächiges* Merkmal (Litze, Paspel, Kordel, Fransen, Stickerei, Schärpe, Plakette), nicht nur ein Pip.
+2. **Gruppen-Sprünge sind Material-Sprünge.** Kompanie: feineres Offizierstuch und Silberbesatz. Stab: geflochtene Silberschulterstücke bzw. Epauletten mit Fransen, Fangschnur, farbige Paspel. Generalität: Gold (Stickerei, Eichenlaub, Bouillon), Bruststern/-plakette, Generalsfarbe an Kragen und Kanten. Marschälle: Schärpe, Marschallstab-Symbol, Großkreuz-Plakette bzw. Amtskette, dichteste Stickerei.
+3. **Nationssprache zuerst.** Form, Farbe und Ort der Abzeichen kommen aus `docs/nationen/<Nation>/Insignien.md` und `Raenge.md` sowie der Uniformsprache in PORTRAIT_SYSTEM. Die Tabelle gibt *Menge und Material* vor, die Nation *Motiv und Farbe*. Nationen ohne Gold (z. B. Karsk, Orthea, Dargan) ersetzen Gold durch ihr Leitmetall in dichterer, breiterer Ausführung.
+4. **Verboten bleiben:** Eiserne Kreuze, Kreuzorden, Adler, Hakenkreuze, Totenkopf als Truppenabzeichen (außer Ossaria-Lore), historische deutsche Kriegsabzeichen.
+5. **Prüfung:** Nach jeder Kette Kontaktbogen; jede benachbarte Stufe muss mindestens ein neues sichtbares Merkmal haben, sonst Nacharbeit genau dieser Stufe (Edit vom vorigen Rang mit dem fehlenden Merkmal).
+
+## Allgemeine Leiter (16 Ränge)
+
+| R | Rang | Gruppe | Tuch / Schnitt | Kragen / Litzen / Paspel | Schulter | Kordeln / Fangschnur | Orden / Brust | Sonstiges |
+|---:|---|---|---|---|---|---|---|---|
+| 01 | Fähnrich | Kadett | Mannschaftstuch, matt, schlicht | einfache Tuch-Kragenspiegel, keine Litze | weiche Tuchschlaufen, 1 kleines Nationszeichen, Kadettenzeichen | – | keine | matte Knöpfe |
+| 02 | Oberfähnrich | Kadett | wie R01 | 1 schmale Silberlitze am Kragenspiegel | Tuchschlaufe mit schmaler Silbertresse-Einfassung | – | 1 schmales Band (Bandschnalle) | Kadettenzeichen bleibt |
+| 03 | Leutnant | Kompanie | **feines glattes Offizierstuch**, besser geschnitten | 2 Silberlitzen, Kragenkante mit Silberpaspel | **flache Silbergeflecht-Schulterstücke**, 1 Pip | – | Bandschnalle 1 + kleines Nationsabzeichen auf der Brust | **polierte Silberknöpfe**, Kadettenzeichen entfällt |
+| 04 | Oberleutnant | Kompanie | wie R03 | Litzen voller, Paspel auch an der Vorderkante | Silbergeflecht, 2 Pips | – | Bandschnalle 2–3 | – |
+| 05 | Hauptmann | Kompanie | wie R03 | Litzen gestickt | Silbergeflecht, 3 Pips | **einfache Silberfangschnur** (1 Kordel) | Bandschnalle 3–4 + 1 Medaille | – |
+| 06 | Stabshauptmann | Kompanie→Stab | wie R03 | gestickte Litzen auf farbiger Unterlage | Silbergeflecht, 3 Pips + Stabszeichen | Fangschnur doppelt | 2 Reihen Bänder + 2 Medaillen | – |
+| 07 | Major | **Stab** | Stabstuch, satter | schwere Silberstickerei-Litzen, **farbige Paspel** an Kragen, Vorderkante, Taschen | **geflochtene Silberschulterstücke / Epauletten mit kurzen Fransen**, 1 großes Nationszeichen | doppelte Silberfangschnur | 2 Reihen + 2 Medaillen | – |
+| 08 | Oberstleutnant | Stab | wie R07 | wie R07, Litzen breiter | Epauletten, **Fransen länger**, 2 Nationszeichen | Fangschnur mit Metallspitzen | 3 Reihen + Halsorden (klein) | – |
+| 09 | Oberst | Stab | wie R07 | Kragen fast vollständig silberbestickt | **schwere Bouillon-Fransen**, 3 Nationszeichen | **Silber-Aiguillette** (mehrere Kordeln) | 3 Reihen + Halsorden + 1 Brustplakette klein | – |
+| 10 | Brigadegeneral | **Generalität** | **Generalstuch**, feiner Glanz | **Goldstickerei / Eichenlaub** auf Kragenspiegeln in Generalsfarbe, Generalspaspel | **Gold-Silber-Epauletten** mit Goldfransen, 1 Generalszeichen | Gold-Aiguillette (einfach) | **1 Bruststern/-plakette**, Halsorden | Generalsfarbe an Kragen und Kanten |
+| 11 | Generalmajor | Generalität | wie R10 | Eichenlaub dichter | Goldepauletten, 2 Generalszeichen | Gold-Aiguillette schwerer | Plakette + 4 Reihen | goldene Knöpfe |
+| 12 | Generalleutnant | Generalität | wie R10 | Eichenlaub läuft die Kragenkante entlang | Goldepauletten, 3 Generalszeichen | doppelte Gold-Aiguillette | **2 Brustplaketten** + 4 Reihen + Halsorden | – |
+| 13 | General | Generalität | wie R10 | **ganzer Kragen in Goldeichenlaub** | dicke Goldbouillon-Epauletten, großes Generalszeichen | doppelte Gold-Aiguillette, Kordeln dicker | 2 Plaketten + großer Halsorden + Ordensspange 5 Reihen | **Goldstickerei auch an der Vorderkante** |
+| 14 | Generaloberst | Generalität | wie R10 | wie R13, breiter | wie R13 + Lorbeer um das Zeichen | wie R13 | **3 Plaketten**, große Ordensspange | Goldstickerei an Taschenpatten |
+| 15 | Feldmarschall | **Marschälle** | Marschalltuch | wie R14, dichteste Stickerei | Epauletten mit **gekreuzten Marschallstäben** | schwere Gold-Aiguillette | Großkreuz-Plakette + Ordensspange | **Schärpe** in Nationsfarben über der Brust |
+| 16 | Generalfeldmarschall | Marschälle | wie R15 | wie R15 | Marschallstäbe im **geschlossenen Kranz** | wie R15 | alle Orden, größte Plakette | Schärpe + **Amts-/Ordenskette** bzw. vollständiges Nationssymbol groß |
+
+Kurzformel für die Prompts: *Kadett matt-schlicht → Kompanie Silber und feines Tuch → Stab Fransen, Fangschnur, farbige Paspel → Generalität Gold, Eichenlaub, Bruststern → Marschälle Schärpe, Marschallstab, Kette.*
+
+## Steinmark (N06, ab v0.660)
+
+Bindung Recht. Kernsymbol **drei Schlüssel im Kreis**; Platzierung Schulter + Brustorden; Rangvarianten: *mehr Schlüssel und größere Kreise bei höheren Rängen* (Insignien.md). Uniformsprache Feldgrau, schwarzes Koppelzeug, Litzen. Metall Silber, ab Generalität Gold. Akzentfarbe (Paspel, Kragenspiegel-Unterlage, Generalsfarbe): **dunkles Rechtsrot** (Ochsenblut) mit Schiefergrau; Bänder und Schärpe **ochsenblutrot mit schiefergrauen Kanten** – bewusst nicht schwarz-weiß-rot (kein Anklang an Reichsfarben oder EK-Band). Zweitmütze: Feldmütze.
+
+Uniformen: `koppel` = feldgrauer Rock mit Stehkragen, einreihig, schwarzes Lederkoppel mit Schulterriemen (Y-Koppelzeug); `litze` = feldgraue Dienstjacke mit Umschlagkragen, helles Hemd, schwarze Krawatte, Brusttaschen, Litzen auf den Kragenspiegeln.
+
+| R | Rang | Steinmark-Ausprägung (zusätzlich zur allgemeinen Leiter) |
+|---:|---|---|
+| 01 | Fähnrich | matter Feldgrau-Rock, schwarzes Koppel; einfache feldgraue Kragenspiegel ohne Litze; Tuchschlaufen mit **1 kleinem Schlüssel im kleinen offenen Ring** (Silber); weiße Kadettenschnur-Schlaufe an der Schulter; matte graue Knöpfe |
+| 02 | Oberfähnrich | 1 schmale Silberlitze je Kragenspiegel; Silbertresse am Schulterschlaufen-Rand; 1 schmales ochsenblutrotes Band mit schiefergrauen Kanten |
+| 03 | Leutnant | feines glattes Tuch; 2 Silberlitzen auf schwarzer Unterlage, Silberpaspel an der Kragenkante; flache Silbergeflecht-Schulterstücke mit **1 Schlüssel-im-Kreis-Pip**; polierte Silberknöpfe; kleines Brust-Schlüsselabzeichen; Kadettenschnur entfällt |
+| 04 | Oberleutnant | Litzen voller, Silberpaspel an der Rockvorderkante; **2 Schlüssel-Pips**; Bandschnalle 2–3 |
+| 05 | Hauptmann | gestickte Litzen; **3 Pips**; einfache Silberfangschnur rechts; Bandschnalle 3–4 + 1 runde Silbermedaille „Schlüssel im Kreis“ |
+| 06 | Stabshauptmann | Litzen auf **rechtsroter** Unterlage; Fangschnur doppelt; 2 Bandreihen + 2 Medaillen; Schlüsselpips mit kleinem Kreis drumherum |
+| 07 | Major | **rechtsrote Paspel** an Kragen, Vorderkante, Taschen; schwere Silberstickerei-Litzen; **geflochtene Silber-Epauletten mit kurzen Fransen** und **1 großem Ring mit 2 Schlüsseln**; doppelte Fangschnur |
+| 08 | Oberstleutnant | Litzen breiter; **längere Silberfransen**; Ring mit **2 Schlüsseln**, 2 Stück; Fangschnur mit Silberspitzen; 3 Bandreihen; kleiner Halsorden (Silberring mit Schlüsseln) am Kragen |
+| 09 | Oberst | Kragen fast vollständig silberbestickt; **schwere Bouillon-Fransen**; großer Ring mit **3 Schlüsseln**; **Silber-Aiguillette** (mehrere Kordeln); kleine runde Silber-Brustplakette |
+| 10 | Brigadegeneral | Generalstuch mit feinem Glanz; **rechtsrote Kragenspiegel mit Goldeichenlaub**; rote Generalspaspel; **Gold-Silber-Epauletten mit Goldfransen**, 1 goldener Schlüsselkreis; einfache Gold-Aiguillette; **1 Brustplakette** (strahlende Gold-Rundplakette mit drei Schlüsseln, kein Kreuz) |
+| 11 | Generalmajor | Eichenlaub dichter; goldene Knöpfe; 2 goldene Schlüsselkreise; Aiguillette schwerer; 4 Bandreihen |
+| 12 | Generalleutnant | Eichenlaub entlang der ganzen Kragenkante; 3 Schlüsselkreise; **doppelte Gold-Aiguillette**; **2 Brustplaketten**; großer Halsorden |
+| 13 | General | **gesamter Kragen Goldeichenlaub**, Goldstickerei an der Vorderkante; dicke Goldbouillon-Epauletten mit großem Schlüsselkreis (drei Schlüssel im geschlossenen Ring); Ordensspange 5 Reihen |
+| 14 | Generaloberst | Lorbeerkranz um den Schlüsselkreis; **3 Brustplaketten**; Goldstickerei an Taschenpatten; breitere Stickerei |
+| 15 | Feldmarschall | **Schärpe ochsenblutrot mit schiefergrauen Kanten** über die Brust; **gekreuzte Marschallstäbe** auf den Epauletten; Großplakette (große Gold-Rundplakette mit drei Schlüsseln im Lorbeer); dichteste Stickerei |
+| 16 | Generalfeldmarschall | wie R15 + **goldene Amtskette** mit Schlüsselgliedern und großem Anhänger *drei Schlüssel im geschlossenen Kreis*; Marschallstäbe im geschlossenen Kranz; größte Plakette. „Symbol der Rechtsordnung“ (Raenge.md) |
+
+Koppelzeug: beim `koppel`-Rock bleibt das schwarze Koppel. Ab Kompanie poliertes Leder, Silberschnalle mit Schlüsselkreis; ab Generalität Goldschnalle; die Schärpe (R15/16) liegt über dem Schulterriemen. `litze`: Krawatte und Hemd bleiben; Litzen wachsen wie oben.
+
+### Umsetzungsstand Steinmark 0.660 (t353)
+
+- 4 Personen × `koppel`/`litze` × 16 Ränge fertig, Kontaktbögen geprüft (jede Nachbarstufe mit mindestens einem neuen sichtbaren Merkmal). Verworfene Bilder und Nacharbeiten stehen in der Arbeitsliste `hashes.txt` der Werkstatt.
+- `litze` wird als Edit erzeugt: erste Referenz = `koppel` desselben Rangs (Gesicht, Alter), zweite Referenz = `litze` des vorigen Rangs (Jackenschnitt, bisherige Abzeichen).
+- Ausgesondert, weil kreuz- oder totenkopfähnlich: Schlüssel-„Kreuz“-Anordnungen (R06/R07), kreuzförmiger Halsorden (R12), Mäanderkette (R16), Totenkopf-Emblem auf der Epaulette (litze R14), Einzelschlüssel mit Querstegen als Plakette/Anhänger (litze R15/R16). Vorgabe in den Prompts daher: *drei parallele, aufrechte Schlüssel*, runde Scheiben.
+- **Offen:** Mützen-Layer (Schirmmütze + Feldmütze) fehlen noch; in der Akte „folgt“. Schwächere Stufen: `litze` m2/f2 R11 nur mäßig reicher als R10; `koppel` f2 R08 Bandreihen schwach; f2 R15 zeigt auf der Plakette gekreuzte Schlüssel; Lorbeerkranz auf den R14-Epauletten klein.

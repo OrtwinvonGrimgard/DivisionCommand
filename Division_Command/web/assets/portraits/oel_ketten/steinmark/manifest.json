@@ -1,0 +1,544 @@
+{
+ "version": 2,
+ "style": "oil-chain",
+ "nation": "steinmark",
+ "canvas": [
+  864,
+  1152
+ ],
+ "format": "webp q90, opaque painting, flat dark canvas background; native generator resolution 864x1152 (3:4), no downscale",
+ "note": "Each rank image is an edit of the previous rank (same pose/crop/light), landmark-aligned (single Lanczos resample) to the Faehnrich master (eyes/chin). Scars and headgear are separate alpha layers, same canvas size. z_order: painting, scars, at most one cap.",
+ "z_order": [
+  "painting",
+  "scars",
+  "muetzen"
+ ],
+ "rank_ids": [
+  "faehnrich",
+  "oberfaehnrich",
+  "leutnant",
+  "oberleutnant",
+  "hauptmann",
+  "stabshauptmann",
+  "major",
+  "oberstleutnant",
+  "oberst",
+  "brigadegeneral",
+  "generalmajor",
+  "generalleutnant",
+  "general",
+  "generaloberst",
+  "feldmarschall",
+  "generalfeldmarschall"
+ ],
+ "ranks": [
+  {
+   "id": "faehnrich",
+   "name": "Fähnrich",
+   "approx_age": 19
+  },
+  {
+   "id": "oberfaehnrich",
+   "name": "Oberfähnrich",
+   "approx_age": 22
+  },
+  {
+   "id": "leutnant",
+   "name": "Leutnant",
+   "approx_age": 24
+  },
+  {
+   "id": "oberleutnant",
+   "name": "Oberleutnant",
+   "approx_age": 29
+  },
+  {
+   "id": "hauptmann",
+   "name": "Hauptmann",
+   "approx_age": 35
+  },
+  {
+   "id": "stabshauptmann",
+   "name": "Stabshauptmann",
+   "approx_age": 39
+  },
+  {
+   "id": "major",
+   "name": "Major",
+   "approx_age": 41
+  },
+  {
+   "id": "oberstleutnant",
+   "name": "Oberstleutnant",
+   "approx_age": 47
+  },
+  {
+   "id": "oberst",
+   "name": "Oberst",
+   "approx_age": 53
+  },
+  {
+   "id": "brigadegeneral",
+   "name": "Brigadegeneral",
+   "approx_age": 59
+  },
+  {
+   "id": "generalmajor",
+   "name": "Generalmajor",
+   "approx_age": 65
+  },
+  {
+   "id": "generalleutnant",
+   "name": "Generalleutnant",
+   "approx_age": 71
+  },
+  {
+   "id": "general",
+   "name": "General",
+   "approx_age": 77
+  },
+  {
+   "id": "generaloberst",
+   "name": "Generaloberst",
+   "approx_age": 82
+  },
+  {
+   "id": "feldmarschall",
+   "name": "Feldmarschall",
+   "approx_age": 86
+  },
+  {
+   "id": "generalfeldmarschall",
+   "name": "Generalfeldmarschall",
+   "approx_age": 92
+  }
+ ],
+ "uniforms": {
+  "koppel": {
+   "persons": {
+    "m1": {
+     "files": [
+      "steinmark/koppel/m1/01_faehnrich.webp",
+      "steinmark/koppel/m1/02_oberfaehnrich.webp",
+      "steinmark/koppel/m1/03_leutnant.webp",
+      "steinmark/koppel/m1/04_oberleutnant.webp",
+      "steinmark/koppel/m1/05_hauptmann.webp",
+      "steinmark/koppel/m1/06_stabshauptmann.webp",
+      "steinmark/koppel/m1/07_major.webp",
+      "steinmark/koppel/m1/08_oberstleutnant.webp",
+      "steinmark/koppel/m1/09_oberst.webp",
+      "steinmark/koppel/m1/10_brigadegeneral.webp",
+      "steinmark/koppel/m1/11_generalmajor.webp",
+      "steinmark/koppel/m1/12_generalleutnant.webp",
+      "steinmark/koppel/m1/13_general.webp",
+      "steinmark/koppel/m1/14_generaloberst.webp",
+      "steinmark/koppel/m1/15_feldmarschall.webp",
+      "steinmark/koppel/m1/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       361.0,
+       308.1
+      ],
+      "chin_y": 503.4,
+      "eye_chin": 195.4
+     },
+     "scars": {
+      "wange": {
+       "file": "steinmark/koppel/m1/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "steinmark/koppel/m1/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "steinmark/koppel/m1/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "m2": {
+     "files": [
+      "steinmark/koppel/m2/01_faehnrich.webp",
+      "steinmark/koppel/m2/02_oberfaehnrich.webp",
+      "steinmark/koppel/m2/03_leutnant.webp",
+      "steinmark/koppel/m2/04_oberleutnant.webp",
+      "steinmark/koppel/m2/05_hauptmann.webp",
+      "steinmark/koppel/m2/06_stabshauptmann.webp",
+      "steinmark/koppel/m2/07_major.webp",
+      "steinmark/koppel/m2/08_oberstleutnant.webp",
+      "steinmark/koppel/m2/09_oberst.webp",
+      "steinmark/koppel/m2/10_brigadegeneral.webp",
+      "steinmark/koppel/m2/11_generalmajor.webp",
+      "steinmark/koppel/m2/12_generalleutnant.webp",
+      "steinmark/koppel/m2/13_general.webp",
+      "steinmark/koppel/m2/14_generaloberst.webp",
+      "steinmark/koppel/m2/15_feldmarschall.webp",
+      "steinmark/koppel/m2/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       327.3,
+       328.1
+      ],
+      "chin_y": 553.3,
+      "eye_chin": 225.3
+     },
+     "scars": {
+      "wange": {
+       "file": "steinmark/koppel/m2/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "steinmark/koppel/m2/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "steinmark/koppel/m2/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "f1": {
+     "files": [
+      "steinmark/koppel/f1/01_faehnrich.webp",
+      "steinmark/koppel/f1/02_oberfaehnrich.webp",
+      "steinmark/koppel/f1/03_leutnant.webp",
+      "steinmark/koppel/f1/04_oberleutnant.webp",
+      "steinmark/koppel/f1/05_hauptmann.webp",
+      "steinmark/koppel/f1/06_stabshauptmann.webp",
+      "steinmark/koppel/f1/07_major.webp",
+      "steinmark/koppel/f1/08_oberstleutnant.webp",
+      "steinmark/koppel/f1/09_oberst.webp",
+      "steinmark/koppel/f1/10_brigadegeneral.webp",
+      "steinmark/koppel/f1/11_generalmajor.webp",
+      "steinmark/koppel/f1/12_generalleutnant.webp",
+      "steinmark/koppel/f1/13_general.webp",
+      "steinmark/koppel/f1/14_generaloberst.webp",
+      "steinmark/koppel/f1/15_feldmarschall.webp",
+      "steinmark/koppel/f1/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       361.0,
+       309.5
+      ],
+      "chin_y": 491.1,
+      "eye_chin": 181.6
+     },
+     "scars": {
+      "wange": {
+       "file": "steinmark/koppel/f1/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "steinmark/koppel/f1/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "steinmark/koppel/f1/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "f2": {
+     "files": [
+      "steinmark/koppel/f2/01_faehnrich.webp",
+      "steinmark/koppel/f2/02_oberfaehnrich.webp",
+      "steinmark/koppel/f2/03_leutnant.webp",
+      "steinmark/koppel/f2/04_oberleutnant.webp",
+      "steinmark/koppel/f2/05_hauptmann.webp",
+      "steinmark/koppel/f2/06_stabshauptmann.webp",
+      "steinmark/koppel/f2/07_major.webp",
+      "steinmark/koppel/f2/08_oberstleutnant.webp",
+      "steinmark/koppel/f2/09_oberst.webp",
+      "steinmark/koppel/f2/10_brigadegeneral.webp",
+      "steinmark/koppel/f2/11_generalmajor.webp",
+      "steinmark/koppel/f2/12_generalleutnant.webp",
+      "steinmark/koppel/f2/13_general.webp",
+      "steinmark/koppel/f2/14_generaloberst.webp",
+      "steinmark/koppel/f2/15_feldmarschall.webp",
+      "steinmark/koppel/f2/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       369.2,
+       314.2
+      ],
+      "chin_y": 500.0,
+      "eye_chin": 186.2
+     },
+     "scars": {
+      "wange": {
+       "file": "steinmark/koppel/f2/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "steinmark/koppel/f2/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "steinmark/koppel/f2/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    }
+   }
+  },
+  "litze": {
+   "persons": {
+    "m1": {
+     "files": [
+      "steinmark/litze/m1/01_faehnrich.webp",
+      "steinmark/litze/m1/02_oberfaehnrich.webp",
+      "steinmark/litze/m1/03_leutnant.webp",
+      "steinmark/litze/m1/04_oberleutnant.webp",
+      "steinmark/litze/m1/05_hauptmann.webp",
+      "steinmark/litze/m1/06_stabshauptmann.webp",
+      "steinmark/litze/m1/07_major.webp",
+      "steinmark/litze/m1/08_oberstleutnant.webp",
+      "steinmark/litze/m1/09_oberst.webp",
+      "steinmark/litze/m1/10_brigadegeneral.webp",
+      "steinmark/litze/m1/11_generalmajor.webp",
+      "steinmark/litze/m1/12_generalleutnant.webp",
+      "steinmark/litze/m1/13_general.webp",
+      "steinmark/litze/m1/14_generaloberst.webp",
+      "steinmark/litze/m1/15_feldmarschall.webp",
+      "steinmark/litze/m1/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       359.8,
+       307.6
+      ],
+      "chin_y": 503.7,
+      "eye_chin": 196.1
+     },
+     "scars": {
+      "wange": {
+       "file": "steinmark/litze/m1/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "steinmark/litze/m1/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "steinmark/litze/m1/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "m2": {
+     "files": [
+      "steinmark/litze/m2/01_faehnrich.webp",
+      "steinmark/litze/m2/02_oberfaehnrich.webp",
+      "steinmark/litze/m2/03_leutnant.webp",
+      "steinmark/litze/m2/04_oberleutnant.webp",
+      "steinmark/litze/m2/05_hauptmann.webp",
+      "steinmark/litze/m2/06_stabshauptmann.webp",
+      "steinmark/litze/m2/07_major.webp",
+      "steinmark/litze/m2/08_oberstleutnant.webp",
+      "steinmark/litze/m2/09_oberst.webp",
+      "steinmark/litze/m2/10_brigadegeneral.webp",
+      "steinmark/litze/m2/11_generalmajor.webp",
+      "steinmark/litze/m2/12_generalleutnant.webp",
+      "steinmark/litze/m2/13_general.webp",
+      "steinmark/litze/m2/14_generaloberst.webp",
+      "steinmark/litze/m2/15_feldmarschall.webp",
+      "steinmark/litze/m2/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       323.8,
+       327.0
+      ],
+      "chin_y": 554.8,
+      "eye_chin": 227.8
+     },
+     "scars": {
+      "wange": {
+       "file": "steinmark/litze/m2/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "steinmark/litze/m2/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "steinmark/litze/m2/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "f1": {
+     "files": [
+      "steinmark/litze/f1/01_faehnrich.webp",
+      "steinmark/litze/f1/02_oberfaehnrich.webp",
+      "steinmark/litze/f1/03_leutnant.webp",
+      "steinmark/litze/f1/04_oberleutnant.webp",
+      "steinmark/litze/f1/05_hauptmann.webp",
+      "steinmark/litze/f1/06_stabshauptmann.webp",
+      "steinmark/litze/f1/07_major.webp",
+      "steinmark/litze/f1/08_oberstleutnant.webp",
+      "steinmark/litze/f1/09_oberst.webp",
+      "steinmark/litze/f1/10_brigadegeneral.webp",
+      "steinmark/litze/f1/11_generalmajor.webp",
+      "steinmark/litze/f1/12_generalleutnant.webp",
+      "steinmark/litze/f1/13_general.webp",
+      "steinmark/litze/f1/14_generaloberst.webp",
+      "steinmark/litze/f1/15_feldmarschall.webp",
+      "steinmark/litze/f1/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       361.1,
+       309.2
+      ],
+      "chin_y": 493.1,
+      "eye_chin": 183.9
+     },
+     "scars": {
+      "wange": {
+       "file": "steinmark/litze/f1/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "steinmark/litze/f1/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "steinmark/litze/f1/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "f2": {
+     "files": [
+      "steinmark/litze/f2/01_faehnrich.webp",
+      "steinmark/litze/f2/02_oberfaehnrich.webp",
+      "steinmark/litze/f2/03_leutnant.webp",
+      "steinmark/litze/f2/04_oberleutnant.webp",
+      "steinmark/litze/f2/05_hauptmann.webp",
+      "steinmark/litze/f2/06_stabshauptmann.webp",
+      "steinmark/litze/f2/07_major.webp",
+      "steinmark/litze/f2/08_oberstleutnant.webp",
+      "steinmark/litze/f2/09_oberst.webp",
+      "steinmark/litze/f2/10_brigadegeneral.webp",
+      "steinmark/litze/f2/11_generalmajor.webp",
+      "steinmark/litze/f2/12_generalleutnant.webp",
+      "steinmark/litze/f2/13_general.webp",
+      "steinmark/litze/f2/14_generaloberst.webp",
+      "steinmark/litze/f2/15_feldmarschall.webp",
+      "steinmark/litze/f2/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       371.5,
+       314.2
+      ],
+      "chin_y": 501.8,
+      "eye_chin": 188.0
+     },
+     "scars": {
+      "wange": {
+       "file": "steinmark/litze/f2/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "steinmark/litze/f2/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "steinmark/litze/f2/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    }
+   }
+  }
+ },
+ "headgear": "none",
+ "headgear_types": []
+}
