@@ -68,3 +68,36 @@ Koppelzeug: beim `koppel`-Rock bleibt das schwarze Koppel. Ab Kompanie poliertes
 - `litze` wird als Edit erzeugt: erste Referenz = `koppel` desselben Rangs (Gesicht, Alter), zweite Referenz = `litze` des vorigen Rangs (Jackenschnitt, bisherige Abzeichen).
 - Ausgesondert, weil kreuz- oder totenkopfähnlich: Schlüssel-„Kreuz“-Anordnungen (R06/R07), kreuzförmiger Halsorden (R12), Mäanderkette (R16), Totenkopf-Emblem auf der Epaulette (litze R14), Einzelschlüssel mit Querstegen als Plakette/Anhänger (litze R15/R16). Vorgabe in den Prompts daher: *drei parallele, aufrechte Schlüssel*, runde Scheiben.
 - **Offen:** Mützen-Layer (Schirmmütze + Feldmütze) fehlen noch; in der Akte „folgt“. Schwächere Stufen: `litze` m2/f2 R11 nur mäßig reicher als R10; `koppel` f2 R08 Bandreihen schwach; f2 R15 zeigt auf der Plakette gekreuzte Schlüssel; Lorbeerkranz auf den R14-Epauletten klein.
+
+## Vael (N07, ab v0.662)
+
+Bindung Geschäft. Kernsymbol **Waage + Münze**; Platzierung Schulter + Kragen; Rangvarianten: *größere Waage, mehr Münzen bei höheren Rängen* (Insignien.md). Uniformtuch **elfenbein/creme**, dunkler Anthrazit-Kragen und dunkle Akzente. Metall Silber (Kompanie/Stab), ab Generalität Gold. Akzentfarbe (Paspel, Kragenspiegel-Unterlage): **gedämpftes Messing-Ocker**; Bänder silber / anthrazit / ocker-messing (nations.py) – bewusst kein schwarz-weiß-rot. Zweitmütze: Barett. Symbole nur Waage und runde Münzen (Waage im Ring, kein Kreuz); gekreuzte Marschallstäbe R15/R16 sind das Marschallsymbol laut Rangplan.
+
+Uniformen: `hell` = helle elfenbeinfarbene Dienstjacke mit dunklem Stehkragen, einreihig, mit dem silbernen Vertragsring an einem Brustknopf; `kontor` = helle Kontorjacke mit Revers (Revers dunkel anthrazit mit Stickerei), Brusttaschen mit Klappen, helles Hemd, dunkle Krawatte.
+
+| R | Rang | Vael-Ausprägung (zusätzlich zur allgemeinen Leiter) |
+|---:|---|---|
+| 01 | Fähnrich | matte elfenbeinfarbene Jacke, schlichter anthrazitfarbener Stehkragen; Tuchschlaufen mit **1 kleinen Silbermünze**; matte Knöpfe; kleiner schlichter silberner Vertragsring an einem Brustknopf |
+| 02 | Oberfähnrich | 1 schmale Silberlitze am Kragen; Silbertresse am Rand der Schulterschlaufen; 1 schmales Band (silber/anthrazit/ocker) |
+| 03 | Leutnant | feines glattes Offizierstuch, scharfer Schnitt; 2 silberne Kragenlitzen, Silberpaspel an der Kragenkante; flache Silbergeflecht-Schulterstücke mit **1 Waage-Pip**; polierte Silberknöpfe; kleines rundes Silber-Brustabzeichen (Waage über Münze) |
+| 04 | Oberleutnant | Silberpaspel die Vorderkante hinunter; **2 Waage-Pips**; Bandschnalle 3 |
+| 05 | Hauptmann | gestickte silberne Kragenlitzen; **3 Pips**; einfache Silberfangschnur rechts; 1 runde Silber-Münzmedaille |
+| 06 | Stabshauptmann | Kragenlitzen auf **ockerfarbener Unterlage**; Pips mit kleinem Ring; doppelte Silberfangschnur; 2 Bandreihen + 2 Münzmedaillen |
+| 07 | Major | **ockerfarbene Paspel** an Kragen, Vorderkante, Taschenklappen; schwere silberne Kragenstickerei; **geflochtene Silber-Epauletten mit kurzen Fransen**, 1 größerer Ring mit Waage; doppelte Fangschnur |
+| 08 | Oberstleutnant | breitere Kragenstickerei; **längere Silberfransen**; 2 Waagen-Ringe je Epaulette; Fangschnur mit Silberspitzen; 3 Bandreihen; kleine silberne Halsmedaille (Münze) |
+| 09 | Oberst | Kragen fast vollständig silberbestickt; **schwere Silber-Bouillon-Fransen**; Waagen-Ring mit **3 Münzen**; **Silber-Aiguillette**; kleine runde Silber-Brustplakette |
+| 10 | Brigadegeneral | Generalstuch mit feinem Glanz; Kragen mit **Gold-Lorbeerstickerei** auf Anthrazit; **Gold-Silber-Epauletten mit Goldfransen**, goldenes Waagen-Emblem; Gold-Aiguillette; **1 strahlende runde Gold-Brustplakette** (Waage über Münzen) |
+| 11 | Generalmajor | deutlich über R10: **alle Knöpfe gold**, **breite goldbestickte Ärmelaufschläge**, Kragen ganz mit breitem Goldlitzenband eingefasst; Epaulettenfransen doppelt so dick; schwerere Gold-Aiguillette; 4 Bandreihen; Reihe aus 3 goldenen Münzmedaillen |
+| 12 | Generalleutnant | Goldlorbeer entlang des ganzen Kragens; **doppelte Gold-Aiguillette**; **2 Brustplaketten**; großer Halsorden (rundes Goldmedaillon mit Waage) |
+| 13 | General | **gesamter Kragen goldbestickt**, Goldstickerei an der Vorderkante; dicke Goldbouillon-Epauletten mit großem Emblem *Waage im geschlossenen Ring*; Ordensspange 5 Reihen |
+| 14 | Generaloberst | **großer, klar lesbarer Gold-Lorbeerkranz** um das Epauletten-Emblem, füllt das ganze Epaulettenfeld; **3 Brustplaketten**; Goldstickerei an den Taschenklappen |
+| 15 | Feldmarschall | **breite Schärpe** messing-ocker mit anthrazitfarbenen Kanten, rechte Schulter zur linken Hüfte; **gekreuzte Marschallstäbe** auf den Epauletten; große Gold-Großplakette (Waage im Lorbeerkranz); dichteste Stickerei |
+| 16 | Generalfeldmarschall | wie R15 + **schwere goldene Amtskette** aus runden Münzgliedern mit großem rundem Anhänger *Waage im geschlossenen Ring*; Marschallstäbe im geschlossenen Kranz; größte Plakette |
+
+`kontor`: dieselben Merkmale auf Revers und Kragenspiegeln; Revers bleiben **dunkel anthrazit** (keine elfenbeinfarbenen Revers, sonst Rückschritt), Hemd und dunkle Krawatte bleiben.
+
+### Umsetzungsstand Vael 0.662 (t354)
+
+- 4 Personen × `hell`/`kontor` × 16 Ränge fertig (128 Basisbilder, 24 Narbenebenen). `kontor` wird als Edit erzeugt: erste Referenz = `hell` desselben Rangs (Gesicht, Alter), zweite Referenz = `kontor` des vorigen Rangs.
+- **Symbolprüfung vor dem Commit:** alle 128 Bilder gezielt auf Hakenkreuze, Eiserne Kreuze und kreuzartige Embleme/Rosetten geprüft (Vollansicht, Epauletten- und Ordensband-Zooms, Kragen/Revers, Kontaktbögen des Exports). Ergebnis für die freigegebenen Bilder: keine Treffer. Im Arbeitsverlauf ausgesondert: kreuzartige Speichen-Rosette als Epauletten-Emblem (m1, hell R07–R11, kontor R07–R10) → per Fix-Edit durch *Waage im Ring* ersetzt; ein Fix-Edit-Kandidat für hell m1 R11 mit Hakenkreuz auf dem Ordensband → verworfen. Prompt-Vorgaben daher: *PLAIN striped ribbons, no symbols* und *balance scales in plain ring*.
+- **Offen / Schwächen:** Mützen-Layer (Schirmmütze + Barett) fehlen noch; in der Akte „folgt“. Alterung bei R04 dezent; m2 altert langsamer als die übrigen Personen. Viele Ordensbänder zeigen rotbraune bzw. blaue Streifen statt silber/anthrazit/ocker (off-palette, aber keine Symbole). Lorbeer auf den R14-Epauletten bei f1 (hell) und bei kontor R14 schwach; kontor R13→R14 nur mäßig unterschieden. kontor m1 R16 konnte nicht automatisch ausgerichtet werden (kein Gesicht erkannt) und wurde ungeändert als ausgerichtetes Bild übernommen (Position deckungsgleich mit R15, geprüft).

@@ -38,7 +38,8 @@ const UNIFORM_LABEL = {
   dienstrock: 'Dienstrock', gala: 'Gala', panzer: 'Panzerrock', tech: 'Technikanzug',
   feld: 'Feldanzug', dienst: 'Dienstanzug', platte: 'Plattenrock', klage: 'Klagegewand',
   wickel: 'Wickelrock', offen: 'Offener Rock',
-  koppel: 'Koppelrock', litze: 'Litzenjacke'
+  koppel: 'Koppelrock', litze: 'Litzenjacke',
+  hell: 'Helle Dienstjacke', kontor: 'Kontorjacke'
 };
 const PERSONS = ['m1', 'm2', 'f1', 'f2'];
 

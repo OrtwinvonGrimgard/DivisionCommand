@@ -4,6 +4,17 @@
 
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
+## 0.662 Alpha – 03.12.2026
+
+Offiziersporträts für Vael (t354, Gewicht +0,002: neue Assets, keine Regeländerung). Spielregeln, Kartenwerte, Kartentexte und Balance sind unverändert.
+
+- **Vael-Ölketten:** 4 Personen (m1, m2, f1, f2) × 2 Uniformen (`hell` = Helle Dienstjacke, `kontor` = Kontorjacke) × 16 Ränge vom Fähnrich (≈19) bis zum Generalfeldmarschall (≈92) = 128 Basisbilder, dazu 24 Narbenebenen (Wange, Braue, Kiefer). Export nach `web/assets/portraits/oel_ketten/vael/` mit eigenem Manifest.
+- **Sichtbare Uniform-Aufwertung je Rang** nach `docs/technik/PORTRAIT_RANG_AUFWERTUNG.md` (neuer Abschnitt Vael): Silberlitzen und Schulterstücke mit Waage-Pip, Epauletten mit wachsenden Fransen, Fangschnur/Aiguillette, ab Brigadegeneral Gold-Lorbeer und runde Gold-Brustplaketten (Waage über Münzen), Feldmarschall mit messing-ockerfarbener Schärpe und gekreuzten Marschallstäben, Generalfeldmarschall mit goldener Amtskette aus Münzgliedern.
+- **Symbolprüfung:** alle 128 Bilder vor dem Commit auf Hakenkreuze, Eiserne Kreuze und kreuzartige Embleme/Rosetten geprüft (auch Ordensbänder, Epauletten, Kragen); keine Treffer in den freigegebenen Bildern.
+- **Noch ohne Mützen-Layer:** In der Offiziersakte ist die Kopfbedeckung für Vael „folgt“ (barhaupt). Vesper zeigt weiter Altporträts.
+- **Werkzeuge:** `tools/portraits/oel/chain2_build.py` (Nation `vael`), `scripts/portraits/build_portrait_manifest.js` (Uniform-Labels Helle Dienstjacke/Kontorjacke). Manifest jetzt 7 Nationen, 2344 Dateien.
+- **Tests:** `tests/test_portraits_t349.js` erwartet 56 Ketten, 2344 Dateien, Steinmark und Vael ohne Mützen; Altporträt-Beispiel jetzt Vesper. Versionsprüfungen auf 0.662. Service-Worker-Cache unverändert, Porträt-Cache-Buster `VER 28`.
+
 ## 0.660 Alpha – 03.12.2026
 
 Offiziersporträts für Steinmark (t353, Gewicht +0,002: neue Assets, keine Regeländerung). Spielregeln, Kartenwerte, Kartentexte und Balance sind unverändert.
