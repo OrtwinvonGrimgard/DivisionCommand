@@ -47,13 +47,13 @@ const nat = Object.keys(w.DC_NATIONS).map(s => s.toLowerCase()).sort();
 assert.equal(nat.length, 16);
 for (const n of nat) assert(M.nations.some(x => x.id === n), 'Nation im Manifest: ' + n);
 const oil = M.nations.filter(n => n.uniforms.length);
-assert.deepEqual(oil.map(n => n.id).sort(), ['averon', 'eldran', 'karsk', 'ossaria', 'rothain', 'sahr', 'steinmark', 'vael', 'vesper']);
+assert.deepEqual(oil.map(n => n.id).sort(), ['averon', 'eldran', 'karsk', 'namar', 'ossaria', 'rothain', 'sahr', 'steinmark', 'vael', 'vesper']);
 let checked = new Set(); let chains = 0;
 for (const n of oil) {
   assert.deepEqual(n.persons, ['m1', 'm2', 'f1', 'f2'], n.id + ' Personen');
   assert.equal(n.uniforms.length, 2, n.id + ' zwei Uniformen');
-  // t353/t354/t355/t356: Steinmark, Vael, Vesper und Eldran sind ohne Mützen-Ebenen freigegeben (Mützen folgen); alle anderen haben zwei Mützen.
-  assert.equal(n.headgear.length, ['steinmark', 'vael', 'vesper', 'eldran'].includes(n.id) ? 0 : 2, n.id + ' Mützen');
+  // t353/t354/t355/t356/t357: Steinmark, Vael, Vesper, Eldran und Namar sind ohne Mützen-Ebenen freigegeben (Mützen folgen); alle anderen haben zwei Mützen.
+  assert.equal(n.headgear.length, ['steinmark', 'vael', 'vesper', 'eldran', 'namar'].includes(n.id) ? 0 : 2, n.id + ' Mützen');
   assert.deepEqual(n.scars, ['wange', 'braue', 'kiefer']);
   for (const u of n.uniforms) for (const p of n.persons) {
     chains++;
@@ -76,8 +76,8 @@ for (const n of oil) {
     }
   }
 }
-assert.equal(chains, 72, '72 Ketten');
-assert.equal(checked.size, 5 * 408 + 4 * 152, 'alle 2648 Dateien verknüpft (Steinmark, Vael, Vesper, Eldran ohne Mützen: je 128 Basis + 24 Narben)');
+assert.equal(chains, 80, '80 Ketten');
+assert.equal(checked.size, 5 * 408 + 5 * 152, 'alle 2800 Dateien verknüpft (Steinmark, Vael, Vesper, Eldran, Namar ohne Mützen: je 128 Basis + 24 Narben)');
 
 // 4) Migration alter Kit-IDs und Spielerakten.
 assert.equal(P.kitId(P.parseKit('f03-kampf-none')), 'oel-rothain-dienstrock-m1-none-none');
@@ -96,14 +96,15 @@ assert(P.kitFromUser({ portrait: 'lt-01' }).nation, 'unbekannter Alt-Key -> Stan
 assert.equal(P.kitId(P.kitFromUser({ portrait: 'f09-kampf-none', face: 'f09', uniform: 'kampf', hat: 'none' })), 'oel-karsk-panzer-m1-none-none');
 assert.equal(P.kitId(P.kitFromUser({ nation: 'averon', person: 'f2', uniform: 'dienst', hat: 'feldmuetze', scars: ['kiefer', 'x'] })), 'oel-averon-dienst-f2-feldmuetze-kiefer');
 assert.equal(P.kitId(P.parseKit('oel-rothain-gala-f1-barett-none')), 'oel-rothain-gala-f1-none-none', 'fremde Mütze fällt weg');
-assert.equal(P.kitId(P.parseKit('oel-namar-feld-m1-none-none')), 'oel-rothain-dienstrock-m1-none-none', 'Nation ohne Assets -> Rückfall');
+assert.equal(P.kitId(P.parseKit('oel-orthea-feld-m1-none-none')), 'oel-rothain-dienstrock-m1-none-none', 'Nation ohne Assets -> Rückfall');
 
 // 5) Menüoptionen: „folgt“ statt fehlend.
 const ns = P.nations();
 assert.equal(ns.length, 17);
-assert.equal(ns.filter(n => n.oil).length, 9);
+assert.equal(ns.filter(n => n.oil).length, 10);
 assert(ns.find(n => n.id === 'eldran').available === true, 't356: Eldran hat jetzt eine Ölkette');
-assert(ns.find(n => n.id === 'namar').available === false && ns.find(n => n.id === 'namar').status === 'folgt');
+assert(ns.find(n => n.id === 'namar').available === true, 't357: Namar hat jetzt eine Ölkette');
+assert(ns.find(n => n.id === 'orthea').available === false && ns.find(n => n.id === 'orthea').status === 'folgt');
 // Altporträt-Beispiel: Altbestand „jetzt“ (Caldris, Dargan usw. haben weder Ölkette noch Altporträt).
 const st = P.personsFor('jetzt');
 assert.deepEqual(st.map(x => x.available), [true, true, false, false]);

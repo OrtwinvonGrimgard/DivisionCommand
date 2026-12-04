@@ -4,6 +4,17 @@
 
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
+## 0.668 Alpha – 04.12.2026
+
+Offiziersporträts für Namar (t357, Gewicht +0,002: neue Assets, keine Regeländerung). Spielregeln, Kartenwerte, Kartentexte und Balance sind unverändert.
+
+- **Namar-Ölketten:** 4 Personen (m1, m2, f1, f2) × 2 Uniformen (`marine` = dunkelblauer zweireihiger Marinerock mit Stehkragen; `kai` = Hafenjacke mit offenem Kragen, einreihig, helles Hemd, dunkelblaue Krawatte) × 16 Ränge vom Fähnrich (≈19) bis zum Generalfeldmarschall (≈92) = 128 Basisbilder, dazu 24 Narbenebenen (Wange, Braue, Kiefer). Export nach `web/assets/portraits/oel_ketten/namar/` mit eigenem Manifest.
+- **Sichtbare Uniform-Aufwertung je Rang** nach `docs/technik/PORTRAIT_RANG_AUFWERTUNG.md` (neuer Abschnitt Namar): silberne Tressen und Schulterstücke/Kragen-Patches mit dem Kernsymbol Anker im schlichten Ring, Epauletten mit wachsenden Fransen, Fangschnur/Aiguillette, ab Brigadegeneral Messinggold, Brustplaketten und Halsorden, doppelte Aiguillette, goldene Epaulettenscheiben mit Perlen-/Ringkranz-Rand, Feldmarschall mit diagonaler Schärpe (navy/silber/gold) und gekreuzten Marschallstäben, Generalfeldmarschall mit goldener Amtskette aus Ringgliedern und großem rundem Anker-Anhänger.
+- **Symbolprüfung:** alle 128 Bilder vor dem Commit auf Hakenkreuze, Eiserne Kreuze, kreuzartige Embleme/Rosetten, Vögel/Adler, Tierfiguren in der Stickerei, offene Augen auf Emblemen und Sterne (Namar: keine Sterne) geprüft; keine Treffer. Die gekreuzten Marschallstäbe auf den Epauletten von R15/R16 sind laut Rangplan gewollt. Ordensbänder sind schlichte Streifen in dunklem Navyblau, Silbergrau und antikem Messinggold.
+- **Noch ohne Mützen-Layer:** In der Offiziersakte ist die Kopfbedeckung für Namar „folgt“ (Zweitmütze wäre das Barett).
+- **Werkzeuge:** `tools/portraits/oel/chain2_build.py` (Nation `namar`), `scripts/portraits/build_portrait_manifest.js` (Uniform-Labels Dunkelblauer Marinerock zweireihig / Hafenjacke mit offenem Kragen). Manifest jetzt 10 Nationen, 2800 Dateien.
+- **Tests:** `tests/test_portraits_t349.js` erwartet 80 Ketten, 2800 Dateien, Steinmark, Vael, Vesper, Eldran und Namar ohne Mützen; Beispiel für „Nation ohne Assets“ ist jetzt Orthea. Versionsprüfungen auf 0.668 (inkl. maskierter Regex in `test_balance_t240.js` und `playwright_funcs_t283.mjs`). Service-Worker-Cache unverändert, Porträt-Cache-Buster `VER 28`.
+
 ## 0.666 Alpha – 04.12.2026
 
 Offiziersporträts für Eldran (t356, Gewicht +0,002: neue Assets, keine Regeländerung). Spielregeln, Kartenwerte, Kartentexte und Balance sind unverändert.

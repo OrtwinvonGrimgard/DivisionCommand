@@ -167,3 +167,36 @@ Uniformen: `festung` = steingrüner Rock mit hohem steifem Befestigungskragen, e
 - 4 Personen × `festung`/`parlament` × 16 Ränge fertig (128 Basisbilder, 24 Narbenebenen). Jede Stufe als Edit der vorigen Stufe derselben Kette (Gesicht, Alter, Pose).
 - **Symbolprüfung vor dem Commit:** alle 128 Bilder geprüft (Vollansicht, Torso-, Kragen-, Epauletten-, Ordensband-, Anhänger- und Unterkörper-Zooms, Farbscan auf Rot/Blau). Ergebnis: alle Embleme = Krone über aufrechtem Stab im Ring bzw. Ringkranz; Stickerei = Blatt-/Rankenornament; kein Hakenkreuz, kein Eisernes Kreuz, keine kreuzartigen Rosetten, keine Vögel/Adler, keine Tierfiguren, keine offenen Augen. Gekreuzte Marschallstäbe auf den Epauletten R15/R16 sind laut Rangplan gewollt. Hinweis: parlament m2 R03 zeigt auf dem rechten Schulterbrett einen kleinen fünfzackigen Stern.
 - **Offen / Schwächen:** Mützen-Layer (Schirmmütze + Feldmütze) fehlen noch; in der Akte „folgt“. Doppel-Aiguillette bei R12 in keiner Kette klar als zwei getrennte Bündel. f2 festung ab R11 nur 3 statt 4 Ordensbandreihen. m2 festung R13: Vorderkanten-Goldstickerei fehlt, Kragen nur etwas goldener. Drei Brustplaketten bei R14 nur teilweise umgesetzt (parlament m1: 2). Ringkranz R14 eher geflochtener Lorbeerkranz als Kranz aus kleinen Ringen. m2 hat ab R10 nur 1 Emblem je Epaulette. Parlament-Amtsketten R16 hängen eher als Halskette (weniger massiv als festung).
+
+## Namar (N10, ab v0.668)
+
+Bindung Häfen. Kernsymbol **Anker** (senkrechter Schaft, Ring oben, zwei gebogene Flunken unten) + „offener Kai“ (zwei kurze waagerechte Kaimauer-Blöcke mit Lücke), in einem **schlichten runden Ring**. Uniformtuch **dunkles Navyblau**; Metall Silber (Kompanie/Stab), ab Generalität Messinggold. Ordensbänder: dunkles Navyblau / Silbergrau / antikes Messinggold – nur diese drei Farben, schlicht gestreift, ohne Symbole. **Namar: keine Sterne.**
+
+Uniformen: `marine` = dunkelblauer zweireihiger Marinerock, Stehkragen (+ gefältelte Marinekrause); `kai` = Hafenjacke mit umgeschlagenem offenem Reverskragen, einreihig, helles Hemd, dunkelblaue Krawatte.
+
+| R | Rang | Namar-Ausprägung (zusätzlich zur allgemeinen Leiter) |
+|---:|---|---|
+| 01 | Fähnrich | matter navyblauer Rock; weiche Stoff-Schulterschlaufen mit kleinem Anker-Emblem; matte dunkle Knöpfe |
+| 02 | Oberfähnrich | dünne Silberlitze am Kragen; Silbertresse am Rand der Schulterschlaufen; 1 schmales Ordensband |
+| 03 | Leutnant | polierte Silberknöpfe; Silberpaspel an der Kragenkante; Schulterstücke mit Anker-Pip; kleines rundes Silber-Brustabzeichen |
+| 04 | Oberleutnant | Silberpaspel die Vorderkante hinunter; 2 Pips |
+| 05 | Hauptmann | gestickte Silber-Kragenspiegel mit Anker; 3 Pips; eine Silber-Fangschnur; 1 runde Silbermedaille |
+| 06 | Stabshauptmann | Kragenspiegel auf dunkler Unterlage; doppelte Silber-Fangschnur; 2 Bandreihen + 2 Medaillen |
+| 07 | Major | Silber-Blatt-/Rankenstickerei am Kragen (nur Blätter/Ranken, keine Tiere); geflochtene Schulterstücke mit Fransenbesatz |
+| 08 | Oberstleutnant | breitere Stickerei; längere Fransen; 3 Bandreihen |
+| 09 | Oberst | Kragen fast vollständig bestickt; schwere Bouillon-Fransen; mehrsträngige Aiguillette |
+| 10 | Brigadegeneral | antikgoldene Stickerei auf dunklem Navy-Kragen; Gold-Silber-Epauletten mit Goldfransen; Gold-Aiguillette; **1 strahlende runde Gold-Brustplakette** |
+| 11 | Generalmajor | alle Knöpfe gold; breite goldbestickte Ärmelaufschläge; Kragen ganz mit breitem Goldlitzenband eingefasst; Fransen doppelt so dick; schwerere Gold-Aiguillette; 4 Bandreihen; Reihe aus 3 Goldmedaillen |
+| 12 | Generalleutnant | Goldornament entlang des ganzen Kragens; **doppelte Gold-Aiguillette**; **2 Brustplaketten**; großer Halsorden (rundes Goldmedaillon mit Anker) |
+| 13 | General | gesamter Kragen goldbestickt; Gold-Blatt-/Rankenband an der Vorderkante; dicke Gold-Bouillon-Epauletten mit großem Anker |
+| 14 | Generaloberst | große goldene Epaulettenscheiben mit Perlen-/Ringkranz-Rand um großen Anker; 3 Brustplaketten; schwere Goldstickerei auf den Taschenklappen; breiterer Goldkragen |
+| 15 | Feldmarschall | **breite diagonale Schärpe** navy mit silbernen und goldenen Kanten, rechte Schulter zur linken Hüfte; **gekreuzte Marschallstäbe** auf den Epauletten (glatte Stäbe) |
+| 16 | Generalfeldmarschall | wie R15 + **schwere goldene Amtskette** aus Ringgliedern mit großem rundem Anhänger (Anker); Stäbe im geschlossenen Ring; größte Plakette |
+
+`kai`: dieselben Merkmale auf Revers und Schultern; Hemd und Krawatte bleiben.
+
+### Umsetzungsstand Namar 0.668 (t357)
+
+- 4 Personen × `marine`/`kai` × 16 Ränge fertig (128 Basisbilder, 24 Narbenebenen). Jede Stufe als Edit der vorigen Stufe derselben Kette (Gesicht, Alter, Pose).
+- **Symbolprüfung vor dem Commit:** alle 128 Bilder geprüft (Vollansicht, Torso-, Kragen-, Epauletten-, Ordensband-/Plaketten-, Halsorden-, Unterkörper-Zooms, Farbscan). Ergebnis: alle Embleme = Anker im schlichten runden Ring bzw. Ringkranz; Stickerei = Blatt-/Rankenornament; kein Hakenkreuz, kein Eisernes Kreuz, keine kreuzartigen Rosetten, keine Vögel/Adler, keine Tierfiguren, keine offenen Augen, keine Sterne. Gekreuzte Marschallstäbe auf den Epauletten R15/R16 sind laut Rangplan gewollt.
+- **Offen / Schwächen:** Mützen-Layer (Schirmmütze + Barett) fehlen noch; in der Akte „folgt“. R01: Emblem = nur Anker im Ring, der „offene Kai“ (zwei Kaimauer-Blöcke mit Lücke) fehlt bei allen 8; f1 marine R01 einreihig statt zweireihig. m1: Schulterbretter R03 weiter rund; 2 Pips R04 bei m1/m2/f1 nicht umgesetzt. kai m1 R09 ohne neue Brustplakette (Aufwertung R08→R09 kaum sichtbar). f2 (marine + kai): Ordensband ab R08 nur ~2 Reihen, klein am rechten Bildrand angeschnitten. 4 Ordensbandreihen (R11) nur bei einigen Ketten. Doppel-Aiguillette R12 bei kai f2 nicht klar; marine f2 Aiguillette R13 dünner als R12 (teilweiser Verlust). Ringkranz R14 eher Perlenrand als Kranz aus Kleinringen; Alter R13→R14 kaum verändert. Bei R16 geht der große Halsorden von R15 in den Ketten-Anhänger über (ersetzt). marine f1 R05 lächelt leicht (Ausdrucksänderung).

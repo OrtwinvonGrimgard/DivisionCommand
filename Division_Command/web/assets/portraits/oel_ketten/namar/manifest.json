@@ -1,0 +1,544 @@
+{
+ "version": 2,
+ "style": "oil-chain",
+ "nation": "namar",
+ "canvas": [
+  864,
+  1152
+ ],
+ "format": "webp q90, opaque painting, flat dark canvas background; native generator resolution 864x1152 (3:4), no downscale",
+ "note": "Each rank image is an edit of the previous rank (same pose/crop/light), landmark-aligned (single Lanczos resample) to the Faehnrich master (eyes/chin). Scars and headgear are separate alpha layers, same canvas size. z_order: painting, scars, at most one cap.",
+ "z_order": [
+  "painting",
+  "scars",
+  "muetzen"
+ ],
+ "rank_ids": [
+  "faehnrich",
+  "oberfaehnrich",
+  "leutnant",
+  "oberleutnant",
+  "hauptmann",
+  "stabshauptmann",
+  "major",
+  "oberstleutnant",
+  "oberst",
+  "brigadegeneral",
+  "generalmajor",
+  "generalleutnant",
+  "general",
+  "generaloberst",
+  "feldmarschall",
+  "generalfeldmarschall"
+ ],
+ "ranks": [
+  {
+   "id": "faehnrich",
+   "name": "Fähnrich",
+   "approx_age": 19
+  },
+  {
+   "id": "oberfaehnrich",
+   "name": "Oberfähnrich",
+   "approx_age": 22
+  },
+  {
+   "id": "leutnant",
+   "name": "Leutnant",
+   "approx_age": 24
+  },
+  {
+   "id": "oberleutnant",
+   "name": "Oberleutnant",
+   "approx_age": 29
+  },
+  {
+   "id": "hauptmann",
+   "name": "Hauptmann",
+   "approx_age": 35
+  },
+  {
+   "id": "stabshauptmann",
+   "name": "Stabshauptmann",
+   "approx_age": 39
+  },
+  {
+   "id": "major",
+   "name": "Major",
+   "approx_age": 41
+  },
+  {
+   "id": "oberstleutnant",
+   "name": "Oberstleutnant",
+   "approx_age": 47
+  },
+  {
+   "id": "oberst",
+   "name": "Oberst",
+   "approx_age": 53
+  },
+  {
+   "id": "brigadegeneral",
+   "name": "Brigadegeneral",
+   "approx_age": 59
+  },
+  {
+   "id": "generalmajor",
+   "name": "Generalmajor",
+   "approx_age": 65
+  },
+  {
+   "id": "generalleutnant",
+   "name": "Generalleutnant",
+   "approx_age": 71
+  },
+  {
+   "id": "general",
+   "name": "General",
+   "approx_age": 77
+  },
+  {
+   "id": "generaloberst",
+   "name": "Generaloberst",
+   "approx_age": 82
+  },
+  {
+   "id": "feldmarschall",
+   "name": "Feldmarschall",
+   "approx_age": 86
+  },
+  {
+   "id": "generalfeldmarschall",
+   "name": "Generalfeldmarschall",
+   "approx_age": 92
+  }
+ ],
+ "uniforms": {
+  "marine": {
+   "persons": {
+    "m1": {
+     "files": [
+      "namar/marine/m1/01_faehnrich.webp",
+      "namar/marine/m1/02_oberfaehnrich.webp",
+      "namar/marine/m1/03_leutnant.webp",
+      "namar/marine/m1/04_oberleutnant.webp",
+      "namar/marine/m1/05_hauptmann.webp",
+      "namar/marine/m1/06_stabshauptmann.webp",
+      "namar/marine/m1/07_major.webp",
+      "namar/marine/m1/08_oberstleutnant.webp",
+      "namar/marine/m1/09_oberst.webp",
+      "namar/marine/m1/10_brigadegeneral.webp",
+      "namar/marine/m1/11_generalmajor.webp",
+      "namar/marine/m1/12_generalleutnant.webp",
+      "namar/marine/m1/13_general.webp",
+      "namar/marine/m1/14_generaloberst.webp",
+      "namar/marine/m1/15_feldmarschall.webp",
+      "namar/marine/m1/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       403.3,
+       310.1
+      ],
+      "chin_y": 527.8,
+      "eye_chin": 217.7
+     },
+     "scars": {
+      "wange": {
+       "file": "namar/marine/m1/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "namar/marine/m1/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "namar/marine/m1/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "m2": {
+     "files": [
+      "namar/marine/m2/01_faehnrich.webp",
+      "namar/marine/m2/02_oberfaehnrich.webp",
+      "namar/marine/m2/03_leutnant.webp",
+      "namar/marine/m2/04_oberleutnant.webp",
+      "namar/marine/m2/05_hauptmann.webp",
+      "namar/marine/m2/06_stabshauptmann.webp",
+      "namar/marine/m2/07_major.webp",
+      "namar/marine/m2/08_oberstleutnant.webp",
+      "namar/marine/m2/09_oberst.webp",
+      "namar/marine/m2/10_brigadegeneral.webp",
+      "namar/marine/m2/11_generalmajor.webp",
+      "namar/marine/m2/12_generalleutnant.webp",
+      "namar/marine/m2/13_general.webp",
+      "namar/marine/m2/14_generaloberst.webp",
+      "namar/marine/m2/15_feldmarschall.webp",
+      "namar/marine/m2/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       420.7,
+       295.0
+      ],
+      "chin_y": 526.4,
+      "eye_chin": 231.4
+     },
+     "scars": {
+      "wange": {
+       "file": "namar/marine/m2/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "namar/marine/m2/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "namar/marine/m2/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "f1": {
+     "files": [
+      "namar/marine/f1/01_faehnrich.webp",
+      "namar/marine/f1/02_oberfaehnrich.webp",
+      "namar/marine/f1/03_leutnant.webp",
+      "namar/marine/f1/04_oberleutnant.webp",
+      "namar/marine/f1/05_hauptmann.webp",
+      "namar/marine/f1/06_stabshauptmann.webp",
+      "namar/marine/f1/07_major.webp",
+      "namar/marine/f1/08_oberstleutnant.webp",
+      "namar/marine/f1/09_oberst.webp",
+      "namar/marine/f1/10_brigadegeneral.webp",
+      "namar/marine/f1/11_generalmajor.webp",
+      "namar/marine/f1/12_generalleutnant.webp",
+      "namar/marine/f1/13_general.webp",
+      "namar/marine/f1/14_generaloberst.webp",
+      "namar/marine/f1/15_feldmarschall.webp",
+      "namar/marine/f1/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       407.5,
+       309.5
+      ],
+      "chin_y": 523.9,
+      "eye_chin": 214.4
+     },
+     "scars": {
+      "wange": {
+       "file": "namar/marine/f1/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "namar/marine/f1/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "namar/marine/f1/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "f2": {
+     "files": [
+      "namar/marine/f2/01_faehnrich.webp",
+      "namar/marine/f2/02_oberfaehnrich.webp",
+      "namar/marine/f2/03_leutnant.webp",
+      "namar/marine/f2/04_oberleutnant.webp",
+      "namar/marine/f2/05_hauptmann.webp",
+      "namar/marine/f2/06_stabshauptmann.webp",
+      "namar/marine/f2/07_major.webp",
+      "namar/marine/f2/08_oberstleutnant.webp",
+      "namar/marine/f2/09_oberst.webp",
+      "namar/marine/f2/10_brigadegeneral.webp",
+      "namar/marine/f2/11_generalmajor.webp",
+      "namar/marine/f2/12_generalleutnant.webp",
+      "namar/marine/f2/13_general.webp",
+      "namar/marine/f2/14_generaloberst.webp",
+      "namar/marine/f2/15_feldmarschall.webp",
+      "namar/marine/f2/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       479.0,
+       325.8
+      ],
+      "chin_y": 533.5,
+      "eye_chin": 207.7
+     },
+     "scars": {
+      "wange": {
+       "file": "namar/marine/f2/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "namar/marine/f2/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "namar/marine/f2/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    }
+   }
+  },
+  "kai": {
+   "persons": {
+    "m1": {
+     "files": [
+      "namar/kai/m1/01_faehnrich.webp",
+      "namar/kai/m1/02_oberfaehnrich.webp",
+      "namar/kai/m1/03_leutnant.webp",
+      "namar/kai/m1/04_oberleutnant.webp",
+      "namar/kai/m1/05_hauptmann.webp",
+      "namar/kai/m1/06_stabshauptmann.webp",
+      "namar/kai/m1/07_major.webp",
+      "namar/kai/m1/08_oberstleutnant.webp",
+      "namar/kai/m1/09_oberst.webp",
+      "namar/kai/m1/10_brigadegeneral.webp",
+      "namar/kai/m1/11_generalmajor.webp",
+      "namar/kai/m1/12_generalleutnant.webp",
+      "namar/kai/m1/13_general.webp",
+      "namar/kai/m1/14_generaloberst.webp",
+      "namar/kai/m1/15_feldmarschall.webp",
+      "namar/kai/m1/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       403.7,
+       308.7
+      ],
+      "chin_y": 529.0,
+      "eye_chin": 220.4
+     },
+     "scars": {
+      "wange": {
+       "file": "namar/kai/m1/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "namar/kai/m1/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "namar/kai/m1/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "m2": {
+     "files": [
+      "namar/kai/m2/01_faehnrich.webp",
+      "namar/kai/m2/02_oberfaehnrich.webp",
+      "namar/kai/m2/03_leutnant.webp",
+      "namar/kai/m2/04_oberleutnant.webp",
+      "namar/kai/m2/05_hauptmann.webp",
+      "namar/kai/m2/06_stabshauptmann.webp",
+      "namar/kai/m2/07_major.webp",
+      "namar/kai/m2/08_oberstleutnant.webp",
+      "namar/kai/m2/09_oberst.webp",
+      "namar/kai/m2/10_brigadegeneral.webp",
+      "namar/kai/m2/11_generalmajor.webp",
+      "namar/kai/m2/12_generalleutnant.webp",
+      "namar/kai/m2/13_general.webp",
+      "namar/kai/m2/14_generaloberst.webp",
+      "namar/kai/m2/15_feldmarschall.webp",
+      "namar/kai/m2/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       420.9,
+       294.4
+      ],
+      "chin_y": 527.8,
+      "eye_chin": 233.4
+     },
+     "scars": {
+      "wange": {
+       "file": "namar/kai/m2/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "namar/kai/m2/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "namar/kai/m2/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "f1": {
+     "files": [
+      "namar/kai/f1/01_faehnrich.webp",
+      "namar/kai/f1/02_oberfaehnrich.webp",
+      "namar/kai/f1/03_leutnant.webp",
+      "namar/kai/f1/04_oberleutnant.webp",
+      "namar/kai/f1/05_hauptmann.webp",
+      "namar/kai/f1/06_stabshauptmann.webp",
+      "namar/kai/f1/07_major.webp",
+      "namar/kai/f1/08_oberstleutnant.webp",
+      "namar/kai/f1/09_oberst.webp",
+      "namar/kai/f1/10_brigadegeneral.webp",
+      "namar/kai/f1/11_generalmajor.webp",
+      "namar/kai/f1/12_generalleutnant.webp",
+      "namar/kai/f1/13_general.webp",
+      "namar/kai/f1/14_generaloberst.webp",
+      "namar/kai/f1/15_feldmarschall.webp",
+      "namar/kai/f1/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       407.5,
+       309.4
+      ],
+      "chin_y": 525.9,
+      "eye_chin": 216.5
+     },
+     "scars": {
+      "wange": {
+       "file": "namar/kai/f1/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "namar/kai/f1/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "namar/kai/f1/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "f2": {
+     "files": [
+      "namar/kai/f2/01_faehnrich.webp",
+      "namar/kai/f2/02_oberfaehnrich.webp",
+      "namar/kai/f2/03_leutnant.webp",
+      "namar/kai/f2/04_oberleutnant.webp",
+      "namar/kai/f2/05_hauptmann.webp",
+      "namar/kai/f2/06_stabshauptmann.webp",
+      "namar/kai/f2/07_major.webp",
+      "namar/kai/f2/08_oberstleutnant.webp",
+      "namar/kai/f2/09_oberst.webp",
+      "namar/kai/f2/10_brigadegeneral.webp",
+      "namar/kai/f2/11_generalmajor.webp",
+      "namar/kai/f2/12_generalleutnant.webp",
+      "namar/kai/f2/13_general.webp",
+      "namar/kai/f2/14_generaloberst.webp",
+      "namar/kai/f2/15_feldmarschall.webp",
+      "namar/kai/f2/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       479.5,
+       324.6
+      ],
+      "chin_y": 535.6,
+      "eye_chin": 211.0
+     },
+     "scars": {
+      "wange": {
+       "file": "namar/kai/f2/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "namar/kai/f2/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "namar/kai/f2/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    }
+   }
+  }
+ },
+ "headgear": "none",
+ "headgear_types": []
+}

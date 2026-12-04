@@ -41,7 +41,8 @@ const UNIFORM_LABEL = {
   koppel: 'Koppelrock', litze: 'Litzenjacke',
   hell: 'Helle Dienstjacke', kontor: 'Kontorjacke',
   siegel: 'Siegelrock', kommando: 'Kommandoanzug',
-  festung: 'Steingrüner Rock mit Befestigungskragen', parlament: 'Parlamentsjacke'
+  festung: 'Steingrüner Rock mit Befestigungskragen', parlament: 'Parlamentsjacke',
+  marine: 'Dunkelblauer Marinerock zweireihig', kai: 'Hafenjacke mit offenem Kragen'
 };
 const PERSONS = ['m1', 'm2', 'f1', 'f2'];
 
