@@ -40,7 +40,8 @@ const UNIFORM_LABEL = {
   wickel: 'Wickelrock', offen: 'Offener Rock',
   koppel: 'Koppelrock', litze: 'Litzenjacke',
   hell: 'Helle Dienstjacke', kontor: 'Kontorjacke',
-  siegel: 'Siegelrock', kommando: 'Kommandoanzug'
+  siegel: 'Siegelrock', kommando: 'Kommandoanzug',
+  festung: 'Steingrüner Rock mit Befestigungskragen', parlament: 'Parlamentsjacke'
 };
 const PERSONS = ['m1', 'm2', 'f1', 'f2'];
 

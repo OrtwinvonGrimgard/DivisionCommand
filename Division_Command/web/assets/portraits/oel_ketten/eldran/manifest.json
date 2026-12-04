@@ -1,0 +1,544 @@
+{
+ "version": 2,
+ "style": "oil-chain",
+ "nation": "eldran",
+ "canvas": [
+  864,
+  1152
+ ],
+ "format": "webp q90, opaque painting, flat dark canvas background; native generator resolution 864x1152 (3:4), no downscale",
+ "note": "Each rank image is an edit of the previous rank (same pose/crop/light), landmark-aligned (single Lanczos resample) to the Faehnrich master (eyes/chin). Scars and headgear are separate alpha layers, same canvas size. z_order: painting, scars, at most one cap.",
+ "z_order": [
+  "painting",
+  "scars",
+  "muetzen"
+ ],
+ "rank_ids": [
+  "faehnrich",
+  "oberfaehnrich",
+  "leutnant",
+  "oberleutnant",
+  "hauptmann",
+  "stabshauptmann",
+  "major",
+  "oberstleutnant",
+  "oberst",
+  "brigadegeneral",
+  "generalmajor",
+  "generalleutnant",
+  "general",
+  "generaloberst",
+  "feldmarschall",
+  "generalfeldmarschall"
+ ],
+ "ranks": [
+  {
+   "id": "faehnrich",
+   "name": "Fähnrich",
+   "approx_age": 19
+  },
+  {
+   "id": "oberfaehnrich",
+   "name": "Oberfähnrich",
+   "approx_age": 22
+  },
+  {
+   "id": "leutnant",
+   "name": "Leutnant",
+   "approx_age": 24
+  },
+  {
+   "id": "oberleutnant",
+   "name": "Oberleutnant",
+   "approx_age": 29
+  },
+  {
+   "id": "hauptmann",
+   "name": "Hauptmann",
+   "approx_age": 35
+  },
+  {
+   "id": "stabshauptmann",
+   "name": "Stabshauptmann",
+   "approx_age": 39
+  },
+  {
+   "id": "major",
+   "name": "Major",
+   "approx_age": 41
+  },
+  {
+   "id": "oberstleutnant",
+   "name": "Oberstleutnant",
+   "approx_age": 47
+  },
+  {
+   "id": "oberst",
+   "name": "Oberst",
+   "approx_age": 53
+  },
+  {
+   "id": "brigadegeneral",
+   "name": "Brigadegeneral",
+   "approx_age": 59
+  },
+  {
+   "id": "generalmajor",
+   "name": "Generalmajor",
+   "approx_age": 65
+  },
+  {
+   "id": "generalleutnant",
+   "name": "Generalleutnant",
+   "approx_age": 71
+  },
+  {
+   "id": "general",
+   "name": "General",
+   "approx_age": 77
+  },
+  {
+   "id": "generaloberst",
+   "name": "Generaloberst",
+   "approx_age": 82
+  },
+  {
+   "id": "feldmarschall",
+   "name": "Feldmarschall",
+   "approx_age": 86
+  },
+  {
+   "id": "generalfeldmarschall",
+   "name": "Generalfeldmarschall",
+   "approx_age": 92
+  }
+ ],
+ "uniforms": {
+  "festung": {
+   "persons": {
+    "m1": {
+     "files": [
+      "eldran/festung/m1/01_faehnrich.webp",
+      "eldran/festung/m1/02_oberfaehnrich.webp",
+      "eldran/festung/m1/03_leutnant.webp",
+      "eldran/festung/m1/04_oberleutnant.webp",
+      "eldran/festung/m1/05_hauptmann.webp",
+      "eldran/festung/m1/06_stabshauptmann.webp",
+      "eldran/festung/m1/07_major.webp",
+      "eldran/festung/m1/08_oberstleutnant.webp",
+      "eldran/festung/m1/09_oberst.webp",
+      "eldran/festung/m1/10_brigadegeneral.webp",
+      "eldran/festung/m1/11_generalmajor.webp",
+      "eldran/festung/m1/12_generalleutnant.webp",
+      "eldran/festung/m1/13_general.webp",
+      "eldran/festung/m1/14_generaloberst.webp",
+      "eldran/festung/m1/15_feldmarschall.webp",
+      "eldran/festung/m1/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       402.2,
+       314.7
+      ],
+      "chin_y": 530.4,
+      "eye_chin": 215.7
+     },
+     "scars": {
+      "wange": {
+       "file": "eldran/festung/m1/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "eldran/festung/m1/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "eldran/festung/m1/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "m2": {
+     "files": [
+      "eldran/festung/m2/01_faehnrich.webp",
+      "eldran/festung/m2/02_oberfaehnrich.webp",
+      "eldran/festung/m2/03_leutnant.webp",
+      "eldran/festung/m2/04_oberleutnant.webp",
+      "eldran/festung/m2/05_hauptmann.webp",
+      "eldran/festung/m2/06_stabshauptmann.webp",
+      "eldran/festung/m2/07_major.webp",
+      "eldran/festung/m2/08_oberstleutnant.webp",
+      "eldran/festung/m2/09_oberst.webp",
+      "eldran/festung/m2/10_brigadegeneral.webp",
+      "eldran/festung/m2/11_generalmajor.webp",
+      "eldran/festung/m2/12_generalleutnant.webp",
+      "eldran/festung/m2/13_general.webp",
+      "eldran/festung/m2/14_generaloberst.webp",
+      "eldran/festung/m2/15_feldmarschall.webp",
+      "eldran/festung/m2/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       430.1,
+       310.7
+      ],
+      "chin_y": 534.5,
+      "eye_chin": 223.8
+     },
+     "scars": {
+      "wange": {
+       "file": "eldran/festung/m2/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "eldran/festung/m2/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "eldran/festung/m2/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "f1": {
+     "files": [
+      "eldran/festung/f1/01_faehnrich.webp",
+      "eldran/festung/f1/02_oberfaehnrich.webp",
+      "eldran/festung/f1/03_leutnant.webp",
+      "eldran/festung/f1/04_oberleutnant.webp",
+      "eldran/festung/f1/05_hauptmann.webp",
+      "eldran/festung/f1/06_stabshauptmann.webp",
+      "eldran/festung/f1/07_major.webp",
+      "eldran/festung/f1/08_oberstleutnant.webp",
+      "eldran/festung/f1/09_oberst.webp",
+      "eldran/festung/f1/10_brigadegeneral.webp",
+      "eldran/festung/f1/11_generalmajor.webp",
+      "eldran/festung/f1/12_generalleutnant.webp",
+      "eldran/festung/f1/13_general.webp",
+      "eldran/festung/f1/14_generaloberst.webp",
+      "eldran/festung/f1/15_feldmarschall.webp",
+      "eldran/festung/f1/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       405.7,
+       312.4
+      ],
+      "chin_y": 526.9,
+      "eye_chin": 214.6
+     },
+     "scars": {
+      "wange": {
+       "file": "eldran/festung/f1/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "eldran/festung/f1/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "eldran/festung/f1/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "f2": {
+     "files": [
+      "eldran/festung/f2/01_faehnrich.webp",
+      "eldran/festung/f2/02_oberfaehnrich.webp",
+      "eldran/festung/f2/03_leutnant.webp",
+      "eldran/festung/f2/04_oberleutnant.webp",
+      "eldran/festung/f2/05_hauptmann.webp",
+      "eldran/festung/f2/06_stabshauptmann.webp",
+      "eldran/festung/f2/07_major.webp",
+      "eldran/festung/f2/08_oberstleutnant.webp",
+      "eldran/festung/f2/09_oberst.webp",
+      "eldran/festung/f2/10_brigadegeneral.webp",
+      "eldran/festung/f2/11_generalmajor.webp",
+      "eldran/festung/f2/12_generalleutnant.webp",
+      "eldran/festung/f2/13_general.webp",
+      "eldran/festung/f2/14_generaloberst.webp",
+      "eldran/festung/f2/15_feldmarschall.webp",
+      "eldran/festung/f2/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       475.7,
+       326.0
+      ],
+      "chin_y": 532.6,
+      "eye_chin": 206.6
+     },
+     "scars": {
+      "wange": {
+       "file": "eldran/festung/f2/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "eldran/festung/f2/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "eldran/festung/f2/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    }
+   }
+  },
+  "parlament": {
+   "persons": {
+    "m1": {
+     "files": [
+      "eldran/parlament/m1/01_faehnrich.webp",
+      "eldran/parlament/m1/02_oberfaehnrich.webp",
+      "eldran/parlament/m1/03_leutnant.webp",
+      "eldran/parlament/m1/04_oberleutnant.webp",
+      "eldran/parlament/m1/05_hauptmann.webp",
+      "eldran/parlament/m1/06_stabshauptmann.webp",
+      "eldran/parlament/m1/07_major.webp",
+      "eldran/parlament/m1/08_oberstleutnant.webp",
+      "eldran/parlament/m1/09_oberst.webp",
+      "eldran/parlament/m1/10_brigadegeneral.webp",
+      "eldran/parlament/m1/11_generalmajor.webp",
+      "eldran/parlament/m1/12_generalleutnant.webp",
+      "eldran/parlament/m1/13_general.webp",
+      "eldran/parlament/m1/14_generaloberst.webp",
+      "eldran/parlament/m1/15_feldmarschall.webp",
+      "eldran/parlament/m1/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       403.3,
+       313.7
+      ],
+      "chin_y": 531.3,
+      "eye_chin": 217.6
+     },
+     "scars": {
+      "wange": {
+       "file": "eldran/parlament/m1/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "eldran/parlament/m1/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "eldran/parlament/m1/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "m2": {
+     "files": [
+      "eldran/parlament/m2/01_faehnrich.webp",
+      "eldran/parlament/m2/02_oberfaehnrich.webp",
+      "eldran/parlament/m2/03_leutnant.webp",
+      "eldran/parlament/m2/04_oberleutnant.webp",
+      "eldran/parlament/m2/05_hauptmann.webp",
+      "eldran/parlament/m2/06_stabshauptmann.webp",
+      "eldran/parlament/m2/07_major.webp",
+      "eldran/parlament/m2/08_oberstleutnant.webp",
+      "eldran/parlament/m2/09_oberst.webp",
+      "eldran/parlament/m2/10_brigadegeneral.webp",
+      "eldran/parlament/m2/11_generalmajor.webp",
+      "eldran/parlament/m2/12_generalleutnant.webp",
+      "eldran/parlament/m2/13_general.webp",
+      "eldran/parlament/m2/14_generaloberst.webp",
+      "eldran/parlament/m2/15_feldmarschall.webp",
+      "eldran/parlament/m2/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       430.1,
+       310.5
+      ],
+      "chin_y": 536.8,
+      "eye_chin": 226.3
+     },
+     "scars": {
+      "wange": {
+       "file": "eldran/parlament/m2/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "eldran/parlament/m2/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "eldran/parlament/m2/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "f1": {
+     "files": [
+      "eldran/parlament/f1/01_faehnrich.webp",
+      "eldran/parlament/f1/02_oberfaehnrich.webp",
+      "eldran/parlament/f1/03_leutnant.webp",
+      "eldran/parlament/f1/04_oberleutnant.webp",
+      "eldran/parlament/f1/05_hauptmann.webp",
+      "eldran/parlament/f1/06_stabshauptmann.webp",
+      "eldran/parlament/f1/07_major.webp",
+      "eldran/parlament/f1/08_oberstleutnant.webp",
+      "eldran/parlament/f1/09_oberst.webp",
+      "eldran/parlament/f1/10_brigadegeneral.webp",
+      "eldran/parlament/f1/11_generalmajor.webp",
+      "eldran/parlament/f1/12_generalleutnant.webp",
+      "eldran/parlament/f1/13_general.webp",
+      "eldran/parlament/f1/14_generaloberst.webp",
+      "eldran/parlament/f1/15_feldmarschall.webp",
+      "eldran/parlament/f1/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       407.4,
+       311.2
+      ],
+      "chin_y": 527.2,
+      "eye_chin": 216.0
+     },
+     "scars": {
+      "wange": {
+       "file": "eldran/parlament/f1/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "eldran/parlament/f1/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "eldran/parlament/f1/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "f2": {
+     "files": [
+      "eldran/parlament/f2/01_faehnrich.webp",
+      "eldran/parlament/f2/02_oberfaehnrich.webp",
+      "eldran/parlament/f2/03_leutnant.webp",
+      "eldran/parlament/f2/04_oberleutnant.webp",
+      "eldran/parlament/f2/05_hauptmann.webp",
+      "eldran/parlament/f2/06_stabshauptmann.webp",
+      "eldran/parlament/f2/07_major.webp",
+      "eldran/parlament/f2/08_oberstleutnant.webp",
+      "eldran/parlament/f2/09_oberst.webp",
+      "eldran/parlament/f2/10_brigadegeneral.webp",
+      "eldran/parlament/f2/11_generalmajor.webp",
+      "eldran/parlament/f2/12_generalleutnant.webp",
+      "eldran/parlament/f2/13_general.webp",
+      "eldran/parlament/f2/14_generaloberst.webp",
+      "eldran/parlament/f2/15_feldmarschall.webp",
+      "eldran/parlament/f2/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       476.7,
+       325.9
+      ],
+      "chin_y": 533.8,
+      "eye_chin": 207.8
+     },
+     "scars": {
+      "wange": {
+       "file": "eldran/parlament/f2/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "eldran/parlament/f2/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "eldran/parlament/f2/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    }
+   }
+  }
+ },
+ "headgear": "none",
+ "headgear_types": []
+}

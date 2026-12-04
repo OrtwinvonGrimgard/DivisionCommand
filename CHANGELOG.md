@@ -4,6 +4,17 @@
 
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
+## 0.666 Alpha – 04.12.2026
+
+Offiziersporträts für Eldran (t356, Gewicht +0,002: neue Assets, keine Regeländerung). Spielregeln, Kartenwerte, Kartentexte und Balance sind unverändert.
+
+- **Eldran-Ölketten:** 4 Personen (m1, m2, f1, f2) × 2 Uniformen (`festung` = steingrüner Rock mit hohem steifem Befestigungskragen, einreihig; `parlament` = Parlamentsjacke mit Umschlagkragen, Brusttaschen mit Klappen, hellem Hemd und dunkelgrüner Krawatte) × 16 Ränge vom Fähnrich (≈19) bis zum Generalfeldmarschall (≈92) = 128 Basisbilder, dazu 24 Narbenebenen (Wange, Braue, Kiefer). Export nach `web/assets/portraits/oel_ketten/eldran/` mit eigenem Manifest.
+- **Sichtbare Uniform-Aufwertung je Rang** nach `docs/technik/PORTRAIT_RANG_AUFWERTUNG.md` (neuer Abschnitt Eldran): Zinn-Tressen und Schulterstücke mit dem Kernsymbol Krone über aufrechtem Parlamentsstab im schlichten Ring, Epauletten mit wachsenden Fransen, Fangschnur/Aiguillette, ab Brigadegeneral Messinggold, Brustplaketten und Halsorden, Ringkranz-Epauletten, Feldmarschall mit goldener Schärpe und gekreuzten Marschallstäben, Generalfeldmarschall mit goldener Amtskette aus Ringgliedern und großem rundem Anhänger.
+- **Symbolprüfung:** alle 128 Bilder vor dem Commit auf Hakenkreuze, Eiserne Kreuze, kreuzartige Embleme/Rosetten, Vögel/Adler, Tierfiguren in der Stickerei und offene Augen auf Emblemen geprüft; keine Treffer in den freigegebenen Bildern. Die gekreuzten Marschallstäbe auf den Epauletten von R15/R16 sind laut Rangplan gewollt. Hinweis: parlament m2 R03 zeigt auf dem rechten Schulterbrett einen kleinen fünfzackigen Stern (kein verbotenes Symbol, aber nicht im Eldran-Emblemkatalog). Ordensbänder sind schlichte Streifen in gedämpftem Gold, dunklem Steingrün und hellem Zinngrau.
+- **Noch ohne Mützen-Layer:** In der Offiziersakte ist die Kopfbedeckung für Eldran „folgt“ (Zweitmütze wäre die Feldmütze).
+- **Werkzeuge:** `tools/portraits/oel/chain2_build.py` (Nation `eldran`), `scripts/portraits/build_portrait_manifest.js` (Uniform-Labels Steingrüner Rock mit Befestigungskragen / Parlamentsjacke). Manifest jetzt 9 Nationen, 2648 Dateien.
+- **Tests:** `tests/test_portraits_t349.js` erwartet 72 Ketten, 2648 Dateien, Steinmark, Vael, Vesper und Eldran ohne Mützen; Beispiel für „Nation ohne Assets“ ist jetzt Namar. Versionsprüfungen auf 0.666. Service-Worker-Cache unverändert, Porträt-Cache-Buster `VER 28`.
+
 ## 0.664 Alpha – 04.12.2026
 
 Offiziersporträts für Vesper (t355, Gewicht +0,002: neue Assets, keine Regeländerung). Spielregeln, Kartenwerte, Kartentexte und Balance sind unverändert.

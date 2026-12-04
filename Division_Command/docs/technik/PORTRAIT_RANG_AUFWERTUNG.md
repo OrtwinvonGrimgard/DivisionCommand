@@ -134,3 +134,36 @@ Uniformen: `siegel` = Siegelrock, stumpfer Oliv-Rock mit Stehkragen, einreihig, 
 - 4 Personen × `siegel`/`kommando` × 16 Ränge fertig (128 Basisbilder, 24 Narbenebenen). Jede Stufe als Edit der vorigen Stufe derselben Kette (Gesicht, Alter, Pose).
 - **Symbolprüfung vor dem Commit:** alle 128 Bilder gezielt auf Hakenkreuze, Eiserne Kreuze, kreuzartige Embleme/Rosetten, Vögel/Adler und offene Augen auf Emblemen geprüft (Vollansicht aller 128, Epauletten-, Ordensband-, Kragen-, Anhänger-, Schärpen-, Taschen- und Ärmel-Zooms, Farbscan auf Rot/Blau, Kontaktbögen des Exports). Ergebnis für die freigegebenen Bilder: keine Treffer. Im Arbeitsverlauf ausgesondert bzw. per Fix-Edit ersetzt: Vogel-/Adler- und Flügelmotive auf Epauletten (kommando R15, siegel f2 R16), offene Augen auf Kragen-/Brustsiegeln und Anhängern (mehrere Ränge, u. a. siegel R16 m2/f2), rote Bandstreifen bei frühen R02-Kandidaten.
 - **Offen / Schwächen:** Mützen-Layer (Schirmmütze + Barett) fehlen noch; in der Akte „folgt“. R13→R14 nur mäßig unterschieden (siegel m1/m2/f2, kommando f1/f2/m2); 3 Brustplaketten bei R14 nicht umgesetzt. Doppel-Aiguillette/2 Brustplaketten bei R12 kaum umgesetzt. Ordensband-Reihen bleiben oft bei 1–2 Reihen statt der geplanten 3–4. Alterungssprünge: siegel m2 ab R09/R13, kommando m2/f1 ab R07, kommando f2 R13 (Haare deutlich grauer/weißer). siegel R02 m1: Kragen leicht spitz statt Stehkragen. siegel f2 R16: Medaillen/Siegel auf Taschen/Brust weniger als R15. kommando R16 m1: rechte Epaulette nur 1 Stab; kommando R15 f1: rechte Epaulette nur 1 Stab.
+
+## Eldran (N09, ab v0.666)
+
+Bindung Krone und Parlament. Kernsymbol **kleine Krone über einem einzelnen aufrechten Parlamentsstab** (glatter gerader Stab, senkrecht), beides in einem **schlichten runden Ring**; Platzierung Schulter + Brust; Rangvarianten: stärkere/größere Krone und längerer Stab bei höheren Rängen. Uniformtuch **steingrün**; Metall Zinn/Silbergrau (Kompanie/Stab), ab Generalität Messinggold. Ordensbänder: gedämpftes Gold/Messing, dunkles Steingrün, helles Zinngrau – nur diese drei Farben, schlicht gestreift, ohne Symbole.
+
+Uniformen: `festung` = steingrüner Rock mit hohem steifem Befestigungskragen, einreihig; `parlament` = Parlamentsjacke mit Umschlagkragen (dunkel-steingrün), einreihig, Brusttaschen mit Klappen, helles Hemd, dunkelgrüne Krawatte.
+
+| R | Rang | Eldran-Ausprägung (zusätzlich zur allgemeinen Leiter) |
+|---:|---|---|
+| 01 | Fähnrich | matter steingrüner Rock, hoher steifer Befestigungskragen; weiche Stoff-Schulterschlaufen mit **1 kleinen Zinn-Emblem** (Krone über aufrechtem Stab im Ring); matte dunkle Knöpfe |
+| 02 | Oberfähnrich | 1 dünne Zinnlitze am Kragen; Zinntresse am Rand der Schulterschlaufen; 1 schmales Ordensband |
+| 03 | Leutnant | feines glattes Offizierstuch; polierte Zinnknöpfe; Zinnpaspel an der Kragenkante; flache geflochtene Zinn-Schulterstücke mit 1 kleinen Krone-Stab-Pip; kleines rundes Zinn-Brustabzeichen |
+| 04 | Oberleutnant | Zinnpaspel die Vorderkante hinunter; **2 Pips**; Bandschnalle 3 |
+| 05 | Hauptmann | gestickte Zinn-Kragenspiegel; **3 Pips**; eine Zinn-Fangschnur an der rechten Schulter; 1 runde Zinn-Medaille |
+| 06 | Stabshauptmann | Kragenspiegel auf dunkler steingrüner Unterlage; Pips mit kleinem Ring; **doppelte** Zinn-Fangschnur; 2 Bandreihen + 2 Medaillen |
+| 07 | Major | gedämpft-goldene Paspel an Kragen und Vorderkante; schwere Zinn-Kragenstickerei; geflochtene Zinn-**Epauletten mit kurzem Fransenbesatz**, 1 größerer Ring mit Krone über Stab |
+| 08 | Oberstleutnant | breitere Kragenstickerei; **längere Fransen**; 2 Krone-Stab-Ringe je Epaulette; Fangschnur mit Metallspitzen; 3 Bandreihen; kleine Zinn-Halsmedaille |
+| 09 | Oberst | Kragen fast vollständig zinnbestickt; **schwere Bouillon-Fransen**; größere Krone, längerer Stab; mehrsträngige Zinn-**Aiguillette**; kleine runde Zinn-Brustplakette |
+| 10 | Brigadegeneral | Generalstuch mit feinem Glanz; Kragen mit antikgoldener Stickerei auf dunklem Steingrün; Gold-Zinn-Epauletten mit Goldfransen; Gold-Aiguillette; **1 strahlende runde Gold-Brustplakette** |
+| 11 | Generalmajor | deutlich über R10: **alle Knöpfe gold**, **breite goldbestickte Ärmelaufschläge**, Kragen ganz mit breitem Goldlitzenband eingefasst; Fransen doppelt so dick; schwerere Gold-Aiguillette; 4 Bandreihen; Reihe aus 3 Goldmedaillen |
+| 12 | Generalleutnant | Goldornament entlang des ganzen Kragens; **doppelte Gold-Aiguillette**; **2 Brustplaketten**; großer Halsorden (rundes Goldmedaillon, Krone über Stab) |
+| 13 | General | **gesamter Kragen goldbestickt**, Goldstickerei an der Vorderkante; dicke Gold-Bouillon-Epauletten mit **großer Krone über langem Stab im Ring** |
+| 14 | Generaloberst | **großer, klar lesbarer Gold-Ringkranz** um das Epauletten-Emblem (Kranz aus kleinen Ringen, nicht gekreuzt); **3 Brustplaketten**; schwere Goldstickerei auf den Taschenklappen; breiterer Goldkragen |
+| 15 | Feldmarschall | **breite Schärpe** gedämpftes Gold mit dunkel-steingrünen und zinnfarbenen Kanten, rechte Schulter zur linken Hüfte; **gekreuzte Marschallstäbe** auf den Epauletten (glatte Stäbe); große Gold-Großplakette; dichteste Stickerei |
+| 16 | Generalfeldmarschall | wie R15 + **schwere goldene Amtskette** aus Ringgliedern mit großem rundem Anhänger (Krone über aufrechtem Stab im Ring); Stäbe im geschlossenen Ring; größte Plakette |
+
+`parlament`: dieselben Merkmale auf Umschlagkragen und Schultern; Hemd und Krawatte bleiben.
+
+### Umsetzungsstand Eldran 0.666 (t356)
+
+- 4 Personen × `festung`/`parlament` × 16 Ränge fertig (128 Basisbilder, 24 Narbenebenen). Jede Stufe als Edit der vorigen Stufe derselben Kette (Gesicht, Alter, Pose).
+- **Symbolprüfung vor dem Commit:** alle 128 Bilder geprüft (Vollansicht, Torso-, Kragen-, Epauletten-, Ordensband-, Anhänger- und Unterkörper-Zooms, Farbscan auf Rot/Blau). Ergebnis: alle Embleme = Krone über aufrechtem Stab im Ring bzw. Ringkranz; Stickerei = Blatt-/Rankenornament; kein Hakenkreuz, kein Eisernes Kreuz, keine kreuzartigen Rosetten, keine Vögel/Adler, keine Tierfiguren, keine offenen Augen. Gekreuzte Marschallstäbe auf den Epauletten R15/R16 sind laut Rangplan gewollt. Hinweis: parlament m2 R03 zeigt auf dem rechten Schulterbrett einen kleinen fünfzackigen Stern.
+- **Offen / Schwächen:** Mützen-Layer (Schirmmütze + Feldmütze) fehlen noch; in der Akte „folgt“. Doppel-Aiguillette bei R12 in keiner Kette klar als zwei getrennte Bündel. f2 festung ab R11 nur 3 statt 4 Ordensbandreihen. m2 festung R13: Vorderkanten-Goldstickerei fehlt, Kragen nur etwas goldener. Drei Brustplaketten bei R14 nur teilweise umgesetzt (parlament m1: 2). Ringkranz R14 eher geflochtener Lorbeerkranz als Kranz aus kleinen Ringen. m2 hat ab R10 nur 1 Emblem je Epaulette. Parlament-Amtsketten R16 hängen eher als Halskette (weniger massiv als festung).
