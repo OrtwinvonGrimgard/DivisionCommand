@@ -4,6 +4,17 @@
 
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
+## 0.670 Alpha – 04.12.2026
+
+Offiziersporträts für Orthea (t358, Gewicht +0,002: neue Assets, keine Regeländerung). Spielregeln, Kartenwerte, Kartentexte und Balance sind unverändert.
+
+- **Orthea-Ölketten:** 4 Personen (m1, m2, f1, f2) × 2 Uniformen (`mess` = hellgrauer Rock mit feiner Linie, Stehkragen, einreihig; `labor` = Labor-Dienstjacke, Umschlagkragen, Brusttaschen, helles Hemd, stahlblaue Krawatte) × 16 Ränge vom Fähnrich (≈19) bis zum Generalfeldmarschall (≈92) = 128 Basisbilder, dazu 24 Narbenebenen (Wange, Braue, Kiefer). Export nach `web/assets/portraits/oel_ketten/orthea/` mit eigenem Manifest.
+- **Sichtbare Uniform-Aufwertung je Rang** nach `docs/technik/PORTRAIT_RANG_AUFWERTUNG.md` (neuer Abschnitt Orthea): silberne Tressen und Schulterstücke mit dem Kernsymbol Messskala (runder Ring, feine Messstriche, ein Zeiger), Epauletten mit Fransen, Fangschnur/Aiguillette, silberne Kragenstickerei, Strahlen-Brustplaketten und Halsmedaille, Feldmarschall mit diagonalem Schulterband (stahlblau/silberweiß/grau) und gekreuzten Marschallstäben, Generalfeldmarschall mit silberner Amtskette aus Ringgliedern und rundem Messskala-Anhänger. Metall durchgehend helles Silber (Orthea: kein Gold).
+- **Symbolprüfung:** alle 128 Bilder vor dem Commit auf Hakenkreuze, Eiserne Kreuze, kreuzartige Embleme/Rosetten, Vögel/Adler, Tierfiguren in der Stickerei, offene Augen auf Emblemen, Sterne und Anker geprüft; keine Treffer. Die gekreuzten Marschallstäbe auf den Epauletten von R15/R16 sind laut Rangplan gewollt.
+- **Noch ohne Mützen-Layer:** In der Offiziersakte ist die Kopfbedeckung für Orthea „folgt“ (Zweitmütze wäre das Barett).
+- **Werkzeuge:** `tools/portraits/oel/chain2_build.py` (Nation `orthea`), `scripts/portraits/build_portrait_manifest.js` (Uniform-Labels Hellgrauer Rock mit feiner Linie / Labor-Dienstjacke). Manifest jetzt 11 Nationen, 2952 Dateien.
+- **Tests:** `tests/test_portraits_t349.js` erwartet 88 Ketten, 2952 Dateien, Steinmark, Vael, Vesper, Eldran, Namar und Orthea ohne Mützen; Beispiel für „Nation ohne Assets“ ist jetzt Dargan. Versionsprüfungen auf 0.670 (inkl. maskierter Regex in `test_balance_t240.js` und `playwright_funcs_t283.mjs`). Service-Worker-Cache unverändert, Porträt-Cache-Buster `VER 28`.
+
 ## 0.668 Alpha – 04.12.2026
 
 Offiziersporträts für Namar (t357, Gewicht +0,002: neue Assets, keine Regeländerung). Spielregeln, Kartenwerte, Kartentexte und Balance sind unverändert.

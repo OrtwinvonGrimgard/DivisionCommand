@@ -1241,10 +1241,97 @@ window.DC_PORTRAIT_MANIFEST = {
    "id": "orthea",
    "label": "Orthea",
    "legacy": null,
-   "uniforms": [],
-   "persons": [],
+   "uniforms": [
+    {
+     "id": "mess",
+     "label": "Hellgrauer Rock mit feiner Linie",
+     "persons": {
+      "m1": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "m2": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "f1": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "f2": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      }
+     }
+    },
+    {
+     "id": "labor",
+     "label": "Labor-Dienstjacke",
+     "persons": {
+      "m1": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "m2": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "f1": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "f2": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      }
+     }
+    }
+   ],
+   "persons": [
+    "m1",
+    "m2",
+    "f1",
+    "f2"
+   ],
    "headgear": [],
-   "scars": []
+   "scars": [
+    "wange",
+    "braue",
+    "kiefer"
+   ],
+   "manifest": "orthea/manifest.json"
   },
   {
    "id": "theryn",
@@ -1268,5 +1355,5 @@ window.DC_PORTRAIT_MANIFEST = {
    "scars": []
   }
  ],
- "files": 2800
+ "files": 2952
 };

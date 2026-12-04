@@ -1,0 +1,544 @@
+{
+ "version": 2,
+ "style": "oil-chain",
+ "nation": "orthea",
+ "canvas": [
+  864,
+  1152
+ ],
+ "format": "webp q90, opaque painting, flat dark canvas background; native generator resolution 864x1152 (3:4), no downscale",
+ "note": "Each rank image is an edit of the previous rank (same pose/crop/light), landmark-aligned (single Lanczos resample) to the Faehnrich master (eyes/chin). Scars and headgear are separate alpha layers, same canvas size. z_order: painting, scars, at most one cap.",
+ "z_order": [
+  "painting",
+  "scars",
+  "muetzen"
+ ],
+ "rank_ids": [
+  "faehnrich",
+  "oberfaehnrich",
+  "leutnant",
+  "oberleutnant",
+  "hauptmann",
+  "stabshauptmann",
+  "major",
+  "oberstleutnant",
+  "oberst",
+  "brigadegeneral",
+  "generalmajor",
+  "generalleutnant",
+  "general",
+  "generaloberst",
+  "feldmarschall",
+  "generalfeldmarschall"
+ ],
+ "ranks": [
+  {
+   "id": "faehnrich",
+   "name": "Fähnrich",
+   "approx_age": 19
+  },
+  {
+   "id": "oberfaehnrich",
+   "name": "Oberfähnrich",
+   "approx_age": 22
+  },
+  {
+   "id": "leutnant",
+   "name": "Leutnant",
+   "approx_age": 24
+  },
+  {
+   "id": "oberleutnant",
+   "name": "Oberleutnant",
+   "approx_age": 29
+  },
+  {
+   "id": "hauptmann",
+   "name": "Hauptmann",
+   "approx_age": 35
+  },
+  {
+   "id": "stabshauptmann",
+   "name": "Stabshauptmann",
+   "approx_age": 39
+  },
+  {
+   "id": "major",
+   "name": "Major",
+   "approx_age": 41
+  },
+  {
+   "id": "oberstleutnant",
+   "name": "Oberstleutnant",
+   "approx_age": 47
+  },
+  {
+   "id": "oberst",
+   "name": "Oberst",
+   "approx_age": 53
+  },
+  {
+   "id": "brigadegeneral",
+   "name": "Brigadegeneral",
+   "approx_age": 59
+  },
+  {
+   "id": "generalmajor",
+   "name": "Generalmajor",
+   "approx_age": 65
+  },
+  {
+   "id": "generalleutnant",
+   "name": "Generalleutnant",
+   "approx_age": 71
+  },
+  {
+   "id": "general",
+   "name": "General",
+   "approx_age": 77
+  },
+  {
+   "id": "generaloberst",
+   "name": "Generaloberst",
+   "approx_age": 82
+  },
+  {
+   "id": "feldmarschall",
+   "name": "Feldmarschall",
+   "approx_age": 86
+  },
+  {
+   "id": "generalfeldmarschall",
+   "name": "Generalfeldmarschall",
+   "approx_age": 92
+  }
+ ],
+ "uniforms": {
+  "mess": {
+   "persons": {
+    "m1": {
+     "files": [
+      "orthea/mess/m1/01_faehnrich.webp",
+      "orthea/mess/m1/02_oberfaehnrich.webp",
+      "orthea/mess/m1/03_leutnant.webp",
+      "orthea/mess/m1/04_oberleutnant.webp",
+      "orthea/mess/m1/05_hauptmann.webp",
+      "orthea/mess/m1/06_stabshauptmann.webp",
+      "orthea/mess/m1/07_major.webp",
+      "orthea/mess/m1/08_oberstleutnant.webp",
+      "orthea/mess/m1/09_oberst.webp",
+      "orthea/mess/m1/10_brigadegeneral.webp",
+      "orthea/mess/m1/11_generalmajor.webp",
+      "orthea/mess/m1/12_generalleutnant.webp",
+      "orthea/mess/m1/13_general.webp",
+      "orthea/mess/m1/14_generaloberst.webp",
+      "orthea/mess/m1/15_feldmarschall.webp",
+      "orthea/mess/m1/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       404.1,
+       309.2
+      ],
+      "chin_y": 533.1,
+      "eye_chin": 224.0
+     },
+     "scars": {
+      "wange": {
+       "file": "orthea/mess/m1/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "orthea/mess/m1/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "orthea/mess/m1/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "m2": {
+     "files": [
+      "orthea/mess/m2/01_faehnrich.webp",
+      "orthea/mess/m2/02_oberfaehnrich.webp",
+      "orthea/mess/m2/03_leutnant.webp",
+      "orthea/mess/m2/04_oberleutnant.webp",
+      "orthea/mess/m2/05_hauptmann.webp",
+      "orthea/mess/m2/06_stabshauptmann.webp",
+      "orthea/mess/m2/07_major.webp",
+      "orthea/mess/m2/08_oberstleutnant.webp",
+      "orthea/mess/m2/09_oberst.webp",
+      "orthea/mess/m2/10_brigadegeneral.webp",
+      "orthea/mess/m2/11_generalmajor.webp",
+      "orthea/mess/m2/12_generalleutnant.webp",
+      "orthea/mess/m2/13_general.webp",
+      "orthea/mess/m2/14_generaloberst.webp",
+      "orthea/mess/m2/15_feldmarschall.webp",
+      "orthea/mess/m2/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       419.0,
+       296.0
+      ],
+      "chin_y": 527.0,
+      "eye_chin": 231.0
+     },
+     "scars": {
+      "wange": {
+       "file": "orthea/mess/m2/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "orthea/mess/m2/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "orthea/mess/m2/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "f1": {
+     "files": [
+      "orthea/mess/f1/01_faehnrich.webp",
+      "orthea/mess/f1/02_oberfaehnrich.webp",
+      "orthea/mess/f1/03_leutnant.webp",
+      "orthea/mess/f1/04_oberleutnant.webp",
+      "orthea/mess/f1/05_hauptmann.webp",
+      "orthea/mess/f1/06_stabshauptmann.webp",
+      "orthea/mess/f1/07_major.webp",
+      "orthea/mess/f1/08_oberstleutnant.webp",
+      "orthea/mess/f1/09_oberst.webp",
+      "orthea/mess/f1/10_brigadegeneral.webp",
+      "orthea/mess/f1/11_generalmajor.webp",
+      "orthea/mess/f1/12_generalleutnant.webp",
+      "orthea/mess/f1/13_general.webp",
+      "orthea/mess/f1/14_generaloberst.webp",
+      "orthea/mess/f1/15_feldmarschall.webp",
+      "orthea/mess/f1/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       401.6,
+       308.3
+      ],
+      "chin_y": 528.1,
+      "eye_chin": 219.8
+     },
+     "scars": {
+      "wange": {
+       "file": "orthea/mess/f1/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "orthea/mess/f1/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "orthea/mess/f1/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "f2": {
+     "files": [
+      "orthea/mess/f2/01_faehnrich.webp",
+      "orthea/mess/f2/02_oberfaehnrich.webp",
+      "orthea/mess/f2/03_leutnant.webp",
+      "orthea/mess/f2/04_oberleutnant.webp",
+      "orthea/mess/f2/05_hauptmann.webp",
+      "orthea/mess/f2/06_stabshauptmann.webp",
+      "orthea/mess/f2/07_major.webp",
+      "orthea/mess/f2/08_oberstleutnant.webp",
+      "orthea/mess/f2/09_oberst.webp",
+      "orthea/mess/f2/10_brigadegeneral.webp",
+      "orthea/mess/f2/11_generalmajor.webp",
+      "orthea/mess/f2/12_generalleutnant.webp",
+      "orthea/mess/f2/13_general.webp",
+      "orthea/mess/f2/14_generaloberst.webp",
+      "orthea/mess/f2/15_feldmarschall.webp",
+      "orthea/mess/f2/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       481.2,
+       324.5
+      ],
+      "chin_y": 534.7,
+      "eye_chin": 210.2
+     },
+     "scars": {
+      "wange": {
+       "file": "orthea/mess/f2/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "orthea/mess/f2/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "orthea/mess/f2/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    }
+   }
+  },
+  "labor": {
+   "persons": {
+    "m1": {
+     "files": [
+      "orthea/labor/m1/01_faehnrich.webp",
+      "orthea/labor/m1/02_oberfaehnrich.webp",
+      "orthea/labor/m1/03_leutnant.webp",
+      "orthea/labor/m1/04_oberleutnant.webp",
+      "orthea/labor/m1/05_hauptmann.webp",
+      "orthea/labor/m1/06_stabshauptmann.webp",
+      "orthea/labor/m1/07_major.webp",
+      "orthea/labor/m1/08_oberstleutnant.webp",
+      "orthea/labor/m1/09_oberst.webp",
+      "orthea/labor/m1/10_brigadegeneral.webp",
+      "orthea/labor/m1/11_generalmajor.webp",
+      "orthea/labor/m1/12_generalleutnant.webp",
+      "orthea/labor/m1/13_general.webp",
+      "orthea/labor/m1/14_generaloberst.webp",
+      "orthea/labor/m1/15_feldmarschall.webp",
+      "orthea/labor/m1/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       404.5,
+       308.1
+      ],
+      "chin_y": 531.3,
+      "eye_chin": 223.2
+     },
+     "scars": {
+      "wange": {
+       "file": "orthea/labor/m1/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "orthea/labor/m1/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "orthea/labor/m1/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "m2": {
+     "files": [
+      "orthea/labor/m2/01_faehnrich.webp",
+      "orthea/labor/m2/02_oberfaehnrich.webp",
+      "orthea/labor/m2/03_leutnant.webp",
+      "orthea/labor/m2/04_oberleutnant.webp",
+      "orthea/labor/m2/05_hauptmann.webp",
+      "orthea/labor/m2/06_stabshauptmann.webp",
+      "orthea/labor/m2/07_major.webp",
+      "orthea/labor/m2/08_oberstleutnant.webp",
+      "orthea/labor/m2/09_oberst.webp",
+      "orthea/labor/m2/10_brigadegeneral.webp",
+      "orthea/labor/m2/11_generalmajor.webp",
+      "orthea/labor/m2/12_generalleutnant.webp",
+      "orthea/labor/m2/13_general.webp",
+      "orthea/labor/m2/14_generaloberst.webp",
+      "orthea/labor/m2/15_feldmarschall.webp",
+      "orthea/labor/m2/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       419.0,
+       294.8
+      ],
+      "chin_y": 525.7,
+      "eye_chin": 230.9
+     },
+     "scars": {
+      "wange": {
+       "file": "orthea/labor/m2/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "orthea/labor/m2/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "orthea/labor/m2/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "f1": {
+     "files": [
+      "orthea/labor/f1/01_faehnrich.webp",
+      "orthea/labor/f1/02_oberfaehnrich.webp",
+      "orthea/labor/f1/03_leutnant.webp",
+      "orthea/labor/f1/04_oberleutnant.webp",
+      "orthea/labor/f1/05_hauptmann.webp",
+      "orthea/labor/f1/06_stabshauptmann.webp",
+      "orthea/labor/f1/07_major.webp",
+      "orthea/labor/f1/08_oberstleutnant.webp",
+      "orthea/labor/f1/09_oberst.webp",
+      "orthea/labor/f1/10_brigadegeneral.webp",
+      "orthea/labor/f1/11_generalmajor.webp",
+      "orthea/labor/f1/12_generalleutnant.webp",
+      "orthea/labor/f1/13_general.webp",
+      "orthea/labor/f1/14_generaloberst.webp",
+      "orthea/labor/f1/15_feldmarschall.webp",
+      "orthea/labor/f1/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       402.9,
+       307.2
+      ],
+      "chin_y": 528.7,
+      "eye_chin": 221.5
+     },
+     "scars": {
+      "wange": {
+       "file": "orthea/labor/f1/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "orthea/labor/f1/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "orthea/labor/f1/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "f2": {
+     "files": [
+      "orthea/labor/f2/01_faehnrich.webp",
+      "orthea/labor/f2/02_oberfaehnrich.webp",
+      "orthea/labor/f2/03_leutnant.webp",
+      "orthea/labor/f2/04_oberleutnant.webp",
+      "orthea/labor/f2/05_hauptmann.webp",
+      "orthea/labor/f2/06_stabshauptmann.webp",
+      "orthea/labor/f2/07_major.webp",
+      "orthea/labor/f2/08_oberstleutnant.webp",
+      "orthea/labor/f2/09_oberst.webp",
+      "orthea/labor/f2/10_brigadegeneral.webp",
+      "orthea/labor/f2/11_generalmajor.webp",
+      "orthea/labor/f2/12_generalleutnant.webp",
+      "orthea/labor/f2/13_general.webp",
+      "orthea/labor/f2/14_generaloberst.webp",
+      "orthea/labor/f2/15_feldmarschall.webp",
+      "orthea/labor/f2/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       481.5,
+       324.5
+      ],
+      "chin_y": 536.6,
+      "eye_chin": 212.1
+     },
+     "scars": {
+      "wange": {
+       "file": "orthea/labor/f2/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "orthea/labor/f2/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "orthea/labor/f2/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    }
+   }
+  }
+ },
+ "headgear": "none",
+ "headgear_types": []
+}
