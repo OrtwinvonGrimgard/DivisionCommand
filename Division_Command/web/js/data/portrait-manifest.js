@@ -917,10 +917,97 @@ window.DC_PORTRAIT_MANIFEST = {
     "m1": "f07",
     "m2": "f08"
    },
-   "uniforms": [],
-   "persons": [],
+   "uniforms": [
+    {
+     "id": "siegel",
+     "label": "Siegelrock",
+     "persons": {
+      "m1": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "m2": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "f1": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "f2": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      }
+     }
+    },
+    {
+     "id": "kommando",
+     "label": "Kommandoanzug",
+     "persons": {
+      "m1": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "m2": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "f1": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "f2": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      }
+     }
+    }
+   ],
+   "persons": [
+    "m1",
+    "m2",
+    "f1",
+    "f2"
+   ],
    "headgear": [],
-   "scars": []
+   "scars": [
+    "wange",
+    "braue",
+    "kiefer"
+   ],
+   "manifest": "vesper/manifest.json"
   },
   {
    "id": "caldris",
@@ -1007,5 +1094,5 @@ window.DC_PORTRAIT_MANIFEST = {
    "scars": []
   }
  ],
- "files": 2344
+ "files": 2496
 };

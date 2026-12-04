@@ -4,6 +4,17 @@
 
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
+## 0.664 Alpha – 04.12.2026
+
+Offiziersporträts für Vesper (t355, Gewicht +0,002: neue Assets, keine Regeländerung). Spielregeln, Kartenwerte, Kartentexte und Balance sind unverändert.
+
+- **Vesper-Ölketten:** 4 Personen (m1, m2, f1, f2) × 2 Uniformen (`siegel` = Siegelrock: stumpfer Oliv-Rock, Stehkragen, einreihig, Brusttaschen mit Klappen, schwarze Wachssiegel; `kommando` = Kommandoanzug: hochgeschlossen, durchgehender Reißverschluss, ohne Taschen) × 16 Ränge vom Fähnrich (≈19) bis zum Generalfeldmarschall (≈92) = 128 Basisbilder, dazu 24 Narbenebenen (Wange, Braue, Kiefer). Export nach `web/assets/portraits/oel_ketten/vesper/` mit eigenem Manifest.
+- **Sichtbare Uniform-Aufwertung je Rang** nach `docs/technik/PORTRAIT_RANG_AUFWERTUNG.md` (neuer Abschnitt Vesper): Zinn-Flechtwerk und Schulterstücke mit Siegel (geschlossenes Auge im Ring), Epauletten mit wachsenden Fransen, Fangschnur/Aiguillette, ab Brigadegeneral dunkle Bronze und runde Siegelmedaillen, Ringkranz-Epauletten, Feldmarschall mit Schärpe (schwarz mit oliv- und zinngrauen Kanten) und gekreuzten Marschallstäben, Generalfeldmarschall mit bronzener Amtskette aus Ringgliedern.
+- **Symbolprüfung:** alle 128 Bilder vor dem Commit auf Hakenkreuze, Eiserne Kreuze, kreuzartige Embleme/Rosetten, Vögel/Adler und offene Augen auf Emblemen geprüft (Vollansicht, Epauletten-, Ordensband-, Kragen-, Anhänger- und Taschen-Zooms, Kontaktbögen des Exports); keine Treffer in den freigegebenen Bildern. Ordensbänder sind schlichte Streifen in Schwarz, stumpfem Oliv und Zinngrau.
+- **Noch ohne Mützen-Layer:** In der Offiziersakte ist die Kopfbedeckung für Vesper „folgt“ (barhaupt; Zweitmütze wäre das Barett).
+- **Werkzeuge:** `tools/portraits/oel/chain2_build.py` (Nation `vesper`), `scripts/portraits/build_portrait_manifest.js` (Uniform-Labels Siegelrock/Kommandoanzug). Manifest jetzt 8 Nationen, 2496 Dateien.
+- **Tests:** `tests/test_portraits_t349.js` erwartet 64 Ketten, 2496 Dateien, Steinmark, Vael und Vesper ohne Mützen; Altporträt-Beispiel jetzt der Altbestand „jetzt“. Versionsprüfungen auf 0.664. Service-Worker-Cache unverändert, Porträt-Cache-Buster `VER 28`.
+
 ## 0.662 Alpha – 03.12.2026
 
 Offiziersporträts für Vael (t354, Gewicht +0,002: neue Assets, keine Regeländerung). Spielregeln, Kartenwerte, Kartentexte und Balance sind unverändert.
