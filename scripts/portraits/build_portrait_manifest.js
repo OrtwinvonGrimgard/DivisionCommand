@@ -47,7 +47,8 @@ const UNIFORM_LABEL = {
   gerade: 'Nussbrauner gerader Rock', zeile: 'Rock mit papierheller Manschette',
   kurz: 'Schiefergraue Kurzjacke', umhang: 'Schiefergraue Jacke mit hohem Kragen und Umhang',
   institut: 'Blassgrüner Institutionsrock', sanitaet: 'Sanitätsjacke',
-  expedition: 'Expeditionsrock mit heller Paspel', marsch: 'Marschjacke'
+  expedition: 'Expeditionsrock mit heller Paspel', marsch: 'Marschjacke',
+  masse: 'Rotbraune Massenjacke', glaube: 'Schlichte Glaubensjacke mit glattem Balken'
 };
 const PERSONS = ['m1', 'm2', 'f1', 'f2'];
 

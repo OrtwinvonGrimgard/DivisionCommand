@@ -31,7 +31,7 @@ def dc_version() -> str:
             return v
     except OSError:
         pass
-    return "0.678"
+    return "0.680"
 
 UDP_PORT = 47831
 HTTP_PORT = 8765

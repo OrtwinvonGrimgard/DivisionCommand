@@ -4,6 +4,19 @@
 
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
+## 0.680 Alpha – 09.12.2026
+
+Offiziersporträts für Theryn (t363, Gewicht +0,002: neue Assets, keine Regeländerung). Damit haben alle 16 Nationen Ölketten. Spielregeln, Kartenwerte, Kartentexte und Balance sind unverändert.
+
+- **Theryn-Ölketten:** 4 Personen (m1, m2, f1, f2) × 2 Uniformen (`masse` = rotbraune Massenjacke, zweireihig mit Messingknöpfen; `glaube` = schlichte Glaubensjacke mit glattem Balken, einreihig mit Stehkragen) × 16 Ränge vom Fähnrich (≈19) bis zum Generalfeldmarschall (≈92) = 128 Basisbilder, dazu 24 Narbenebenen (Wange, Braue, Kiefer).
+- **Sichtbare Uniform-Aufwertung je Rang** nach `docs/technik/PORTRAIT_RANG_AUFWERTUNG.md` (neuer Abschnitt Theryn): warmes mattes Messing, Kernsymbol Ring mit Flamme auf Schulterstücken, Kragen, Brust und Epauletten, Fangschnur und Aiguillette, Epauletten mit Fransen, Kragenstickerei, Halsmedaille, Brustplaketten (1 → 2 → 3), Halsorden am Cremeband, Feldmarschall-Schärpe Bernstein/Dunkelrotbraun/Creme mit gekreuzten Marschallstäben, Generalfeldmarschall-Amtskette mit Anhänger (Ring mit Flamme).
+- **Ohne Komposit:** alle 16 Stufen als Bild-Edit der Vorstufe derselben Kette.
+- **Gleiches Gesicht, gleicher Hautton:** je Rang Hautmessung gegen R01 (Helligkeit und ΔE); Ausreißer mit „heller/dunkler“-Varianten neu erzeugt. Restdrift siehe Schwächen im Abschnitt Theryn.
+- **Symbolprüfung:** alle 128 Bilder vor dem Commit auf Kreuze, Hakenkreuze, Eiserne Kreuze, Vögel/Adler, Tierfiguren, Sterne, Kronen und Gold geprüft. Gekreuzte Marschallstäbe R15/R16 laut Rangplan gewollt. Gefundene kreuzartige Formen wurden vor dem Commit per Bild-Edit entfernt: Flammen mit Querbalken bei `masse` m1/m2 und `glaube` f2 (R03–R16) sind jetzt schlichte Tropfen im Ring, die sternartige Epaulettenmarke bei `masse` m1 (R08–R14) ist weg, bei `glaube` f2 R15/R16 und `masse` f2 R15/R16 sind die Stäbe echte, diagonal gekreuzte Messingstäbe. Nebenwirkung: Knöpfe teils als Tropfen (siehe Abschnitt Theryn).
+- **Noch ohne Mützen-Layer:** In der Offiziersakte ist die Kopfbedeckung für Theryn „folgt“ (Zweitmütze wäre die Feldmütze).
+- **Werkzeuge:** `tools/portraits/oel/chain2_build.py` (Nation `theryn`), `scripts/portraits/build_portrait_manifest.js` (Uniform-Labels Rotbraune Massenjacke / Schlichte Glaubensjacke mit glattem Balken). Manifest jetzt 16 Nationen, 128 Ketten, 3712 Dateien.
+- **Tests:** `tests/test_portraits_t349.js` erwartet 128 Ketten, 3712 Dateien, 16 Nationen mit Ölkette, Steinmark bis Theryn (elf Nationen) ohne Mützen; das Beispiel „Nation ohne Assets → Rückfall“ nutzt jetzt eine unbekannte Nations-ID, da keine Nation mehr „folgt“. Versionsprüfungen auf 0.680 (inkl. maskierter Regex in `test_balance_t240.js` und `playwright_funcs_t283.mjs`). Service-Worker-Cache unverändert, Porträt-Cache-Buster `VER 28`.
+
 ## 0.678 Alpha – 09.12.2026
 
 Offiziersporträts für Merovan (t362, Gewicht +0,002: neue Assets, keine Regeländerung). Spielregeln, Kartenwerte, Kartentexte und Balance sind unverändert.

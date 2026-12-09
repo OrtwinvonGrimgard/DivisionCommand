@@ -1,0 +1,544 @@
+{
+ "version": 2,
+ "style": "oil-chain",
+ "nation": "theryn",
+ "canvas": [
+  864,
+  1152
+ ],
+ "format": "webp q90, opaque painting, flat dark canvas background; native generator resolution 864x1152 (3:4), no downscale",
+ "note": "Each rank image is an edit of the previous rank (same pose/crop/light), landmark-aligned (single Lanczos resample) to the Faehnrich master (eyes/chin). Scars and headgear are separate alpha layers, same canvas size. z_order: painting, scars, at most one cap.",
+ "z_order": [
+  "painting",
+  "scars",
+  "muetzen"
+ ],
+ "rank_ids": [
+  "faehnrich",
+  "oberfaehnrich",
+  "leutnant",
+  "oberleutnant",
+  "hauptmann",
+  "stabshauptmann",
+  "major",
+  "oberstleutnant",
+  "oberst",
+  "brigadegeneral",
+  "generalmajor",
+  "generalleutnant",
+  "general",
+  "generaloberst",
+  "feldmarschall",
+  "generalfeldmarschall"
+ ],
+ "ranks": [
+  {
+   "id": "faehnrich",
+   "name": "Fähnrich",
+   "approx_age": 19
+  },
+  {
+   "id": "oberfaehnrich",
+   "name": "Oberfähnrich",
+   "approx_age": 22
+  },
+  {
+   "id": "leutnant",
+   "name": "Leutnant",
+   "approx_age": 24
+  },
+  {
+   "id": "oberleutnant",
+   "name": "Oberleutnant",
+   "approx_age": 29
+  },
+  {
+   "id": "hauptmann",
+   "name": "Hauptmann",
+   "approx_age": 35
+  },
+  {
+   "id": "stabshauptmann",
+   "name": "Stabshauptmann",
+   "approx_age": 39
+  },
+  {
+   "id": "major",
+   "name": "Major",
+   "approx_age": 41
+  },
+  {
+   "id": "oberstleutnant",
+   "name": "Oberstleutnant",
+   "approx_age": 47
+  },
+  {
+   "id": "oberst",
+   "name": "Oberst",
+   "approx_age": 53
+  },
+  {
+   "id": "brigadegeneral",
+   "name": "Brigadegeneral",
+   "approx_age": 59
+  },
+  {
+   "id": "generalmajor",
+   "name": "Generalmajor",
+   "approx_age": 65
+  },
+  {
+   "id": "generalleutnant",
+   "name": "Generalleutnant",
+   "approx_age": 71
+  },
+  {
+   "id": "general",
+   "name": "General",
+   "approx_age": 77
+  },
+  {
+   "id": "generaloberst",
+   "name": "Generaloberst",
+   "approx_age": 82
+  },
+  {
+   "id": "feldmarschall",
+   "name": "Feldmarschall",
+   "approx_age": 86
+  },
+  {
+   "id": "generalfeldmarschall",
+   "name": "Generalfeldmarschall",
+   "approx_age": 92
+  }
+ ],
+ "uniforms": {
+  "masse": {
+   "persons": {
+    "m1": {
+     "files": [
+      "theryn/masse/m1/01_faehnrich.webp",
+      "theryn/masse/m1/02_oberfaehnrich.webp",
+      "theryn/masse/m1/03_leutnant.webp",
+      "theryn/masse/m1/04_oberleutnant.webp",
+      "theryn/masse/m1/05_hauptmann.webp",
+      "theryn/masse/m1/06_stabshauptmann.webp",
+      "theryn/masse/m1/07_major.webp",
+      "theryn/masse/m1/08_oberstleutnant.webp",
+      "theryn/masse/m1/09_oberst.webp",
+      "theryn/masse/m1/10_brigadegeneral.webp",
+      "theryn/masse/m1/11_generalmajor.webp",
+      "theryn/masse/m1/12_generalleutnant.webp",
+      "theryn/masse/m1/13_general.webp",
+      "theryn/masse/m1/14_generaloberst.webp",
+      "theryn/masse/m1/15_feldmarschall.webp",
+      "theryn/masse/m1/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       430.8,
+       291.6
+      ],
+      "chin_y": 492.7,
+      "eye_chin": 201.4
+     },
+     "scars": {
+      "wange": {
+       "file": "theryn/masse/m1/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "theryn/masse/m1/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "theryn/masse/m1/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "m2": {
+     "files": [
+      "theryn/masse/m2/01_faehnrich.webp",
+      "theryn/masse/m2/02_oberfaehnrich.webp",
+      "theryn/masse/m2/03_leutnant.webp",
+      "theryn/masse/m2/04_oberleutnant.webp",
+      "theryn/masse/m2/05_hauptmann.webp",
+      "theryn/masse/m2/06_stabshauptmann.webp",
+      "theryn/masse/m2/07_major.webp",
+      "theryn/masse/m2/08_oberstleutnant.webp",
+      "theryn/masse/m2/09_oberst.webp",
+      "theryn/masse/m2/10_brigadegeneral.webp",
+      "theryn/masse/m2/11_generalmajor.webp",
+      "theryn/masse/m2/12_generalleutnant.webp",
+      "theryn/masse/m2/13_general.webp",
+      "theryn/masse/m2/14_generaloberst.webp",
+      "theryn/masse/m2/15_feldmarschall.webp",
+      "theryn/masse/m2/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       396.3,
+       265.1
+      ],
+      "chin_y": 474.3,
+      "eye_chin": 209.3
+     },
+     "scars": {
+      "wange": {
+       "file": "theryn/masse/m2/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "theryn/masse/m2/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "theryn/masse/m2/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "f1": {
+     "files": [
+      "theryn/masse/f1/01_faehnrich.webp",
+      "theryn/masse/f1/02_oberfaehnrich.webp",
+      "theryn/masse/f1/03_leutnant.webp",
+      "theryn/masse/f1/04_oberleutnant.webp",
+      "theryn/masse/f1/05_hauptmann.webp",
+      "theryn/masse/f1/06_stabshauptmann.webp",
+      "theryn/masse/f1/07_major.webp",
+      "theryn/masse/f1/08_oberstleutnant.webp",
+      "theryn/masse/f1/09_oberst.webp",
+      "theryn/masse/f1/10_brigadegeneral.webp",
+      "theryn/masse/f1/11_generalmajor.webp",
+      "theryn/masse/f1/12_generalleutnant.webp",
+      "theryn/masse/f1/13_general.webp",
+      "theryn/masse/f1/14_generaloberst.webp",
+      "theryn/masse/f1/15_feldmarschall.webp",
+      "theryn/masse/f1/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       477.6,
+       273.5
+      ],
+      "chin_y": 466.8,
+      "eye_chin": 194.0
+     },
+     "scars": {
+      "wange": {
+       "file": "theryn/masse/f1/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "theryn/masse/f1/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "theryn/masse/f1/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "f2": {
+     "files": [
+      "theryn/masse/f2/01_faehnrich.webp",
+      "theryn/masse/f2/02_oberfaehnrich.webp",
+      "theryn/masse/f2/03_leutnant.webp",
+      "theryn/masse/f2/04_oberleutnant.webp",
+      "theryn/masse/f2/05_hauptmann.webp",
+      "theryn/masse/f2/06_stabshauptmann.webp",
+      "theryn/masse/f2/07_major.webp",
+      "theryn/masse/f2/08_oberstleutnant.webp",
+      "theryn/masse/f2/09_oberst.webp",
+      "theryn/masse/f2/10_brigadegeneral.webp",
+      "theryn/masse/f2/11_generalmajor.webp",
+      "theryn/masse/f2/12_generalleutnant.webp",
+      "theryn/masse/f2/13_general.webp",
+      "theryn/masse/f2/14_generaloberst.webp",
+      "theryn/masse/f2/15_feldmarschall.webp",
+      "theryn/masse/f2/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       387.7,
+       307.1
+      ],
+      "chin_y": 516.8,
+      "eye_chin": 209.8
+     },
+     "scars": {
+      "wange": {
+       "file": "theryn/masse/f2/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "theryn/masse/f2/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "theryn/masse/f2/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    }
+   }
+  },
+  "glaube": {
+   "persons": {
+    "m1": {
+     "files": [
+      "theryn/glaube/m1/01_faehnrich.webp",
+      "theryn/glaube/m1/02_oberfaehnrich.webp",
+      "theryn/glaube/m1/03_leutnant.webp",
+      "theryn/glaube/m1/04_oberleutnant.webp",
+      "theryn/glaube/m1/05_hauptmann.webp",
+      "theryn/glaube/m1/06_stabshauptmann.webp",
+      "theryn/glaube/m1/07_major.webp",
+      "theryn/glaube/m1/08_oberstleutnant.webp",
+      "theryn/glaube/m1/09_oberst.webp",
+      "theryn/glaube/m1/10_brigadegeneral.webp",
+      "theryn/glaube/m1/11_generalmajor.webp",
+      "theryn/glaube/m1/12_generalleutnant.webp",
+      "theryn/glaube/m1/13_general.webp",
+      "theryn/glaube/m1/14_generaloberst.webp",
+      "theryn/glaube/m1/15_feldmarschall.webp",
+      "theryn/glaube/m1/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       430.9,
+       291.8
+      ],
+      "chin_y": 492.3,
+      "eye_chin": 200.8
+     },
+     "scars": {
+      "wange": {
+       "file": "theryn/glaube/m1/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "theryn/glaube/m1/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "theryn/glaube/m1/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "m2": {
+     "files": [
+      "theryn/glaube/m2/01_faehnrich.webp",
+      "theryn/glaube/m2/02_oberfaehnrich.webp",
+      "theryn/glaube/m2/03_leutnant.webp",
+      "theryn/glaube/m2/04_oberleutnant.webp",
+      "theryn/glaube/m2/05_hauptmann.webp",
+      "theryn/glaube/m2/06_stabshauptmann.webp",
+      "theryn/glaube/m2/07_major.webp",
+      "theryn/glaube/m2/08_oberstleutnant.webp",
+      "theryn/glaube/m2/09_oberst.webp",
+      "theryn/glaube/m2/10_brigadegeneral.webp",
+      "theryn/glaube/m2/11_generalmajor.webp",
+      "theryn/glaube/m2/12_generalleutnant.webp",
+      "theryn/glaube/m2/13_general.webp",
+      "theryn/glaube/m2/14_generaloberst.webp",
+      "theryn/glaube/m2/15_feldmarschall.webp",
+      "theryn/glaube/m2/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       396.5,
+       262.8
+      ],
+      "chin_y": 471.2,
+      "eye_chin": 208.5
+     },
+     "scars": {
+      "wange": {
+       "file": "theryn/glaube/m2/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "theryn/glaube/m2/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "theryn/glaube/m2/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "f1": {
+     "files": [
+      "theryn/glaube/f1/01_faehnrich.webp",
+      "theryn/glaube/f1/02_oberfaehnrich.webp",
+      "theryn/glaube/f1/03_leutnant.webp",
+      "theryn/glaube/f1/04_oberleutnant.webp",
+      "theryn/glaube/f1/05_hauptmann.webp",
+      "theryn/glaube/f1/06_stabshauptmann.webp",
+      "theryn/glaube/f1/07_major.webp",
+      "theryn/glaube/f1/08_oberstleutnant.webp",
+      "theryn/glaube/f1/09_oberst.webp",
+      "theryn/glaube/f1/10_brigadegeneral.webp",
+      "theryn/glaube/f1/11_generalmajor.webp",
+      "theryn/glaube/f1/12_generalleutnant.webp",
+      "theryn/glaube/f1/13_general.webp",
+      "theryn/glaube/f1/14_generaloberst.webp",
+      "theryn/glaube/f1/15_feldmarschall.webp",
+      "theryn/glaube/f1/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       479.0,
+       273.3
+      ],
+      "chin_y": 465.7,
+      "eye_chin": 193.2
+     },
+     "scars": {
+      "wange": {
+       "file": "theryn/glaube/f1/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "theryn/glaube/f1/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "theryn/glaube/f1/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "f2": {
+     "files": [
+      "theryn/glaube/f2/01_faehnrich.webp",
+      "theryn/glaube/f2/02_oberfaehnrich.webp",
+      "theryn/glaube/f2/03_leutnant.webp",
+      "theryn/glaube/f2/04_oberleutnant.webp",
+      "theryn/glaube/f2/05_hauptmann.webp",
+      "theryn/glaube/f2/06_stabshauptmann.webp",
+      "theryn/glaube/f2/07_major.webp",
+      "theryn/glaube/f2/08_oberstleutnant.webp",
+      "theryn/glaube/f2/09_oberst.webp",
+      "theryn/glaube/f2/10_brigadegeneral.webp",
+      "theryn/glaube/f2/11_generalmajor.webp",
+      "theryn/glaube/f2/12_generalleutnant.webp",
+      "theryn/glaube/f2/13_general.webp",
+      "theryn/glaube/f2/14_generaloberst.webp",
+      "theryn/glaube/f2/15_feldmarschall.webp",
+      "theryn/glaube/f2/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       389.8,
+       306.2
+      ],
+      "chin_y": 517.1,
+      "eye_chin": 211.0
+     },
+     "scars": {
+      "wange": {
+       "file": "theryn/glaube/f2/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "theryn/glaube/f2/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "theryn/glaube/f2/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    }
+   }
+  }
+ },
+ "headgear": "none",
+ "headgear_types": []
+}
