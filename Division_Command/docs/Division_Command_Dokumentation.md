@@ -1,7 +1,7 @@
 # Division Command – Vollständige Projektdokumentation
 
-**Version:** Alpha 0.611  
-**Stand:** November 2026  
+**Version:** Alpha 0.682  
+**Stand:** Dezember 2026 (Abschnitt 7 ist eine historische Momentaufnahme zu 0.6a/0.6b; der lebende Stand steht in [`current_state.md`](current_state.md))  
 **Repository:** DivisionCommand (OrtwinvonGrimgard)
 
 ---
@@ -18,7 +18,7 @@ Das Spiel verbindet Deckbuilding und reaktive Karteneffekte mit taktischer Posit
 - 16 Nationen mit eigener Lore, Kriegsphilosophie und taktischer Doktrin
 - Reaktive Trigger und Bedingungen (Verlust, Handlung, Einschränkung, Kette)
 - Trophy-Siegmodus (5 SP über Elite, Durchbruch, Doktrin-Ziele)
-- Großer Kartenpool: 1.709 Deckkarten (16 × 100 Nationenkarten + neutrale), im Deckbau frei mischbar
+- Großer Kartenpool: 1.746 Karten-IDs, davon 1.709 Deckkarten (16 × 100 Nationenkarten + 109 neutrale), dazu 36 Doktrinen und 1 Token; im Deckbau frei mischbar
 
 ---
 
@@ -32,7 +32,7 @@ Das Spiel verbindet Deckbuilding und reaktive Karteneffekte mit taktischer Posit
 1. Repository klonen oder ZIP entpacken.
 2. `start.bat` ausführen.
 3. Für LAN einmal `firewall.bat` als Administrator.
-4. Optional: `build.bat` für Windows-EXE.
+4. Optional: `build.bat` für Windows-EXE (bisher nie gebaut und getestet; der Karteneditor-Pfad im EXE-Paket ist ungeklärt, siehe [`current_state.md`](current_state.md), VS-14).
 
 Der lokale Server (`server.py`) stellt das Spiel im Browser bereit. Hauptmenü enthält Einzelspieler, Hotseat, LAN, Bibliothek und Karteneditor.
 
@@ -158,7 +158,7 @@ Das spielbare Paket liegt unter `Division_Command/`. Werkzeuge, Tests und der Ka
 
 ---
 
-## 7. Aktueller Status (Alpha 0.611)
+## 7. Status zu 0.6a/0.6b (Momentaufnahme, historisch)
 
 > **Hinweis (t286):** Der lebende Stand (Vertical Slices, Status, nächste Schritte, Zuletzt gemacht) steht in [`current_state.md`](current_state.md). Die Liste unten ist eine Momentaufnahme aus der Zeit von 0.6a/0.6b und wird nicht mehr fortgeschrieben.
 
@@ -169,19 +169,20 @@ Das spielbare Paket liegt unter `Division_Command/`. Werkzeuge, Tests und der Ka
 - Doktrin-IDs korrigiert (Gefecht startet wieder).
 - 0.6a: Kartenprüfung aller 1.746 Karten, alpha40-Design, Steilfeuer I–V, Soforteinsätze mit gedruckten AP, Bibliotheksfilter (Seltenheit, Tags).
 - 0.6a: Bot-Hänger behoben (Reaktionsfenster bieten immer eine legale Aktion); Smoke- und Fuzz-Test schlagen bei Hängern fehl.
-- 0.6b: Startspieler 3 AP im ersten Zug → Siegquote Startspieler 50,0 % (Starterdecks) / 50,2 % (gemischt), vorher 54,5 / 56,1 %.
+- 0.6b (überholt: seit t257 haben beide Spieler 5 AP in Zug 1, RULES §20.1): Startspieler 3 AP im ersten Zug → Siegquote Startspieler 50,0 % (Starterdecks) / 50,2 % (gemischt), vorher 54,5 / 56,1 %.
 - 0.6b: Verdeckte Fallen lösen bei Feindkontakt aus; realistischer Mischdeck-Generator; Caldris-Pool in zwei Schritten abgeschwächt (Mischdeck 57,7 → 52,9 %).
 - 0.6a: Balance aus 11.520 Bot-Partien je Modus. Starterdecks liegen bei 45–53 % (`balance/BALANCE_T237.md`).
 
+**Seit 0.6b dazugekommen (Kurzfassung, Details in [`current_state.md`](current_state.md)):** Tutorial „Grundausbildung“ (t275), Bot-Zug in Einzelschritten (t291), CI (t289), Balance-Gate (t300), neue Kartengrafik (t318), Handy-Layout (t350), Offiziersporträts als Ölketten für alle 16 Nationen (0.680; Mützen bei 5 von 16).
+
 **In Arbeit / Offen:**
-- Tutorial und Onboarding (inzwischen erledigt in t275, siehe `current_state.md` VS-10).
-- Roguelike-Vertical-Slice (Fahrplan).
+- Roguelike-Vertical-Slice und Kampagne: Konzept in [`ROGUELIKE_KAMPAGNE_PLAN.md`](ROGUELIKE_KAMPAGNE_PLAN.md), nicht implementiert (VS-15).
 
 ---
 
 ## 8. Fahrplan (Zusammenfassung)
 
-Siehe [`archiv/FAHRPLAN.md`](archiv/FAHRPLAN.md) (historisch, kein aktueller Arbeitsstand) für die ältere Langfassung. Die laufende Planung ist seit t286 in Vertical Slices gegliedert ([`current_state.md`](current_state.md), Abschnitte 2, 3 und 7); Roguelike und Kampagne sind dort VS-15, Steam und Vertrieb VS-14.
+Siehe [`archiv/FAHRPLAN.md`](archiv/FAHRPLAN.md) (historisch, kein aktueller Arbeitsstand) für die ältere Langfassung. Die laufende Planung ist seit t286 in Vertical Slices gegliedert ([`current_state.md`](current_state.md), Abschnitte 2, 3 und 7); Roguelike und Kampagne sind dort VS-15 (Konzept: [`ROGUELIKE_KAMPAGNE_PLAN.md`](ROGUELIKE_KAMPAGNE_PLAN.md)), Steam und Vertrieb VS-14.
 
 1. Regel-Freeze und Siegbedingungen (weitgehend erledigt).
 2. Kern-Polish und Tutorial.
@@ -265,6 +266,7 @@ Division Command hat ein realistisch erreichbares Marktpotenzial in der Nische z
 |-------|--------|
 | `README.md` / `LIESMICH.txt` | Startanleitung |
 | `current_state.md` | Lebende Übersicht: Stand, Vertical Slices, nächste Schritte |
+| `ROGUELIKE_KAMPAGNE_PLAN.md` | Planungsdokument Roguelike, Levelsystem und Kampagne (Konzept, nicht implementiert) |
 | `CHANGELOG.md` (Repo-Wurzel) | Änderungen je Version |
 | `regeln/RULES_v0.5_GRUNDKONZEPT.md` | Vollständige Regeln (inkl. §7.1 Steilfeuer) |
 | `MECHANICS_REACTIVE.md` | Design der reaktiven Effekte |
@@ -283,4 +285,4 @@ Division Command hat ein realistisch erreichbares Marktpotenzial in der Nische z
 ---
 
 **Ende der Dokumentation**  
-Diese Dokumentation fasst den Stand von Alpha 0.611 zusammen und dient als Einstieg für Entwickler, Playtester und Interessierte. Für detaillierte Regeltexte und Balancing-Daten siehe die genannten Markdown-Dateien im Repository.
+Diese Dokumentation fasst den Stand von Alpha 0.682 zusammen (Abschnitt 7 ausgenommen, dort steht die Momentaufnahme zu 0.6a/0.6b) und dient als Einstieg für Entwickler, Playtester und Interessierte. Für detaillierte Regeltexte und Balancing-Daten siehe die genannten Markdown-Dateien im Repository.

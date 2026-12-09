@@ -4,6 +4,16 @@
 
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
+## 0.682 Alpha – 09.12.2026
+
+Dokumentations-Bereinigung (t364, Gewicht +0,002: reine Doku, keine Code-, Regel-, Karten-, Balance- oder Grafikänderung). Grundlage ist eine vollständige Prüfung des Spiels auf Stand 0.680 (CI grün, `npm test` 67 Dateien grün, Headless-Lauf `ui-play` ohne Konsolenfehler).
+
+- **`current_state.md`:** Version, Katalog-Aufschlüsselung (1.746 Karten-IDs = 1.709 Deckkarten + 36 Doktrinen + 1 Token), Testzahl überall 67, Porträtstand (Ölketten aller 16 Nationen, Mützen bei 5 von 16), VS-08 bereinigt, VS-14 mit korrekter Angabe zu `file_version_info` (Version wird je Release mitgezogen), Prozentwertung von t271 als historisch markiert, neue offene Punkte (Karteneditor im EXE-Paket, Repo-Größe, `test_tex_seeds_t315.py` nicht in der CI, Service-Worker-Cache ohne Obergrenze).
+- **Roguelike-Plan:** `docs/ROGUELIKE_KAMPAGNE_PLAN.md` in `docs/README.md`, `current_state.md` und VS-15 verlinkt; Widersprüche zu den Festlegungen (Seltenheit, Deckgröße 40 vs. 60 + 2, Rang-Boni vs. AP-Regel, Rang aus Siegen, Speicherort) als offene Entscheidungen vermerkt. Der Plan selbst ist unverändert.
+- **`Division_Command_Dokumentation.md`:** auf Alpha 0.682 gebracht; Abschnitt 7 als historische Momentaufnahme gekennzeichnet. Das **PDF wurde nicht neu erzeugt**, weil es im Repo kein Erzeugungsskript gibt; es trägt weiter „Alpha 0.6b“.
+- **Porträtdokumente:** `PORTRAIT_OEL_KETTEN.md` (Bestand und Einbindung alle 16 Nationen, 128 Ketten, 3712 Dateien) und `PORTRAIT_RANG_AUFWERTUNG.md` (Überblick der offenen Schwächen) abgeglichen.
+- **Version 0.682:** `VERSION`, READMEs, `LIESMICH.txt`, `file_version_info.txt` (filevers/prodvers), `server.py`, `web/index.html` (inkl. Hilfe-Abschnitt Version), `app.js`, `version.js`; Versionsprüfungen in `tests/test_balance_t240.js` und `tests/playwright_funcs_t283.mjs`. `web/sw.js` unverändert.
+
 ## 0.680 Alpha – 09.12.2026
 
 Offiziersporträts für Theryn (t363, Gewicht +0,002: neue Assets, keine Regeländerung). Damit haben alle 16 Nationen Ölketten. Spielregeln, Kartenwerte, Kartentexte und Balance sind unverändert.

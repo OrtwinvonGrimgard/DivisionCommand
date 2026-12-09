@@ -7,6 +7,7 @@ Alle Regeln, Lore-Texte, Planungen und technischen Erklärungen zu Division Comm
 | Dokument | Inhalt |
 |---|---|
 | [**current_state.md**](current_state.md) | **Lebende Übersicht:** Stand (Version, Tag, Commit), die 15 Vertical Slices VS-01 bis VS-15 mit Status, Gates und offenen Punkten, priorisierte nächste Schritte, „Zuletzt gemacht“ (Bot und manuell) und das Arbeitsverfahren. Wird bei jedem Push gepflegt. Hier beginnen. |
+| [ROGUELIKE_KAMPAGNE_PLAN.md](ROGUELIKE_KAMPAGNE_PLAN.md) | Planungsdokument zu Roguelike, Levelsystem/Offiziersakte und Kampagne (Konzept vom 04.12.2026, nicht implementiert; offene Entscheidungen stehen in [current_state.md](current_state.md), VS-15). |
 
 Die Statusanalysen `entwicklung/STATUS_T258.md` bis `STATUS_T271.md` und die Balanceberichte sind historische Momentaufnahmen; sie bleiben unverändert und werden von `current_state.md` verlinkt.
 
@@ -14,7 +15,7 @@ Die Statusanalysen `entwicklung/STATUS_T258.md` bis `STATUS_T271.md` und die Bal
 
 | Dokument | Inhalt |
 |---|---|
-| [`Division_Command_Dokumentation.md`](Division_Command_Dokumentation.md) | Vollständige Projektdokumentation (Alpha 0.611, Stand November 2026). |
+| [`Division_Command_Dokumentation.md`](Division_Command_Dokumentation.md) | Vollständige Projektdokumentation (Alpha 0.682, Stand Dezember 2026; Abschnitt 7 dort ist eine historische Momentaufnahme). |
 | [`Division_Command_Dokumentation.pdf`](Division_Command_Dokumentation.pdf) | PDF-Fassung der Projektdokumentation. |
 
 ## Regeln – `regeln/`
@@ -106,6 +107,7 @@ Ideen, die nicht (vollständig) im Spiel stecken. Übersicht: [entwicklung/READM
 | Dokument | Inhalt |
 |---|---|
 | [NEUE_EFFEKTIDEEN.md](entwicklung/NEUE_EFFEKTIDEEN.md) | Entwürfe für nationale Sondermechaniken, nicht implementiert. |
+| [ROGUELIKE_KAMPAGNE_PLAN.md](ROGUELIKE_KAMPAGNE_PLAN.md) | Konzept Roguelike, Levelsystem, Kampagne (liegt direkt in `docs/`); nicht implementiert. |
 | `entwicklung/STATUS_T258.md` … `STATUS_T271.md` | Historische Statusanalysen (11.–12.11.2026). Der aktuelle Stand steht in [current_state.md](current_state.md). |
 
 ## Archiv – `archiv/`

@@ -1,12 +1,12 @@
 # Offiziersporträts – Ölgemälde-Ketten (t325, ergänzt t336, t337, t343, t345)
 
-Stand: 24.11.2026. Ergänzt [`PORTRAIT_SYSTEM.md`](PORTRAIT_SYSTEM.md) (Ziel und Lore). Der ältere Layer-Ansatz [`PORTRAIT_LAYERS_V2.md`](PORTRAIT_LAYERS_V2.md) ist überholt; seine Asset-Ordner sind entfernt.
+Stand: 09.12.2026 (Version 0.682; Bestand und Einbindung in t364 mit Manifest und Dateien abgeglichen). Ergänzt [`PORTRAIT_SYSTEM.md`](PORTRAIT_SYSTEM.md) (Ziel und Lore). Der ältere Layer-Ansatz [`PORTRAIT_LAYERS_V2.md`](PORTRAIT_LAYERS_V2.md) ist überholt; seine Asset-Ordner sind entfernt.
 
 ## Ansatz
 
 Jede Kette beginnt mit einem vollständigen Ölgemälde des Fähnrichs (gleiche Person, gleiche Pose, gleiches Licht). Jeder höhere Rang ist eine Bearbeitung des vorherigen Bildes: die Person altert, Abzeichen und Orden wachsen mit. Die Gesichter bleiben über alle 16 Ränge erkennbar. Narben und Kopfbedeckungen liegen als eigene transparente Layer darüber. Narben sind frei kombinierbar. Von den Mützen zeigt das Spiel höchstens eine (barhaupt, Schirmmütze oder nationale Zweitmütze).
 
-Im Spiel bevorzugt `web/js/ui/portraits.js` die Ölgemälde-Ketten bisher nur teilweise (Rothain Dienstrock m1/m2, Karsk Panzer m1/m2, Ossaria Platte m1/m2). Averon, Zweituniformen, f1/f2 und der Karteneditor sind noch nicht angebunden. Für die übrigen Gesichter gelten weiter die älteren Einzelporträts unter `web/assets/portraits/<Nation>/`.
+Im Spiel nutzt `web/js/ui/portraits.js` seit 0.657 (t349) datengetrieben alle Ölgemälde-Ketten aus `web/js/data/portrait-manifest.js`; seit 0.680 (t363) sind das alle 16 Nationen (siehe „Einbindung im Spiel“). Der Altbestand „jetzt“ nutzt weiter die älteren Einzelporträts unter `web/assets/portraits/<Nation>/`.
 
 ## Pfade
 
@@ -68,7 +68,7 @@ Karsk ist seit 0.655 (t344/t345) neu generiert (sichtbares Altern, unausgereifte
 | Merovan | `expedition` (Expeditionsrock mit heller Paspel), `marsch` (Marschjacke) | 8 | fertig (t362, 0.678), **noch ohne Mützen-Layer** (Kopfbedeckung in der Akte „folgt“; Zweitmütze wäre das Barett). Rangstufen und Altersverlauf wie Averon (19 → 92). Emblem Ring mit Pfeil (Weg), keine Perlen. Sichtbare Uniform-Aufwertung je Rang nach [`PORTRAIT_RANG_AUFWERTUNG.md`](PORTRAIT_RANG_AUFWERTUNG.md) (Abschnitt Merovan). |
 | Theryn | `masse` (rotbraune Massenjacke), `glaube` (schlichte Glaubensjacke mit glattem Balken) | 8 | fertig (t363, 0.680), **noch ohne Mützen-Layer** (Kopfbedeckung in der Akte „folgt“; Zweitmütze wäre die Feldmütze). Rangstufen und Altersverlauf wie Averon (19 → 92). Emblem Ring mit Flamme (Glaube). Sichtbare Uniform-Aufwertung je Rang nach [`PORTRAIT_RANG_AUFWERTUNG.md`](PORTRAIT_RANG_AUFWERTUNG.md) (Abschnitt Theryn). Damit sind alle 16 Nationen fertig; der Baukasten `tools/portraits/oel/chain2_build.py` kennt alle 16. |
 
-Zusammen: 64 fertige Base-Ketten, 1024 Rangbilder, 192 Narben-Layer, 8 Manifeste, plus 1280 Mützen-Layer (Sahr, Rothain, Averon, Ossaria und Karsk je 256; Steinmark, Vael und Vesper folgen). 8 von 16 Nationen fehlen noch. Seit 0.657 (t349) sind alle fertigen Ketten im Spiel und in der Offiziersakte verknüpft. Sollstand bleibt 4 Personen × 2 Uniformen × 16 Nationen = 128 Base-Ketten, plus Narben und zwei Mützen-Layer je Rang. Portraitarbeit nach Karsk auf Nutzerwunsch pausiert (t347u).
+Zusammen (Nachzählung 09.12.2026, t364): 128 fertige Base-Ketten (16 Nationen × 4 Personen × 2 Uniformen), 2048 Rangbilder, 384 Narben-Layer, 16 Manifeste, plus 1280 Mützen-Layer (Sahr, Rothain, Averon, Ossaria und Karsk je 256) = 3712 Dateien, passend zu `web/js/data/portrait-manifest.js`. Mützen-Layer fehlen bei 11 Nationen (Steinmark, Vael, Vesper, Eldran, Namar, Orthea, Dargan, Lyr, Caldris, Merovan, Theryn); die Akte zeigt dort „folgt“. Seit 0.657 (t349) sind alle fertigen Ketten im Spiel und in der Offiziersakte verknüpft.
 
 ## Einbindung im Spiel (seit 0.657, t349)
 
@@ -79,7 +79,7 @@ Zusammen: 64 fertige Base-Ketten, 1024 Rangbilder, 192 Narben-Layer, 8 Manifeste
 
 ## Manifest
 
-Jedes Manifest nennt `style: "oil-chain"`, Canvas, Rangliste mit ungefährem Alter, Uniformen, Personen, Dateipfade, Gesichtsanker (`eye_mid`, `chin_y`) und die drei Narbenpfade samt optionalem Pixeloffset. Ab Sahr, seit 0.649 auch bei Rothain, seit 0.651 auch bei Averon, seit 0.653 auch bei Ossaria und seit 0.655 auch bei Karsk, zusätzlich `headgear: "layers"`, `headgear_types` (z. B. `schirmmuetze`, `feldmuetze` oder `barett`) und je Person die Mützenpfade unter `muetzen`. Rothain steht in `oel_ketten/manifest.json`, Karsk in `oel_ketten/karsk/manifest.json`, Averon in `oel_ketten/averon/manifest.json`, Ossaria in `oel_ketten/ossaria/manifest.json`, Sahr in `oel_ketten/sahr/manifest.json`.
+Jedes Manifest nennt `style: "oil-chain"`, Canvas, Rangliste mit ungefährem Alter, Uniformen, Personen, Dateipfade, Gesichtsanker (`eye_mid`, `chin_y`) und die drei Narbenpfade samt optionalem Pixeloffset. Ab Sahr, seit 0.649 auch bei Rothain, seit 0.651 auch bei Averon, seit 0.653 auch bei Ossaria und seit 0.655 auch bei Karsk, zusätzlich `headgear: "layers"`, `headgear_types` (z. B. `schirmmuetze`, `feldmuetze` oder `barett`) und je Person die Mützenpfade unter `muetzen`. Rothain steht in `oel_ketten/manifest.json`, Karsk in `oel_ketten/karsk/manifest.json`, Averon in `oel_ketten/averon/manifest.json`, Ossaria in `oel_ketten/ossaria/manifest.json`, Sahr in `oel_ketten/sahr/manifest.json`; alle weiteren Nationen analog unter `oel_ketten/<nation>/manifest.json` (insgesamt 16 Manifeste).
 
 ## Werkzeuge
 
