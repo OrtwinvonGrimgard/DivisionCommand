@@ -243,11 +243,14 @@
     var ov = document.getElementById('overlay');
     if (ov) { ov.innerHTML = ''; ov.style.display = 'none'; }
   }
+  /** t365: Bot-Einstellung vor einer Roguelite-Partie (wird beim Verlassen wiederhergestellt). */
+  var rlBotBackup = null;
   /**
    * Verlässt die Partie in die Lobby oder bleibt im Endbild.
    * @param {boolean} [toLobby]
    */
   function leaveMatch(toLobby) {
+    if (rlBotBackup && window.DCBot && DCBot.applyCfg) { DCBot.applyCfg(rlBotBackup); rlBotBackup = null; }
     var ended = engine && isTerminal(engine.state);
     if (!ended) { try { if (window.DCPlayLogger && DCPlayLogger.abort) DCPlayLogger.abort('menue'); } catch (e) { if (typeof console !== 'undefined' && console.debug) console.debug('[dc] app.js: ignorierter Fehler', e); } }
     if (window.DCNet && DCNet.disconnect) DCNet.disconnect();
@@ -282,6 +285,10 @@
     var key = String(st.seed) + ':' + String(st.winner) + ':' + String(st.endReason);
     if (endHandledKey !== key) {
       endHandledKey = key;
+      // t365: Roguelite – Ergebnis einmal je Partie an den Lauf melden (Niederlage/Remis beendet den Lauf).
+      if (matchSetup && matchSetup.roguelite && window.DCRogueliteUI && DCRogueliteUI.matchEnded) {
+        try { DCRogueliteUI.matchEnded(st.winner === you, st); } catch (eRl) { console.warn('[roguelite]', eRl); }
+      }
       audioCall('stopSfx');
       var neutral = /bot.*bot|simulation|spectator/i.test((mode || '') + ' ' + (st.mode || '')) || st.botVsBot || mode === 'hotseat'; // t284: Hotseat ohne Sieg/Niederlage-Klang aus Sicht von Sitz 0
       if (!neutral && st.winner != null) audioCall('notifyGameEnd', st.winner === you);
@@ -293,9 +300,12 @@
         }
       } catch (e) { if (typeof console !== 'undefined' && console.debug) console.debug('[dc] app.js: ignorierter Fehler', e); }
     }
+    var isRl = !!(matchSetup && matchSetup.roguelite);
     if (window.DCEndScreen) DCEndScreen.show(st, {
       mode: mode, you: you, lan: /^(lan|host|join)$/.test(mode),
+      againLabel: isRl ? 'Weiter zum Lauf' : null,
       onAgain: function () {
+        if (isRl) { leaveMatch(false); if (window.DCRogueliteUI) DCRogueliteUI.open(); return; }
         if (/^(lan|host|join)$/.test(mode)) { leaveMatch(true); return; }
         if (!matchSetup) return;
         var savedSetup = JSON.parse(JSON.stringify(matchSetup));
@@ -501,6 +511,18 @@
         mode = replay.mode;
         if (replay.botCfg && window.DCBot && DCBot.applyCfg) DCBot.applyCfg(replay.botCfg);
       }
+      // t365: Roguelite-Knoten (DCRoguelite.encounterFor): Bot-Stärke und Regel-Modifikatoren pro Knoten.
+      var rl = (request && request.roguelite) || null;
+      if (rl) {
+        mode = 'bot';
+        if (window.DCBot && DCBot.applyCfg) {
+          if (!rlBotBackup) rlBotBackup = JSON.parse(JSON.stringify(DCBot.cfg || {}));
+          var keepDelay = DCBot.cfg && DCBot.cfg.delayMs;
+          if (DCBot.useDefaults) DCBot.useDefaults();
+          DCBot.applyCfg(rl.botCfg || {});
+          if (keepDelay != null) DCBot.applyCfg({ delayMs: keepDelay });
+        }
+      }
       var previousSeed = engine && engine.state && engine.state.seed;
       var seed = Date.now() >>> 0;
       if (window.crypto && crypto.getRandomValues) {
@@ -524,7 +546,7 @@
         return out;
       }
       window.dcMusicSeed = seed;
-      engine = new DCEngine.Engine(CATALOG, { seed: seed });
+      engine = new DCEngine.Engine(CATALOG, rl && rl.rules ? { seed: seed, rules: rl.rules } : { seed: seed });
       var n0 = (($('#player-name') && $('#player-name').value) || 'Spieler').trim().slice(0, 24);
       var n1el = $('#opponent-name');
       var n1 = (n1el && n1el.value.trim()) || (mode === 'bot' ? ((window.DCBot && DCBot.cfg && DCBot.cfg.model === 'schloter') ? 'Schloter' : 'Test') : 'Gegner');
@@ -536,7 +558,7 @@
       var badDecks = [];
       var doctrine0 = takeDocs(docs, 2, rand);
       var doctrine1 = takeDocs(docs, 2, rand);
-      if (!replay && window.DCLib && DCLib.selectedDeck) {
+      if (!replay && !rl && window.DCLib && DCLib.selectedDeck) {
         var mine = DCLib.selectedDeck(mode === 'lan' ? 'deck-pick-lan' : 'deck-pick-single');
         if (mine) {
           var built = DCLib.expand(mine);
@@ -568,7 +590,7 @@
         if (window.alert) { try { window.alert(badMsg); } catch (eBad) { console.warn('alert', eBad); } }
         return;
       }
-      if (!replay && window.DC_validateDeck) {
+      if (!replay && !rl && window.DC_validateDeck) {
         var v0 = DC_validateDeck(deck0, doctrine0);
         var v1 = DC_validateDeck(deck1, doctrine1);
         deck0 = v0.fixedIds; doctrine0 = v0.doctrineIds;
@@ -583,9 +605,23 @@
         deck0 = replay.deck0.slice(); deck1 = replay.deck1.slice();
         doctrine0 = replay.doctrine0.slice(); doctrine1 = replay.doctrine1.slice();
       }
+      if (rl) {
+        n1 = String(rl.enemyName || 'Gegner').slice(0, 24);
+        deck0 = rl.deck0.slice(); deck1 = rl.deck1.slice();
+        doctrine0 = rl.doctrine0.slice(); doctrine1 = rl.doctrine1.slice();
+        // Deckgröße nach Modus: Roguelite 15–60 + 1–2 Doktrinen; Gefecht bleibt 60 + 2.
+        var rlChk = window.DC_checkDeckForMatch ? DC_checkDeckForMatch(deck0, doctrine0, CATALOG, 'roguelite') : { ok: true, notices: [] };
+        if (!rlChk.ok) {
+          showErr('Roguelite-Deck ungültig: ' + rlChk.notices.join(' · '));
+          if (rlBotBackup && window.DCBot) { DCBot.applyCfg(rlBotBackup); rlBotBackup = null; }
+          if (window.dcUnmountMatch) window.dcUnmountMatch();
+          return;
+        }
+      }
       matchSetup = JSON.parse(JSON.stringify({ mode: mode, name0: n0, name1: n1,
         deck0: deck0, deck1: deck1, doctrine0: doctrine0, doctrine1: doctrine1,
-        botCfg: window.DCBot && DCBot.cfg || null }));
+        botCfg: window.DCBot && DCBot.cfg || null, rules: rl && rl.rules || null,
+        roguelite: rl ? { node: rl.node, type: rl.type } : null }));
       endHandledKey = null;
       var used = deck0.concat(deck1).concat(doctrine0).concat(doctrine1);
       if (window.DCEmbed && DCEmbed.forCardIds) DCEmbed.forCardIds(used, CATALOG);
@@ -624,7 +660,7 @@
       eventPlaying = false; eventFlying = false;
       var ov = $('#overlay');
       if (ov) ov.style.display = 'none';
-      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.682 Alpha');
+      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.684 Alpha');
       window.dcTimerHold = true;
       render();
       // t256: Münzwurf erst nach dem Einblend-Countdown zeigen. Vorher lag er unter dem

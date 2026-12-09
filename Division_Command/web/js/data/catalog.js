@@ -238,9 +238,10 @@ window.DC_validateDeck = function (cardIds, doctrineIds, catalog) {
  * @param {object} [catalog]
  * @returns {{ok: boolean, size: number, doctrines: number, need: number, notices: string[], copy: object}}
  */
-window.DC_checkDeckForMatch = function (cardIds, doctrineIds, catalog) {
+window.DC_checkDeckForMatch = function (cardIds, doctrineIds, catalog, mode) {
   catalog = catalog || window.DC_CATALOG;
   var need = Number((catalog.rules && catalog.rules.deck_size) || 60);
+  var mr = window.DC_deckRulesForMode(mode, catalog);
   var byId = {};
   (catalog.cards || []).forEach(function (c) { byId[c.id] = c; });
   var main = (cardIds || []).filter(function (id) {
@@ -251,9 +252,31 @@ window.DC_checkDeckForMatch = function (cardIds, doctrineIds, catalog) {
   var distinct = docs.filter(function (id, i, a) { return a.indexOf(id) === i; });
   var copy = window.DC_validateDeck(main, docs, catalog);
   var notices = (copy.notices || []).slice();
-  if (main.length !== need) notices.push('Hauptdeck: ' + main.length + ' Karten (genau ' + need + ' nötig)');
-  if (distinct.length !== 2 || docs.length !== 2) notices.push('Doktrinen: ' + docs.length + ' (genau 2 verschiedene nötig)');
-  return { ok: notices.length === 0, size: main.length, doctrines: docs.length, need: need, notices: notices, copy: copy };
+  if (mr.mode === 'gefecht') {
+    if (main.length !== need) notices.push('Hauptdeck: ' + main.length + ' Karten (genau ' + need + ' nötig)');
+    if (distinct.length !== 2 || docs.length !== 2) notices.push('Doktrinen: ' + docs.length + ' (genau 2 verschiedene nötig)');
+  } else {
+    if (main.length < mr.min || main.length > mr.max) notices.push('Hauptdeck: ' + main.length + ' Karten (' + mr.min + '–' + mr.max + ' nötig)');
+    if (distinct.length !== docs.length || docs.length < mr.docMin || docs.length > mr.docMax) notices.push('Doktrinen: ' + docs.length + ' (' + mr.docMin + '–' + mr.docMax + ' verschiedene nötig)');
+  }
+  return { ok: notices.length === 0, size: main.length, doctrines: docs.length, need: mr.mode === 'gefecht' ? need : mr.min, mode: mr.mode, notices: notices, copy: copy };
+};
+
+/**
+ * t365: Deckgrößen-Regel pro Spielmodus. Gefecht (Standard, auch LAN/Hotseat): genau deck_size (60) + genau 2 Doktrinen,
+ * unverändert. Roguelite: 15–60 Karten und 1–2 verschiedene Doktrinen (Startdeck 20 + 1, vorläufig).
+ * Kopienlimits gelten in allen Modi. Unbekannte Modi fallen auf Gefecht zurück.
+ * @param {string} [mode] 'gefecht' | 'roguelite'
+ * @param {object} [catalog]
+ * @returns {{mode: string, min: number, max: number, docMin: number, docMax: number}}
+ */
+window.DC_DECK_RULES_BY_MODE = { roguelite: { min: 15, max: 60, docMin: 1, docMax: 2 } };
+window.DC_deckRulesForMode = function (mode, catalog) {
+  catalog = catalog || window.DC_CATALOG;
+  var r = mode && window.DC_DECK_RULES_BY_MODE[mode];
+  if (r) return { mode: mode, min: r.min, max: r.max, docMin: r.docMin, docMax: r.docMax };
+  var need = Number((catalog && catalog.rules && catalog.rules.deck_size) || 60);
+  return { mode: 'gefecht', min: need, max: need, docMin: 2, docMax: 2 };
 };
 
 /* 0.5a: fehlende Schale nachziehen, ohne index.html neu zu schreiben. */

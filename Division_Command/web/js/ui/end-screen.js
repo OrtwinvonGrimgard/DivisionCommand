@@ -66,7 +66,7 @@
       var b = document.createElement('button'); b.type = 'button'; b.id = id; b.textContent = text;
       b.onclick = function () { if (cb) cb(); }; buttons.appendChild(b); return b;
     }
-    var first = button('dc-end-again', opts.lan ? 'Zur Lobby' : 'Erneut spielen', opts.onAgain);
+    var first = button('dc-end-again', opts.againLabel || (opts.lan ? 'Zur Lobby' : 'Erneut spielen'), opts.onAgain);
     first.className = 'primary';
     button('dc-end-menu', 'Zurück zum Menü', opts.onMenu);
     [kicker, title, reason, score, buttons].forEach(function (el) { panel.appendChild(el); });

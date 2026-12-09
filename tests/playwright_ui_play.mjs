@@ -768,6 +768,74 @@ async function runGame(ctx, g, variant) {
 }
 
 /**
+ * t365: Roguelite über die Oberfläche – Nation wählen, Lauf starten, Fortsetzen nach Neuladen,
+ * Gefecht mit 20-Karten-Deck starten, Aufgeben = Lauf verloren, „Weiter zum Lauf“, Belohnung 1 aus 3.
+ * @param {import('playwright').BrowserContext} ctx
+ */
+async function runRoguelite(ctx) {
+  const page = await openApp(ctx, 'roguelite');
+  try {
+    await page.click('#go-roguelite');
+    await page.waitForSelector('#scr-roguelite.on #rl-start', { timeout: 8000 });
+    await page.selectOption('#rl-nation', 'Karsk');
+    await page.click('#rl-start');
+    await page.waitForSelector('#rl-map .rl-node.current', { timeout: 5000 });
+    const nodes = await page.locator('#rl-map .rl-node').count();
+    if (nodes !== 7) throw new Error('Run-Karte: ' + nodes + ' Knoten');
+    await shot(page, 'roguelite_map');
+    // Fortsetzen nach Neuladen
+    await page.goto(BASE + '/', { waitUntil: 'load' });
+    await page.waitForSelector('#go-start, #scr-title.on', { timeout: 20000 });
+    if (await page.locator('#scr-boot.on #go-start').count()) await page.click('#go-start');
+    await page.waitForSelector('#scr-title.on', { timeout: 10000 });
+    await page.click('#go-roguelite');
+    await page.waitForSelector('#scr-roguelite.on #rl-fight', { timeout: 8000 });
+    report.ok.push('roguelite: Lauf gestartet, nach Neuladen fortgesetzt');
+    await page.click('#rl-fight');
+    await page.waitForFunction(() => window.dcGetEngine && window.dcGetEngine() && window.dcGetEngine().state, null, { timeout: 15000 });
+    await page.evaluate(() => { if (window.DCBot && DCBot.cfg) DCBot.cfg.delayMs = 60; });
+    // Vor dem Münzwurf: noch nichts gespielt, Deck + Hand = ganze Decks
+    const info = await page.evaluate(() => {
+      const e = dcGetEngine(); const p0 = e.state.players[0];
+      const n = (p) => ['deck', 'hand', 'grave'].reduce((s, k) => s + ((p[k] || []).length), 0);
+      return { mine: n(p0), foe: n(e.state.players[1]), docs: (p0.doctrines || []).length, bot: DCBot.cfg.model };
+    });
+    if (info.mine !== 20 || info.foe !== 20 || info.docs !== 1 || info.bot !== 'schloter') throw new Error('Roguelite-Partie: ' + JSON.stringify(info));
+    await page.waitForSelector('#coin-start-ok', { state: 'visible', timeout: 25000 });
+    await page.click('#coin-start-ok');
+    report.ok.push('roguelite: Partie 20 gegen 20 Karten, Bot ' + info.bot);
+    await waitHumanTurn(page, 240000).catch(() => {});
+    page.once('dialog', (d) => d.accept());
+    await page.click('#hud-more summary').catch(() => {});
+    await page.locator('#btn-concede').click({ timeout: 4000 });
+    await sleep(600);
+    for (let r = 0; r < 4; r++) { await handleOverlay(page, 1); await sleep(200); }
+    const again = page.locator('#dc-end-again');
+    await again.waitFor({ state: 'visible', timeout: 15000 });
+    const label = (await again.textContent() || '').trim();
+    if (!/Weiter zum Lauf/.test(label)) throw new Error('Endbild-Knopf: ' + label);
+    await again.click();
+    await page.waitForSelector('#scr-roguelite.on #rl-new', { timeout: 8000 });
+    const lost = await page.locator('#rl-panel').textContent();
+    if (!/Lauf verloren/.test(lost)) throw new Error('Kein „Lauf verloren“: ' + lost);
+    await shot(page, 'roguelite_lost');
+    report.ok.push('roguelite: Aufgeben beendet den Lauf, zurück zur Run-Karte');
+    // Neuer Lauf, Sieg simulieren (Ergebnis-Schnittstelle wie app.js), Belohnung wählen
+    await page.click('#rl-new');
+    await page.click('#rl-start');
+    await page.evaluate(() => { DCRogueliteUI.matchEnded(true); DCRogueliteUI.paint(); });
+    const choices = await page.locator('#rl-panel .rl-choice').count();
+    if (choices !== 3) throw new Error('Belohnung: ' + choices + ' Karten statt 3');
+    await shot(page, 'roguelite_reward');
+    await page.locator('#rl-panel .rl-choice').first().click();
+    const head = await page.locator('#rl-root .rl-head').textContent();
+    if (!/Deck 21 Karten/.test(head)) throw new Error('Nach Wahl: ' + head);
+    report.ok.push('roguelite: Belohnung 1 aus 3 gewählt (Deck 21)');
+  } catch (e) { fail('roguelite', e); await shot(page, 'roguelite_fail'); }
+  await page.close();
+}
+
+/**
  * Programmeinstieg.
  */
 async function main() {
@@ -788,6 +856,9 @@ async function main() {
   try {
     let ctx = await mk();
     await runMenus(ctx).catch((e) => fail('menus', e));
+    await ctx.close();
+    ctx = await mk();
+    await runRoguelite(ctx).catch((e) => fail('roguelite', e));
     await ctx.close();
     for (let g = 1; g <= GAMES; g++) {
       ctx = await mk();

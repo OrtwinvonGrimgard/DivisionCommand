@@ -4,6 +4,18 @@
 
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
+## 0.684 Alpha – 10.12.2026
+
+Roguelite-Modus, erste spielbare Version (t365, Gewicht +0,002: neuer Modus; Gefecht, Kartenwerte und Balance unverändert). Konzept und vorläufige Entscheidungen: `Division_Command/docs/design/ROGUELITE_MODUS.md`.
+
+- **Neuer Menüpunkt „Roguelite“:** Nation wählen, Lauf starten; Startdeck 20 Karten (nur Bronze, max. 2 Kopien) + 1 Nationsdoktrin; Run-Karte mit 7 Knoten (Gefecht, Gefecht, Rast, Elite, Gefecht, Rast, Boss) gegen den vorhandenen Bot mit steigender Stärke (Schloter → Test, Gegnerdeck 20 → 40); Belohnung „1 aus 3“ nach Bronze/Silber/Gold-Gewichten, nach der Elite zusätzlich die zweite Doktrin; Rast: Nachschub oder Karte abgeben; Niederlage, Remis oder Aufgeben beendet den Lauf; leichte Meta (Zähler, nach dem ersten Sieg Start mit beiden Nationsdoktrinen). Alle Werte vorläufig.
+- **Bausteine für die Kampagne:** Knotendefinitionen, Belohnungen und Regel-Modifikatoren (`{ id, label, rules }`, z. B. Boss „6 Siegpunkte“, „+1 AP“ nur als Modifikator) in `web/js/data/roguelite.js` (ohne DOM); `app.js` reicht `rules` pro Partie an die Engine durch (`dcStart({ roguelite })`).
+- **Deckgröße pro Modus:** `DC_checkDeckForMatch(cards, doctrines, catalog, mode)` und `DC_deckRulesForMode`; Gefecht unverändert genau 60 + 2 (gleiche Meldungen), Roguelite 15–60 Karten und 1–2 Doktrinen.
+- **Speichern:** `localStorage` `dc_roguelite` je Offiziersakte, nach jedem Schritt; Fortsetzen nach Neuladen; „Spielstand zurücksetzen“ kennt den Schlüssel.
+- **Endbild:** in Roguelite-Partien „Weiter zum Lauf“ statt „Erneut spielen“.
+- **Tests:** neu `tests/test_roguelite_t365.js` (324 Prüfungen: Startdeck aller 16 Nationen, Deckgröße pro Modus, Run-Karte, Belohnungen, Rast, Niederlage, Meta, Speichern/Laden, Headless-Partien 20 gegen 20 und 20 gegen 40) in `npm test` (jetzt 68 Dateien); Roguelite-Schritt in `tests/playwright_ui_play.mjs` (Start, Fortsetzen nach Neuladen, Partie 20 gegen 20, Aufgeben, „Weiter zum Lauf“, Belohnung).
+- **Version 0.684:** `VERSION`, READMEs, `LIESMICH.txt`, `file_version_info.txt`, `server.py`, `web/index.html` (inkl. Hilfe-Abschnitt Version), `app.js`, `version.js`; Versionsprüfungen in `tests/test_balance_t240.js` und `tests/playwright_funcs_t283.mjs`. `web/sw.js` unverändert (siehe Hinweis in `current_state.md`).
+
 ## 0.682 Alpha – 09.12.2026
 
 Dokumentations-Bereinigung (t364, Gewicht +0,002: reine Doku, keine Code-, Regel-, Karten-, Balance- oder Grafikänderung). Grundlage ist eine vollständige Prüfung des Spiels auf Stand 0.680 (CI grün, `npm test` 67 Dateien grün, Headless-Lauf `ui-play` ohne Konsolenfehler).

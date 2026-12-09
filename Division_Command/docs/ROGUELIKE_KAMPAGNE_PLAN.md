@@ -3,6 +3,8 @@
 **Stand:** Dezember 2026  
 **Status:** Konzept & Ausplanung (noch nicht implementiert)
 
+> **Hinweis (t365, 09.12.2026):** Der Roguelike-Teil (Abschnitt 1) ist als **Roguelite-Modus** in [`design/ROGUELITE_MODUS.md`](design/ROGUELITE_MODUS.md) neu gefasst und als erste spielbare Version umgesetzt (Version 0.684). Die Widersprüche dieses Plans zu den Festlegungen (Seltenheit, Start-Deck 40, Rang-Boni „+1 Start-AP“/Mulligan, Rang aus Siegen, Speicherort) sind dort in Abschnitt 9 aufgelöst: Bronze/Silber/Gold; Gefecht bleibt 60 + 2, Roguelite startet mit etwa 20 Karten; „+1 AP“ nur als Missions-/Run-Modifikator; Speichern lokal. Wo sich beide Dokumente widersprechen, gilt `design/ROGUELITE_MODUS.md`. Levelsystem und Kampagne (Abschnitte 2 und 3) sind weiterhin nicht umgesetzt; die Kampagne soll auf denselben Bausteinen aufsetzen. Der übrige Text dieses Plans ist unverändert.
+
 ## Ziel
 
 Ein progressives Freischaltsystem, das den Spieler schrittweise in den vollen Kartenpool (aktuell ~1600+ Karten, Ziel deutlich höher) einführt. Der Spieler soll Decks aus dem gesamten Pool bauen können, nicht nur nationenrein. Gleichzeitig soll es eine lore-konforme Kampagne geben, die die Nationen und ihre Philosophie erlebbar macht.
