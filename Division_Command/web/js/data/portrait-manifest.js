@@ -1013,10 +1013,97 @@ window.DC_PORTRAIT_MANIFEST = {
    "id": "caldris",
    "label": "Caldris",
    "legacy": null,
-   "uniforms": [],
-   "persons": [],
+   "uniforms": [
+    {
+     "id": "institut",
+     "label": "Blassgrüner Institutionsrock",
+     "persons": {
+      "m1": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "m2": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "f1": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "f2": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      }
+     }
+    },
+    {
+     "id": "sanitaet",
+     "label": "Sanitätsjacke",
+     "persons": {
+      "m1": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "m2": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "f1": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "f2": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      }
+     }
+    }
+   ],
+   "persons": [
+    "m1",
+    "m2",
+    "f1",
+    "f2"
+   ],
    "headgear": [],
-   "scars": []
+   "scars": [
+    "wange",
+    "braue",
+    "kiefer"
+   ],
+   "manifest": "caldris/manifest.json"
   },
   {
    "id": "dargan",
@@ -1529,5 +1616,5 @@ window.DC_PORTRAIT_MANIFEST = {
    "scars": []
   }
  ],
- "files": 3256
+ "files": 3408
 };
