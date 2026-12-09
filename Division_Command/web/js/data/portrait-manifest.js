@@ -1214,10 +1214,97 @@ window.DC_PORTRAIT_MANIFEST = {
    "id": "lyr",
    "label": "Lyr",
    "legacy": null,
-   "uniforms": [],
-   "persons": [],
+   "uniforms": [
+    {
+     "id": "kurz",
+     "label": "Schiefergraue Kurzjacke",
+     "persons": {
+      "m1": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "m2": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "f1": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "f2": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      }
+     }
+    },
+    {
+     "id": "umhang",
+     "label": "Schiefergraue Jacke mit hohem Kragen und Umhang",
+     "persons": {
+      "m1": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "m2": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "f1": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "f2": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      }
+     }
+    }
+   ],
+   "persons": [
+    "m1",
+    "m2",
+    "f1",
+    "f2"
+   ],
    "headgear": [],
-   "scars": []
+   "scars": [
+    "wange",
+    "braue",
+    "kiefer"
+   ],
+   "manifest": "lyr/manifest.json"
   },
   {
    "id": "merovan",
@@ -1442,5 +1529,5 @@ window.DC_PORTRAIT_MANIFEST = {
    "scars": []
   }
  ],
- "files": 3104
+ "files": 3256
 };

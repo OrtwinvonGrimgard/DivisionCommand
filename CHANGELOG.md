@@ -4,6 +4,17 @@
 
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
+## 0.674 Alpha – 09.12.2026
+
+Offiziersporträts für Lyr (t360, Gewicht +0,002: neue Assets, keine Regeländerung). Spielregeln, Kartenwerte, Kartentexte und Balance sind unverändert.
+
+- **Lyr-Ölketten:** 4 Personen (m1, m2, f1, f2) × 2 Uniformen (`kurz` = schiefergraue Kurzjacke, Stehkragen, Brusttaschen; `umhang` = schiefergraue Jacke mit hohem Kragen und kurzem Umhang in derselben Palette, kein Pelz) × 16 Ränge vom Fähnrich (≈19) bis zum Generalfeldmarschall (≈92) = 128 Basisbilder, dazu 24 Narbenebenen (Wange, Braue, Kiefer).
+- **Sichtbare Uniform-Aufwertung je Rang** nach `docs/technik/PORTRAIT_RANG_AUFWERTUNG.md` (neuer Abschnitt Lyr): mattes Zinnsilber, Kernsymbol offener Kreis (Ring mit Lücke oben) auf Schulterstücken, Kragen und Epauletten, Fangschnur und Aiguillette, Epauletten mit Fransen, Kragenstickerei, Halsmedaille/Halsorden, Strahlen-Brustplaketten (1 → 2 → 3), Feldmarschall-Schärpe silber/schiefer/grau mit gekreuzten Marschallstäben, Generalfeldmarschall-Amtskette mit Anhänger.
+- **Symbolprüfung:** alle 128 Bilder vor dem Commit auf Hakenkreuze, Eiserne Kreuze, kreuzartige Embleme, Vögel/Adler, Tierfiguren, Sterne, Kronen und Gold geprüft. Spitzstrahlige Stern-Halsorden (umhang m1 und kurz f1, R14–R16) wurden durch runde Strahlenplaketten ersetzt. Die gekreuzten Marschallstäbe von R15/R16 sind laut Rangplan gewollt.
+- **Noch ohne Mützen-Layer:** In der Offiziersakte ist die Kopfbedeckung für Lyr „folgt“ (Zweitmütze wäre die Feldmütze).
+- **Werkzeuge:** `tools/portraits/oel/chain2_build.py` (Nation `lyr`), `scripts/portraits/build_portrait_manifest.js` (Uniform-Labels Schiefergraue Kurzjacke / Schiefergraue Jacke mit hohem Kragen und Umhang). Manifest jetzt 13 Nationen, 3256 Dateien.
+- **Tests:** `tests/test_portraits_t349.js` erwartet 104 Ketten, 3256 Dateien, Steinmark, Vael, Vesper, Eldran, Namar, Orthea, Dargan und Lyr ohne Mützen; Beispiel für „Nation ohne Assets“/„folgt“ ist jetzt Caldris. Versionsprüfungen auf 0.674 (inkl. maskierter Regex in `test_balance_t240.js` und `playwright_funcs_t283.mjs`). Service-Worker-Cache unverändert, Porträt-Cache-Buster `VER 28`.
+
 ## 0.672 Alpha – 09.12.2026
 
 Offiziersporträts für Dargan (t359, Gewicht +0,002: neue Assets, keine Regeländerung). Spielregeln, Kartenwerte, Kartentexte und Balance sind unverändert.

@@ -1,0 +1,544 @@
+{
+ "version": 2,
+ "style": "oil-chain",
+ "nation": "lyr",
+ "canvas": [
+  864,
+  1152
+ ],
+ "format": "webp q90, opaque painting, flat dark canvas background; native generator resolution 864x1152 (3:4), no downscale",
+ "note": "Each rank image is an edit of the previous rank (same pose/crop/light), landmark-aligned (single Lanczos resample) to the Faehnrich master (eyes/chin). Scars and headgear are separate alpha layers, same canvas size. z_order: painting, scars, at most one cap.",
+ "z_order": [
+  "painting",
+  "scars",
+  "muetzen"
+ ],
+ "rank_ids": [
+  "faehnrich",
+  "oberfaehnrich",
+  "leutnant",
+  "oberleutnant",
+  "hauptmann",
+  "stabshauptmann",
+  "major",
+  "oberstleutnant",
+  "oberst",
+  "brigadegeneral",
+  "generalmajor",
+  "generalleutnant",
+  "general",
+  "generaloberst",
+  "feldmarschall",
+  "generalfeldmarschall"
+ ],
+ "ranks": [
+  {
+   "id": "faehnrich",
+   "name": "Fähnrich",
+   "approx_age": 19
+  },
+  {
+   "id": "oberfaehnrich",
+   "name": "Oberfähnrich",
+   "approx_age": 22
+  },
+  {
+   "id": "leutnant",
+   "name": "Leutnant",
+   "approx_age": 24
+  },
+  {
+   "id": "oberleutnant",
+   "name": "Oberleutnant",
+   "approx_age": 29
+  },
+  {
+   "id": "hauptmann",
+   "name": "Hauptmann",
+   "approx_age": 35
+  },
+  {
+   "id": "stabshauptmann",
+   "name": "Stabshauptmann",
+   "approx_age": 39
+  },
+  {
+   "id": "major",
+   "name": "Major",
+   "approx_age": 41
+  },
+  {
+   "id": "oberstleutnant",
+   "name": "Oberstleutnant",
+   "approx_age": 47
+  },
+  {
+   "id": "oberst",
+   "name": "Oberst",
+   "approx_age": 53
+  },
+  {
+   "id": "brigadegeneral",
+   "name": "Brigadegeneral",
+   "approx_age": 59
+  },
+  {
+   "id": "generalmajor",
+   "name": "Generalmajor",
+   "approx_age": 65
+  },
+  {
+   "id": "generalleutnant",
+   "name": "Generalleutnant",
+   "approx_age": 71
+  },
+  {
+   "id": "general",
+   "name": "General",
+   "approx_age": 77
+  },
+  {
+   "id": "generaloberst",
+   "name": "Generaloberst",
+   "approx_age": 82
+  },
+  {
+   "id": "feldmarschall",
+   "name": "Feldmarschall",
+   "approx_age": 86
+  },
+  {
+   "id": "generalfeldmarschall",
+   "name": "Generalfeldmarschall",
+   "approx_age": 92
+  }
+ ],
+ "uniforms": {
+  "kurz": {
+   "persons": {
+    "m1": {
+     "files": [
+      "lyr/kurz/m1/01_faehnrich.webp",
+      "lyr/kurz/m1/02_oberfaehnrich.webp",
+      "lyr/kurz/m1/03_leutnant.webp",
+      "lyr/kurz/m1/04_oberleutnant.webp",
+      "lyr/kurz/m1/05_hauptmann.webp",
+      "lyr/kurz/m1/06_stabshauptmann.webp",
+      "lyr/kurz/m1/07_major.webp",
+      "lyr/kurz/m1/08_oberstleutnant.webp",
+      "lyr/kurz/m1/09_oberst.webp",
+      "lyr/kurz/m1/10_brigadegeneral.webp",
+      "lyr/kurz/m1/11_generalmajor.webp",
+      "lyr/kurz/m1/12_generalleutnant.webp",
+      "lyr/kurz/m1/13_general.webp",
+      "lyr/kurz/m1/14_generaloberst.webp",
+      "lyr/kurz/m1/15_feldmarschall.webp",
+      "lyr/kurz/m1/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       431.1,
+       298.0
+      ],
+      "chin_y": 491.1,
+      "eye_chin": 193.3
+     },
+     "scars": {
+      "wange": {
+       "file": "lyr/kurz/m1/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "lyr/kurz/m1/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "lyr/kurz/m1/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "m2": {
+     "files": [
+      "lyr/kurz/m2/01_faehnrich.webp",
+      "lyr/kurz/m2/02_oberfaehnrich.webp",
+      "lyr/kurz/m2/03_leutnant.webp",
+      "lyr/kurz/m2/04_oberleutnant.webp",
+      "lyr/kurz/m2/05_hauptmann.webp",
+      "lyr/kurz/m2/06_stabshauptmann.webp",
+      "lyr/kurz/m2/07_major.webp",
+      "lyr/kurz/m2/08_oberstleutnant.webp",
+      "lyr/kurz/m2/09_oberst.webp",
+      "lyr/kurz/m2/10_brigadegeneral.webp",
+      "lyr/kurz/m2/11_generalmajor.webp",
+      "lyr/kurz/m2/12_generalleutnant.webp",
+      "lyr/kurz/m2/13_general.webp",
+      "lyr/kurz/m2/14_generaloberst.webp",
+      "lyr/kurz/m2/15_feldmarschall.webp",
+      "lyr/kurz/m2/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       398.2,
+       269.8
+      ],
+      "chin_y": 474.5,
+      "eye_chin": 204.8
+     },
+     "scars": {
+      "wange": {
+       "file": "lyr/kurz/m2/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "lyr/kurz/m2/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "lyr/kurz/m2/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "f1": {
+     "files": [
+      "lyr/kurz/f1/01_faehnrich.webp",
+      "lyr/kurz/f1/02_oberfaehnrich.webp",
+      "lyr/kurz/f1/03_leutnant.webp",
+      "lyr/kurz/f1/04_oberleutnant.webp",
+      "lyr/kurz/f1/05_hauptmann.webp",
+      "lyr/kurz/f1/06_stabshauptmann.webp",
+      "lyr/kurz/f1/07_major.webp",
+      "lyr/kurz/f1/08_oberstleutnant.webp",
+      "lyr/kurz/f1/09_oberst.webp",
+      "lyr/kurz/f1/10_brigadegeneral.webp",
+      "lyr/kurz/f1/11_generalmajor.webp",
+      "lyr/kurz/f1/12_generalleutnant.webp",
+      "lyr/kurz/f1/13_general.webp",
+      "lyr/kurz/f1/14_generaloberst.webp",
+      "lyr/kurz/f1/15_feldmarschall.webp",
+      "lyr/kurz/f1/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       469.7,
+       268.5
+      ],
+      "chin_y": 455.3,
+      "eye_chin": 187.3
+     },
+     "scars": {
+      "wange": {
+       "file": "lyr/kurz/f1/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "lyr/kurz/f1/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "lyr/kurz/f1/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "f2": {
+     "files": [
+      "lyr/kurz/f2/01_faehnrich.webp",
+      "lyr/kurz/f2/02_oberfaehnrich.webp",
+      "lyr/kurz/f2/03_leutnant.webp",
+      "lyr/kurz/f2/04_oberleutnant.webp",
+      "lyr/kurz/f2/05_hauptmann.webp",
+      "lyr/kurz/f2/06_stabshauptmann.webp",
+      "lyr/kurz/f2/07_major.webp",
+      "lyr/kurz/f2/08_oberstleutnant.webp",
+      "lyr/kurz/f2/09_oberst.webp",
+      "lyr/kurz/f2/10_brigadegeneral.webp",
+      "lyr/kurz/f2/11_generalmajor.webp",
+      "lyr/kurz/f2/12_generalleutnant.webp",
+      "lyr/kurz/f2/13_general.webp",
+      "lyr/kurz/f2/14_generaloberst.webp",
+      "lyr/kurz/f2/15_feldmarschall.webp",
+      "lyr/kurz/f2/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       388.1,
+       313.9
+      ],
+      "chin_y": 520.1,
+      "eye_chin": 206.4
+     },
+     "scars": {
+      "wange": {
+       "file": "lyr/kurz/f2/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "lyr/kurz/f2/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "lyr/kurz/f2/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    }
+   }
+  },
+  "umhang": {
+   "persons": {
+    "m1": {
+     "files": [
+      "lyr/umhang/m1/01_faehnrich.webp",
+      "lyr/umhang/m1/02_oberfaehnrich.webp",
+      "lyr/umhang/m1/03_leutnant.webp",
+      "lyr/umhang/m1/04_oberleutnant.webp",
+      "lyr/umhang/m1/05_hauptmann.webp",
+      "lyr/umhang/m1/06_stabshauptmann.webp",
+      "lyr/umhang/m1/07_major.webp",
+      "lyr/umhang/m1/08_oberstleutnant.webp",
+      "lyr/umhang/m1/09_oberst.webp",
+      "lyr/umhang/m1/10_brigadegeneral.webp",
+      "lyr/umhang/m1/11_generalmajor.webp",
+      "lyr/umhang/m1/12_generalleutnant.webp",
+      "lyr/umhang/m1/13_general.webp",
+      "lyr/umhang/m1/14_generaloberst.webp",
+      "lyr/umhang/m1/15_feldmarschall.webp",
+      "lyr/umhang/m1/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       431.2,
+       296.8
+      ],
+      "chin_y": 491.9,
+      "eye_chin": 195.3
+     },
+     "scars": {
+      "wange": {
+       "file": "lyr/umhang/m1/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "lyr/umhang/m1/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "lyr/umhang/m1/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "m2": {
+     "files": [
+      "lyr/umhang/m2/01_faehnrich.webp",
+      "lyr/umhang/m2/02_oberfaehnrich.webp",
+      "lyr/umhang/m2/03_leutnant.webp",
+      "lyr/umhang/m2/04_oberleutnant.webp",
+      "lyr/umhang/m2/05_hauptmann.webp",
+      "lyr/umhang/m2/06_stabshauptmann.webp",
+      "lyr/umhang/m2/07_major.webp",
+      "lyr/umhang/m2/08_oberstleutnant.webp",
+      "lyr/umhang/m2/09_oberst.webp",
+      "lyr/umhang/m2/10_brigadegeneral.webp",
+      "lyr/umhang/m2/11_generalmajor.webp",
+      "lyr/umhang/m2/12_generalleutnant.webp",
+      "lyr/umhang/m2/13_general.webp",
+      "lyr/umhang/m2/14_generaloberst.webp",
+      "lyr/umhang/m2/15_feldmarschall.webp",
+      "lyr/umhang/m2/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       398.7,
+       270.8
+      ],
+      "chin_y": 477.0,
+      "eye_chin": 206.4
+     },
+     "scars": {
+      "wange": {
+       "file": "lyr/umhang/m2/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "lyr/umhang/m2/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "lyr/umhang/m2/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "f1": {
+     "files": [
+      "lyr/umhang/f1/01_faehnrich.webp",
+      "lyr/umhang/f1/02_oberfaehnrich.webp",
+      "lyr/umhang/f1/03_leutnant.webp",
+      "lyr/umhang/f1/04_oberleutnant.webp",
+      "lyr/umhang/f1/05_hauptmann.webp",
+      "lyr/umhang/f1/06_stabshauptmann.webp",
+      "lyr/umhang/f1/07_major.webp",
+      "lyr/umhang/f1/08_oberstleutnant.webp",
+      "lyr/umhang/f1/09_oberst.webp",
+      "lyr/umhang/f1/10_brigadegeneral.webp",
+      "lyr/umhang/f1/11_generalmajor.webp",
+      "lyr/umhang/f1/12_generalleutnant.webp",
+      "lyr/umhang/f1/13_general.webp",
+      "lyr/umhang/f1/14_generaloberst.webp",
+      "lyr/umhang/f1/15_feldmarschall.webp",
+      "lyr/umhang/f1/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       470.8,
+       266.2
+      ],
+      "chin_y": 453.0,
+      "eye_chin": 187.4
+     },
+     "scars": {
+      "wange": {
+       "file": "lyr/umhang/f1/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "lyr/umhang/f1/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "lyr/umhang/f1/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    },
+    "f2": {
+     "files": [
+      "lyr/umhang/f2/01_faehnrich.webp",
+      "lyr/umhang/f2/02_oberfaehnrich.webp",
+      "lyr/umhang/f2/03_leutnant.webp",
+      "lyr/umhang/f2/04_oberleutnant.webp",
+      "lyr/umhang/f2/05_hauptmann.webp",
+      "lyr/umhang/f2/06_stabshauptmann.webp",
+      "lyr/umhang/f2/07_major.webp",
+      "lyr/umhang/f2/08_oberstleutnant.webp",
+      "lyr/umhang/f2/09_oberst.webp",
+      "lyr/umhang/f2/10_brigadegeneral.webp",
+      "lyr/umhang/f2/11_generalmajor.webp",
+      "lyr/umhang/f2/12_generalleutnant.webp",
+      "lyr/umhang/f2/13_general.webp",
+      "lyr/umhang/f2/14_generaloberst.webp",
+      "lyr/umhang/f2/15_feldmarschall.webp",
+      "lyr/umhang/f2/16_generalfeldmarschall.webp"
+     ],
+     "anchors": {
+      "eye_mid": [
+       387.7,
+       313.1
+      ],
+      "chin_y": 522.3,
+      "eye_chin": 209.4
+     },
+     "scars": {
+      "wange": {
+       "file": "lyr/umhang/f2/scars/wange.webp",
+       "offset_px": [
+        -9,
+        -13
+       ]
+      },
+      "braue": {
+       "file": "lyr/umhang/f2/scars/braue.webp",
+       "offset_px": [
+        0,
+        5
+       ]
+      },
+      "kiefer": {
+       "file": "lyr/umhang/f2/scars/kiefer.webp",
+       "offset_px": [
+        14,
+        -10
+       ]
+      }
+     },
+     "scar_mode": "multi (freely combinable)"
+    }
+   }
+  }
+ },
+ "headgear": "none",
+ "headgear_types": []
+}

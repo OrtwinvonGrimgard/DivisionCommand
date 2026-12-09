@@ -44,7 +44,8 @@ const UNIFORM_LABEL = {
   festung: 'Steingrüner Rock mit Befestigungskragen', parlament: 'Parlamentsjacke',
   marine: 'Dunkelblauer Marinerock zweireihig', kai: 'Hafenjacke mit offenem Kragen',
   mess: 'Hellgrauer Rock mit feiner Linie', labor: 'Labor-Dienstjacke',
-  gerade: 'Nussbrauner gerader Rock', zeile: 'Rock mit papierheller Manschette'
+  gerade: 'Nussbrauner gerader Rock', zeile: 'Rock mit papierheller Manschette',
+  kurz: 'Schiefergraue Kurzjacke', umhang: 'Schiefergraue Jacke mit hohem Kragen und Umhang'
 };
 const PERSONS = ['m1', 'm2', 'f1', 'f2'];
 
