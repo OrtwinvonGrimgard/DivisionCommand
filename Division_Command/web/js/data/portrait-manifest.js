@@ -1397,10 +1397,97 @@ window.DC_PORTRAIT_MANIFEST = {
    "id": "merovan",
    "label": "Merovan",
    "legacy": null,
-   "uniforms": [],
-   "persons": [],
+   "uniforms": [
+    {
+     "id": "expedition",
+     "label": "Expeditionsrock mit heller Paspel",
+     "persons": {
+      "m1": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "m2": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "f1": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "f2": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      }
+     }
+    },
+    {
+     "id": "marsch",
+     "label": "Marschjacke",
+     "persons": {
+      "m1": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "m2": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "f1": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      },
+      "f2": {
+       "caps": [],
+       "scars": [
+        "wange",
+        "braue",
+        "kiefer"
+       ]
+      }
+     }
+    }
+   ],
+   "persons": [
+    "m1",
+    "m2",
+    "f1",
+    "f2"
+   ],
    "headgear": [],
-   "scars": []
+   "scars": [
+    "wange",
+    "braue",
+    "kiefer"
+   ],
+   "manifest": "merovan/manifest.json"
   },
   {
    "id": "namar",
@@ -1616,5 +1703,5 @@ window.DC_PORTRAIT_MANIFEST = {
    "scars": []
   }
  ],
- "files": 3408
+ "files": 3560
 };

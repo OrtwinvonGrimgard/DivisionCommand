@@ -4,6 +4,19 @@
 
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
+## 0.678 Alpha – 09.12.2026
+
+Offiziersporträts für Merovan (t362, Gewicht +0,002: neue Assets, keine Regeländerung). Spielregeln, Kartenwerte, Kartentexte und Balance sind unverändert.
+
+- **Merovan-Ölketten:** 4 Personen (m1, m2, f1, f2) × 2 Uniformen (`expedition` = sandfarbener Expeditionsrock mit heller Paspel, Umschlagkragen, Brusttaschen, cremefarbenem Hemd und brauner Krawatte; `marsch` = Marschjacke mit Stehkragen) × 16 Ränge vom Fähnrich (≈19) bis zum Generalfeldmarschall (≈92) = 128 Basisbilder, dazu 24 Narbenebenen (Wange, Braue, Kiefer).
+- **Sichtbare Uniform-Aufwertung je Rang** nach `docs/technik/PORTRAIT_RANG_AUFWERTUNG.md` (neuer Abschnitt Merovan): mattes Messing, Kernsymbol Ring mit Pfeil auf Schulterstücken, Kragen, Brust und Epauletten, Fangschnur und Aiguillette, Epauletten mit Fransen, Kragenstickerei, Halsmedaille, Brustplaketten (1 → 2 → 3, teils mit Strahlen), großer Halsorden am Cremeband, Feldmarschall-Schärpe Creme/Sand/Schiefer mit gekreuzten Marschallstäben, Generalfeldmarschall-Amtskette mit Anhänger (Ring mit Pfeil).
+- **Ohne Komposit:** alle 16 Stufen als Bild-Edit der Vorstufe derselben Kette.
+- **Gleiches Gesicht, gleicher Hautton:** je Rang Hautmessung gegen R01 (ΔE); Ausreißer neu erzeugt.
+- **Symbolprüfung:** alle 128 Bilder vor dem Commit auf Kreuze, Hakenkreuze, Eiserne Kreuze, Vögel/Adler, Tierfiguren, Sterne, Perlen, Kronen und Gold geprüft: keine Treffer. Die gekreuzten Marschallstäbe von R15/R16 sind laut Rangplan gewollt.
+- **Noch ohne Mützen-Layer:** In der Offiziersakte ist die Kopfbedeckung für Merovan „folgt“ (Zweitmütze wäre das Barett).
+- **Werkzeuge:** `tools/portraits/oel/chain2_build.py` (Nation `merovan`), `scripts/portraits/build_portrait_manifest.js` (Uniform-Labels Expeditionsrock mit heller Paspel / Marschjacke). Manifest jetzt 15 Nationen, 3560 Dateien.
+- **Tests:** `tests/test_portraits_t349.js` erwartet 120 Ketten, 3560 Dateien, Steinmark, Vael, Vesper, Eldran, Namar, Orthea, Dargan, Lyr, Caldris und Merovan ohne Mützen; Beispiel für „Nation ohne Assets“/„folgt“ ist jetzt Theryn. Versionsprüfungen auf 0.678 (inkl. maskierter Regex in `test_balance_t240.js` und `playwright_funcs_t283.mjs`). Service-Worker-Cache unverändert, Porträt-Cache-Buster `VER 28`.
+
 ## 0.676 Alpha – 09.12.2026
 
 Offiziersporträts für Caldris (t361, Gewicht +0,002: neue Assets, keine Regeländerung). Spielregeln, Kartenwerte, Kartentexte und Balance sind unverändert.

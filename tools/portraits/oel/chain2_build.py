@@ -2,7 +2,7 @@
 """v2 oil chains: aligned 864x1152 paintings -> webp, per-person scar layers (plastic), manifest, sheets.
 
 Nation-aware. Env:
-  CHAIN2_NATION  rothain (default) | karsk | averon | ossaria | sahr | steinmark | vael | vesper | eldran | namar | orthea | dargan | lyr | caldris | ...
+  CHAIN2_NATION  rothain (default) | karsk | averon | ossaria | sahr | steinmark | vael | vesper | eldran | namar | orthea | dargan | lyr | caldris | merovan | ...
   CHAIN2_WORK    work root (default depends on nation)
   CHAIN2_OUT     export root (default .../oel_ketten)
   CHAIN2_SHEETS  sheet dir (default /workspace/t325-portraits/oel)
@@ -34,6 +34,7 @@ UNI_BY_NATION = {
     'dargan': {'gerade': 'gerade', 'zeile': 'zeile'},
     'lyr': {'kurz': 'kurz', 'umhang': 'umhang'},
     'caldris': {'institut': 'institut', 'sanitaet': 'sanitaet'},
+    'merovan': {'expedition': 'expedition', 'marsch': 'marsch'},
 }
 WORK_DEFAULT = {
     'rothain': '/workspace/t325-portraits/oel/v2',
@@ -50,6 +51,7 @@ WORK_DEFAULT = {
     'dargan': '/workspace/t325-portraits/oel/v2_dargan',
     'lyr': '/workspace/t325-portraits/oel/v2_lyr',
     'caldris': '/workspace/t325-portraits/oel/v2_caldris',
+    'merovan': '/workspace/t325-portraits/oel/v2_merovan',
 }
 UNI = UNI_BY_NATION[NATION]
 WORK = os.environ.get('CHAIN2_WORK', WORK_DEFAULT.get(NATION, '/workspace/t325-portraits/oel/v2'))
@@ -59,7 +61,7 @@ W, H = 864, 1152
 PERSONS = ['m1', 'm2', 'f1', 'f2']
 SECOND_CAP_BY_NATION = {
     'rothain': 'feldmuetze', 'karsk': 'barett', 'averon': 'feldmuetze',
-    'ossaria': 'feldmuetze', 'sahr': 'feldmuetze', 'steinmark': 'feldmuetze', 'vael': 'barett', 'vesper': 'barett', 'eldran': 'feldmuetze', 'namar': 'barett', 'orthea': 'barett', 'dargan': 'feldmuetze', 'lyr': 'feldmuetze', 'caldris': 'barett',
+    'ossaria': 'feldmuetze', 'sahr': 'feldmuetze', 'steinmark': 'feldmuetze', 'vael': 'barett', 'vesper': 'barett', 'eldran': 'feldmuetze', 'namar': 'barett', 'orthea': 'barett', 'dargan': 'feldmuetze', 'lyr': 'feldmuetze', 'caldris': 'barett', 'merovan': 'barett',
 }
 def cap_types():
     return ['schirmmuetze', SECOND_CAP_BY_NATION.get(NATION, 'feldmuetze')]
@@ -88,7 +90,7 @@ RANKS_AVERON = [
 RANKS_OSSARIA = list(RANKS_AVERON)
 # Sahr midpoints from Raenge.md (Bindung Fluss; GFM alt, Ausdruck fließend, nicht gebrechlich)
 RANKS_SAHR = list(RANKS_AVERON)
-RANKS = {'rothain': RANKS_ROTHAIN, 'karsk': RANKS_KARSK, 'averon': RANKS_AVERON, 'ossaria': RANKS_OSSARIA, 'sahr': RANKS_SAHR, 'steinmark': list(RANKS_AVERON), 'vael': list(RANKS_AVERON), 'vesper': list(RANKS_AVERON), 'eldran': list(RANKS_AVERON), 'namar': list(RANKS_AVERON), 'orthea': list(RANKS_AVERON), 'dargan': list(RANKS_AVERON), 'lyr': list(RANKS_AVERON), 'caldris': list(RANKS_AVERON)}.get(NATION, RANKS_ROTHAIN)
+RANKS = {'rothain': RANKS_ROTHAIN, 'karsk': RANKS_KARSK, 'averon': RANKS_AVERON, 'ossaria': RANKS_OSSARIA, 'sahr': RANKS_SAHR, 'steinmark': list(RANKS_AVERON), 'vael': list(RANKS_AVERON), 'vesper': list(RANKS_AVERON), 'eldran': list(RANKS_AVERON), 'namar': list(RANKS_AVERON), 'orthea': list(RANKS_AVERON), 'dargan': list(RANKS_AVERON), 'lyr': list(RANKS_AVERON), 'caldris': list(RANKS_AVERON), 'merovan': list(RANKS_AVERON)}.get(NATION, RANKS_ROTHAIN)
 
 # Short forms so sheet captions fit in a 324px cell (Bold 15).
 RANK_SHORT = {
