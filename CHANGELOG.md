@@ -4,6 +4,17 @@
 
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
+## 0.672 Alpha – 09.12.2026
+
+Offiziersporträts für Dargan (t359, Gewicht +0,002: neue Assets, keine Regeländerung). Spielregeln, Kartenwerte, Kartentexte und Balance sind unverändert.
+
+- **Dargan-Ölketten:** 4 Personen (m1, m2, f1, f2) × 2 Uniformen (`gerade` = nussbrauner gerader Rock, Stehkragen, einreihig, papierhelle Manschette; `zeile` = Rock mit papierheller Manschette, Umschlagkragen, Brusttaschen, papierhelles Hemd, schwarze Krawatte) × 16 Ränge vom Fähnrich (≈19) bis zum Generalfeldmarschall (≈92) = 128 Basisbilder, dazu 24 Narbenebenen (Wange, Braue, Kiefer). Export nach `web/assets/portraits/oel_ketten/dargan/` mit eigenem Manifest.
+- **Sichtbare Uniform-Aufwertung je Rang** nach `docs/technik/PORTRAIT_RANG_AUFWERTUNG.md` (neuer Abschnitt Dargan): elfenbeinfarbene Tressen und Schulterstücke mit dem Kernsymbol gebrochene Kette (ovale Glieder, in der Mitte gerissen, ohne Ring), Epauletten mit von Rang zu Rang längeren Fransen, Fangschnur und doppelte Aiguillette, Kragenstickerei, Brustplaketten (2 → 3, ab R16 eine Großplakette) und Halsorden, Feldmarschall mit diagonalem Schulterband (papierhell/schwarz/nussbraun) und gekreuzten Marschallstäben, Generalfeldmarschall mit Amtskette und Anhänger mit gebrochener Kette. Metall blasses Elfenbein (Dargan: kein Gold).
+- **Symbolprüfung:** alle 128 Bilder vor dem Commit auf Hakenkreuze, Eiserne Kreuze, kreuzartige Embleme, Vögel/Adler, Tierfiguren, Sterne, Waage und Münzen (Vael-Motiv) geprüft; keine Treffer. Die gekreuzten Marschallstäbe von R15/R16 sind laut Rangplan gewollt.
+- **Noch ohne Mützen-Layer:** In der Offiziersakte ist die Kopfbedeckung für Dargan „folgt“ (Zweitmütze wäre die Feldmütze).
+- **Werkzeuge:** `tools/portraits/oel/chain2_build.py` (Nation `dargan`), `scripts/portraits/build_portrait_manifest.js` (Uniform-Labels Nussbrauner gerader Rock / Rock mit papierheller Manschette). Manifest jetzt 12 Nationen, 3104 Dateien.
+- **Tests:** `tests/test_portraits_t349.js` erwartet 96 Ketten, 3104 Dateien, Steinmark, Vael, Vesper, Eldran, Namar, Orthea und Dargan ohne Mützen; Beispiel für „Nation ohne Assets“ ist jetzt Lyr. Versionsprüfungen auf 0.672 (inkl. maskierter Regex in `test_balance_t240.js` und `playwright_funcs_t283.mjs`). Service-Worker-Cache unverändert, Porträt-Cache-Buster `VER 28`.
+
 ## 0.670 Alpha – 04.12.2026
 
 Offiziersporträts für Orthea (t358, Gewicht +0,002: neue Assets, keine Regeländerung). Spielregeln, Kartenwerte, Kartentexte und Balance sind unverändert.
