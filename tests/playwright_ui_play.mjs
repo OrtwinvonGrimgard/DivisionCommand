@@ -33,6 +33,7 @@ const ROOT = path.resolve(__dirname, '..');
 const GAME_DIR = path.join(ROOT, 'Division_Command');
 const OUT = process.env.DC_UI_OUT || '/workspace/t256-ui';
 const GAMES = Number(process.env.DC_UI_GAMES || 3);
+const ONLY = process.env.DC_UI_ONLY || ''; // 'instant': nur der Soforteinsatz-Schritt (t368)
 const SEED = Number(process.env.DC_UI_SEED || 256);
 const MAX_TURNS = Number(process.env.DC_UI_MAXTURNS || 120);
 const PORT = Number(process.env.DC_UI_PORT || (18000 + Math.floor(Math.random() * 1500)));
@@ -901,6 +902,170 @@ async function runRoguelite(ctx) {
 /**
  * Programmeinstieg.
  */
+
+/**
+ * t368 (v0.690): Soforteinsätze im eigenen Zug, Zoom in der Zielwahl, Ablehnungsgründe.
+ * Screenshots der Zielwahl (mit vergrößerter Karte) gehen nach DC_SHOTS (Standard /workspace/dc-t325-shots).
+ * @param {import('playwright').BrowserContext} ctx
+ */
+async function runInstants(ctx) {
+  const SHOTS = process.env.DC_SHOTS || '/workspace/dc-t325-shots';
+  const shotTo = async (page, name) => {
+    try { fs.mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: path.join(SHOTS, name) }); report.shots.push(path.join(SHOTS, name)); } catch (e) { /* kein Schreibrecht: nur OUT */ }
+    await shot(page, name.replace(/\.png$/, ''));
+  };
+  const ok = (c, m) => { if (c) report.ok.push('instant: ' + m); else fail('instant', new Error(m)); };
+  const page = await openApp(ctx, 'instants');
+  await startSingle(page);
+  await waitHumanTurn(page);
+  await page.evaluate(() => {
+    const e = window.dcGetEngine(); const cat = e.catalog.cards;
+    const unit = cat.find((c) => c.typ === 'Einheit' && (c.atk || 0) >= 2 && (c.def || 0) >= 3 && !(c.effects || []).length).id;
+    const p = e.player(0), o = e.player(1);
+    ['L', 'C', 'R'].forEach((s) => [0, 1, 2].forEach((r) => { p.front[s][r] = null; o.front[s][r] = null; }));
+    const mk = (pl, id) => { const u = e.instFromId(id, pl.id); u.summonedTurn = -9; u.facedown = false; return u; };
+    p.front.C[0] = mk(p, unit); p.front.L[1] = mk(p, unit); o.front.C[0] = mk(o, unit); o.front.R[1] = mk(o, unit);
+    o.front.R[1].atk = (o.front.R[1].atk || 0) + 1; // sichtbar anders als die Nachbarkarte
+    const by = (n) => cat.find((c) => c.name === n).id;
+    p.hand = ['Napalm', 'Treueeid', 'Schutzblatt', 'Zweite Linie', 'Methodischer Vorstoß', 'Märtyrersegen'].map((n) => e.instFromId(by(n), 0));
+    p.ap = 8;
+    window.dcRender();
+  });
+  await sleep(500);
+  const uidOf = (name) => page.evaluate((n) => { const e = window.dcGetEngine(); const c = e.player(0).hand.find((x) => e.defOf(x).name === n); return c ? c.uid : null; }, name);
+  const st = () => page.evaluate(() => { const e = window.dcGetEngine(); return { pend: e.state.pending && e.state.pending.kind, ap: e.player(0).ap, hand: e.player(0).hand.length }; });
+
+  // 1) Napalm: Leiste statt „nur über Reaktion“
+  const nap = await uidOf('Napalm');
+  await page.click('#hand .card[data-uid="' + nap + '"]');
+  await sleep(300);
+  ok(await page.locator('#instant-bar').isVisible(), 'Soforteinsatz-Leiste erscheint nach Klick auf die Handkarte');
+  const barTxt = await page.locator('#instant-bar').innerText();
+  ok(/Napalm/.test(barTxt) && /eigener Zug/.test(barTxt) && /Jetzt spielen/.test(barTxt), 'Leiste nennt Karte, Zeitpunkt „eigener Zug“ und „Jetzt spielen“: ' + barTxt.replace(/\s+/g, ' '));
+  const apStart = (await st()).ap;
+  await page.click('#instant-bar [data-ib="play"]');
+  await sleep(500);
+  const pendKind = (await st()).pend;
+  ok(!!pendKind, 'Zielwahl geöffnet (' + pendKind + ')');
+  const n = await page.locator('#overlay .pick-card').count();
+  ok(n >= 2, 'Zielkarten sichtbar: ' + n);
+  const caps = await page.locator('#overlay .pick-card .pick-stats').allInnerTexts();
+  ok(caps.length === n && caps.every((t) => /A\d+/.test(t) && /V\d+/.test(t)), 'jede Zielkarte zeigt ATK/DEF: ' + caps.join(' | '));
+  ok(new Set(caps.map((t) => t.replace(/\s+/g, ' '))).size >= 2, 'veränderte Werte sind unterscheidbar');
+  ok(await page.locator('#overlay .pick-card .pick-zoom').count() === n, 'jede Zielkarte hat eine Lupe');
+  await page.mouse.move(5, 5);
+  await shotTo(page, 'instant_zielwahl.png');
+
+  // 2) Zoom: Lupe, Escape, Rechtsklick, langes Drücken – Auswahl bleibt offen
+  await page.click('#overlay .pick-card .pick-zoom');
+  await sleep(400);
+  const z = await page.evaluate(() => { const i = document.getElementById('inspect'); const o = document.getElementById('overlay'); return { disp: i.style.display, cls: i.className, zi: Number(getComputedStyle(i).zIndex), zo: Number(getComputedStyle(o).zIndex), stat: (i.querySelector('.stat-block') || {}).innerText || '', pend: window.dcGetEngine().state.pending && window.dcGetEngine().state.pending.kind }; });
+  ok(z.disp === 'flex' && /over-dialog/.test(z.cls) && z.zi > z.zo, 'große Karte liegt über der Zielwahl (z ' + z.zi + ' > ' + z.zo + ')');
+  ok(/ATK/.test(z.stat) && /DEF/.test(z.stat), 'große Ansicht zeigt ATK/DEF: ' + z.stat.replace(/\s+/g, ' '));
+  ok(z.pend === pendKind, 'Auswahl bleibt während der Ansicht offen');
+  await page.mouse.move(5, 5);
+  await shotTo(page, 'instant_zielwahl_gross.png');
+  await page.keyboard.press('Escape');
+  await sleep(250);
+  let s1 = await page.evaluate(() => ({ insp: document.getElementById('inspect').style.display, pend: window.dcGetEngine().state.pending && window.dcGetEngine().state.pending.kind, ov: document.getElementById('overlay').style.display }));
+  ok(s1.insp === 'none' && s1.pend === pendKind && s1.ov === 'flex', 'Escape schließt nur die große Karte, nicht die Auswahl');
+  await page.click('#overlay .pick-card', { button: 'right' });
+  await sleep(300);
+  ok(await page.evaluate(() => document.getElementById('inspect').style.display) === 'flex', 'Rechtsklick vergrößert die Zielkarte');
+  await page.click('#inspect [data-act="close"]');
+  await sleep(200);
+  const box = await page.locator('#overlay .pick-card').first().boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await sleep(700);
+  await page.mouse.up();
+  await sleep(300);
+  s1 = await page.evaluate(() => ({ insp: document.getElementById('inspect').style.display, pend: window.dcGetEngine().state.pending && window.dcGetEngine().state.pending.kind }));
+  ok(s1.insp === 'flex' && s1.pend === pendKind, 'langes Drücken vergrößert, wählt aber kein Ziel');
+  await page.click('#inspect [data-act="close"]');
+  await sleep(200);
+  await page.click('#overlay .pick-src-btn');
+  await sleep(300);
+  ok(/Napalm/i.test(await page.locator('#inspect .info h3').innerText()), 'gespielte Karte (Napalm) ist aus der Zielwahl ansehbar');
+  await page.click('#inspect [data-act="close"]');
+  await sleep(200);
+  // Ziel wählen
+  const apBefore = apStart;
+  await page.click('#overlay .pick-card');
+  await sleep(600);
+  const s2 = await st();
+  ok(s2.pend === null && s2.ap < apBefore, 'Ziel gewählt, Napalm bezahlt (' + apBefore + ' → ' + s2.ap + ' AP)');
+
+  // 3) Eigenes Ziel (Treueeid) im eigenen Zug über Handkarte und eigene Einheit
+  const eid = await uidOf('Treueeid');
+  const h0 = (await st()).hand;
+  await page.click('#hand .card[data-uid="' + eid + '"]');
+  await sleep(300);
+  await page.click('#my-front .slot.filled');
+  await sleep(600);
+  const s3 = await st();
+  ok(s3.hand === h0 - 1 || s3.pend, 'Treueeid auf eigene Einheit gespielt (Hand ' + h0 + ' → ' + s3.hand + ', pending ' + s3.pend + ')');
+  if (s3.pend) { await page.click('#overlay .pick-card'); await sleep(500); }
+
+  // 4) Soforteinsatz ohne Ziel über die Leiste
+  const sl = await uidOf('Zweite Linie');
+  const ex = await page.evaluate((u) => window.dcGetEngine().explainPlay(0, u), sl);
+  if (sl && ex.ok && !ex.need) {
+    const h1 = (await st()).hand;
+    await page.click('#hand .card[data-uid="' + sl + '"]');
+    await sleep(300);
+    await page.click('#instant-bar [data-ib="play"]');
+    await sleep(500);
+    ok((await st()).hand === h1 - 1, 'Soforteinsatz ohne Ziel (Zweite Linie) im eigenen Zug gespielt');
+  } else report.ok.push('instant: Zweite Linie braucht ein Ziel (' + JSON.stringify(ex) + ')');
+
+  // 5) Ablehnung: kein AP → Begründung als Hinweis, Toast, Protokollzeile, Playtest-Log
+  await page.evaluate(() => { const e = window.dcGetEngine(); e.player(0).ap = 0; window.dcRender(); });
+  await sleep(300);
+  const sb = await uidOf('Schutzblatt');
+  await page.click('#hand .card[data-uid="' + sb + '"]');
+  await sleep(300);
+  ok(/Zu wenig AP/.test(await page.locator('#instant-bar .ib-state').innerText()), 'Leiste nennt den Grund „Zu wenig AP“ schon vor dem Klick');
+  await page.click('#instant-bar [data-ib="play"]', { force: true });
+  await sleep(300);
+  const rej = await page.evaluate(() => {
+    const t = window.DCPlayLogger.getCurrent().turns.slice(-1)[0];
+    return { toast: document.getElementById('dc-toast').innerText, show: document.getElementById('dc-toast').classList.contains('show'), log: document.getElementById('log').innerText, last: t };
+  });
+  ok(rej.show && /Zu wenig AP/.test(rej.toast), 'Toast nennt den Grund: ' + rej.toast);
+  ok(/Nicht möglich/.test(rej.log) && /Schutzblatt/.test(rej.log), 'Protokoll zeigt die Ablehnung');
+  ok(rej.last && rej.last.ui === true && rej.last.result.ok === false && /Zu wenig AP/.test(rej.last.result.error || '') && rej.last.card === 'Schutzblatt', 'Playtest-Log hat den abgelehnten Versuch mit Kartenname und Grund');
+  await shotTo(page, 'instant_ablehnung.png');
+  // Karte nicht in der Reaktion falsch gelegt: Einheit außerhalb des Zuges
+  await page.keyboard.press('Escape');
+
+  // 6) Protokolleintrag einer gespielten Karte enthält Namen und Kontext
+  const rec = await page.evaluate(() => window.DCPlayLogger.getCurrent().turns.filter((t) => t.action && t.action.type === 'PLAY' && t.result.ok && t.card).map((t) => ({ card: t.card, target: t.targetCard, timing: t.ctx && t.ctx.timing, hand: t.ctx && t.ctx.hand && t.ctx.hand.length })));
+  ok(rec.some((r) => r.card === 'Napalm' && r.timing === 'own' && r.hand > 0), 'Playtest-Log enthält Kartenname, Zeitpunkt und Hand: ' + JSON.stringify(rec[0]));
+
+  // 7) Reaktionsfenster: Angreifer/Ziel und Reaktionskarten vergrößerbar
+  await page.evaluate(() => {
+    const e = window.dcGetEngine(); e.state.pending = null;
+    const me = e.player(0), foe = e.player(1);
+    me.ap = 4;
+    const cat = e.catalog.cards; const nm = cat.find((c) => c.name === 'Schutzblatt').id;
+    const card = e.instFromId(nm, 0); me.hand = [card];
+    const att = foe.front.C[0], tgt = me.front.C[0];
+    e.state.pending = e._sealPending({ kind: 'react-window', player: 0, attackerUid: att.uid, targetUid: tgt.uid, atkPlayer: 1, choices: [{ target: card.uid, label: 'Schutzblatt' }], prompt: 'Feindkontakt!' });
+    window.dcRender();
+  });
+  await sleep(500);
+  ok(await page.locator('#overlay .pick-card .pick-zoom').count() >= 1 && await page.locator('#overlay .pick-src-btn').count() === 2, 'Reaktionsfenster: Lupe an der Reaktionskarte, Angreifer und Ziel ansehbar');
+  await page.click('#overlay .pick-src-btn >> nth=0');
+  await sleep(300);
+  ok(await page.evaluate(() => document.getElementById('inspect').style.display) === 'flex' && await page.evaluate(() => !!window.dcGetEngine().state.pending), 'Angreifer im Reaktionsfenster vergrößert, Fenster bleibt');
+  await page.click('#inspect [data-act="close"]');
+  await sleep(200);
+  await page.click('#react-pass');
+  await sleep(500);
+  await page.close();
+}
+
 async function main() {
   fs.mkdirSync(OUT, { recursive: true });
   for (const f of fs.readdirSync(OUT)) if (/^\d{3}_.*\.png$/.test(f)) fs.unlinkSync(path.join(OUT, f));
@@ -918,10 +1083,17 @@ async function main() {
     });
   try {
     let ctx = await mk();
+    if (ONLY === 'instant') {
+      await runInstants(ctx).catch((e) => fail('instants', e));
+      await ctx.close();
+    } else {
     await runMenus(ctx).catch((e) => fail('menus', e));
     await ctx.close();
     ctx = await mk();
     await runRoguelite(ctx).catch((e) => fail('roguelite', e));
+    await ctx.close();
+    ctx = await mk();
+    await runInstants(ctx).catch((e) => fail('instants', e));
     await ctx.close();
     for (let g = 1; g <= GAMES; g++) {
       ctx = await mk();
@@ -934,6 +1106,7 @@ async function main() {
     ctx = await mk();
     await runGame(ctx, GAMES + 2, 'peace');
     await ctx.close();
+    }
   } finally {
     await browser.close();
     if (srv) srv.kill('SIGTERM');
@@ -943,7 +1116,7 @@ async function main() {
   if (report.console.length) fail('console', new Error(report.console.length + ' Konsolenfehler, z. B. ' + report.console[0].text));
   if (report.pageerrors.length) fail('pageerror', new Error(report.pageerrors.length + ' Ausnahmen, z. B. ' + report.pageerrors[0].text));
   if (report.brokenImages.length) fail('images', new Error(report.brokenImages.length + ' kaputte Bilder/Dateien, z. B. ' + JSON.stringify(report.brokenImages[0])));
-  if (report.plays.unitClick < 1 || report.plays.unitDrag < 1) fail('plays', new Error('Einheiten nicht per Klick und Ziehen gelegt: ' + JSON.stringify(report.plays)));
+  if (!ONLY && (report.plays.unitClick < 1 || report.plays.unitDrag < 1)) fail('plays', new Error('Einheiten nicht per Klick und Ziehen gelegt: ' + JSON.stringify(report.plays)));
   fs.writeFileSync(path.join(OUT, 'ui_play_report.json'), JSON.stringify(report, null, 2));
   console.log(JSON.stringify({ ok: report.ok, fail: report.fail, plays: report.plays, games: report.games,
     shots: report.shots.length, out: OUT }, null, 2));

@@ -31,3 +31,10 @@ Der Spieler wählt die überlebende Fronteinheit. Alle anderen eigenen Fronteinh
 „Durchsuche das Deck nach bis zu 2 Infanterie-Einheiten auf die Hand. Eine davon darfst du sofort ohne AP spielen.“
 
 Liegen mehr als 2 Infanterie im Deck, wählt der Spieler bis zu 2 davon (eine oder keine ist erlaubt, Bestätigen beendet die Wahl). Höchstens 2 kommen auf die Hand, der Rest wird gemischt zurückgelegt. Anschließend darf der Spieler eine der so genommenen Infanterie sofort ohne AP auslegen oder die freie Auslage abbrechen.
+
+## Zeitpunkt: eigener Zug und Reaktion (t368, 0.690)
+
+Entscheidung nach dem Spieltest-Feedback („viele Soforteinsätze gehen nur über Reaktion“): Eine Regeländerung war nicht nötig. Nach RULES §17, §18 und §20.1 darf ein Soforteinsatz im **eigenen Hauptspielabschnitt** (AP aus dem Zugvorrat) und im **gegnerischen Zug** (AP-Reserve, meist im Reaktionsfenster) gespielt werden. Ausnahme bleiben die Karten mit dem Vermerk „nur im eigenen Zug“ (Code `OWN_TURN`); sie sind als Reaktion nicht spielbar. Karten, die einen laufenden Angriff voraussetzen (z. B. Geistiger Vorsprung, Boden-Luft-Rakete), sind im eigenen Zug ohne Angriff nicht spielbar; die Oberfläche sagt dann „Nur als Reaktion – gerade läuft kein passender Angriff“.
+
+Fehlgeschlagenes Ausspielen (ungültiges Ziel, nicht erfüllte Bedingung) kostet nichts: AP, Rabatte und Karte bleiben (`Engine._actPlayGuarded`). Die Begründung liefert `Engine.explainPlay(pid, uid)` als Probelauf auf einer Kopie des Stands.
+

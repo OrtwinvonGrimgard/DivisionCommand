@@ -200,6 +200,15 @@ async function main() {
       await page.waitForSelector('#overlay .bot-react [data-botreact]', { state: 'visible', timeout: 30000 });
       await sleep(350);
       await shot(page, 'reaktionsfenster');
+      // t368: Reaktionskarte im Fenster vergrößern, ohne das Fenster zu verlieren
+      await page.click('#overlay [data-botreact="' + ids.nap + '"] .pick-zoom');
+      await sleep(300);
+      const zoomed = await page.evaluate(() => ({ insp: document.getElementById('inspect').style.display, over: document.getElementById('inspect').classList.contains('over-dialog'), react: !!document.querySelector('#overlay .bot-react') }));
+      if (zoomed.insp !== 'flex' || !zoomed.over || !zoomed.react) throw new Error('Zoom im Reaktionsfenster: ' + JSON.stringify(zoomed));
+      await page.keyboard.press('Escape');
+      await sleep(200);
+      const after = await page.evaluate(() => ({ insp: document.getElementById('inspect').style.display, react: !!document.querySelector('#overlay .bot-react') }));
+      if (after.insp !== 'none' || !after.react) throw new Error('Escape schließt das Reaktionsfenster mit: ' + JSON.stringify(after));
       const n0 = await page.evaluate(() => window.__seq.filter((x) => x.player === 1).length);
       await sleep(3500);
       const n1 = await page.evaluate(() => window.__seq.filter((x) => x.player === 1).length);

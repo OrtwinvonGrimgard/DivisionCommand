@@ -1608,7 +1608,7 @@
         }
         switch (a.type) { // Aktionstyp unterscheiden
           case 'MULLIGAN': return this._actMulligan(pid); // neue Starthand gegen 1 AP
-          case 'PLAY': return this._actPlay(pid, a); // Karte aus der Hand spielen
+          case 'PLAY': return this._actPlayGuarded(pid, a); // Karte aus der Hand spielen (bei Fehlschlag AP und Karte zurück)
           case 'CHOOSE_SLOT': return this._actSlot(pid, a); // Einheit auf eine Stellung legen
           case 'CHOOSE_TARGET': return this._actTarget(pid, a); // Ziel aufnehmen oder Kampf lösen
           case 'ATTACK': return this._actAttack(pid, a); // Angriff einleiten
@@ -1689,6 +1689,76 @@
     }
     
     // --- Aktionshandler ---
+    /**
+     * t368: Hüllt _actPlay: Scheitert das Ausspielen (Fehlerrückgabe oder Ausnahme), bleiben AP, Rabatte und Handkarte
+     * unverändert. Vorher blieb z. B. bei „Verfahrensbruch – kein gültiges Ziel“ das AP weg (Karte zurück auf der Hand).
+     * @param {number} pid
+     * @param {object} a
+     * @returns {object}
+     */
+    _actPlayGuarded(pid, a) {
+      const p = this.player(pid);
+      const apBefore = p.ap;
+      const handBefore = p.hand.slice();
+      const costNextBefore = p.flags && Array.isArray(p.flags.costNext) ? p.flags.costNext.slice() : null;
+      const card = p.hand.find((c) => c.uid === a.uid) || null;
+      let res = null;
+      let err = null;
+      try { res = this._actPlay(pid, a); } catch (e) { err = e; }
+      if (card && (err || (res && res.ok === false))) {
+        p.ap = apBefore;
+        if (costNextBefore && p.flags) p.flags.costNext = costNextBefore;
+        const elsewhere = !!this.findInst(card.uid) || p.grave.some((c) => c.uid === card.uid) || (p.support || []).some((c) => c && c.uid === card.uid);
+        if (!elsewhere && !p.hand.some((c) => c.uid === card.uid)) p.hand = handBefore;
+      }
+      if (err) throw err;
+      return res;
+    }
+    /**
+     * t368: Warum ist (oder ist nicht) diese Handkarte jetzt spielbar? Probelauf auf einer Kopie des Stands, ändert nichts.
+     * Liefert { ok, timing, need } bzw. { ok:false, code, reason, raw } mit kurzer deutscher Begründung für die Oberfläche.
+     * @param {number} pid
+     * @param {string} uid Handkarte
+     * @returns {{ok:boolean, timing?:string, need?:string, code?:string, reason?:string, raw?:string}}
+     */
+    explainPlay(pid, uid) {
+      const st = this.state;
+      const p = st && this.player(pid);
+      if (!st || !p) return { ok: false, code: 'NO_GAME', reason: 'Keine Partie' };
+      if (st.winner != null || st.phase === 'gameover') return { ok: false, code: 'GAME_OVER', reason: 'Das Spiel ist vorbei' };
+      const card = p.hand.find((c) => c.uid === uid);
+      if (!card) return { ok: false, code: 'NOT_IN_HAND', reason: 'Karte nicht auf der Hand' };
+      const def = this.defOf(card);
+      const isInstant = def.typ === 'Soforteinsatz';
+      const isActive = st.active === pid && st.phase === 'main';
+      const timing = isActive ? 'own' : 'reaction';
+      const pend = st.pending;
+      if (pend && !(pend.kind === 'react-window' && pend.player === pid)) return { ok: false, code: 'PENDING', timing: timing, reason: 'Erst die offene Auswahl abschließen' };
+      if (!isInstant && !isActive) return { ok: false, code: 'ONLY_INSTANT', timing: timing, reason: 'Nur Soforteinsätze sind außerhalb deines Zuges spielbar' };
+      const cost = this.costOf(def, p, null, card);
+      let probeRes;
+      try {
+        const probe = new this.constructor(this.catalog, { seed: 7 });
+        probe.state = JSON.parse(JSON.stringify(st));
+        probe.state._muteEvents = true;
+        probe._uid = this._uid;
+        probe.log = [];
+        probeRes = probe.dispatch({ type: 'PLAY', player: pid, uid: uid });
+      } catch (e) { probeRes = { ok: false, error: String((e && e.message) || e) }; }
+      if (probeRes && probeRes.ok) return { ok: true, timing: timing, need: probeRes.need || null, cost: cost };
+      const raw = String((probeRes && probeRes.error) || 'Nicht möglich');
+      const code = (probeRes && probeRes.code) || null;
+      let reason = raw;
+      const m = /Nicht genug AP \((\d+)\/(\d+)\)/.exec(raw);
+      if (m) reason = 'Zu wenig AP (' + m[1] + '/' + m[2] + ')';
+      else if (p.ap < cost) reason = 'Zu wenig AP (' + p.ap + '/' + cost + ')';
+      else if (code === 'OWN_TURN') reason = 'Nur im eigenen Zug spielbar';
+      else if (code === 'NO_TGT' || code === 'BAD_TGT' || code === 'NO_INF') reason = 'Kein gültiges Ziel';
+      else if (code === 'NO_ATK' || code === 'NO_AIR' || code === 'NO_GHOST') reason = 'Nur als Reaktion – gerade läuft kein passender Angriff';
+      else if (code === 'NO_ARMOR' || code === 'NO_VEH' || code === 'NO_VET' || code === 'NO_MINE') reason = 'Kein gültiges Ziel (' + raw.replace(/\.$/, '') + ')';
+      return { ok: false, code: code || 'REJECTED', timing: timing, reason: reason, raw: raw };
+    }
+
 /**
      * Aktion PLAY: Karte aus der Hand spielen (Einheit, Unterstützung, Ausrüstung, Soforteinsatz).
      * Zahlt Kosten, setzt ein oder öffnet eine Zielwahl. Seiteneffekt: ändert `state`.
@@ -1983,7 +2053,7 @@
           loc.inst.flags.pact = true;
           loc.inst.def = (loc.inst.def || 0) + 2;
           loc.inst.defMax = (loc.inst.defMax || loc.inst.def) + 2;
-          if (src) src.flags.bonded = loc.inst.uid;
+          if (src && src.inst && src.inst.flags) src.inst.flags.bonded = loc.inst.uid; // t368: findInst liefert { inst, … }, nicht die Instanz
         }
         this.state.pending = null;
         return { ok: true };

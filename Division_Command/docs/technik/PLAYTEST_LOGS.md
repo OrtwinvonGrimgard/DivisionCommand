@@ -34,6 +34,8 @@ notes/_index.json      # Kurzliste
 - `startPlayer`, `coin` (Münzwurf)
 - `players[]`: `name`, `nation`, `doctrines[]`, `controller` (`human`/`bot`/`remote`)
 - `turns[]`: je Aktion `t`, `thinkMs`, `player`, `actor`, `action`, `botSuggestion`, `botMatch`, `result`, `ap`, `vp`, `front`, optional `combat`
+  - ab 0.690 zusätzlich (alle Felder optional, Schema bleibt 1): `card` (Name der gespielten Karte), `targetCard` (Name des Ziels), `ctx` = `{ phase, timing: 'own'|'foreign', apBefore, pending, hand[] }` (Handkartennamen nur bei Aktionen des Menschen; `pending` = offene Auswahl vor der Aktion, z. B. `react-window@0`)
+  - ab 0.690: Versuche, die schon die Oberfläche abgelehnt hat (z. B. „Zu wenig AP“, „Nur Soforteinsätze sind außerhalb deines Zuges spielbar“, falsches Feld), stehen als Eintrag mit `ui: true`, `via` (`bar`, `drop`, `arm`), `result.ok = false`, `result.error` (Begründung auf Deutsch) und `result.code` im Log. Engine-Ablehnungen standen schon vorher mit `result.error` im Log.
 - `end`: `kind`, `winner`, `reason`, `turns`, `durationMs`, `aborted`
 
 ## Auswertung
@@ -43,7 +45,7 @@ node scripts/playtest/analyze_playtest_logs.mjs pfad/zu/dc_playtest_….zip
 # oder entpackter Ordner mit logs/ und notes/
 ```
 
-Kennzahlen: WR je Nation/Doktrin, Kartennutzung, Siegarten, Partielänge, Mensch↔Bot-Abweichung, Anmerkungen/Bugs.
+Kennzahlen: WR je Nation/Doktrin, Kartennutzung, Siegarten, Partielänge, Mensch↔Bot-Abweichung, abgelehnte Aktionen des Menschen (Karte, Quelle, Grund; ab 0.690), Anmerkungen/Bugs.
 
 ## LAN-Chat (technisch)
 
@@ -57,5 +59,11 @@ Kennzahlen: WR je Nation/Doktrin, Kartennutzung, Siegarten, Partielänge, Mensch
 ## API (Browser)
 
 - `DCPlayStore` — IndexedDB + ZIP-Export
-- `DCPlayLogger` — beginMatch / recordAction / botSuggest / addChat (No-op, Chat wird nicht geloggt) / finish / abort
+- `DCPlayLogger` — beginMatch / recordAction / recordReject / actionContext / botSuggest / addChat (No-op, Chat wird nicht geloggt) / finish / abort
 - `DCPlayPanel` — show / hide / setTab
+
+## Was im Export steht – und was nicht (Stand 0.690)
+
+Enthalten: Partie-Kopf (Version, Modus, Seed, Münzwurf, Nationen, Doktrinen, Steuerung); je Aktion Zeit, Bedenkzeit, Akteur, Aktion (Typ, Karten-UID, Feld, Ziel), Bot-Vorschlag und Übereinstimmung, Ergebnis (ok, Fehlertext, Code, offene Auswahl), AP und Siegpunkte beider Seiten, beide Fronten mit aktuellen ATK/DEF, Gefechtsergebnis; ab 0.690 Kartennamen, Zeitpunkt, offene Auswahl, Handkartennamen des Menschen und von der Oberfläche abgelehnte Versuche; Anmerkungen aus dem Panel.
+
+Nicht enthalten: Chat, Bildschirmaufnahmen, einzelne Klicks (z. B. Lupe/Vergrößern), die Protokollzeilen des Tisches (Texte wie „Napalm! …“), Handkarten des Gegners, die Liste der wählbaren Ziele einer Zielwahl.

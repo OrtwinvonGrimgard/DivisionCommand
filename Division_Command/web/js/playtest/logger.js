@@ -205,12 +205,79 @@
         killed: !!(res.killed || res.targetDead)
       };
     }
+    // t368 (v0.690): Karten- und Lagenamen, die das Protokoll sonst nicht hat (nur Namen, keine Chat-/Privatdaten).
+    if (opts.card) entry.card = opts.card;
+    if (opts.targetCard) entry.targetCard = opts.targetCard;
+    if (opts.ctx) entry.ctx = opts.ctx;
     current.turns.push(entry);
     if (engine.state.winner != null || engine.state.endReason) {
       finish('completed', engine.state.winner, engine.state.endReason);
     } else {
       schedulePersist();
     }
+  }
+
+  /**
+   * t368 (v0.690): Von der Oberfläche abgelehnte Aktion (nie bei der Engine angekommen), z. B. zu wenig AP,
+   * „nur als Reaktion“, falsches Feld. Landet als Eintrag mit ui:true und result.ok=false im Partielog.
+   * @param {{engine:object, action:object, reason:string, code?:string, raw?:string, via?:string, card?:string, ctx?:object}} opts
+   */
+  function recordReject(opts) {
+    if (!current || !opts || !opts.engine) return;
+    var engine = opts.engine;
+    var action = opts.action || {};
+    var pid = action.player != null ? action.player : engine.state.active;
+    current.turns.push({
+      i: current.turns.length,
+      t: nowIso(),
+      turn: engine.state.turn,
+      active: engine.state.active,
+      player: pid,
+      actor: 'human',
+      thinkMs: null,
+      ui: true,
+      via: opts.via || null,
+      action: sanitizeAction(action),
+      result: { ok: false, error: opts.reason ? String(opts.reason) : null, code: opts.code || 'UI_REJECT', need: null, sent: false, raw: opts.raw ? String(opts.raw) : null },
+      card: opts.card || null,
+      targetCard: opts.targetCard || null,
+      ctx: opts.ctx || null,
+      ap: [engine.player(0).ap, engine.player(1).ap],
+      vp: [engine.player(0).vp || 0, engine.player(1).vp || 0]
+    });
+    schedulePersist();
+  }
+
+  /**
+   * t368: Kontext vor einer Aktion für den Export: Phase, Zeitpunkt (eigener Zug/Reaktion), offene Auswahl, AP, Handkarten-Namen.
+   * @param {object} engine
+   * @param {object} action
+   * @returns {object|null}
+   */
+  function actionContext(engine, action) {
+    try {
+      var st = engine.state;
+      var pid = action && action.player != null ? action.player : st.active;
+      var p = engine.player(pid);
+      var names = function (uid) {
+        if (!uid) return null;
+        var c = p.hand.find(function (x) { return x.uid === uid; });
+        var loc = c ? null : engine.findInst(uid);
+        var inst = c || (loc && loc.inst);
+        if (!inst) return null;
+        if (inst.facedown && loc && loc.player.id !== pid) return 'verdeckt';
+        var d = engine.defOf(inst);
+        return d ? d.name : null;
+      };
+      var ctx = {
+        phase: st.phase,
+        timing: st.active === pid ? 'own' : 'foreign',
+        apBefore: p.ap,
+        pending: st.pending ? (st.pending.kind + (st.pending.player != null ? '@' + st.pending.player : '')) : null,
+        hand: p.hand.map(function (c) { var d = engine.defOf(c); return d ? d.name : '?'; })
+      };
+      return { ctx: ctx, card: names(action && action.uid), targetCard: names(action && (action.target || action.targetUid)) };
+    } catch (e) { return null; }
   }
 
   /* Chat wird bewusst NICHT mehr im Partielog gespeichert (nicht exportieren). API bleibt als No-op. */
@@ -246,6 +313,8 @@
   global.DCPlayLogger = {
     beginMatch: beginMatch,
     recordAction: recordAction,
+    recordReject: recordReject,
+    actionContext: actionContext,
     botSuggest: botSuggest,
     addChat: addChat,
     finish: finish,

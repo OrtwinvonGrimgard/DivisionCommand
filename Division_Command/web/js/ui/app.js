@@ -431,7 +431,9 @@
       }
     });
     document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && inspectOverDialog()) { hideInspect(); e.preventDefault(); return; } // t368: nur die Ansicht schließen, Auswahl bleibt
       if (e.key === 'Escape') {
+        hideInstantBar();
         hideInspect(); // große Karte schließen
         hideHover();
         if (engine && engine.state && engine.state.pending) { // offene Wahl des Spielers
@@ -445,6 +447,7 @@
 
   /* Neue Partie: Zufall, Decks, Namen, Tisch zeigen. */
     function installPlayLogger(eng, modeName, youPid) {
+    rejectLog = [];
     if (!window.DCPlayLogger || !eng || eng._playLogHooked) return;
     try {
       DCPlayLogger.beginMatch({ engine: eng, mode: modeName, you: youPid });
@@ -459,6 +462,12 @@
         try { suggestion = DCPlayLogger.botSuggest(eng, pid); } catch (eSug) { suggestion = null; }
       }
       var res;
+      var meta = null; // t368: Kartennamen, Phase, Zeitpunkt, Hand (nur Mensch) vor der Aktion festhalten
+      try {
+        meta = DCPlayLogger.actionContext ? DCPlayLogger.actionContext(eng, action) : null;
+        if (meta && meta.ctx && isBot) delete meta.ctx.hand;
+      } catch (eMeta) { meta = null; }
+      var extraRec = meta ? { card: meta.card, targetCard: meta.targetCard, ctx: meta.ctx } : {};
       try { res = rawDispatch(action); }
       catch (err) {
         try {
@@ -466,7 +475,8 @@
             engine: eng, action: action,
             result: { ok: false, error: String(err && err.message ? err.message : err) },
             actor: isBot ? 'bot' : 'human',
-            botSuggestion: suggestion
+            botSuggestion: suggestion,
+            card: extraRec.card, targetCard: extraRec.targetCard, ctx: extraRec.ctx
           });
         } catch (eRec) { if (typeof console !== 'undefined' && console.debug) console.debug('[dc] app.js: ignorierter Fehler', eRec); }
         throw err;
@@ -475,7 +485,8 @@
         DCPlayLogger.recordAction({
           engine: eng, action: action, result: res || { ok: true },
           actor: isBot ? 'bot' : 'human',
-          botSuggestion: isBot ? null : suggestion
+          botSuggestion: isBot ? null : suggestion,
+          card: extraRec.card, targetCard: extraRec.targetCard, ctx: extraRec.ctx
         });
       } catch (eRec2) { if (typeof console !== 'undefined' && console.debug) console.debug('[dc] app.js: ignorierter Fehler', eRec2); }
       return res;
@@ -660,7 +671,7 @@
       eventPlaying = false; eventFlying = false;
       var ov = $('#overlay');
       if (ov) ov.style.display = 'none';
-      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.688 Alpha');
+      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.690 Alpha');
       window.dcTimerHold = true;
       render();
       // t256: Münzwurf erst nach dem Einblend-Countdown zeigen. Vorher lag er unter dem
@@ -722,6 +733,8 @@
       if (originalDef) soundDef = JSON.parse(JSON.stringify(originalDef));
     } catch (audioLookupError) { if (typeof console !== 'undefined' && console.debug) console.debug('[dc] app.js: ignorierter Fehler', audioLookupError); }
     var res;
+    var rejName = '';
+    try { if (action && action.type === 'PLAY' && action.uid) rejName = handCardName(action.player, action.uid); } catch (eNm) { rejName = ''; }
     try { res = engine.dispatch(action); }
     catch (err) { showErr(String(err.message || err)); return; }
     if (res && res.sent) {
@@ -763,6 +776,7 @@
       render();
       var bad = $('#hint');
       if (bad) bad.textContent = res.error || 'Ungültig';
+      reportEngineReject(action, res, rejName);
       return res;
     }
     try { render(); }
@@ -1116,7 +1130,8 @@
       var card = me.hand.find(function (c) { return c.uid === o.uid; });
       var def = card ? engine.defOf(card) : (engine.byId && engine.byId[o.cardId]) || { image: 'rueckseite.jpg' };
       return '<button type="button" class="pick-card" data-botreact="' + escapeHtml(o.uid) + '" title="' + escapeHtml(o.name + ' · ' + o.cost + ' AP') + '">' +
-        artTag(def, false) + '<span class="br-cap">' + escapeHtml(o.name) + ' · ' + o.cost + ' AP</span></button>';
+        artTag(def, false) + '<span class="br-cap">' + escapeHtml(o.name) + ' · ' + o.cost + ' AP</span>' +
+        '<span class="pick-zoom" role="button" aria-label="Karte vergrößern" title="Vergrößern (auch Rechtsklick oder lange drücken)" data-zoom-uid="' + escapeHtml(o.uid) + '">🔍</span></button>';
     }).join('');
     ov.innerHTML = '<div class="modal bot-react" role="dialog" aria-labelledby="bot-react-h">' +
       '<h2 id="bot-react-h">Reaktionsfenster</h2>' +
@@ -1128,8 +1143,10 @@
       (reactMode === 'brief' ? '<p class="tiny br-count" id="botseq-react-count"></p>' : '') +
       '</div>';
     ov.style.display = 'flex';
+    bindDialogZoom(ov, function (b) { return b.getAttribute('data-botreact'); });
     ov.querySelectorAll('[data-botreact]').forEach(function (b) {
-      b.onclick = function () {
+      b.onclick = function (ev) {
+        if (ev && b._dcZoomGuard && b._dcZoomGuard(ev)) return;
         var uid = b.getAttribute('data-botreact');
         closeBotReact();
         var r = dispatch({ type: 'PLAY', player: you, uid: uid });
@@ -1525,14 +1542,28 @@
         }
         var def = card ? engine.defOf(card) : { image: 'rueckseite.jpg' };
         var hide = !card || card.facedown || /verdeckt/i.test(c.label || '');
-        return '<button type="button" class="pick-card" data-react="' + c.target + '">' + artTag(def, hide) + '</button>';
+        var rOwner = loc ? loc.player.id : pend.player;
+        return '<button type="button" class="pick-card" data-react="' + c.target + '"' + pickTitleAttr(card, def, hide, rOwner, viewer) + '>' + artTag(def, hide) + pickExtras(card, def, hide, c.target, rOwner, viewer, loc) + '</button>';
       }).join('') + '</div>';
       ov.innerHTML = '<div class="modal"><h2>Meldung</h2><p>' + escapeHtml(pend.prompt || 'Der Gegner hat eine Aktion deklariert.') +
         '</p><p>Du kannst reagieren oder bestätigen und weitergeben.</p>' +
         btns + ' <button type="button" id="react-pass">Bestätigen und weitergeben</button></div>';
       ov.style.display = 'flex';
+      /* t368: Angreifer und Ziel der Meldung mit Werten und Zoom */
+      var rwH2 = ov.querySelector('.modal h2');
+      var rwBits = [];
+      [['Angreifer', pend.attackerUid], ['Ziel', pend.targetUid]].forEach(function (pr) {
+        var li = pr[1] ? lookupCard(pr[1]) : null;
+        if (!li || !li.card) return;
+        var ld = engine.defOf(li.card);
+        var hid = !!(li.card.facedown && li.owner !== viewer);
+        rwBits.push(pr[0] + ': ' + (hid ? '<span>Verdeckte Karte</span>' : '<button type="button" class="pick-src-btn" data-zoom-uid="' + escapeHtml(li.card.uid) + '">🔍 <strong>' + escapeHtml(ld.name) + '</strong> ' + statCaption(li.card, ld) + '</button>'));
+      });
+      if (rwH2 && rwBits.length) rwH2.insertAdjacentHTML('afterend', '<p class="pick-src">' + rwBits.join(' → ') + '</p>');
+      bindDialogZoom(ov, function (b) { return b.getAttribute('data-react'); });
       ov.querySelectorAll('[data-react]').forEach(function (b) {
-        b.onclick = function () {
+        b.onclick = function (ev) {
+          if (ev && b._dcZoomGuard && b._dcZoomGuard(ev)) return;
           ov.style.display = 'none';
           dispatch({ type: 'PLAY', player: pend.player, uid: b.getAttribute('data-react') });
         };
@@ -1632,7 +1663,7 @@
       }
       var hide = !card || card.facedown || /verdeckt/i.test(c.label || '');
       var def = card ? engine.defOf(card) : { image: 'rueckseite.jpg', name: c.label || '' };
-      return '<button type="button" class="pick-card' + (on ? ' on' : '') + '" data-i="' + i + '">' + artTag(def, hide) + '</button>';
+      return '<button type="button" class="pick-card' + (on ? ' on' : '') + '" data-i="' + i + '"' + pickTitleAttr(card, def, hide, owner, viewer) + '>' + artTag(def, hide) + pickExtras(card, def, hide, c.target, owner, viewer, loc) + '</button>';
     }
     function ownerOfChoice(c) {
       if (c.slot) return pend.player;
@@ -1668,14 +1699,25 @@
 
       '</div>' + extra + '<button type="button" id="btn-cancel-pend"' + (pend.kind === 'tac-discard' || pend.kind === 'tac-aura-section' ? ' disabled title="Diese Auswahl ist verpflichtend"' : '') + '>Abbrechen</button></div>';
     hideHover();
-    hideInspect(); // große Karte schließen
+    if (!inspectOverDialog()) hideInspect(); // große Karte schließen
     ov.style.display = 'flex';
+    /* t368: gespielte Karte (Soforteinsatz) ansehen können, bevor man das Ziel wählt */
+    var srcCard = pend.card || (pend.srcUid ? ((engine.findInst(pend.srcUid) || {}).inst || null) : null);
+    var h2 = ov.querySelector('.modal h2');
+    if (srcCard && h2 && srcCard.uid) {
+      var sdef = engine.defOf(srcCard);
+      var scost = '';
+      try { scost = ' · ' + engine.costOf(sdef, engine.player(pend.player)) + ' AP'; } catch (eSc) { scost = ''; }
+      h2.insertAdjacentHTML('afterend', '<p class="pick-src"><button type="button" class="pick-src-btn" data-zoom-uid="' + escapeHtml(srcCard.uid) + '">🔍 Gespielt: <strong>' + escapeHtml(sdef.name) + '</strong>' + escapeHtml(scost) + ' – ansehen</button></p>');
+    }
+    bindDialogZoom(ov, function (b) { var cc = pend.choices && pend.choices[Number(b.getAttribute('data-i'))]; return cc && cc.target; });
     ov.querySelectorAll('.pick-card, .choices button').forEach(function (btn) {
       btn.onmouseenter = function () { btn.classList.add('hovering'); };
       btn.onmouseleave = function () { btn.classList.remove('hovering'); };
       btn.onclick = function (ev) {
         ev.preventDefault();
         ev.stopPropagation();
+        if (btn._dcZoomGuard && btn._dcZoomGuard(ev)) return;
         var idx = Number(btn.getAttribute('data-i'));
         var c = pend.choices[idx];
         if (!c && btn.getAttribute('data-id')) {
@@ -1854,7 +1896,7 @@
     };
   }
     function openInspect(opts) { // Karte vergrößern
-    if (dialogOpen()) return;
+    if (dialogOpen() && !opts.overDialog) return; // t368: über einem Auswahldialog ausdrücklich erlaubt
     var box = document.getElementById('inspect');
     if (box && box.style.display === 'flex' && box.getAttribute('data-uid') === String(opts.uid || opts.def && opts.def.id || '')) {
 
@@ -1889,7 +1931,7 @@
     }
     var buttons = opts.buttons || [{ id: 'close', label: 'Schließen' }];
     var actNotes = [];
-    if (!facedown || (inst && opts.uid)) {
+    if ((!facedown || (inst && opts.uid)) && !opts.overDialog) {
       var auto = inspectEngineActions(opts, buttons);
       if (auto) { buttons = auto.buttons; actNotes = auto.notes; if (!opts.onAction) opts.onAction = auto.onAction; }
     }
@@ -1932,6 +1974,7 @@
     }
     box.innerHTML = html;
     box.style.display = 'flex';
+    box.classList.toggle('over-dialog', !!opts.overDialog);
     box.setAttribute('data-uid', String(opts.uid || (def && def.id) || ''));
     box.onclick = function (ev) {
       if (ev.target === box || (ev.target && ev.target.tagName === 'IMG')) hideInspect(); // große Karte schließen
@@ -2671,6 +2714,252 @@
     if (hint) hint.textContent = msg;
     // t279: nicht mehr in die Zonen-Beschriftung schreiben – die steht jetzt hochkant in der Randleiste.
   }
+
+  /* ===== t368 (v0.690): Rückmeldung bei Ablehnung, Soforteinsatz-Leiste, Zoom in Auswahldialogen ===== */
+  var rejectLog = []; // Ablehnungen der Oberfläche fürs Protokoll (nicht Teil des Spielstands)
+  var toastTimer = 0;
+  /** Kurze Meldung über dem Tisch (auch über offenen Dialogen). */
+  function showToast(msg) {
+    var el = document.getElementById('dc-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'dc-toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add('show');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { el.classList.remove('show'); }, 3800);
+  }
+  /** Protokollfenster: Engine-Log plus Ablehnungen (✋), die nur die Oberfläche kennt. */
+  function renderLog() {
+    var el = document.getElementById('log');
+    if (!el || !engine) return;
+    var n = engine.log.length;
+    var items = engine.log.map(function (l, i) { return { at: i, msg: l.msg, rej: false }; });
+    rejectLog = rejectLog.filter(function (r) { return r.at <= n; });
+    rejectLog.forEach(function (r) { items.push({ at: r.at - 0.5, msg: r.msg, rej: true }); });
+    items.sort(function (a, b) { return a.at - b.at; });
+    el.innerHTML = items.slice(-40).reverse().map(function (l) {
+      return '<div' + (l.rej ? ' class="log-reject"' : '') + '>' + escapeHtml(l.msg) + '</div>';
+    }).join('');
+  }
+  function noteReject(msg) {
+    showToast(msg);
+    rejectLog.push({ at: engine.log.length, msg: '✋ Nicht möglich – ' + msg });
+    renderLog();
+  }
+  function handCardName(viewer, uid) {
+    try {
+      var c = engine.player(viewer).hand.find(function (x) { return x.uid === uid; });
+      return c ? engine.defOf(c).name : '';
+    } catch (e) { return ''; }
+  }
+  /**
+   * Die Oberfläche lehnt ein Ausspielen ab, bevor die Engine es sieht: kurze Begründung als Hinweis, Toast,
+   * Protokollzeile und Eintrag im Playtest-Log (ui:true).
+   */
+  function rejectPlay(viewer, uid, reason, extra) {
+    extra = extra || {};
+    var name = handCardName(viewer, uid);
+    var msg = (name ? name + ': ' : '') + reason;
+    say(msg);
+    noteReject(msg);
+    try {
+      if (window.DCPlayLogger && DCPlayLogger.recordReject) {
+        var act = { type: extra.type || 'PLAY', player: viewer, uid: uid };
+        if (extra.target) act.target = extra.target;
+        var meta = DCPlayLogger.actionContext ? DCPlayLogger.actionContext(engine, act) : null;
+        DCPlayLogger.recordReject({ engine: engine, action: act, reason: reason, code: extra.code, raw: extra.raw, via: extra.via, card: name || (meta && meta.card) || null, targetCard: meta ? meta.targetCard : null, ctx: meta ? meta.ctx : null });
+      }
+    } catch (eRej) { if (typeof console !== 'undefined' && console.debug) console.debug('[dc] app.js: ignorierter Fehler', eRej); }
+  }
+  /** Die Engine hat eine Aktion abgelehnt (steht schon im Playtest-Log): Grund als Toast und Protokollzeile. */
+  function reportEngineReject(action, res, name) {
+    if (!engine || !res || res.ok !== false || !action) return;
+    if ((mode === 'bot' || mode === 'tutorial') && action.player !== you) return;
+    var raw = String(res.error || 'Nicht möglich');
+    var m = /Nicht genug AP \((\d+)\/(\d+)\)/.exec(raw);
+    var reason = m ? 'Zu wenig AP (' + m[1] + '/' + m[2] + ')' : raw;
+    noteReject((name ? name + ': ' : '') + reason);
+  }
+  /** Gedruckte und aktuelle Werte als kurze Zeile (z. B. „A3▲ V5“), leer für Karten ohne Werte. */
+  function statCaption(card, def) {
+    if (!def || def.atk == null) return '';
+    var atk = def.atk, dv = def.def, pa = def.atk, pd = def.def;
+    try {
+      if (card && card.uid && engine.explainStats && engine.findInst(card.uid)) {
+        var ex = engine.explainStats(card);
+        atk = ex.atk; dv = ex.def; pa = ex.printedAtk; pd = ex.printedDef;
+      }
+    } catch (eSt) { if (typeof console !== 'undefined' && console.debug) console.debug('[dc] app.js: ignorierter Fehler', eSt); }
+    function part(lab, now, printed) {
+      var tone = statTone(now, printed);
+      return '<span class="pc-' + tone + '">' + lab + now + (tone === 'up' ? '▲' : tone === 'down' ? '▼' : '') + '</span>';
+    }
+    return part('A', atk, pa) + ' ' + part('V', dv, pd);
+  }
+  function lookupCard(uid) {
+    if (!engine || !engine.state || !uid) return null;
+    var loc = engine.findInst(uid);
+    if (loc) return { card: loc.inst, owner: loc.player.id };
+    var pend = engine.state.pending;
+    if (pend && pend.card && pend.card.uid === uid) return { card: pend.card, owner: pend.player };
+    var found = null;
+    engine.state.players.forEach(function (pl) {
+      (pl.hand || []).concat(pl.support || []).concat(pl.grave || []).forEach(function (x) {
+        if (x && x.uid === uid) found = { card: x, owner: pl.id };
+      });
+    });
+    return found;
+  }
+  /** Zoom-Knopf plus Wertezeile für eine Karte im Auswahldialog (HTML-Anhang an die .pick-card). */
+  function pickExtras(card, def, hide, uid, owner, viewer, loc) {
+    if (!card || !def) return '';
+    var name = hide && owner !== viewer ? 'Verdeckte Karte' : def.name;
+    var stats = hide && owner !== viewer ? '' : statCaption(card, def);
+    var canZoom = !(card.facedown && owner !== viewer);
+    var pos = loc && loc.zone === 'front' ? loc.section + (loc.row + 1) : loc && loc.zone === 'support' ? 'Support' : loc && loc.zone === 'equip' ? 'Ausrüstung' : '';
+    return (pos ? '<span class="pick-pos">' + escapeHtml(pos) + '</span>' : '') + '<span class="pick-cap"><span class="pick-name">' + escapeHtml(name) + '</span>' + (stats ? '<span class="pick-stats">' + stats + '</span>' : '') + '</span>' +
+      (canZoom && uid ? '<span class="pick-zoom" role="button" aria-label="Karte vergrößern" title="Vergrößern (auch Rechtsklick oder lange drücken)" data-zoom-uid="' + escapeHtml(uid) + '">🔍</span>' : '');
+  }
+  function pickTitleAttr(card, def, hide, owner, viewer) {
+    if (!card || !def) return '';
+    if (hide && owner !== viewer) return ' title="Verdeckte Karte" aria-label="Verdeckte Karte"';
+    var t = def.name;
+    try {
+      if (def.atk != null && card.uid && engine.findInst(card.uid) && engine.explainStats) {
+        var ex = engine.explainStats(card);
+        t += ' – ATK ' + ex.atk + (ex.atk !== ex.printedAtk ? ' (gedruckt ' + ex.printedAtk + ')' : '') + ', DEF ' + ex.def + (ex.def !== ex.printedDef ? ' (gedruckt ' + ex.printedDef + ')' : '');
+      } else if (def.atk != null) t += ' – ATK ' + def.atk + ', DEF ' + def.def;
+    } catch (eT) { if (typeof console !== 'undefined' && console.debug) console.debug('[dc] app.js: ignorierter Fehler', eT); }
+    return ' title="' + escapeHtml(t) + '" aria-label="' + escapeHtml(t) + '"';
+  }
+  function inspectOverDialog() {
+    var box = document.getElementById('inspect');
+    return !!(box && box.style.display === 'flex' && box.classList.contains('over-dialog'));
+  }
+  /** Große Kartenansicht über einem offenen Auswahldialog, ohne die Auswahl abzubrechen. */
+  function zoomCard(uid) {
+    var info = lookupCard(uid);
+    if (!info || !info.card) return false;
+    var viewerId = activePlayer();
+    var hide = !!(info.card.facedown && info.owner !== viewerId);
+    if (botReact && botReact.timer) {
+      window.clearInterval(botReact.timer);
+      botReact.timer = 0;
+      var cn = document.getElementById('botseq-react-count');
+      if (cn) cn.textContent = 'Countdown angehalten (Ansicht offen).';
+    }
+    openInspect({ def: engine.defOf(info.card), inst: info.card, facedown: hide, uid: info.card.uid, zone: 'dialog', overDialog: true, buttons: [{ id: 'close', label: 'Zurück zur Auswahl' }] });
+    return true;
+  }
+  /**
+   * Zoom für alle Karten eines Auswahldialogs: Lupe, Rechtsklick, lange drücken, Taste V; Auswahl bleibt offen.
+   * @param {Element} root Dialog
+   * @param {function(Element):string} uidOf liefert die Karten-UID einer .pick-card
+   */
+  function bindDialogZoom(root, uidOf) {
+    root.querySelectorAll('[data-zoom-uid]').forEach(function (z) {
+      z.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        zoomCard(z.getAttribute('data-zoom-uid'));
+      });
+    });
+    root.querySelectorAll('.pick-card').forEach(function (btn) {
+      var uid = uidOf(btn);
+      if (!uid) return;
+      var timer = 0;
+      btn._dcZoomGuard = function (ev) {
+        if (ev.target && ev.target.closest && ev.target.closest('[data-zoom-uid]')) { ev.preventDefault(); ev.stopPropagation(); zoomCard(ev.target.closest('[data-zoom-uid]').getAttribute('data-zoom-uid')); return true; }
+        if (btn._dcLong) { btn._dcLong = false; ev.preventDefault(); ev.stopPropagation(); return true; }
+        return false;
+      };
+      btn.addEventListener('contextmenu', function (ev) { ev.preventDefault(); ev.stopPropagation(); zoomCard(uid); });
+      btn.addEventListener('pointerdown', function (ev) {
+        if (ev.target && ev.target.closest && ev.target.closest('[data-zoom-uid]')) return;
+        btn._dcLong = false;
+        window.clearTimeout(timer);
+        timer = window.setTimeout(function () { btn._dcLong = true; zoomCard(uid); }, 480);
+      });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (t) { btn.addEventListener(t, function () { window.clearTimeout(timer); }); });
+      btn.addEventListener('keydown', function (ev) { if (ev.key === 'v' || ev.key === 'V') { ev.preventDefault(); zoomCard(uid); } });
+    });
+  }
+  function disarmHand() {
+    armedPlay = null;
+    document.body.classList.remove('dc-armed');
+    clearDropMarks();
+    document.querySelectorAll('#hand .card.picked').forEach(function (c) { c.classList.remove('picked'); });
+    hideInstantBar();
+  }
+  function hideInstantBar() {
+    var b = document.getElementById('instant-bar');
+    if (b) b.style.display = 'none';
+  }
+  /** Leiste nur sichtbar, solange die Karte ausgewählt ist und noch auf der Hand liegt. */
+  function syncInstantBar() {
+    var b = document.getElementById('instant-bar');
+    if (!b || b.style.display === 'none') return;
+    var uid = b.getAttribute('data-uid');
+    var ok = !!(engine && armedPlay && armedPlay.uid === uid && engine.player(armedPlay.who).hand.some(function (c) { return c.uid === uid; }));
+    if (!ok) hideInstantBar();
+  }
+  /**
+   * Soforteinsatz ausspielen (eigener Zug oder als Reaktion): erst Begründung prüfen, dann PLAY (mit Ziel, wenn eins gewählt wurde).
+   * Ohne Ziel öffnet die Engine ihre Zielwahl, die jetzt ebenfalls vergrößerbar ist.
+   */
+  function playInstantFlow(uid, viewer, targetUid, via) {
+    var card = engine.player(viewer).hand.find(function (c) { return c.uid === uid; });
+    if (!card) return null;
+    var ex = engine.explainPlay ? engine.explainPlay(viewer, uid) : { ok: true };
+    if (!ex.ok) { rejectPlay(viewer, uid, ex.reason, { code: ex.code, raw: ex.raw, via: via, target: targetUid }); return ex; }
+    var act = { type: 'PLAY', player: viewer, uid: uid };
+    if (targetUid) act.target = targetUid;
+    var res = dispatch(act);
+    var pend = engine.state && engine.state.pending;
+    if (res && res.ok && targetUid && pend && pend.player === viewer && /^(instant-target|resist-unit|clear-atk)$/.test(pend.kind)) {
+      dispatch({ type: 'CHOOSE_TARGET', player: viewer, target: targetUid });
+    }
+    return res;
+  }
+  function showInstantBar(uid, viewer) {
+    var me = engine.player(viewer);
+    var card = me.hand.find(function (c) { return c.uid === uid; });
+    var def = card ? engine.defOf(card) : null;
+    if (!def || def.typ !== 'Soforteinsatz') { hideInstantBar(); return; }
+    var ex = engine.explainPlay ? engine.explainPlay(viewer, uid) : { ok: true };
+    var cost = engine.costOf(def, me, null, card);
+    var b = document.getElementById('instant-bar');
+    if (!b) { b = document.createElement('div'); b.id = 'instant-bar'; b.setAttribute('role', 'group'); b.setAttribute('aria-label', 'Soforteinsatz'); document.body.appendChild(b); }
+    b.setAttribute('data-uid', uid);
+    var when = ex.timing === 'reaction' ? 'Reaktion' : 'eigener Zug';
+    var state = ex.ok ? (ex.need ? 'Ziel wird danach gewählt' : 'sofort spielbar') : ex.reason;
+    b.innerHTML = '<span class="ib-name">' + escapeHtml(def.name) + ' · ' + cost + ' AP · ' + when + '</span>' +
+      '<span class="ib-state ' + (ex.ok ? 'ok' : 'no') + '">' + escapeHtml(state) + '</span>' +
+      '<button type="button" class="primary" data-ib="play"' + (ex.ok ? '' : ' aria-disabled="true" title="' + escapeHtml(ex.reason || '') + '"') + '>Jetzt spielen</button>' +
+      '<button type="button" data-ib="view">Ansehen</button>' +
+      '<button type="button" data-ib="cancel">Abbrechen</button>';
+    b.style.display = 'flex';
+    var hand = document.getElementById('hand');
+    if (hand && hand.getBoundingClientRect) {
+      var hr = hand.getBoundingClientRect();
+      b.style.bottom = Math.max(8, Math.round(window.innerHeight - hr.top + 8)) + 'px';
+    }
+    b.querySelector('[data-ib="play"]').onclick = function () {
+      if (!ex.ok) { rejectPlay(viewer, uid, ex.reason, { code: ex.code, raw: ex.raw, via: 'bar' }); return; }
+      disarmHand();
+      playInstantFlow(uid, viewer, '', 'bar');
+    };
+    b.querySelector('[data-ib="view"]').onclick = function () {
+      openInspect({ def: def, facedown: false, uid: uid, zone: 'hand', buttons: [{ id: 'close', label: 'Zurück' }] });
+    };
+    b.querySelector('[data-ib="cancel"]').onclick = function () { disarmHand(); say('Auswahl aufgehoben.'); };
+  }
+
   /**
    * Spielt eine Handkarte auf einen Slot über `dispatch` (nach legaler Markierung).
    * @param {string} uid
@@ -2686,18 +2975,18 @@
     var card = me.hand.find(function (c) { return c.uid === uid; });
     var hint = document.getElementById('hint');
     if (!card || !slot) {
-      if (!slot) say('Nicht auf einem Feld losgelassen.');
+      if (!slot) rejectPlay(viewer, uid, 'Nicht auf einem Feld losgelassen', { code: 'NO_DROP', via: 'drop' });
       return;
     }
     var def = engine.defOf(card);
     var cost = engine.costOf(def, me, null, card);
     if (me.ap < cost) {
-      say('Nicht genug AP (' + me.ap + '/' + cost + '). ' + def.name + ' bleibt auf der Hand.');
+      rejectPlay(viewer, uid, 'Zu wenig AP (' + me.ap + '/' + cost + ') – die Karte bleibt auf der Hand', { code: 'AP', via: 'drop' });
       return;
     }
     var active = engine.state.active === viewer && engine.state.phase === 'main';
     if (def.typ !== 'Soforteinsatz' && !active) {
-      if (hint) hint.textContent = 'Nur Soforteinsätze außerhalb deines Zuges.';
+      rejectPlay(viewer, uid, 'Nur Soforteinsätze sind außerhalb deines Zuges spielbar', { code: 'ONLY_INSTANT', via: 'drop' });
       return;
     }
     var front = slot.closest && slot.closest('#my-front');
@@ -2714,7 +3003,7 @@
         row = ix % 3;
       }
       if ((section !== 'L' && section !== 'C' && section !== 'R') || !(row >= 0 && row <= 2)) {
-        if (hint) hint.textContent = 'Einheiten auf ein freies Feld der eigenen Front.';
+        rejectPlay(viewer, uid, 'Einheiten nur auf ein freies Feld der eigenen Front', { code: 'BAD_SLOT', via: 'drop' });
         return;
       }
       dispatch({
@@ -2762,25 +3051,19 @@
       if (isSec) {
         var sec = slot.getAttribute('data-section');
         var side = enemy ? 'enemy' : 'own';
+        var exSec = engine.explainPlay ? engine.explainPlay(viewer, uid) : { ok: true };
+        if (!exSec.ok) { rejectPlay(viewer, uid, exSec.reason, { code: exSec.code, raw: exSec.raw, via: 'drop' }); return; }
         dispatch({ type: 'PLAY', player: viewer, uid: uid });
         if (engine.state.pending && engine.state.pending.kind === 'instant-section' && sec) {
           dispatch({ type: 'CHOOSE_TARGET', player: viewer, target: 'sec:' + side + ':' + sec });
         }
         return;
       }
-      if (enemy && slot.dataset.uid) {
-        dispatch({ type: 'PLAY', player: viewer, uid: uid, target: slot.dataset.uid });
-        if (engine.state.pending && (engine.state.pending.kind === 'instant-target' || engine.state.pending.kind === 'resist-unit' || engine.state.pending.kind === 'clear-atk' || engine.state.pending.kind === 'instant-section')) {
-          if (engine.state.pending.kind === 'instant-section') {
-            dispatch({ type: 'CHOOSE_TARGET', player: viewer, target: 'sec:enemy:' + (slot.getAttribute('data-section') || 'C') });
-          } else {
-            dispatch({ type: 'CHOOSE_TARGET', player: viewer, target: slot.dataset.uid });
-          }
-        }
-        return;
-      }
+      /* t368: Soforteinsätze gehen auf jedes Feld (eigene Einheit, Gegner, Support) – ohne Ziel öffnet die Engine die Zielwahl. */
+      playInstantFlow(uid, viewer, slot.getAttribute('data-uid') || '', 'drop');
+      return;
     }
-    if (hint) hint.textContent = def.typ === 'Einheit' ? 'Einheiten auf ein freies Feld der eigenen Front.' : 'Dieses Feld nimmt die Karte nicht.';
+    rejectPlay(viewer, uid, def.typ === 'Einheit' ? 'Einheiten nur auf ein freies Feld der eigenen Front' : def.typ === 'Unterstützung' ? 'Unterstützung nur auf ein freies Support-Feld' : def.typ === 'Ausrüstung' ? 'Ausrüstung nur auf eine eigene Einheit' : 'Dieses Feld nimmt die Karte nicht', { code: 'BAD_SLOT', via: 'drop' });
   }
   function stickPlayedUnit(viewer, uid) {
     var pl = engine.player(viewer);
@@ -3131,12 +3414,19 @@ document.querySelectorAll('#my-front .slot.empty, #my-support .slot.empty').forE
     var card = mep.hand.find(function (c) { return c.uid === uid; });
     if (!card) return;
     var def = engine.defOf(card);
+    var exArm = engine.explainPlay ? engine.explainPlay(who, uid) : { ok: true };
+    if (!exArm.ok && def.typ !== 'Soforteinsatz') { // t368: gleich sagen, warum es jetzt nicht geht
+      disarmHand();
+      rejectPlay(who, uid, exArm.reason, { code: exArm.code, raw: exArm.raw, via: 'arm' });
+      return;
+    }
     armedPlay = { uid: uid, who: who, facedown: !!facedown };
     document.body.classList.add('dc-armed');
     clearDropMarks();
     markLegalSlots(def);
     var hint = document.getElementById('hint');
-    if (hint) hint.textContent = 'Ausgewählt. Leuchtendes Feld antippen. Nochmal auf die Karte: abbrechen.';
+    if (hint) hint.textContent = def.typ === 'Soforteinsatz' ? 'Soforteinsatz: unten „Jetzt spielen“ oder Ziel/Feld antippen.' : 'Ausgewählt. Leuchtendes Feld antippen. Nochmal auf die Karte: abbrechen.';
+    if (def.typ === 'Soforteinsatz') showInstantBar(uid, who); else hideInstantBar();
     document.querySelectorAll('.slot.legal').forEach(function (slot) {
       slot.onclick = function (ev) {
         ev.preventDefault();
@@ -3399,6 +3689,7 @@ document.querySelectorAll('#my-front .slot.empty, #my-support .slot.empty').forE
 
     }).join('')) || dirty;
     updatePiles();
+    syncInstantBar();
     rememberRects();
     if (isTerminal(st)) { showMatchEnd(st); return; }
     document.querySelectorAll('#my-front .slot.filled, #enemy-front .slot.filled, #my-support .slot.filled, #enemy-support .slot.filled, .doctrine-card').forEach(function (tile) {
@@ -3428,6 +3719,7 @@ document.querySelectorAll('#my-front .slot.empty, #my-support .slot.empty').forE
           document.body.classList.remove('dc-armed');
           clearDropMarks();
           document.querySelectorAll('#hand .card.picked').forEach(function (c) { c.classList.remove('picked'); });
+          hideInstantBar();
           var hint = document.getElementById('hint');
           if (hint) hint.textContent = 'Auswahl aufgehoben.';
           return;
@@ -3730,9 +4022,7 @@ document.querySelectorAll('#my-front .slot.empty, #my-support .slot.empty').forE
     $('#hint').textContent = st.pending // offene Wahl des Spielers
       ? 'Ziel oder Stellung wählen.'
       : 'Karte ziehen zum Ausspielen. Rechtsklick/Doppelklick: vergrößern. Hover: Vorschau. Shift+Rechtsklick: verdeckt scharf.';
-    $('#log').innerHTML = engine.log.slice(-40).reverse().map(function (l) {
-      return '<div>' + escapeHtml(l.msg) + '</div>'; // HTML-Sonderzeichen escapen
-    }).join('');
+    renderLog(); // t368: Engine-Log plus Ablehnungen der Oberfläche
     if (window.DCTableChat) { try { DCTableChat.refresh(); } catch (eChat) { if (typeof console !== 'undefined' && console.debug) console.debug('[dc] app.js: ignorierter Fehler', eChat); } }
     // t259: Fremde tac-Wahl nicht über eine laufende Meldung legen (ersetzte sonst den Recap,
     // dessen Abschluss das Overlay dann nicht mehr schloss).

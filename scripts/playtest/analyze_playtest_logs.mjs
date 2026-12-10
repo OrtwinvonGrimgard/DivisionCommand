@@ -77,6 +77,7 @@ function main() {
   let durations = [];
   let turnCounts = [];
   let botCmp = { total: 0, match: 0 };
+  const rejects = {}; // t368: abgelehnte Aktionen (Engine und Oberfläche) nach Karte und Grund
 
   for (const g of games) {
     const end = g.end || {};
@@ -101,8 +102,12 @@ function main() {
     for (const t of g.turns || []) {
       const a = t.action || {};
       if (a.type === 'PLAY_CARD' || a.type === 'PLAY') {
-        const cid = a.cardId || a.id || (a.uid ? 'uid:' + a.uid : a.type);
+        const cid = t.card || a.cardId || a.id || (a.uid ? 'uid:' + a.uid : a.type);
         cardPlay[cid] = (cardPlay[cid] || 0) + 1;
+      }
+      if (t.result && t.result.ok === false && t.actor !== 'bot') {
+        const key = (t.card || (a.uid ? 'uid:' + a.uid : a.type)) + ' · ' + (t.ui ? 'Oberfläche' : 'Engine') + ' · ' + String(t.result.error || t.result.code || '?').slice(0, 90);
+        rejects[key] = (rejects[key] || 0) + 1;
       }
       if (t.botMatch != null) {
         botCmp.total += 1;
@@ -130,6 +135,11 @@ function main() {
   Object.entries(cardPlay).sort((a, b) => b[1] - a[1]).slice(0, 25).forEach(([k, v]) => {
     console.log(' ', k + ':', v);
   });
+
+  console.log('\n--- Abgelehnte Aktionen des Menschen (Karte · Quelle · Grund) ---');
+  const rj = Object.entries(rejects).sort((a, b) => b[1] - a[1]);
+  if (!rj.length) console.log('  keine');
+  rj.slice(0, 30).forEach(([k, v]) => console.log(' ', v + '×', k));
 
   const avg = (arr) => arr.length ? arr.reduce((s, x) => s + x, 0) / arr.length : 0;
   console.log('\n--- Partielänge ---');
