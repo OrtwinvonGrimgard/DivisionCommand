@@ -24,7 +24,7 @@ assert(links.indexOf('css/ui-screens.css') < links.indexOf('css/ui-table.css'), 
 assert(links.indexOf('css/ui-table.css') < links.indexOf('css/table-hud.css'), 'ui-table vor table-hud');
 const afterHud = links.slice(links.indexOf('css/table-hud.css') + 1);
 assert(afterHud.every((h) => h === 'css/mobile.css'), 'nach table-hud.css nur mobile.css, gefunden: ' + afterHud.join(', '));
-assert(sw.includes("'divcmd-alpha49a'") && html.includes('app.js?v=alpha49a'), 'Cache alpha49a');
+assert(sw.includes("'divcmd-alpha49b'") && html.includes('app.js?v=alpha49a'), 'Cache alpha49a');
 
 /** Bildgröße aus einem WebP-Kopf. */
 function webpSize(buf) {

@@ -4,6 +4,18 @@
 
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
+## 0.688 Alpha – 10.12.2026
+
+Offline-Betrieb repariert (t367, Gewicht +0,002): Das Spiel samt Roguelite läuft wieder offline. Spielregeln, Kartenwerte und Balance unverändert. Der Nutzer hat die Änderung an `web/sw.js` ausdrücklich erlaubt.
+
+- **Ursache:** `web/sw.js` listete `./assets/icon-512.png` im Vorab-Cache; diese Datei gibt es nicht. Weil die Installation `addAll` nutzte (alles oder nichts), brach sie ab: Der Service Worker wurde nie aktiv, der Cache blieb leer. Zusätzlich fehlten fast alle Skripte und Stylesheets im Vorab-Cache, und Skripte, die `index.html` mit `?v=…` lädt, wurden im Cache ohne Parameter abgelegt.
+- **Vorab-Cache:** Jede Datei wird einzeln abgelegt; eine fehlende Datei verhindert die Installation der übrigen nicht mehr. Aufgenommen sind alle per `<script>` und `<link>` geladenen Dateien aus `index.html` (darunter `js/data/roguelite.js`, `js/ui/roguelite-ui.js`, `library.js`), `manifest.json`, Hintergrundbilder von Titel und Einrichtung, Tischgrafiken, ein Offiziersporträt und vier Kartenminiaturen aus der Hilfe: 104 Dateien statt 36. Entfernt: `./assets/icon-512.png`.
+- **Kartenbilder:** Die 1.746 Kleinbilder (`assets/cards/faces-v2-thumb`, ca. 44 MB) werden vorab gecacht. Volle Kartenvorderseiten (ca. 366 MB) kommen bei Bedarf in einen Laufzeit-Cache mit Obergrenze 400; fehlen sie offline, zeigt das Spiel das Kleinbild gleichen Namens.
+- **Cache-Name:** `divcmd-alpha49a` → `divcmd-alpha49b`. Beim Aktivieren werden alle anderen Caches gelöscht (wie bisher). Anfragen werden ohne Versionsparameter verglichen (`ignoreSearch`). Nicht geladene Nicht-Navigations-Dateien liefern einen Fehler statt `index.html`.
+- **`manifest.json`:** Verweis auf das fehlende `assets/icon-512.png` entfernt.
+- **Tests:** neu `tests/test_sw_assets_t367.js` (in `npm test`): prüft, dass jedes per `<script>`, `<link>` bzw. `url()` aus `index.html` und `css/*.css` geladene Modul und Bild im Offline-Cache steht, dass alle Cache-Einträge auf der Platte existieren, Cache-Name, Aufräumen und `ignoreSearch`. Neu `tests/playwright_offline_t367.mjs`: online laden, Service Worker aktiv, offline neu laden, Roguelite starten, Belohnungswahl mit Bildern. Neun Tests, die den Cache-Namen prüften, auf `divcmd-alpha49b` angepasst.
+- **Version 0.688:** `VERSION`, READMEs, `LIESMICH.txt`, `file_version_info.txt`, `server.py`, `web/index.html` (inkl. Hilfe-Abschnitt Version), `app.js`, `version.js`; Versionsprüfungen in `tests/test_balance_t240.js` und `tests/playwright_funcs_t283.mjs`.
+
 ## 0.686 Alpha – 10.12.2026
 
 Roguelite-Nachbesserung (t366, Gewicht +0,002): Kartenbilder im Roguelite-Bildschirm und genau 1 Doktrin im Roguelite. Gefecht, Kartenwerte und Balance unverändert. Design: `Division_Command/docs/design/ROGUELITE_MODUS.md` (Abschnitte 5, 6, 8, 12).
