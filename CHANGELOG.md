@@ -4,6 +4,18 @@
 
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
+## 0.692 Alpha – 10.12.2026
+
+Kampagnen-Konzept (t369, reine Doku-Version, Gewicht +0,002 als Planung; kein Spielcode). Spielregeln, Kartenwerte und Balance unverändert.
+
+- **Neu `Division_Command/docs/design/KAMPAGNE_MODUS.md`:** Konzept für die Kampagne, aufbauend auf dem Roguelite (0.684–0.690) und dem Plan vom 04.12.2026. Ein Roguelite-Lauf ist ein Feldzug; die Kampagne ist die Laufbahn über 3 Akte × 3 Feldzüge je Nation. Start als Fähnrich mit 15 Karten + 1 Doktrin. Dauerhafter Armeebestand, Lauf-Deck nur im Feldzug; nach einer Niederlage bleiben Bestand, Rang und Freischaltungen.
+- **Freischaltsystem:** 8 Zweige (Infanterie, Panzer, Artillerie, Aufklärung, Elite, Unterstützung, Soforteinsätze, Ausrüstung), Booster Packs (5 Karten), Offiziersfähigkeiten, Medaillen, Diplomatie (neutrale Karten, Bündnisse, fremde Doktrinen).
+- **Rangaufstieg:** 16 Stufen mit den vorhandenen Offiziersporträts; Verdienst aus Siegen; Kampagnen-Rang getrennt vom frei wählbaren Rang der Offiziersakte (Vorschlag).
+- **Pro Nation:** Vorlage + Daten (Startzweig, Gegnerreihenfolge, Verbündete, Texte aus der Lore), keine 16 handgeschriebenen Storys.
+- **Etappen** K1–K7 (grob 10–15 Sitzungen) und **10 offene Entscheidungen** mit Empfehlung.
+- **Verlinkt** in `docs/README.md` und `docs/current_state.md` (VS-15).
+- **Version 0.692:** `VERSION`, READMEs, `LIESMICH.txt`, `file_version_info.txt`, `server.py`, `web/index.html`, `app.js`, `version.js`; Versionsprüfungen in `tests/test_balance_t240.js` und `tests/playwright_funcs_t283.mjs`. `sw.js` unverändert.
+
 ## 0.690 Alpha – 10.12.2026
 
 Soforteinsätze im eigenen Zug, Vergrößern in Auswahlen, Ablehnungsgründe (t368, Gewicht +0,002). Auslöser: Spieltest-Export des Nutzers (10 Partien). Spielregeln und Kartenwerte unverändert; die Regel „Soforteinsätze im eigenen Zug und als Reaktion mit AP-Reserve“ (RULES §17, §18, §20.1) gilt wie bisher, die Oberfläche setzte sie nur für Ziele auf dem Gegner um.

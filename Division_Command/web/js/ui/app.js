@@ -671,7 +671,7 @@
       eventPlaying = false; eventFlying = false;
       var ov = $('#overlay');
       if (ov) ov.style.display = 'none';
-      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.690 Alpha');
+      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.692 Alpha');
       window.dcTimerHold = true;
       render();
       // t256: Münzwurf erst nach dem Einblend-Countdown zeigen. Vorher lag er unter dem
@@ -2715,7 +2715,7 @@
     // t279: nicht mehr in die Zonen-Beschriftung schreiben – die steht jetzt hochkant in der Randleiste.
   }
 
-  /* ===== t368 (v0.690): Rückmeldung bei Ablehnung, Soforteinsatz-Leiste, Zoom in Auswahldialogen ===== */
+  /* ===== t368 (v0.692): Rückmeldung bei Ablehnung, Soforteinsatz-Leiste, Zoom in Auswahldialogen ===== */
   var rejectLog = []; // Ablehnungen der Oberfläche fürs Protokoll (nicht Teil des Spielstands)
   var toastTimer = 0;
   /** Kurze Meldung über dem Tisch (auch über offenen Dialogen). */

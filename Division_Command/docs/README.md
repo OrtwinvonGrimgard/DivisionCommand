@@ -9,6 +9,7 @@ Alle Regeln, Lore-Texte, Planungen und technischen Erklärungen zu Division Comm
 | [**current_state.md**](current_state.md) | **Lebende Übersicht:** Stand (Version, Tag, Commit), die 15 Vertical Slices VS-01 bis VS-15 mit Status, Gates und offenen Punkten, priorisierte nächste Schritte, „Zuletzt gemacht“ (Bot und manuell) und das Arbeitsverfahren. Wird bei jedem Push gepflegt. Hier beginnen. |
 | [ROGUELIKE_KAMPAGNE_PLAN.md](ROGUELIKE_KAMPAGNE_PLAN.md) | Planungsdokument zu Roguelike, Levelsystem/Offiziersakte und Kampagne (Konzept vom 04.12.2026). Der Roguelike-Teil ist durch [design/ROGUELITE_MODUS.md](design/ROGUELITE_MODUS.md) abgelöst (t365); Levelsystem und Kampagne sind nicht implementiert. |
 | [design/ROGUELITE_MODUS.md](design/ROGUELITE_MODUS.md) | Roguelite-Modus: Ablauf, Startdeck, Run-Karte, Belohnungen, Deckgröße pro Modus, Speichern, Abgrenzung zur Kampagne, vorläufige Entscheidungen; erste spielbare Version seit 0.684 (t365). |
+| [design/KAMPAGNE_MODUS.md](design/KAMPAGNE_MODUS.md) | Kampagnen-Modus: Konzept (t369, 0.692, kein Spielcode) auf dem Roguelite-Kern: Feldzüge, dauerhafter Armeebestand, Freischaltungen (Zweige, Booster, Fähigkeiten, Medaillen, Diplomatie), Rangaufstieg über 16 Stufen mit Porträt, Nationsdaten, Etappen, offene Entscheidungen. |
 
 Die Statusanalysen `entwicklung/STATUS_T258.md` bis `STATUS_T271.md` und die Balanceberichte sind historische Momentaufnahmen; sie bleiben unverändert und werden von `current_state.md` verlinkt.
 
@@ -110,6 +111,7 @@ Ideen, die nicht (vollständig) im Spiel stecken. Übersicht: [entwicklung/READM
 | [NEUE_EFFEKTIDEEN.md](entwicklung/NEUE_EFFEKTIDEEN.md) | Entwürfe für nationale Sondermechaniken, nicht implementiert. |
 | [ROGUELIKE_KAMPAGNE_PLAN.md](ROGUELIKE_KAMPAGNE_PLAN.md) | Konzept Roguelike, Levelsystem, Kampagne (liegt direkt in `docs/`); Roguelike-Teil abgelöst durch `design/ROGUELITE_MODUS.md` (t365), Rest nicht implementiert. |
 | [design/ROGUELITE_MODUS.md](design/ROGUELITE_MODUS.md) | Roguelite-Modus (Konzept und MVP, t365). |
+| [design/KAMPAGNE_MODUS.md](design/KAMPAGNE_MODUS.md) | Kampagnen-Modus: Konzept (t369, 0.692, kein Spielcode) auf dem Roguelite-Kern: Feldzüge, dauerhafter Armeebestand, Freischaltungen (Zweige, Booster, Fähigkeiten, Medaillen, Diplomatie), Rangaufstieg über 16 Stufen mit Porträt, Nationsdaten, Etappen, offene Entscheidungen. |
 | `entwicklung/STATUS_T258.md` … `STATUS_T271.md` | Historische Statusanalysen (11.–12.11.2026). Der aktuelle Stand steht in [current_state.md](current_state.md). |
 
 ## Archiv – `archiv/`
