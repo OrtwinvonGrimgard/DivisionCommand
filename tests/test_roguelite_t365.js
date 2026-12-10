@@ -2,6 +2,8 @@
 /**
  * t365 – Roguelite-Modus (Version 0.684): Startdeck, Deckgrößen-Regel pro Modus, Run-Karte,
  * Belohnung „1 aus 3“, Rast, Niederlage, Meta, Speichern/Laden, Partie mit kleinen Decks (headless).
+ * t366 (0.686): genau 1 Doktrin im Roguelite (wählbar aus den Nationsdoktrinen), Elite 1 aus 4 (Silber/Gold),
+ * Migration alter Stände mit 2 Doktrinen, Kartenbilder im Bildschirm (DCLib.faceHtml).
  * Aufruf von der Repo-Wurzel: node tests/test_roguelite_t365.js
  */
 'use strict';
@@ -33,7 +35,12 @@ for (const n of nations) {
   const typ = {}; d.cards.forEach((id) => { typ[byId[id].typ] = (typ[byId[id].typ] || 0) + 1; });
   ok(typ['Einheit'] >= 8, n + ': genug Einheiten ' + JSON.stringify(typ));
   assert.deepStrictEqual(R.generateStarterDeck(C, n, 4242), d, n + ': deterministisch');
-  ok(R.generateStarterDeck(C, n, 1, { doctrines: 2 }).doctrines.length === 2, n + ': Freischaltung 2 Doktrinen');
+  const nd = w.DC_NATION_DECKS[n].doktrinen;
+  const pick = R.generateStarterDeck(C, n, 4242, { doctrine: nd[1] });
+  ok(pick.doctrines.length === 1 && pick.doctrines[0] === nd[1], n + ': Doktrin wählbar');
+  ok(JSON.stringify(pick.cards) === JSON.stringify(d.cards), n + ': Doktrinwahl ändert die Karten nicht');
+  ok(R.generateStarterDeck(C, n, 1, { doctrine: 'dc_gibt_es_nicht' }).doctrines[0] === nd[0], n + ': fremde Doktrin → erste Nationsdoktrin');
+  ok(R.generateStarterDeck(C, n, 1, { doctrines: 2 }).doctrines.length === 1, n + ': nie 2 Doktrinen');
 }
 ok(nations.some((n) => JSON.stringify(R.generateStarterDeck(C, n, 1).cards) !== JSON.stringify(R.generateStarterDeck(C, n, 2).cards)), 'Seed ändert das Startdeck');
 
@@ -52,8 +59,13 @@ ok(w.DC_checkDeckForMatch(sd.cards, sd.doktrinen, C, 'unbekannt').ok, 'Unbekannt
 ok(!w.DC_checkDeckForMatch(small.cards, small.doctrines, C, 'unbekannt').ok, 'Unbekannter Modus prüft wie Gefecht');
 const r20 = w.DC_checkDeckForMatch(small.cards, small.doctrines, C, 'roguelite');
 ok(r20.ok && r20.mode === 'roguelite', 'Roguelite: 20 + 1 gültig ' + r20.notices.join(' | '));
-ok(w.DC_checkDeckForMatch(small.cards, sd.doktrinen, C, 'roguelite').ok, 'Roguelite: 20 + 2 gültig');
-ok(w.DC_checkDeckForMatch(sd.cards, sd.doktrinen, C, 'roguelite').ok, 'Roguelite: 60 + 2 gültig');
+ok(!w.DC_checkDeckForMatch(small.cards, sd.doktrinen, C, 'roguelite').ok, 'Roguelite: 20 + 2 ungültig (2 Doktrinen nur im Gefecht)');
+ok(!w.DC_checkDeckForMatch(sd.cards, sd.doktrinen, C, 'roguelite').ok, 'Roguelite: 60 + 2 ungültig');
+ok(w.DC_checkDeckForMatch(sd.cards, sd.doktrinen.slice(0, 1), C, 'roguelite').ok, 'Roguelite: 60 + 1 gültig');
+ok(w.DC_checkDeckForMatch(small.cards, sd.doktrinen.slice(1, 2), C, 'roguelite').ok, 'Roguelite: andere Nationsdoktrin gültig');
+ok(w.DC_checkDeckForMatch(small.cards, sd.doktrinen, C, 'roguelite').notices.includes('Doktrinen: 2 (1–1 verschiedene nötig)'), 'Roguelite-Meldung Doktrinen');
+ok(w.DC_deckRulesForMode('roguelite').docMin === 1 && w.DC_deckRulesForMode('roguelite').docMax === 1, 'Roguelite: genau 1 Doktrin');
+ok(w.DC_deckRulesForMode('gefecht').docMin === 2 && w.DC_deckRulesForMode('gefecht').docMax === 2, 'Gefecht: genau 2 Doktrinen');
 ok(!w.DC_checkDeckForMatch(small.cards.slice(0, 14), small.doctrines, C, 'roguelite').ok, 'Roguelite: 14 Karten ungültig');
 ok(w.DC_checkDeckForMatch(small.cards.slice(0, 15), small.doctrines, C, 'roguelite').ok, 'Roguelite: 15 Karten gültig');
 ok(!w.DC_checkDeckForMatch(sd.cards.concat(small.cards.slice(0, 1)), sd.doktrinen, C, 'roguelite').ok, 'Roguelite: 61 Karten ungültig');
@@ -74,7 +86,7 @@ ok(fights.length === 5, '5 Kampfknoten');
 fights.forEach((n) => {
   ok(n.enemy.nation !== 'Karsk' && nations.includes(n.enemy.nation), 'Gegnernation fremd');
   ok(n.enemy.cards.length === R.TIERS[n.tier].deckSize, 'Gegnerdeckgröße Stufe ' + n.tier);
-  ok(w.DC_checkDeckForMatch(n.enemy.cards, n.enemy.doctrines, C, 'roguelite').ok, 'Gegnerdeck gültig (Roguelite)');
+  ok(w.DC_checkDeckForMatch(n.enemy.cards, n.enemy.doctrines, C, 'roguelite').ok && n.enemy.doctrines.length === 1, 'Gegnerdeck gültig (Roguelite, 1 Doktrin)');
   ok(n.bot && (n.bot.model === 'schloter' || n.bot.model === 'test'), 'Bot-Modell');
 });
 ok(fights[0].bot.model === 'schloter' && run.nodes[6].bot.model === 'test', 'Schwierigkeit steigt: Schloter → Test');
@@ -105,7 +117,7 @@ for (let i = 0; i < 200; i++) R.rollRewards(C, prof.run, { bronze: 80, silver: 2
 ok(tally.gold === 0 && tally.bronze > tally.silver && tally.silver > 0, 'Seltenheitsgewichte ' + JSON.stringify(tally));
 const tally2 = { bronze: 0, silver: 0, gold: 0 };
 for (let i = 0; i < 200; i++) R.rollRewards(C, prof.run, R.NODE_TYPES.elite.reward.weights, 3, rnd).forEach((id) => { tally2[R.rarityOf(byId[id])]++; });
-ok(tally2.gold > 50 && tally2.silver > tally2.bronze, 'Elite-Gewichte ' + JSON.stringify(tally2));
+ok(tally2.bronze === 0 && tally2.gold > 100 && tally2.silver > tally2.gold, 'Elite-Gewichte (nur Silber/Gold) ' + JSON.stringify(tally2));
 // Kopienlimit: volle Goldkarte wird nicht mehr angeboten
 const gl = C.cards.find((c) => c.nation === 'Vael' && c.rarity === 'gold' && c.typ !== 'Doktrin');
 const fake = { nation: 'Vael', deck: [gl.id] };
@@ -118,23 +130,25 @@ const rm = prof.run.deck[0];
 ok(R.rest(C, prof.run, 'remove', rm) && prof.run.deck.length === 20 && prof.run.current === 3, 'Rast: Karte abgeben');
 const small15 = { status: 'active', pending: null, current: 0, nodes: [{ i: 0, type: 'rast' }], deck: small.cards.slice(0, 15) };
 ok(!R.rest(C, small15, 'remove', small15.deck[0]), 'Rast: nicht unter 15 Karten');
-// Elite: Karte + zweite Doktrin
+// Elite: 1 aus 4, nur Silber/Gold, keine zweite Doktrin (t366)
 R.recordResult(C, prof, true);
-ok(prof.run.pending.kind === 'cards' && prof.run.pendingNext && prof.run.pendingNext.kind === 'doctrine', 'Elite: Karte, danach Doktrin');
-R.chooseReward(C, prof.run, prof.run.pending.options[0]);
-ok(prof.run.pending.kind === 'doctrine' && prof.run.current === 3, 'Doktrinwahl offen');
-const dch = prof.run.pending.options;
-ok(dch.length === 3 && dch[0] === w.DC_NATION_DECKS.Vael.doktrinen[1] && dch.every((id) => byId[id].typ === 'Doktrin'), 'Doktrinangebot');
-R.chooseReward(C, prof.run, dch[2]);
-ok(prof.run.doctrines.length === 2 && prof.run.current === 4, 'Zweite Doktrin');
+const eo = prof.run.pending.options;
+ok(prof.run.pending.kind === 'cards' && eo.length === 4 && new Set(eo).size === 4 && !prof.run.pendingNext, 'Elite: 1 aus 4, keine Doktrinwahl');
+ok(eo.every((id) => R.rarityOf(byId[id]) !== 'bronze' && byId[id].typ !== 'Doktrin'), 'Elite-Angebot nur Silber/Gold');
+R.chooseReward(C, prof.run, eo[3]);
+ok(!prof.run.pending && prof.run.current === 4 && prof.run.doctrines.length === 1 && prof.run.deck.includes(eo[3]), 'Nach Elite weiter mit 1 Doktrin');
+ok(!R.chooseReward(C, prof.run, null), 'Keine offene Wahl mehr');
 R.recordResult(C, prof, true); R.chooseReward(C, prof.run, null);
 ok(R.rest(C, prof.run, 'supply') && prof.run.pending && prof.run.pending.options.length === 3, 'Rast: Nachschub 1 aus 3');
 R.chooseReward(C, prof.run, prof.run.pending.options[0]);
 ok(prof.run.current === 6 && R.currentNode(prof.run).type === 'boss', 'Boss erreicht');
 R.recordResult(C, prof, true);
 ok(prof.run.status === 'won' && prof.meta.wins === 1 && prof.meta.runs === 1, 'Boss besiegt → Lauf gewonnen');
-ok(prof.meta.unlocked.includes('zweite_doktrin'), 'Meta: zweite Doktrin freigeschaltet');
-ok(R.newRun(C, 'Lyr', 3, prof.meta).doctrines.length === 2, 'Freischaltung wirkt beim nächsten Start');
+ok(prof.meta.unlocked.length === 0 && Object.keys(R.UNLOCKS).length === 0, 'Meta: keine Doktrin-Freischaltung mehr');
+ok(R.newRun(C, 'Lyr', 3, prof.meta).doctrines.length === 1, 'Nach Sieg weiter 1 Doktrin');
+const lyrD = w.DC_NATION_DECKS.Lyr.doktrinen;
+ok(R.newRun(C, 'Lyr', 3, prof.meta, { doctrine: lyrD[1] }).doctrines.join() === lyrD[1], 'Laufstart mit gewählter Doktrin');
+ok(R.encounterFor(R.newRun(C, 'Lyr', 3, null, { doctrine: lyrD[1] })).doctrine0.join() === lyrD[1], 'Gewählte Doktrin geht in die Partie');
 
 /* ---------- 6. Niederlage ---------- */
 const lp = R.emptyProfile(); lp.run = R.newRun(C, 'Sahr', 11);
@@ -178,6 +192,39 @@ const a2 = JSON.parse(JSON.stringify(a1));
 R.recordResult(C, a1, true); R.recordResult(C, a2, true);
 ok(a1.run.pending.options.join() === a2.run.pending.options.join(), 'Belohnung reproduzierbar aus Seed + Zähler');
 
+/* ---------- 7b. Migration (Stände aus 0.684 mit 2 Doktrinen) ---------- */
+{
+  const ms = store();
+  const old = R.emptyProfile();
+  old.run = R.newRun(C, 'Vael', 41);
+  const vd = w.DC_NATION_DECKS.Vael.doktrinen;
+  old.run.doctrines = [vd[0], vd[1]];
+  old.run.current = 3; old.run.nodes[0].done = old.run.nodes[1].done = old.run.nodes[2].done = old.run.nodes[3].done = true;
+  old.run.pending = { kind: 'doctrine', options: [vd[1], 'dc_x', 'dc_y'] };
+  old.run.nodes[6].enemy.doctrines = vd.slice();
+  old.meta.unlocked = ['zweite_doktrin']; old.meta.wins = 1;
+  ms.setItem('dc_roguelite', JSON.stringify({ v: 1, users: { u1: old } }));
+  const m = R.load(ms, 'u1');
+  ok(m.run.doctrines.length === 1 && m.run.doctrines[0] === vd[0], 'Migration: auf erste Doktrin gekürzt');
+  ok(!m.run.pending && !m.run.pendingNext && m.run.current === 4, 'Migration: offene Doktrinwahl verworfen, weiter zum nächsten Knoten');
+  ok(m.run.nodes[6].enemy.doctrines.length === 1, 'Migration: Gegnerdeck 1 Doktrin');
+  ok(m.meta.unlocked.length === 0 && m.meta.wins === 1, 'Migration: Freischaltung entfernt, Zähler bleiben');
+  ok(w.DC_checkDeckForMatch(m.run.deck, m.run.doctrines, C, 'roguelite').ok, 'Migrierter Lauf spielbar');
+  const old2 = R.emptyProfile(); old2.run = R.newRun(C, 'Vael', 42);
+  old2.run.doctrines = vd.slice(); old2.run.current = 3;
+  old2.run.pending = { kind: 'cards', options: old2.run.deck.slice(0, 3) };
+  old2.run.pendingNext = { kind: 'doctrine', options: [vd[1]] };
+  ms.setItem('dc_roguelite', JSON.stringify({ v: 1, users: { u2: old2 } }));
+  const m2 = R.load(ms, 'u2');
+  ok(m2.run.pending && m2.run.pending.kind === 'cards' && !m2.run.pendingNext && m2.run.current === 3 && m2.run.doctrines.length === 1, 'Migration: Kartenwahl bleibt, Doktrinwahl entfällt');
+  R.save(ms, 'u2', m2);
+  ok(JSON.parse(ms.getItem('dc_roguelite')).users.u2.run.doctrines.length === 1, 'Migration wird gespeichert');
+  const fin = R.emptyProfile(); fin.run = R.newRun(C, 'Vael', 43); fin.run.status = 'lost'; fin.run.doctrines = vd.slice(); fin.run.pending = { kind: 'doctrine', options: [vd[1]] };
+  ms.setItem('dc_roguelite', JSON.stringify({ v: 1, users: { u3: fin } }));
+  const m3 = R.load(ms, 'u3');
+  ok(m3.run.status === 'lost' && !m3.run.pending && m3.run.current === 0, 'Migration: beendeter Lauf bleibt beendet');
+}
+
 /* ---------- 8. Partie mit kleinen Decks (Engine + Bot, headless) ---------- */
 function play(e, seed) {
   const eng = new w.DCEngine.Engine(C, { seed, rules: e.rules });
@@ -210,6 +257,10 @@ ok(/id="go-roguelite"/.test(html) && /id="scr-roguelite"/.test(html) && /id="bac
 const at = (f) => html.indexOf('<script src="' + f);
 ok(at('js/data/roguelite.js') > at('js/data/catalog.js') && at('js/data/catalog.js') > 0 && at('js/ui/roguelite-ui.js') > at('js/ui/app.js') && at('js/ui/app.js') > 0, 'Skriptreihenfolge');
 ok(/DC_checkDeckForMatch\(deck0, doctrine0, CATALOG, 'roguelite'\)/.test(app), 'app.js prüft Roguelite-Decks nach Modus');
+const lib = fs.readFileSync(path.join(L.WEB, 'js/ui/library.js'), 'utf8');
+const rui = fs.readFileSync(path.join(L.WEB, 'js/ui/roguelite-ui.js'), 'utf8');
+ok(/faceHtml: faceHtml/.test(lib) && /DCLib\.faceHtml\(id\)/.test(rui) && /DCLib\.zoom\(id\)/.test(rui), 'Roguelite nutzt die Kartendarstellung der Bibliothek');
+ok(at('js/ui/roguelite-ui.js') > at('js/ui/library.js') && at('js/ui/library.js') > 0, 'library.js vor roguelite-ui.js');
 ok((app.match(/DC_checkDeckForMatch\(b?built, (mine|botd)\.doctrines \|\| \[\]\)/g) || []).length === 2, 'Gefecht-Prüfung (Bibliotheksdecks) unverändert ohne Modus');
 const rs = fs.readFileSync(path.join(L.WEB, 'js/ui/reset.js'), 'utf8');
 ok(/dc_roguelite:/.test(rs), 'Zurücksetzen kennt dc_roguelite');

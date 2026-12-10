@@ -1025,7 +1025,20 @@
     return all.filter(function (d) { return d.id === sel.value; })[0] || null;
   }
 
+  /**
+   * t366: Kartenvorderseite wie in der Bibliothek (Bild oder Entwurfs-Platzhalter), Größe per CSS des Aufrufers.
+   * Wird vom Roguelite-Bildschirm wiederverwendet.
+   * @param {string} id Karten-ID
+   * @returns {string} HTML
+   */
+  function faceHtml(id) {
+    var c = cardById(id);
+    if (!c) return '';
+    if (global.DCCardPh && DCCardPh.is(c)) return DCCardPh.html(c, 'lib-face-ph');
+    return '<img class="lib-face" alt="' + esc(c.name || c.id) + '" src="' + imgOf(c) + '">';
+  }
   global.DCLib = {
+    faceHtml: faceHtml,
     nationPool: nationPool,
     deckCards: deckCards,
     nationOf: nationOf,

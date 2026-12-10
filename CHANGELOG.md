@@ -4,6 +4,19 @@
 
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
+## 0.686 Alpha – 10.12.2026
+
+Roguelite-Nachbesserung (t366, Gewicht +0,002): Kartenbilder im Roguelite-Bildschirm und genau 1 Doktrin im Roguelite. Gefecht, Kartenwerte und Balance unverändert. Design: `Division_Command/docs/design/ROGUELITE_MODUS.md` (Abschnitte 5, 6, 8, 12).
+
+- **Kartenbilder:** Deck, Belohnungswahl (1 aus 3, Elite 1 aus 4), Rast (Nachschub, Karte abgeben), Doktrinwahl und Startdeck-Übersicht zeigen die echte Kartenvorderseite wie in der Bibliothek (neue Funktion `DCLib.faceHtml`). Raster mit Bildlauf; „Ansehen“ öffnet die große Kartenansicht der Bibliothek.
+- **Genau 1 Doktrin im Roguelite** (Nutzerentscheidung): wählbar beim Laufstart aus den beiden Nationsdoktrinen (voreingestellt die erste). Die Kombination zweier Doktrinen gibt es nur im Gefecht. Gegnerdecks haben ebenfalls 1 Doktrin.
+- **Elite:** statt einer zweiten Doktrin 1 aus 4 Karten, nur Silber/Gold (vorläufig).
+- **Meta:** Freischaltung „beide Doktrinen nach dem ersten Sieg“ entfernt; nur noch Zähler.
+- **Deckregel Roguelite:** 15–60 Karten und genau 1 Doktrin (`DC_deckRulesForMode`); Gefecht unverändert 60 + 2.
+- **Migration:** Stände aus 0.684 mit 2 Doktrinen werden beim Laden auf die erste gekürzt; offene Doktrinwahl verworfen; entfernte Freischaltung gestrichen.
+- **Tests:** `test_roguelite_t365.js` erweitert (389 Prüfungen: Doktrinwahl, Deckregel, Elite, Migration, Kartendarstellung); Roguelite-Schritt in `playwright_ui_play.mjs` prüft Doktrinwahl, geladene Kartenbilder, Elite 1 aus 4 und die Migration.
+- **Version 0.686:** `VERSION`, READMEs, `LIESMICH.txt`, `file_version_info.txt`, `server.py`, `web/index.html` (inkl. Hilfe-Abschnitt Version), `app.js`, `version.js`; Versionsprüfungen in `tests/test_balance_t240.js` und `tests/playwright_funcs_t283.mjs`. `web/sw.js` unverändert.
+
 ## 0.684 Alpha – 10.12.2026
 
 Roguelite-Modus, erste spielbare Version (t365, Gewicht +0,002: neuer Modus; Gefecht, Kartenwerte und Balance unverändert). Konzept und vorläufige Entscheidungen: `Division_Command/docs/design/ROGUELITE_MODUS.md`.

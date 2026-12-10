@@ -770,18 +770,53 @@ async function runGame(ctx, g, variant) {
 /**
  * t365: Roguelite über die Oberfläche – Nation wählen, Lauf starten, Fortsetzen nach Neuladen,
  * Gefecht mit 20-Karten-Deck starten, Aufgeben = Lauf verloren, „Weiter zum Lauf“, Belohnung 1 aus 3.
+ * t366: Doktrinwahl (genau 1), Kartenbilder in Startdeck und Belohnung, Elite 1 aus 4, Migration 2 → 1 Doktrin.
  * @param {import('playwright').BrowserContext} ctx
  */
+/**
+ * t366: Wartet, bis die Kartenbilder eines Roguelite-Rasters geladen sind, und prüft Größe und Ladefehler.
+ * @param {import('playwright').Page} page
+ * @param {string} sel Container-Selektor
+ * @param {string} what Bezeichnung für Fehlermeldungen
+ */
+async function rlImages(page, sel, what) {
+  await page.waitForFunction((q) => {
+    const im = [...document.querySelectorAll(q + ' .rl-face img')];
+    return im.length > 0 && im.every((i) => i.complete);
+  }, sel, { timeout: 15000 });
+  const st = await page.evaluate((q) => {
+    const im = [...document.querySelectorAll(q + ' .rl-face img')];
+    const ph = document.querySelectorAll(q + ' .rl-face .card-ph').length;
+    return { n: im.length, bad: im.filter((i) => !i.naturalWidth).length, ph, w: im.length ? im[0].getBoundingClientRect().width : 0 };
+  }, sel);
+  if (!st.n || st.bad || st.w < 60) throw new Error(what + ': Kartenbilder ' + JSON.stringify(st));
+  await sleep(400); // Dekodieren/Zeichnen vor dem Bildschirmfoto
+  return st;
+}
+
 async function runRoguelite(ctx) {
   const page = await openApp(ctx, 'roguelite');
   try {
     await page.click('#go-roguelite');
     await page.waitForSelector('#scr-roguelite.on #rl-start', { timeout: 8000 });
     await page.selectOption('#rl-nation', 'Karsk');
+    await page.waitForSelector('#rl-docs .rl-doc', { timeout: 5000 });
+    const nDocs = await page.locator('#rl-docs .rl-doc').count();
+    if (nDocs !== 2) throw new Error('Doktrinwahl: ' + nDocs + ' Doktrinen');
+    await page.locator('#rl-docs .rl-doc').nth(1).click();
+    if (!(await page.locator('#rl-docs .rl-card').nth(1).evaluate((e) => e.classList.contains('is-selected')))) throw new Error('Doktrinwahl nicht markiert');
+    await rlImages(page, '#rl-start-deck', 'Startdeck');
     await page.click('#rl-start');
     await page.waitForSelector('#rl-map .rl-node.current', { timeout: 5000 });
     const nodes = await page.locator('#rl-map .rl-node').count();
     if (nodes !== 7) throw new Error('Run-Karte: ' + nodes + ' Knoten');
+    const chosen = await page.evaluate(() => {
+      const u = localStorage.getItem('dc_user_active') || '_';
+      const r = JSON.parse(localStorage.getItem('dc_roguelite')).users[u].run;
+      return { docs: r.doctrines, want: DC_NATION_DECKS.Karsk.doktrinen[1] };
+    });
+    if (chosen.docs.length !== 1 || chosen.docs[0] !== chosen.want) throw new Error('Gewählte Doktrin: ' + JSON.stringify(chosen));
+    report.ok.push('roguelite: Doktrin gewählt (genau 1), Startdeck mit Kartenbildern');
     await shot(page, 'roguelite_map');
     // Fortsetzen nach Neuladen
     await page.goto(BASE + '/', { waitUntil: 'load' });
@@ -826,11 +861,39 @@ async function runRoguelite(ctx) {
     await page.evaluate(() => { DCRogueliteUI.matchEnded(true); DCRogueliteUI.paint(); });
     const choices = await page.locator('#rl-panel .rl-choice').count();
     if (choices !== 3) throw new Error('Belohnung: ' + choices + ' Karten statt 3');
+    await rlImages(page, '#rl-panel', 'Belohnung');
     await shot(page, 'roguelite_reward');
     await page.locator('#rl-panel .rl-choice').first().click();
     const head = await page.locator('#rl-root .rl-head').textContent();
     if (!/Deck 21 Karten/.test(head)) throw new Error('Nach Wahl: ' + head);
     report.ok.push('roguelite: Belohnung 1 aus 3 gewählt (Deck 21)');
+    // Elite: 1 aus 4 (Knoten 4 direkt ansteuern, Ergebnis-Schnittstelle wie app.js)
+    await page.evaluate(() => {
+      const u = localStorage.getItem('dc_user_active') || '_';
+      const all = JSON.parse(localStorage.getItem('dc_roguelite'));
+      all.users[u].run.current = 3; all.users[u].run.pending = null;
+      localStorage.setItem('dc_roguelite', JSON.stringify(all));
+      DCRogueliteUI.matchEnded(true); DCRogueliteUI.paint();
+    });
+    const elite = await page.locator('#rl-panel .rl-choice').count();
+    if (elite !== 4) throw new Error('Elite: ' + elite + ' Karten statt 4');
+    await rlImages(page, '#rl-panel', 'Elite');
+    await shot(page, 'roguelite_elite');
+    report.ok.push('roguelite: Elite 1 aus 4');
+    // Migration: alter Stand mit 2 Doktrinen und offener Doktrinwahl
+    const mig = await page.evaluate(() => {
+      const u = localStorage.getItem('dc_user_active') || '_';
+      const all = JSON.parse(localStorage.getItem('dc_roguelite'));
+      const run = all.users[u].run; const d = DC_NATION_DECKS[run.nation].doktrinen;
+      run.doctrines = d.slice(); run.current = 3; run.pending = { kind: 'doctrine', options: [d[1]] };
+      all.users[u].meta.unlocked = ['zweite_doktrin'];
+      localStorage.setItem('dc_roguelite', JSON.stringify(all));
+      DCRogueliteUI.paint();
+      const saved = JSON.parse(localStorage.getItem('dc_roguelite')).users[u];
+      return { docs: saved.run.doctrines.length, pending: !!saved.run.pending, current: saved.run.current, unlocked: saved.meta.unlocked.length };
+    });
+    if (mig.docs !== 1 || mig.pending || mig.current !== 4 || mig.unlocked !== 0) throw new Error('Migration: ' + JSON.stringify(mig));
+    report.ok.push('roguelite: alter Stand mit 2 Doktrinen auf 1 migriert');
   } catch (e) { fail('roguelite', e); await shot(page, 'roguelite_fail'); }
   await page.close();
 }

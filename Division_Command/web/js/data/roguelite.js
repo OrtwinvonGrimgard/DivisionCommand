@@ -9,6 +9,8 @@
  *  - encounterFor(): macht aus einem Knoten das Partie-Setup für app.js (dcStart({ roguelite })).
  *  - Speichern/Laden über einen beliebigen Storage (localStorage im Browser, Ersatz im Test).
  *
+ * t366 (0.686): Roguelite läuft mit genau 1 Doktrin (Kombination zweier Doktrinen nur im Gefecht);
+ * Doktrin beim Laufstart aus den Nationsdoktrinen wählbar; Elite bietet 1 aus 4 (nur Silber/Gold).
  * Design und vorläufige Entscheidungen: docs/design/ROGUELITE_MODUS.md.
  * Im Browser: window.DCRoguelite; in Node: in einen vm-Kontext mit window laden.
  */
@@ -22,9 +24,11 @@
   /** Kartentypen, die ins Hauptdeck dürfen. */
   var DECK_TYPES = ['Einheit', 'Unterstützung', 'Soforteinsatz', 'Ausrüstung'];
   /** Startdeck: Größe und Zusammensetzung (vorläufig). */
-  var START = { size: 20, silver: 0, mix: { 'Einheit': 11, 'Unterstützung': 3, 'Soforteinsatz': 3, 'Ausrüstung': 3 }, maxCopies: 2, doctrines: 1 };
+  var START = { size: 20, silver: 0, mix: { 'Einheit': 11, 'Unterstützung': 3, 'Soforteinsatz': 3, 'Ausrüstung': 3 }, maxCopies: 2 };
   /** Kleinste Deckgröße im Roguelite (Rast „Karte abgeben“ geht nicht darunter). */
   var MIN_DECK = 15;
+  /** Doktrinen im Roguelite: genau 1 (t366). */
+  var DOCTRINES = 1;
 
   /**
    * Schwierigkeitsstufen: Gegnerdeck und Bot. Bot-Werte überschreiben DCBot-Standardwerte.
@@ -33,9 +37,9 @@
   var TIERS = {
     1: { deckSize: 20, doctrines: 1, bot: { model: 'schloter', playChance: 60, instantChance: 15, aggression: 35 } },
     2: { deckSize: 24, doctrines: 1, bot: { model: 'schloter', playChance: 80, instantChance: 30, aggression: 50 } },
-    3: { deckSize: 30, doctrines: 2, bot: { model: 'test', lookahead: 0, vpLook: 0, probe: 1 } },
-    4: { deckSize: 32, doctrines: 2, bot: { model: 'test', lookahead: 1, vpLook: 1, probe: 1 } },
-    5: { deckSize: 40, doctrines: 2, bot: { model: 'test', lookahead: 1, vpLook: 1, probe: 1, aggression: 55 } }
+    3: { deckSize: 30, doctrines: 1, bot: { model: 'test', lookahead: 0, vpLook: 0, probe: 1 } },
+    4: { deckSize: 32, doctrines: 1, bot: { model: 'test', lookahead: 1, vpLook: 1, probe: 1 } },
+    5: { deckSize: 40, doctrines: 1, bot: { model: 'test', lookahead: 1, vpLook: 1, probe: 1, aggression: 55 } }
   };
 
   /**
@@ -44,7 +48,7 @@
    */
   var NODE_TYPES = {
     gefecht: { label: 'Gefecht', fight: true, reward: { choices: 3, weights: { bronze: 70, silver: 25, gold: 5 } } },
-    elite: { label: 'Elite', fight: true, reward: { choices: 3, weights: { bronze: 25, silver: 50, gold: 25 }, doctrine: true } },
+    elite: { label: 'Elite', fight: true, reward: { choices: 4, weights: { bronze: 0, silver: 60, gold: 40 } } },
     rast: { label: 'Rast', fight: false, rest: true, reward: { choices: 3, weights: { bronze: 80, silver: 20, gold: 0 } } },
     boss: { label: 'Boss', fight: true, final: true, reward: null }
   };
@@ -66,8 +70,9 @@
     { type: 'boss', tier: 5, modifiers: ['boss_vp6'] }
   ];
 
-  /** Meta-Freischaltung (leicht): nach dem ersten gewonnenen Lauf startet man mit beiden Nationsdoktrinen. */
-  var UNLOCKS = { zweite_doktrin: { label: 'Start mit beiden Nationsdoktrinen', afterWins: 1 } };
+  /** Meta-Freischaltungen (leicht). t366: „zweite_doktrin“ entfernt (Roguelite = genau 1 Doktrin); derzeit keine. */
+  var UNLOCKS = {};
+  var REMOVED_UNLOCKS = ['zweite_doktrin'];
 
   /**
    * Deterministischer Zufall (mulberry32).
@@ -143,11 +148,11 @@
 
   /**
    * Startdeck einer Nation: START.size Karten (vorläufig nur Bronze; START.silver > 0 ließe Silber zu) nach Kartentyp-Mischung, höchstens
-   * START.maxCopies je Karte; 1 Nationsdoktrin (2 mit Freischaltung).
+   * START.maxCopies je Karte; genau 1 Doktrin (opts.doctrine, sonst die erste Nationsdoktrin).
    * @param {object} catalog
    * @param {string} nation
    * @param {number} seed
-   * @param {{doctrines?: number, size?: number}} [opts]
+   * @param {{doctrine?: string, size?: number}} [opts]
    * @returns {{cards: string[], doctrines: string[]}}
    */
   function generateStarterDeck(catalog, nation, seed, opts) {
@@ -181,8 +186,9 @@
     });
     take(pool.filter(function (c) { return rarityOf(c) === 'silver'; }), silverLeft);
     if (deck.length < size) take(pool, size - deck.length);
-    var docs = nationDoctrines(nation).slice(0, Math.max(1, Math.min(2, opts.doctrines || START.doctrines)));
-    return { cards: deck, doctrines: docs };
+    var own = nationDoctrines(nation);
+    var doc = opts.doctrine && own.indexOf(opts.doctrine) >= 0 ? opts.doctrine : own[0];
+    return { cards: deck, doctrines: doc ? [doc] : [] };
   }
 
   /**
@@ -210,7 +216,7 @@
       var tier = TIERS[def.tier] || TIERS[1];
       var foes = nations().filter(function (n) { return n !== playerNation; });
       var nation = def.nation || foes[Math.floor(rand() * foes.length)];
-      var d = generateEnemyDeck(catalog, nation, (seed + 7919 * (i + 1)) >>> 0, def.deckSize || tier.deckSize, def.doctrines || tier.doctrines);
+      var d = generateEnemyDeck(catalog, nation, (seed + 7919 * (i + 1)) >>> 0, def.deckSize || tier.deckSize, Math.min(DOCTRINES, def.doctrines || tier.doctrines));
       node.enemy = { nation: nation, name: (nt.label === 'Gefecht' ? '' : nt.label + ' ') + nation, cards: d.cards, doctrines: d.doctrines };
       node.bot = Object.assign({}, tier.bot, def.bot || {});
     }
@@ -226,12 +232,12 @@
    * @param {string} nation
    * @param {number} seed
    * @param {object} [meta] Meta-Stand (Freischaltungen)
+   * @param {{doctrine?: string}} [opts] gewählte Nationsdoktrin
    */
-  function newRun(catalog, nation, seed, meta) {
+  function newRun(catalog, nation, seed, meta, opts) {
     if (nations().indexOf(nation) < 0) throw new Error('Roguelite: unbekannte Nation ' + nation);
     seed = seed >>> 0;
-    var two = !!(meta && meta.unlocked && meta.unlocked.indexOf('zweite_doktrin') >= 0);
-    var start = generateStarterDeck(catalog, nation, seed, { doctrines: two ? 2 : 1 });
+    var start = generateStarterDeck(catalog, nation, seed, { doctrine: opts && opts.doctrine });
     var rand = rng((seed ^ 0xA5A5A5A5) >>> 0);
     var nodes = MAP.map(function (def, i) { return buildNode(catalog, def, i, nation, seed, rand); });
     return {
@@ -264,16 +270,6 @@
     }
     return out;
   }
-  /** Doktrin-Angebot nach Elite (nur wenn erst 1 Doktrin): zweite Nationsdoktrin + 2 fremde. */
-  function rollDoctrines(catalog, run, rand) {
-    if (run.doctrines.length >= 2) return [];
-    var own = nationDoctrines(run.nation).filter(function (id) { return run.doctrines.indexOf(id) < 0; });
-    var others = shuffle((catalogOf(catalog).cards || []).filter(function (c) {
-      return c.typ === 'Doktrin' && run.doctrines.indexOf(c.id) < 0 && own.indexOf(c.id) < 0;
-    }).map(function (c) { return c.id; }), rand);
-    return own.slice(0, 1).concat(others).slice(0, 3);
-  }
-
   /**
    * Ergebnis einer Partie am aktuellen Knoten eintragen.
    * Sieg: Knoten erledigt, Belohnung anbieten (Boss: Lauf gewonnen). Niederlage/Remis: Lauf verloren.
@@ -302,10 +298,6 @@
     }
     var rand = stepRand(run);
     run.pending = { kind: 'cards', options: rollRewards(catalog, run, nt.reward.weights, nt.reward.choices, rand) };
-    if (nt.reward.doctrine) {
-      var docs = rollDoctrines(catalog, run, rand);
-      if (docs.length) run.pendingNext = { kind: 'doctrine', options: docs };
-    }
     return profile;
   }
   function finishMeta(profile, won) {
@@ -327,8 +319,8 @@
     return profile;
   }
   function advance(run) {
-    if (run.pendingNext) { run.pending = run.pendingNext; run.pendingNext = null; return; }
     run.pending = null;
+    run.pendingNext = null;
     if (run.current < run.nodes.length - 1) run.current += 1;
   }
 
@@ -341,8 +333,7 @@
     var p = run.pending;
     if (id != null) {
       if (p.options.indexOf(id) < 0) return false;
-      if (p.kind === 'doctrine') { if (run.doctrines.length < 2) run.doctrines.push(id); }
-      else run.deck.push(id);
+      if (p.kind === 'cards') run.deck.push(id);
     }
     advance(run);
     return true;
@@ -419,7 +410,34 @@
     if (!Array.isArray(p.meta.unlocked)) p.meta.unlocked = [];
     if (p.run && (!Array.isArray(p.run.deck) || !Array.isArray(p.run.nodes) || p.run.v !== SAVE_VERSION)) p.run = null;
     if (!('run' in p)) p.run = null;
+    migrate(p);
     return p;
+  }
+  /**
+   * t366: Stände aus 0.684 angleichen – Lauf auf genau 1 Doktrin (die erste) kürzen, offene Doktrinwahl
+   * verwerfen (der Lauf geht zum nächsten Knoten), entfernte Freischaltungen streichen.
+   * @param {object} p Profil
+   * @returns {boolean} geändert
+   */
+  function migrate(p) {
+    var changed = false;
+    var before = p.meta.unlocked.length;
+    p.meta.unlocked = p.meta.unlocked.filter(function (k) { return REMOVED_UNLOCKS.indexOf(k) < 0; });
+    if (p.meta.unlocked.length !== before) changed = true;
+    var run = p.run;
+    if (!run) return changed;
+    if (!Array.isArray(run.doctrines)) { run.doctrines = []; changed = true; }
+    if (run.doctrines.length > DOCTRINES) { run.doctrines = run.doctrines.slice(0, DOCTRINES); changed = true; }
+    if (!run.doctrines.length && nationDoctrines(run.nation).length) { run.doctrines = nationDoctrines(run.nation).slice(0, 1); changed = true; }
+    if (run.pendingNext) { run.pendingNext = null; changed = true; }
+    if (run.pending && run.pending.kind === 'doctrine') {
+      changed = true;
+      if (run.status === 'active') advance(run); else run.pending = null;
+    }
+    (run.nodes || []).forEach(function (n) {
+      if (n.enemy && n.enemy.doctrines && n.enemy.doctrines.length > DOCTRINES) { n.enemy.doctrines = n.enemy.doctrines.slice(0, DOCTRINES); changed = true; }
+    });
+    return changed;
   }
   /** Stand eines Benutzers speichern. */
   function save(storage, uid, profile) {
@@ -436,11 +454,11 @@
   }
 
   var api = {
-    KEY: KEY, SAVE_VERSION: SAVE_VERSION, START: START, MIN_DECK: MIN_DECK, TIERS: TIERS, NODE_TYPES: NODE_TYPES,
+    KEY: KEY, SAVE_VERSION: SAVE_VERSION, START: START, MIN_DECK: MIN_DECK, DOCTRINES: DOCTRINES, nationDoctrines: nationDoctrines, migrate: migrate, TIERS: TIERS, NODE_TYPES: NODE_TYPES,
     MODIFIERS: MODIFIERS, MAP: MAP, UNLOCKS: UNLOCKS,
     rng: rng, nations: nations, nationPool: nationPool, rarityOf: rarityOf,
     generateStarterDeck: generateStarterDeck, generateEnemyDeck: generateEnemyDeck, buildNode: buildNode,
-    newRun: newRun, currentNode: currentNode, rollRewards: rollRewards, rollDoctrines: rollDoctrines,
+    newRun: newRun, currentNode: currentNode, rollRewards: rollRewards,
     recordResult: recordResult, abandon: abandon, chooseReward: chooseReward, rest: rest, rulesFor: rulesFor, encounterFor: encounterFor,
     emptyProfile: emptyProfile, load: load, save: save, clearRun: clearRun
   };

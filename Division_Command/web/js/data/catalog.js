@@ -264,13 +264,13 @@ window.DC_checkDeckForMatch = function (cardIds, doctrineIds, catalog, mode) {
 
 /**
  * t365: Deckgrößen-Regel pro Spielmodus. Gefecht (Standard, auch LAN/Hotseat): genau deck_size (60) + genau 2 Doktrinen,
- * unverändert. Roguelite: 15–60 Karten und 1–2 verschiedene Doktrinen (Startdeck 20 + 1, vorläufig).
+ * unverändert. Roguelite: 15–60 Karten und genau 1 Doktrin (t366; die Kombination zweier Doktrinen gibt es nur im Gefecht).
  * Kopienlimits gelten in allen Modi. Unbekannte Modi fallen auf Gefecht zurück.
  * @param {string} [mode] 'gefecht' | 'roguelite'
  * @param {object} [catalog]
  * @returns {{mode: string, min: number, max: number, docMin: number, docMax: number}}
  */
-window.DC_DECK_RULES_BY_MODE = { roguelite: { min: 15, max: 60, docMin: 1, docMax: 2 } };
+window.DC_DECK_RULES_BY_MODE = { roguelite: { min: 15, max: 60, docMin: 1, docMax: 1 } };
 window.DC_deckRulesForMode = function (mode, catalog) {
   catalog = catalog || window.DC_CATALOG;
   var r = mode && window.DC_DECK_RULES_BY_MODE[mode];
