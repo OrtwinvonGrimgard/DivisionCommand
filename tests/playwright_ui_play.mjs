@@ -33,7 +33,7 @@ const ROOT = path.resolve(__dirname, '..');
 const GAME_DIR = path.join(ROOT, 'Division_Command');
 const OUT = process.env.DC_UI_OUT || '/workspace/t256-ui';
 const GAMES = Number(process.env.DC_UI_GAMES || 3);
-const ONLY = process.env.DC_UI_ONLY || ''; // 'instant': nur der Soforteinsatz-Schritt (t368)
+const ONLY = process.env.DC_UI_ONLY || ''; // 'instant': nur der Soforteinsatz-Schritt (t368); 'kampagne': nur die Kampagne (t370)
 const SEED = Number(process.env.DC_UI_SEED || 256);
 const MAX_TURNS = Number(process.env.DC_UI_MAXTURNS || 120);
 const PORT = Number(process.env.DC_UI_PORT || (18000 + Math.floor(Math.random() * 1500)));
@@ -796,50 +796,74 @@ async function rlImages(page, sel, what) {
 }
 
 async function runRoguelite(ctx) {
-  const page = await openApp(ctx, 'roguelite');
+  // t370: Der Roguelite ist Teil der Kampagne – Feldzüge sind die Läufe (Name der Funktion bleibt für die Gates).
+  const page = await openApp(ctx, 'kampagne');
+  const KSHOT = process.env.DC_KAMPAGNE_SHOTS || '';
+  const kshot = async (name) => { await page.evaluate(() => { const r = document.getElementById('rl-root'); if (r) r.scrollTop = 0; }).catch(() => {}); await shot(page, 'kampagne_' + name); if (KSHOT) await page.screenshot({ path: path.join(KSHOT, 'kampagne_' + name + '.png') }).catch(() => {}); };
+  const stateOf = () => page.evaluate(() => {
+    const u = localStorage.getItem('dc_user_active') || '_';
+    const all = JSON.parse(localStorage.getItem('dc_campaign') || '{"users":{}}');
+    const p = all.users[u] || {};
+    const st = p.nations && p.nations[p.active];
+    return { active: p.active, rank: st && st.rank, unlocked: st && st.unlocked.length, run: st && st.run, booster: st && st.booster, doctrine: st && st.doctrine };
+  });
   try {
-    await page.click('#go-roguelite');
-    await page.waitForSelector('#scr-roguelite.on #rl-start', { timeout: 8000 });
-    await page.selectOption('#rl-nation', 'Karsk');
+    await page.evaluate(() => localStorage.setItem('dc_roguelite', JSON.stringify({ v: 1, users: { _: { run: null, meta: { runs: 3 } } } })));
+    if (await page.locator('#go-roguelite').count()) throw new Error('alter Menüpunkt Roguelite noch da');
+    await page.click('#go-kampagne');
+    await page.waitForSelector('#scr-kampagne.on #km-begin', { timeout: 8000 });
+    if (await page.evaluate(() => localStorage.getItem('dc_roguelite')) !== null) throw new Error('alter Roguelite-Stand nicht verworfen');
+    report.ok.push('kampagne: Menüpunkt Kampagne statt Roguelite, alter Stand verworfen');
+    await page.selectOption('#rl-nation', 'Steinmark');
     await page.waitForSelector('#rl-docs .rl-doc', { timeout: 5000 });
-    const nDocs = await page.locator('#rl-docs .rl-doc').count();
-    if (nDocs !== 2) throw new Error('Doktrinwahl: ' + nDocs + ' Doktrinen');
     await page.locator('#rl-docs .rl-doc').nth(1).click();
-    if (!(await page.locator('#rl-docs .rl-card').nth(1).evaluate((e) => e.classList.contains('is-selected')))) throw new Error('Doktrinwahl nicht markiert');
-    await rlImages(page, '#rl-start-deck', 'Startdeck');
+    await rlImages(page, '#rl-start-deck', 'Startbestand');
+    const nStart = await page.locator('#rl-start-deck .rl-card').count();
+    if (nStart !== 10) throw new Error('Startbestand: ' + nStart);
+    await kshot('nationswahl');
+    await page.click('#km-begin');
+    await page.waitForSelector('#km-rank[data-rank="Fhr"]', { timeout: 5000 });
+    const s0 = await stateOf();
+    if (s0.rank !== 0 || s0.unlocked !== 10) throw new Error('Start: ' + JSON.stringify(s0));
+    if (await page.locator('#rl-deck .rl-card').count() < 5) throw new Error('Feldzug-Deck fehlt');
+    await kshot('hauptquartier_faehnrich');
+    report.ok.push('kampagne: Steinmark als Fähnrich, 10 Karten, Auto-Deck');
+    // Deck anpassen
+    await page.click('#km-deck-edit');
+    await page.waitForSelector('#km-edit-deck .rl-choice', { timeout: 5000 });
+    await page.locator('#km-edit-deck .rl-choice').first().click();
+    await page.click('#km-edit-save');
+    await page.waitForSelector('#km-deck-auto', { timeout: 5000 });
+    const h = await page.locator('#rl-root').textContent();
+    if (!/19 Karten, angepasst/.test(h)) throw new Error('Angepasstes Deck nicht übernommen');
+    await page.click('#km-deck-auto');
+    report.ok.push('kampagne: Deck angepasst (19) und zurück auf automatisch');
     await page.click('#rl-start');
     await page.waitForSelector('#rl-map .rl-node.current', { timeout: 5000 });
-    const nodes = await page.locator('#rl-map .rl-node').count();
-    if (nodes !== 7) throw new Error('Run-Karte: ' + nodes + ' Knoten');
-    const chosen = await page.evaluate(() => {
-      const u = localStorage.getItem('dc_user_active') || '_';
-      const r = JSON.parse(localStorage.getItem('dc_roguelite')).users[u].run;
-      return { docs: r.doctrines, want: DC_NATION_DECKS.Karsk.doktrinen[1] };
-    });
-    if (chosen.docs.length !== 1 || chosen.docs[0] !== chosen.want) throw new Error('Gewählte Doktrin: ' + JSON.stringify(chosen));
-    report.ok.push('roguelite: Doktrin gewählt (genau 1), Startdeck mit Kartenbildern');
-    await shot(page, 'roguelite_map');
+    if (await page.locator('#rl-map .rl-node').count() !== 7) throw new Error('Feldzug ohne 7 Knoten');
+    const s1 = await stateOf();
+    if (!s1.run || s1.run.doctrines.length !== 1 || s1.run.doctrines[0] !== s1.doctrine) throw new Error('Doktrin im Feldzug: ' + JSON.stringify(s1.run && s1.run.doctrines));
+    await kshot('feldzug_karte');
     // Fortsetzen nach Neuladen
     await page.goto(BASE + '/', { waitUntil: 'load' });
     await page.waitForSelector('#go-start, #scr-title.on', { timeout: 20000 });
     if (await page.locator('#scr-boot.on #go-start').count()) await page.click('#go-start');
     await page.waitForSelector('#scr-title.on', { timeout: 10000 });
-    await page.click('#go-roguelite');
-    await page.waitForSelector('#scr-roguelite.on #rl-fight', { timeout: 8000 });
-    report.ok.push('roguelite: Lauf gestartet, nach Neuladen fortgesetzt');
+    await page.click('#go-kampagne');
+    await page.waitForSelector('#scr-kampagne.on #rl-fight', { timeout: 8000 });
+    report.ok.push('kampagne: Feldzug gestartet, nach Neuladen fortgesetzt');
     await page.click('#rl-fight');
     await page.waitForFunction(() => window.dcGetEngine && window.dcGetEngine() && window.dcGetEngine().state, null, { timeout: 15000 });
     await page.evaluate(() => { if (window.DCBot && DCBot.cfg) DCBot.cfg.delayMs = 60; });
-    // Vor dem Münzwurf: noch nichts gespielt, Deck + Hand = ganze Decks
     const info = await page.evaluate(() => {
       const e = dcGetEngine(); const p0 = e.state.players[0];
       const n = (p) => ['deck', 'hand', 'grave'].reduce((s, k) => s + ((p[k] || []).length), 0);
-      return { mine: n(p0), foe: n(e.state.players[1]), docs: (p0.doctrines || []).length, bot: DCBot.cfg.model };
+      return { mine: n(p0), foe: n(e.state.players[1]), docs: (p0.doctrines || []).length, bot: DCBot.cfg.model, rank: p0.rank };
     });
-    if (info.mine !== 20 || info.foe !== 20 || info.docs !== 1 || info.bot !== 'schloter') throw new Error('Roguelite-Partie: ' + JSON.stringify(info));
+    if (info.mine !== 20 || info.foe !== 20 || info.docs !== 1 || info.bot !== 'schloter' || info.rank !== 'Fhr') throw new Error('Feldzug-Partie: ' + JSON.stringify(info));
     await page.waitForSelector('#coin-start-ok', { state: 'visible', timeout: 25000 });
     await page.click('#coin-start-ok');
-    report.ok.push('roguelite: Partie 20 gegen 20 Karten, Bot ' + info.bot);
+    report.ok.push('kampagne: Partie 20 gegen 20 Karten, Bot ' + info.bot + ', Porträt im Rang Fähnrich');
     await waitHumanTurn(page, 240000).catch(() => {});
     page.once('dialog', (d) => d.accept());
     await page.click('#hud-more summary').catch(() => {});
@@ -849,54 +873,52 @@ async function runRoguelite(ctx) {
     const again = page.locator('#dc-end-again');
     await again.waitFor({ state: 'visible', timeout: 15000 });
     const label = (await again.textContent() || '').trim();
-    if (!/Weiter zum Lauf/.test(label)) throw new Error('Endbild-Knopf: ' + label);
+    if (!/Weiter zum Feldzug/.test(label)) throw new Error('Endbild-Knopf: ' + label);
     await again.click();
-    await page.waitForSelector('#scr-roguelite.on #rl-new', { timeout: 8000 });
+    await page.waitForSelector('#scr-kampagne.on #rl-new', { timeout: 8000 });
     const lost = await page.locator('#rl-panel').textContent();
-    if (!/Lauf verloren/.test(lost)) throw new Error('Kein „Lauf verloren“: ' + lost);
-    await shot(page, 'roguelite_lost');
-    report.ok.push('roguelite: Aufgeben beendet den Lauf, zurück zur Run-Karte');
-    // Neuer Lauf, Sieg simulieren (Ergebnis-Schnittstelle wie app.js), Belohnung wählen
+    if (!/Feldzug verloren/.test(lost) || !/beginnt von vorn/.test(lost)) throw new Error('Kein „Feldzug verloren“: ' + lost);
+    await kshot('niederlage');
+    const s2 = await stateOf();
+    if (s2.rank !== 0 || s2.unlocked !== 10) throw new Error('Niederlage änderte Rang/Bestand: ' + JSON.stringify(s2));
+    report.ok.push('kampagne: Niederlage setzt den Feldzug zurück, Rang und Bestand bleiben');
     await page.click('#rl-new');
     await page.click('#rl-start');
-    await page.evaluate(() => { DCRogueliteUI.matchEnded(true); DCRogueliteUI.paint(); });
+    await page.evaluate(() => { DCCampaignUI.matchEnded(true); DCCampaignUI.paint(); });
     const choices = await page.locator('#rl-panel .rl-choice').count();
-    if (choices !== 3) throw new Error('Belohnung: ' + choices + ' Karten statt 3');
+    if (choices !== 3) throw new Error('Belohnung: ' + choices);
     await rlImages(page, '#rl-panel', 'Belohnung');
-    await shot(page, 'roguelite_reward');
     await page.locator('#rl-panel .rl-choice').first().click();
-    const head = await page.locator('#rl-root .rl-head').textContent();
-    if (!/Deck 21 Karten/.test(head)) throw new Error('Nach Wahl: ' + head);
-    report.ok.push('roguelite: Belohnung 1 aus 3 gewählt (Deck 21)');
-    // Elite: 1 aus 4 (Knoten 4 direkt ansteuern, Ergebnis-Schnittstelle wie app.js)
+    report.ok.push('kampagne: Belohnung 1 aus 3 aus dem Bestand');
+    // Boss-Sieg simulieren → Beförderung
     await page.evaluate(() => {
       const u = localStorage.getItem('dc_user_active') || '_';
-      const all = JSON.parse(localStorage.getItem('dc_roguelite'));
-      all.users[u].run.current = 3; all.users[u].run.pending = null;
-      localStorage.setItem('dc_roguelite', JSON.stringify(all));
-      DCRogueliteUI.matchEnded(true); DCRogueliteUI.paint();
+      const all = JSON.parse(localStorage.getItem('dc_campaign'));
+      const st = all.users[u].nations[all.users[u].active];
+      st.run.pending = null; st.run.current = 6;
+      localStorage.setItem('dc_campaign', JSON.stringify(all));
+      DCCampaignUI.matchEnded(true); DCCampaignUI.paint();
     });
-    const elite = await page.locator('#rl-panel .rl-choice').count();
-    if (elite !== 4) throw new Error('Elite: ' + elite + ' Karten statt 4');
-    await rlImages(page, '#rl-panel', 'Elite');
-    await shot(page, 'roguelite_elite');
-    report.ok.push('roguelite: Elite 1 aus 4');
-    // Migration: alter Stand mit 2 Doktrinen und offener Doktrinwahl
-    const mig = await page.evaluate(() => {
-      const u = localStorage.getItem('dc_user_active') || '_';
-      const all = JSON.parse(localStorage.getItem('dc_roguelite'));
-      const run = all.users[u].run; const d = DC_NATION_DECKS[run.nation].doktrinen;
-      run.doctrines = d.slice(); run.current = 3; run.pending = { kind: 'doctrine', options: [d[1]] };
-      all.users[u].meta.unlocked = ['zweite_doktrin'];
-      localStorage.setItem('dc_roguelite', JSON.stringify(all));
-      DCRogueliteUI.paint();
-      const saved = JSON.parse(localStorage.getItem('dc_roguelite')).users[u];
-      return { docs: saved.run.doctrines.length, pending: !!saved.run.pending, current: saved.run.current, unlocked: saved.meta.unlocked.length };
-    });
-    if (mig.docs !== 1 || mig.pending || mig.current !== 4 || mig.unlocked !== 0) throw new Error('Migration: ' + JSON.stringify(mig));
-    report.ok.push('roguelite: alter Stand mit 2 Doktrinen auf 1 migriert');
-  } catch (e) { fail('roguelite', e); await shot(page, 'roguelite_fail'); }
-  await page.close();
+    await page.waitForSelector('#km-rank[data-rank="OFhr"]', { timeout: 5000 });
+    const promo = await page.locator('#rl-panel').textContent();
+    if (!/Beförderung zum Oberfähnrich/.test(promo)) throw new Error('Keine Beförderung: ' + promo);
+    if (await page.locator('#km-promoted .rl-card').count() !== 6) throw new Error('Beförderung ohne 6 neue Karten');
+    await kshot('befoerderung');
+    await page.click('#km-continue');
+    await page.waitForSelector('#km-booster .rl-choice', { timeout: 5000 });
+    await kshot('booster');
+    await page.locator('#km-booster .rl-choice').first().click();
+    const s3 = await stateOf();
+    if (s3.rank !== 1 || s3.unlocked !== 17 || s3.booster) throw new Error('Nach Beförderung/Booster: ' + JSON.stringify(s3));
+    const portrait = await page.evaluate(() => { const i = document.querySelector('#km-portrait'); return i ? (i.getAttribute('src') || i.getAttribute('data-dcp-key') || '') : 'ohne'; });
+    report.ok.push('kampagne: Beförderung zum Oberfähnrich (16 + Booster = 17 Karten), Porträt ' + (portrait ? 'gesetzt' : 'leer'));
+    await kshot('hauptquartier_oberfaehnrich');
+    // Akte: Rang aus der Kampagne
+    const rk = await page.evaluate(() => DCCampaign.userRankId(localStorage, localStorage.getItem('dc_user_active') || '_'));
+    if (rk !== 'OFhr') throw new Error('Akte-Rang: ' + rk);
+    report.ok.push('kampagne: Offiziersakte-Rang = Kampagnen-Rang (OFhr)');
+  } catch (e) { fail('kampagne', e); await shot(page, 'kampagne_fail'); }
+  await page.close().catch(() => {});
 }
 
 /**
@@ -1086,11 +1108,14 @@ async function main() {
     if (ONLY === 'instant') {
       await runInstants(ctx).catch((e) => fail('instants', e));
       await ctx.close();
+    } else if (ONLY === 'kampagne') {
+      await runRoguelite(ctx).catch((e) => fail('kampagne', e));
+      await ctx.close();
     } else {
     await runMenus(ctx).catch((e) => fail('menus', e));
     await ctx.close();
     ctx = await mk();
-    await runRoguelite(ctx).catch((e) => fail('roguelite', e));
+    await runRoguelite(ctx).catch((e) => fail('kampagne', e));
     await ctx.close();
     ctx = await mk();
     await runInstants(ctx).catch((e) => fail('instants', e));

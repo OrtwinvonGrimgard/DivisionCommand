@@ -22,7 +22,8 @@
    */
   var KNOWN_KEYS = {
     dc_users: 'Offiziersakten (Benutzer)',
-    dc_roguelite: 'Roguelite-Lauf und Fortschritt',
+    dc_campaign: 'Kampagne (Rang, Karten, Feldzug je Nation)',
+    dc_roguelite: 'alter Roguelite-Stand (wird verworfen)',
     dc_user_active: 'aktiver Benutzer',
     dc_decks: 'eigene Decks',
     dc_tutorial_done: 'Tutorial erledigt/übersprungen',

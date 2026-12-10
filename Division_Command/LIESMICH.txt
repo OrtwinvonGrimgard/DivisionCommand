@@ -1,4 +1,4 @@
-DIVISION COMMAND  —  Alpha 0.692
+DIVISION COMMAND  —  Alpha 0.694
 ================================
 
 Taktisches Sammelkartenspiel. Offline, Hotseat, Bot und LAN.

@@ -1,8 +1,8 @@
 /**
- * Service Worker: legt das Offline-Cache (`divcmd-alpha49b`) für App-Shell
+ * Service Worker: legt das Offline-Cache (`divcmd-alpha49c`) für App-Shell
  * und Kern-Assets an. Bei geänderten Karten/Assets die Cache-Version erhöhen.
  */
-const CACHE = 'divcmd-alpha49b';
+const CACHE = 'divcmd-alpha49c';
 const ASSETS = [
   './',
   './index.html',
@@ -76,6 +76,7 @@ const ASSETS = [
   './js/ai/bot.js',
   './js/ai/bot-seq.js',
   './js/data/roguelite.js',
+  './js/data/campaign.js',
   './js/playtest/store.js',
   './js/playtest/logger.js',
   './js/playtest/panel.js',
@@ -96,7 +97,7 @@ const ASSETS = [
   './js/ui/audio-options.js',
   './js/ui/hand-drag.js',
   './js/net.js',
-  './js/ui/roguelite-ui.js',
+  './js/ui/campaign-ui.js',
   './assets/title-battle.webp',
   './assets/title-tent.webp',
   './assets/title-back.jpg',

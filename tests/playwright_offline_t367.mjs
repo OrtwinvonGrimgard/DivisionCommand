@@ -63,28 +63,30 @@ try {
       for (const k of keys) out[k] = (await (await caches.open(k)).keys()).length;
       return out;
     });
-    if (sw.ctrl && (sw['divcmd-alpha49b'] || 0) > 1800) break;
+    if (sw.ctrl && (sw['divcmd-alpha49c'] || 0) > 1800) break;
     await sleep(2000);
   }
   if (!sw.active || !sw.ctrl) fail('Service Worker nicht aktiv/kontrollierend: ' + JSON.stringify(sw));
-  else report.ok.push('Service Worker aktiv nach ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s, Caches ' + JSON.stringify(sw.keys) + ', Einträge ' + sw['divcmd-alpha49b']);
-  if ((sw['divcmd-alpha49b'] || 0) < 1800) fail('Vorab-Cache unvollständig: ' + JSON.stringify(sw));
+  else report.ok.push('Service Worker aktiv nach ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s, Caches ' + JSON.stringify(sw.keys) + ', Einträge ' + sw['divcmd-alpha49c']);
+  if ((sw['divcmd-alpha49c'] || 0) < 1800) fail('Vorab-Cache unvollständig: ' + JSON.stringify(sw));
 
   // 2. Offline neu laden
   await ctx.setOffline(true);
   errors.length = 0;
   await p.reload({ waitUntil: 'load' }).catch((e) => fail('Offline-Neuladen: ' + e.message.split('\n')[0]));
   await toTitle(p).catch((e) => fail('Offline kein Titelmenü: ' + e.message.split('\n')[0]));
-  const mods = await p.evaluate(() => ({ title: !!document.querySelector('#scr-title.on'), roguelite: !!window.DCRoguelite, ui: !!window.DCRogueliteUI, lib: !!(window.DCLib && DCLib.faceHtml), engine: !!window.DCEngine }));
+  const mods = await p.evaluate(() => ({ title: !!document.querySelector('#scr-title.on'), roguelite: !!window.DCRoguelite && !!window.DCCampaign, ui: !!window.DCCampaignUI, lib: !!(window.DCLib && DCLib.faceHtml), engine: !!window.DCEngine }));
   if (!mods.roguelite || !mods.ui || !mods.lib || !mods.engine) fail('Offline fehlen Module: ' + JSON.stringify(mods));
   else report.ok.push('offline neu geladen, Titelmenü da, Module geladen (Roguelite, UI, Bibliothek, Engine)');
 
   // 3. Roguelite starten, Belohnungswahl erreichen
-  await p.click('#go-roguelite', { timeout: 8000 }).catch((e) => fail('Roguelite-Menü: ' + e.message.split('\n')[0]));
+  await p.click('#go-kampagne', { timeout: 8000 }).catch((e) => fail('Kampagnen-Menü: ' + e.message.split('\n')[0]));
   await sleep(1500);
+  await p.click('#km-begin', { timeout: 8000 }).catch((e) => fail('Kampagne beginnen: ' + e.message.split('\n')[0]));
+  await sleep(800);
   await p.click('#rl-start', { timeout: 8000 }).catch((e) => fail('Lauf starten: ' + e.message.split('\n')[0]));
   await sleep(800);
-  await p.evaluate(() => { DCRogueliteUI.matchEnded(true); DCRogueliteUI.paint(); }).catch((e) => fail('Belohnung: ' + e.message.split('\n')[0]));
+  await p.evaluate(() => { DCCampaignUI.matchEnded(true); DCCampaignUI.paint(); }).catch((e) => fail('Belohnung: ' + e.message.split('\n')[0]));
   await sleep(3000);
   const rw = await p.evaluate(() => {
     const im = [...document.querySelectorAll('#rl-panel .rl-face img')];

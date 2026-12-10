@@ -253,16 +253,17 @@ ok(new w.DCEngine.Engine(C, { seed: 1 }).rules.trophy_vp_to_win === 5, 'Ohne Ove
 /* ---------- 9. Einbindung (statisch) ---------- */
 const html = fs.readFileSync(path.join(L.WEB, 'index.html'), 'utf8');
 const app = fs.readFileSync(path.join(L.WEB, 'js/ui/app.js'), 'utf8');
-ok(/id="go-roguelite"/.test(html) && /id="scr-roguelite"/.test(html) && /id="back-roguelite"/.test(html), 'Menüpunkt und Bildschirm');
+// t370: kein eigener Roguelite-Menüpunkt mehr – Feldzüge der Kampagne sind die Läufe.
+ok(!/id="go-roguelite"/.test(html) && /id="go-kampagne"/.test(html) && /id="scr-kampagne"/.test(html) && /id="back-kampagne"/.test(html), 'Menüpunkt Kampagne statt Roguelite');
 const at = (f) => html.indexOf('<script src="' + f);
-ok(at('js/data/roguelite.js') > at('js/data/catalog.js') && at('js/data/catalog.js') > 0 && at('js/ui/roguelite-ui.js') > at('js/ui/app.js') && at('js/ui/app.js') > 0, 'Skriptreihenfolge');
+ok(at('js/data/roguelite.js') > at('js/data/catalog.js') && at('js/data/catalog.js') > 0 && at('js/ui/campaign-ui.js') > at('js/ui/app.js') && at('js/ui/app.js') > 0, 'Skriptreihenfolge');
 ok(/DC_checkDeckForMatch\(deck0, doctrine0, CATALOG, 'roguelite'\)/.test(app), 'app.js prüft Roguelite-Decks nach Modus');
 const lib = fs.readFileSync(path.join(L.WEB, 'js/ui/library.js'), 'utf8');
-const rui = fs.readFileSync(path.join(L.WEB, 'js/ui/roguelite-ui.js'), 'utf8');
+const rui = fs.readFileSync(path.join(L.WEB, 'js/ui/campaign-ui.js'), 'utf8');
 ok(/faceHtml: faceHtml/.test(lib) && /DCLib\.faceHtml\(id\)/.test(rui) && /DCLib\.zoom\(id\)/.test(rui), 'Roguelite nutzt die Kartendarstellung der Bibliothek');
-ok(at('js/ui/roguelite-ui.js') > at('js/ui/library.js') && at('js/ui/library.js') > 0, 'library.js vor roguelite-ui.js');
+ok(at('js/ui/campaign-ui.js') > at('js/ui/library.js') && at('js/ui/library.js') > 0, 'library.js vor campaign-ui.js');
 ok((app.match(/DC_checkDeckForMatch\(b?built, (mine|botd)\.doctrines \|\| \[\]\)/g) || []).length === 2, 'Gefecht-Prüfung (Bibliotheksdecks) unverändert ohne Modus');
 const rs = fs.readFileSync(path.join(L.WEB, 'js/ui/reset.js'), 'utf8');
-ok(/dc_roguelite:/.test(rs), 'Zurücksetzen kennt dc_roguelite');
+ok(/dc_roguelite:/.test(rs) && /dc_campaign:/.test(rs), 'Zurücksetzen kennt dc_campaign und dc_roguelite');
 
 console.log('test_roguelite_t365: ' + checks + ' Prüfungen OK');

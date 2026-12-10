@@ -4,6 +4,20 @@
 
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
+## 0.694 Alpha – 10.12.2026
+
+Kampagne, Etappe K1 (t370). Spielregeln und Kartenwerte unverändert; neuer Modus ersetzt den eigenständigen Roguelite.
+
+- **Konzept überarbeitet** (`docs/design/KAMPAGNE_MODUS.md`) nach den 10 Entscheidungen: Rang je gewonnenem Feldzug, Freischaltung einzelner Karten, Reset bei Niederlage, freie Feldzüge als GFM, Booster als Vorgriff auf den nächsten Rang, Diplomatie als spätere Soforteinsatz-Etappe, Roguelite in die Kampagne integriert.
+- **Neu `web/js/data/campaign.js` (DCCampaign):** 16 Ränge, Freischaltplan je Nation (Rothain und Steinmark festgeschrieben, übrige 14 nach Vorlage): 10 Startkarten (4 Infanterie, 1 Aufklärer, 2 Soforteinsätze, 2 Ausrüstungen, 1 Unterstützung, alle Bronze), 6 Karten je Beförderung, Mörser mit Leutnant, Panzer mit Oberleutnant, Gold zuletzt; als GFM alle 100. Auto-Deck (20–30 Karten nach Rang), Deck anpassen (15–40), Gegnerstärke nach Rang, Speicherstand `dc_campaign`, alter `dc_roguelite`-Stand wird verworfen.
+- **Neu `web/js/ui/campaign-ui.js`** (ersetzt `roguelite-ui.js`): Nationswahl, Hauptquartier mit Porträt im Rang, Bestand x/100, Booster 1 aus 3, Deck anpassen, Vorschau der nächsten Beförderung; Feldzug mit Run-Karte, Belohnung, Rast; Beförderungs- und Niederlagenbild.
+- **Roguelite-Lauf-Engine** (`roguelite.js`): `newRun` mit Feldzug-Deck, Belohnungspool und Stufen-Obergrenze; `encounterFor` liefert den Kampagnen-Rang fürs Porträt.
+- **Offiziersakte:** Dienstgrad nicht mehr frei wählbar; gespeichert wird der höchste Kampagnen-Rang (sonst Fähnrich), Rangknöpfe nur Vorschau.
+- **Menü:** „Kampagne“ statt „Roguelite“; Endbild-Knopf „Weiter zum Feldzug“.
+- **Offline:** `sw.js` Cache `divcmd-alpha49c`, ASSETS mit `campaign.js` und `campaign-ui.js`.
+- **Tests:** neu `tests/test_campaign_t370.js` (455 Prüfungen); `test_roguelite_t365`, `test_sw_assets_t367`, Kampagnen-Schritt in `playwright_ui_play.mjs` (auch `DC_UI_ONLY=kampagne`), `playwright_offline_t367.mjs` angepasst; Cache-Name in allen Tests.
+- **Version 0.694** an allen bekannten Stellen.
+
 ## 0.692 Alpha – 10.12.2026
 
 Kampagnen-Konzept (t369, reine Doku-Version, Gewicht +0,002 als Planung; kein Spielcode). Spielregeln, Kartenwerte und Balance unverändert.

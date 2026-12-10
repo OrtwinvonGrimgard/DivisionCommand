@@ -17,7 +17,7 @@
    */
   var MENU = {
     'go-single': ['i-single', 'Gegen die KI oder zu zweit an einem Gerät'],
-    'go-roguelite': ['i-trophy', 'Lauf über 7 Knoten mit kleinem Startdeck'],
+    'go-kampagne': ['i-trophy', 'Als Fähnrich beginnen, Feldzüge gewinnen, befördert werden'],
     'go-lan': ['i-lan', 'Gegen einen Menschen im Netz (LAN, Hamachi)'],
     'go-library': ['i-library', 'Karten ansehen und Decks bauen'],
     'go-tutorial': ['i-tutorial', 'Grundausbildung Schritt für Schritt'],

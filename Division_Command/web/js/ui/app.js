@@ -286,8 +286,8 @@
     if (endHandledKey !== key) {
       endHandledKey = key;
       // t365: Roguelite – Ergebnis einmal je Partie an den Lauf melden (Niederlage/Remis beendet den Lauf).
-      if (matchSetup && matchSetup.roguelite && window.DCRogueliteUI && DCRogueliteUI.matchEnded) {
-        try { DCRogueliteUI.matchEnded(st.winner === you, st); } catch (eRl) { console.warn('[roguelite]', eRl); }
+      if (matchSetup && matchSetup.roguelite && window.DCCampaignUI && DCCampaignUI.matchEnded) {
+        try { DCCampaignUI.matchEnded(st.winner === you, st); } catch (eRl) { console.warn('[roguelite]', eRl); }
       }
       audioCall('stopSfx');
       var neutral = /bot.*bot|simulation|spectator/i.test((mode || '') + ' ' + (st.mode || '')) || st.botVsBot || mode === 'hotseat'; // t284: Hotseat ohne Sieg/Niederlage-Klang aus Sicht von Sitz 0
@@ -303,9 +303,9 @@
     var isRl = !!(matchSetup && matchSetup.roguelite);
     if (window.DCEndScreen) DCEndScreen.show(st, {
       mode: mode, you: you, lan: /^(lan|host|join)$/.test(mode),
-      againLabel: isRl ? 'Weiter zum Lauf' : null,
+      againLabel: isRl ? 'Weiter zum Feldzug' : null,
       onAgain: function () {
-        if (isRl) { leaveMatch(false); if (window.DCRogueliteUI) DCRogueliteUI.open(); return; }
+        if (isRl) { leaveMatch(false); if (window.DCCampaignUI) DCCampaignUI.open(); return; }
         if (/^(lan|host|join)$/.test(mode)) { leaveMatch(true); return; }
         if (!matchSetup) return;
         var savedSetup = JSON.parse(JSON.stringify(matchSetup));
@@ -650,7 +650,8 @@
       var au = dcActiveUser();
       if (engine.state && engine.state.players && engine.state.players[0]) {
         engine.state.players[0].portrait = (au && window.DCPortrait) ? DCPortrait.kitId(DCPortrait.kitFromUser(au)) : ((au && au.portrait) || 'f01-kampf-none');
-        engine.state.players[0].rank = (au && au.rank) || 'Lt';
+        // t370: im Feldzug zeigt das Porträt den Kampagnen-Rang der Nation
+        engine.state.players[0].rank = (rl && rl.rank) || (au && window.DCCampaign ? DCCampaign.userRankId(localStorage, au.id) : '') || (au && au.rank) || 'Fhr';
         engine.state.players[0].callsign = (au && au.callsign) || '';
         engine.state.players[0].facing = (au && au.facing) || 'left';
         engine.state.players[0].face = (au && au.face) || '';
@@ -671,7 +672,7 @@
       eventPlaying = false; eventFlying = false;
       var ov = $('#overlay');
       if (ov) ov.style.display = 'none';
-      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.692 Alpha');
+      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.694 Alpha');
       window.dcTimerHold = true;
       render();
       // t256: Münzwurf erst nach dem Einblend-Countdown zeigen. Vorher lag er unter dem
@@ -2715,7 +2716,7 @@
     // t279: nicht mehr in die Zonen-Beschriftung schreiben – die steht jetzt hochkant in der Randleiste.
   }
 
-  /* ===== t368 (v0.692): Rückmeldung bei Ablehnung, Soforteinsatz-Leiste, Zoom in Auswahldialogen ===== */
+  /* ===== t368 (v0.694): Rückmeldung bei Ablehnung, Soforteinsatz-Leiste, Zoom in Auswahldialogen ===== */
   var rejectLog = []; // Ablehnungen der Oberfläche fürs Protokoll (nicht Teil des Spielstands)
   var toastTimer = 0;
   /** Kurze Meldung über dem Tisch (auch über offenen Dialogen). */

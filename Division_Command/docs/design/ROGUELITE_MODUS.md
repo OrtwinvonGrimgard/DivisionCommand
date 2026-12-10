@@ -1,5 +1,7 @@
 # Roguelite-Modus – Konzept und erste spielbare Version
 
+> **Ab 0.694 (t370):** Kein eigener Menüpunkt mehr. Der Roguelite-Lauf ist der **Feldzug** der Kampagne (siehe [KAMPAGNE_MODUS.md](KAMPAGNE_MODUS.md)); Bildschirm jetzt `web/js/ui/campaign-ui.js`, alte `dc_roguelite`-Stände werden verworfen. Die Lauf-Regeln unten gelten weiter.
+
 **Stand:** 10.12.2026 (Berlin), t366, Version 0.686 (vorher t365, 0.684)
 **Status:** erste spielbare Version (MVP) im Spiel; Werte mit **(vorläufig)** sind Standardentscheidungen des Bots und können vom Projektleiter geändert werden.
 **Code:** `web/js/data/roguelite.js` (Logik, ohne DOM), `web/js/ui/roguelite-ui.js` (Bildschirm), Anbindung in `web/js/ui/app.js` (`dcStart({ roguelite })`), Deckregel in `web/js/data/catalog.js` (`DC_deckRulesForMode`). Tests: `tests/test_roguelite_t365.js` (in `npm test`), Roguelite-Schritt in `tests/playwright_ui_play.mjs`.

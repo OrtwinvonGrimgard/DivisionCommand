@@ -41,7 +41,7 @@ if (afterHud.includes('css/mobile.css')) {
   const mobileCss = fs.readFileSync(path.join(web, 'css/mobile.css'), 'utf8');
   assert(cssOnlyMediaQueries(mobileCss), 'mobile.css darf nur Media Queries enthalten (keine Desktop-Regeln außerhalb von @media)');
 }
-assert(sw.includes("'./css/table-hud.css'") && sw.includes("'divcmd-alpha49b'"), 'Offline-Cache alpha49a mit table-hud.css');
+assert(sw.includes("'./css/table-hud.css'") && sw.includes("'divcmd-alpha49c'"), 'Offline-Cache alpha49a mit table-hud.css');
 assert(html.includes('js/ui/app.js?v=alpha49a'));
 
 // Musiktitel nicht mehr absolut über der Kopfleiste, Höhenraster mit allen sieben Zeilen

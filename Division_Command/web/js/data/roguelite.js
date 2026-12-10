@@ -209,7 +209,8 @@
   }
 
   /** Knoten aus einer Kartenzeile bauen (auch für Kampagnen-Missionen nutzbar). */
-  function buildNode(catalog, def, i, playerNation, seed, rand) {
+  function buildNode(catalog, def, i, playerNation, seed, rand, tierCap) {
+    if (tierCap && def.tier > tierCap) def = Object.assign({}, def, { tier: tierCap });
     var node = { i: i, type: def.type, tier: def.tier || 0, done: false, modifiers: (def.modifiers || []).slice() };
     var nt = NODE_TYPES[def.type];
     if (nt && nt.fight) {
@@ -232,19 +233,29 @@
    * @param {string} nation
    * @param {number} seed
    * @param {object} [meta] Meta-Stand (Freischaltungen)
-   * @param {{doctrine?: string}} [opts] gewählte Nationsdoktrin
+   * @param {{doctrine?: string, deck?: string[], pool?: string[], tierCap?: number}} [opts] gewählte Nationsdoktrin;
+   *   t370 (Kampagne): deck = Feldzug-Deck statt Startdeck, pool = erlaubte Belohnungskarten (Bestand),
+   *   tierCap = höchste Gegnerstufe (nach Rang)
    */
   function newRun(catalog, nation, seed, meta, opts) {
     if (nations().indexOf(nation) < 0) throw new Error('Roguelite: unbekannte Nation ' + nation);
     seed = seed >>> 0;
-    var start = generateStarterDeck(catalog, nation, seed, { doctrine: opts && opts.doctrine });
+    opts = opts || {};
+    var start = opts.deck ? { cards: opts.deck.slice(), doctrines: [] } : generateStarterDeck(catalog, nation, seed, { doctrine: opts.doctrine });
+    if (opts.deck) {
+      var own = nationDoctrines(nation);
+      var d0 = opts.doctrine && own.indexOf(opts.doctrine) >= 0 ? opts.doctrine : own[0];
+      start.doctrines = d0 ? [d0] : [];
+    }
     var rand = rng((seed ^ 0xA5A5A5A5) >>> 0);
-    var nodes = MAP.map(function (def, i) { return buildNode(catalog, def, i, nation, seed, rand); });
-    return {
+    var nodes = MAP.map(function (def, i) { return buildNode(catalog, def, i, nation, seed, rand, opts.tierCap); });
+    var out = {
       v: SAVE_VERSION, seed: seed, rolls: 0, nation: nation, status: 'active',
       deck: start.cards, doctrines: start.doctrines, nodes: nodes, current: 0,
       pending: null, history: [], started: Date.now()
     };
+    if (Array.isArray(opts.pool)) out.pool = opts.pool.slice();
+    return out;
   }
 
   function currentNode(run) { return run && run.nodes[run.current] || null; }
@@ -256,7 +267,8 @@
    */
   function rollRewards(catalog, run, weights, n, rand) {
     var byId = byIdMap(catalog);
-    var pool = nationPool(catalog, run.nation, true).filter(function (c) { return canAdd(run.deck, c, byId); });
+    var pool = (Array.isArray(run.pool) ? run.pool.map(function (id) { return byId[id]; }).filter(Boolean) : nationPool(catalog, run.nation, true))
+      .filter(function (c) { return canAdd(run.deck, c, byId); });
     var out = [];
     var total = 0, k;
     for (k in weights) total += weights[k];
@@ -383,6 +395,7 @@
       node: node.i, type: node.type,
       deck0: run.deck.slice(), doctrine0: run.doctrines.slice(),
       deck1: node.enemy.cards.slice(), doctrine1: node.enemy.doctrines.slice(),
+      rank: run.campaign ? run.campaign.rankId : null,
       enemyName: node.enemy.name, botCfg: Object.assign({}, node.bot), rules: rulesFor(node),
       modifiers: node.modifiers.map(function (id) { return MODIFIERS[id] ? MODIFIERS[id].label : id; })
     };
