@@ -195,6 +195,10 @@
           act(function (prof) { K.startCampaign(CAT, prof, ui.seed, n); });
           ui.seed = newSeed(); ui.view = 'run';
         }));
+        var ab = info.lastChild;
+        ['width:100%', 'min-width:0', 'max-width:100%', 'box-sizing:border-box', 'white-space:normal'].forEach(function (d) {
+          var kv = d.split(':'); ab.style.setProperty(kv[0], kv[1], 'important');
+        });
       }
     }
     fillInfo(ui.sel);
