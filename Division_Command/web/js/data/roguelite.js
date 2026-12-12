@@ -235,7 +235,7 @@
    * @param {object} [meta] Meta-Stand (Freischaltungen)
    * @param {{doctrine?: string, deck?: string[], pool?: string[], tierCap?: number}} [opts] gewählte Nationsdoktrin;
    *   t370 (Kampagne): deck = Feldzug-Deck statt Startdeck, pool = erlaubte Belohnungskarten (Bestand),
-   *   tierCap = höchste Gegnerstufe (nach Rang)
+   *   tierCap = höchste Gegnerstufe (nach Rang); t372: enemy = Gegnernation aller Knoten (Zielgebiet der Weltkarte)
    */
   function newRun(catalog, nation, seed, meta, opts) {
     if (nations().indexOf(nation) < 0) throw new Error('Roguelite: unbekannte Nation ' + nation);
@@ -248,7 +248,9 @@
       start.doctrines = d0 ? [d0] : [];
     }
     var rand = rng((seed ^ 0xA5A5A5A5) >>> 0);
-    var nodes = MAP.map(function (def, i) { return buildNode(catalog, def, i, nation, seed, rand, opts.tierCap); });
+    var nodes = MAP.map(function (def, i) {
+      return buildNode(catalog, opts.enemy ? Object.assign({}, def, { nation: opts.enemy }) : def, i, nation, seed, rand, opts.tierCap);
+    });
     var out = {
       v: SAVE_VERSION, seed: seed, rolls: 0, nation: nation, status: 'active',
       deck: start.cards, doctrines: start.doctrines, nodes: nodes, current: 0,

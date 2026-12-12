@@ -1,4 +1,4 @@
-# Kampagnen-Modus – Konzept (Stand v0.694, Etappe K1 gebaut)
+# Kampagnen-Modus – Konzept (Stand v0.696, Etappe K1 und Weltkarte gebaut)
 
 Überarbeitet nach den zehn Entscheidungen des Nutzers vom 10.12.2026 (t370). Die Fassung v0.692 (3 Akte × 3 Feldzüge, Truppengattungs-Zweige, frei wählbarer Rang) ist damit ersetzt.
 
@@ -103,6 +103,48 @@ Sie laufen in K1 mit der **generischen Vorlage** (`DCCampaign.planFor`, gleiche 
   - gezählt werden nur **Siege als freie Feldzüge** (Statistik). Spätere Etappen können hier Medaillen oder Ranglisten anhängen.
   Unterschied zum normalen Feldzug: Ein normaler Feldzug ist ein Schritt auf dem Weg zum nächsten Rang; ein freier Feldzug ist ein Spiel zum Selbstzweck mit allem, was die Nation hat.
 
+## 6a. Weltkarte und Gebiete (v0.696)
+
+**Was „Kampagnen-Etappe“ heißt:** Eine Etappe (K1, K2 …) ist ein Bauabschnitt der Entwicklung, kein Spielabschnitt. Im Spiel gibt es Feldzüge (Läufe), Ränge und jetzt Gebiete.
+
+**Karte.** Ein Kontinent mit 16 aneinandergrenzenden Gebieten, eines je Nation (`web/js/data/worldmap.js`, SVG ohne externe Abhängigkeiten). Die Lage folgt den Raumtypen aus `docs/nationen/LORE_NATIONEN.md` („Geografie und Weltkarte“ und die Regionen der Nationen). Die Lore legt keine Nachbarschaften fest, die genaue Anordnung ist daher eine Eigenentscheidung:
+
+| Raum | Nationen | Begründung aus der Lore |
+|---|---|---|
+| Nordwestküste | Averon | Westküste, Nordmark, Zentralkorridor |
+| Südwestküste mit Inseln | Namar | Küsten- und Inselräume, Häfen |
+| Südküste, Hafenachsen | Merovan, Sahr | internationale Hafenachsen; Sahr an der Mündung des großen Flusses |
+| Flussaue Mitte | Dargan | fruchtbare Flusslande, gleich große Städte |
+| Gebirge Mitte-Ost | Lyr | Gebirge und Pässe, grenzt an Rothain, Dargan, Sahr, Vael, Caldris |
+| Westliche Flusslande, Marken | Eldran | Flusslande, Marken (Grenzkorridor) |
+| Nord-Mitte | Steinmark, Orthea | Bundeskern mit Grenze; Institutsbogen (urbanes Zentrum) |
+| Mitte | Rothain | alte Mitte, Werkmark; grenzt an Steinmark |
+| Nordost-Korridor | Vesper | Grenz- und Sicherheitskorridor |
+| Industrie Ost | Karsk, Theryn, Vael | industrielle Räume |
+| Ost-Mitte | Caldris | Versorgungsring zwischen den Industrieräumen |
+| Südost | Ossaria | westliche Ebenen, Grenzland |
+
+Dekor: Flüsse (Eldran → Dargan → Sahr, ein Nebenfluss Eldran/Merovan), Gebirgszeichen in Lyr, Inseln vor Namar, Kompassrose, Maßstab.
+
+**Gebietsstatus** (aus Sicht der eigenen Kampagne):
+
+| Status | Darstellung | Bedeutung |
+|---|---|---|
+| Heimat | eigene Farbe, heller Rand, „★ Heimat“ | eigene Nation |
+| Erobert | eigene Farbe mit goldener Schraffur, „⚑ Rang“ | Feldzug dort gewonnen; Abzeichen = Rang, der damit erreicht wurde |
+| Verloren / abgewiesen | rot schraffiert, „✕ abgewiesen ×n“ | letzter Vorstoß dorthin verloren; bleibt angreifbar |
+| Angreifbar | Nationsfarbe, gold gestrichelter Rand, „⚔ angreifbar“ | grenzt an Heimat oder ein erobertes Gebiet |
+| Nicht erreichbar | blasse Nationsfarbe | noch keine gemeinsame Grenze |
+
+**Ablauf.** Im Hauptquartier zeigt die Karte alle Gebiete. Ein Klick auf ein angreifbares Gebiet wählt es als Ziel („Feldzug beginnen: Ziel“ oder „Feldzug gegen … beginnen“ im Info-Feld). Ohne Wahl ist das nächstgelegene angreifbare Gebiet das Ziel. Alle Gefechte des Feldzugs gehen gegen die Nation des Zielgebiets.
+- **Sieg:** Das Gebiet ist erobert, die Front rückt vor (seine Nachbarn werden angreifbar), dazu die Beförderung wie bisher. Jede Beförderung erobert genau ein Gebiet; 15 Siege = alle 15 fremden Gebiete = Generalfeldmarschall.
+- **Niederlage oder Aufgeben:** Der Vorstoß ist abgewiesen. Das Gebiet wird als verloren markiert, der Niederlagenzähler steigt, Rang und Karten bleiben (Entscheidung 2). Ein erobertes Gebiet geht nicht wieder verloren; Gegenstöße auf eroberte Gebiete sind eine mögliche spätere Etappe.
+- **Freie Feldzüge (GFM):** Jedes Gebiet ist wählbar; Siege zählen nur in der Statistik.
+- **Info-Feld** (Hover oder Klick): Nation, Status, Gegnerstufe, Siege und Niederlagen dort, Belohnung (Beförderung und Zahl der neuen Karten).
+- **Im Feldzug:** Zeile „Ziel: …“ und Knopf „Weltkarte zeigen“ / „Feldzug zeigen“; auf der Karte ist das umkämpfte Gebiet hervorgehoben („⚔ Feldzug“).
+
+**Speicherstand** (`dc_campaign`, je Nation): `territories` = { Nation: { status: conquered | lost, wins, losses, rank, at } }, `lostRegions` (Liste der verlorenen Gebiete), `target` (gewähltes Ziel), `history` (letzte 60 Feldzüge: Ziel, Ergebnis, Rang). **Rückwärtskompatibel:** Stände aus 0.694 bekommen je erreichtem Rang ein erobertes Gebiet nachgetragen (nächstgelegene zuerst, markiert als `migrated`). Ein laufender Feldzug ohne Ziel wird beim Ergebnis dem ersten angreifbaren Gebiet zugeordnet.
+
 ## 7. Rang und Offiziersakte
 
 - Kein frei wählbarer Rang. Neue Akten beginnen als Fähnrich.
@@ -125,6 +167,7 @@ Diplomatie meint **neue Soforteinsätze mit staatlichem Bezug**, z. B. „Nichta
 |---|---|---|
 | K0 | Konzept | v0.692, überarbeitet v0.694 |
 | K1 | Spielbare Kampagne: Nationswahl, Fähnrich-Start, Feldzug = Roguelite-Lauf, Beförderung mit Porträt, Freischaltplan bis GFM (Rothain, Steinmark festgeschrieben, 14 Nationen generisch), Booster, Reset bei Niederlage, Auto-Deck plus Anpassen, Speicherstand, Roguelite-Menü entfernt, Akte-Rang aus der Kampagne | **v0.694 gebaut** |
+| K1b | Weltkarte mit Gebieten (erobert/verloren), Zielwahl per Klick | **v0.696 gebaut** |
 | K2 | Handgeprüfte Pläne für die übrigen 14 Nationen, Kampagnen-Übersicht aller Nationen | offen |
 | K3 | Fähigkeiten und Medaillen (Belohnungen außerhalb der Karten), Kartenfreischaltung sichtbar in der Bibliothek | offen |
 | K4 | Diplomatie-Soforteinsätze (neue Karten und Effekte) | offen |

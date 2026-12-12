@@ -24,7 +24,7 @@ const set = new Set(assets.concat(thumbs));
 let checks = 0;
 const ok = (c, m) => { assert.ok(c, m); checks++; };
 
-ok(/const CACHE = 'divcmd-alpha49c'/.test(sw), 'Cache-Name divcmd-alpha49c');
+ok(/const CACHE = 'divcmd-alpha49d'/.test(sw), 'Cache-Name divcmd-alpha49d');
 ok(/keys\.filter\(k => KEEP\.indexOf\(k\) < 0\)/.test(sw) && /caches\.delete/.test(sw), 'alte Caches werden beim activate gelöscht');
 ok(!/cache\.addAll/.test(sw), 'kein addAll (eine fehlende Datei darf nicht die ganze Installation verhindern)');
 ok(/ignoreSearch: true/.test(sw), 'Cache-Treffer ohne Rücksicht auf ?v=');
@@ -87,7 +87,7 @@ for (const file of walk(path.join(WEB, 'js'), []).concat([path.join(WEB, 'sw.js'
 ok(impMiss.length === 0, 'Per import geladen, aber nicht im Offline-Cache: ' + impMiss.join(', '));
 
 // Roguelite ausdrücklich
-ok(set.has('./js/data/roguelite.js') && set.has('./js/data/campaign.js') && set.has('./js/ui/campaign-ui.js'), 'Kampagnen-Module im Offline-Cache');
+ok(set.has('./js/data/roguelite.js') && set.has('./js/data/campaign.js') && set.has('./js/data/worldmap.js') && set.has('./js/ui/campaign-ui.js'), 'Kampagnen-Module im Offline-Cache');
 ok(set.has('./js/ui/library.js'), 'library.js (Kartendarstellung) im Offline-Cache');
 
 // Kleinbilder aller Karten für den Offline-Ersatz

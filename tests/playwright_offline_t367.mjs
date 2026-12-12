@@ -63,12 +63,12 @@ try {
       for (const k of keys) out[k] = (await (await caches.open(k)).keys()).length;
       return out;
     });
-    if (sw.ctrl && (sw['divcmd-alpha49c'] || 0) > 1800) break;
+    if (sw.ctrl && (sw['divcmd-alpha49d'] || 0) > 1800) break;
     await sleep(2000);
   }
   if (!sw.active || !sw.ctrl) fail('Service Worker nicht aktiv/kontrollierend: ' + JSON.stringify(sw));
-  else report.ok.push('Service Worker aktiv nach ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s, Caches ' + JSON.stringify(sw.keys) + ', Einträge ' + sw['divcmd-alpha49c']);
-  if ((sw['divcmd-alpha49c'] || 0) < 1800) fail('Vorab-Cache unvollständig: ' + JSON.stringify(sw));
+  else report.ok.push('Service Worker aktiv nach ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s, Caches ' + JSON.stringify(sw.keys) + ', Einträge ' + sw['divcmd-alpha49d']);
+  if ((sw['divcmd-alpha49d'] || 0) < 1800) fail('Vorab-Cache unvollständig: ' + JSON.stringify(sw));
 
   // 2. Offline neu laden
   await ctx.setOffline(true);

@@ -828,6 +828,24 @@ async function runRoguelite(ctx) {
     if (await page.locator('#rl-deck .rl-card').count() < 5) throw new Error('Feldzug-Deck fehlt');
     await kshot('hauptquartier_faehnrich');
     report.ok.push('kampagne: Steinmark als Fähnrich, 10 Karten, Auto-Deck');
+    // t372: Weltkarte – 16 Gebiete, Legende, Nachbarn angreifbar, Zielwahl per Klick
+    const wm = await page.evaluate(() => ({
+      regions: document.querySelectorAll('#wm-map .wm-region').length,
+      legend: document.querySelectorAll('#wm-legend li').length,
+      home: [...document.querySelectorAll('#wm-map .wm-home')].map((e) => e.getAttribute('data-nation')),
+      att: [...document.querySelectorAll('#wm-map .wm-attackable')].map((e) => e.getAttribute('data-nation')).sort(),
+      want: DCWorldMap.neighbors('Steinmark').sort(),
+      box: (() => { const b = document.querySelector('#wm-map svg').getBoundingClientRect(); return [Math.round(b.width), Math.round(b.height)]; })()
+    }));
+    if (wm.regions !== 16 || wm.legend !== 5 || wm.home.join() !== 'Steinmark' || wm.att.join() !== wm.want.join() || wm.box[0] < 300) throw new Error('Weltkarte: ' + JSON.stringify(wm));
+    await page.click('#wm-map path[data-nation="Karsk"]');
+    const lockedInfo = await page.locator('#wm-info').textContent();
+    if (!/Noch nicht erreichbar/.test(lockedInfo) || await page.locator('#wm-attack').count()) throw new Error('Gesperrtes Gebiet: ' + lockedInfo);
+    await page.click('#wm-map path[data-nation="Rothain"]');
+    await page.waitForSelector('#wm-map path.wm-selected[data-nation="Rothain"]', { timeout: 5000 });
+    if (!/Rothain/.test(await page.locator('#rl-start').textContent()) || !(await page.locator('#wm-attack').count())) throw new Error('Zielwahl Rothain fehlt');
+    await kshot('weltkarte_start');
+    report.ok.push('kampagne: Weltkarte 16 Gebiete, Legende, Nachbarn angreifbar (' + wm.att.join(', ') + '), Ziel Rothain per Klick gewählt');
     // Deck anpassen
     await page.click('#km-deck-edit');
     await page.waitForSelector('#km-edit-deck .rl-choice', { timeout: 5000 });
@@ -841,6 +859,12 @@ async function runRoguelite(ctx) {
     await page.click('#rl-start');
     await page.waitForSelector('#rl-map .rl-node.current', { timeout: 5000 });
     if (await page.locator('#rl-map .rl-node').count() !== 7) throw new Error('Feldzug ohne 7 Knoten');
+    if (!/Ziel: Rothain/.test(await page.locator('#wm-runbar').textContent())) throw new Error('Zielanzeige im Feldzug fehlt');
+    await page.click('#km-view-toggle');
+    await page.waitForSelector('#wm-map path.wm-target[data-nation="Rothain"]', { timeout: 5000 });
+    await page.click('#km-view-toggle');
+    await page.waitForSelector('#rl-map .rl-node.current', { timeout: 5000 });
+    report.ok.push('kampagne: Feldzug gegen Rothain, Umschalten Weltkarte ↔ Feldzug');
     const s1 = await stateOf();
     if (!s1.run || s1.run.doctrines.length !== 1 || s1.run.doctrines[0] !== s1.doctrine) throw new Error('Doktrin im Feldzug: ' + JSON.stringify(s1.run && s1.run.doctrines));
     await kshot('feldzug_karte');
@@ -882,7 +906,15 @@ async function runRoguelite(ctx) {
     const s2 = await stateOf();
     if (s2.rank !== 0 || s2.unlocked !== 10) throw new Error('Niederlage änderte Rang/Bestand: ' + JSON.stringify(s2));
     report.ok.push('kampagne: Niederlage setzt den Feldzug zurück, Rang und Bestand bleiben');
+    if (!/Vorstoß auf Rothain abgewiesen/.test(lost)) throw new Error('Gebietsmeldung Niederlage fehlt: ' + lost);
     await page.click('#rl-new');
+    await page.waitForSelector('#wm-map path.wm-lost[data-nation="Rothain"]', { timeout: 5000 });
+    const lostSt = await stateOf();
+    const lr = await page.evaluate(() => { const u = localStorage.getItem('dc_user_active') || '_'; const a = JSON.parse(localStorage.getItem('dc_campaign')); return a.users[u].nations.Steinmark.lostRegions; });
+    if (lr.join() !== 'Rothain' || lostSt.rank !== 0) throw new Error('lostRegions: ' + JSON.stringify(lr));
+    await page.click('#wm-map path[data-nation="Rothain"]');
+    await kshot('weltkarte_verloren');
+    report.ok.push('kampagne: Rothain auf der Karte als verloren markiert (lostRegions), weiter angreifbar');
     await page.click('#rl-start');
     await page.evaluate(() => { DCCampaignUI.matchEnded(true); DCCampaignUI.paint(); });
     const choices = await page.locator('#rl-panel .rl-choice').count();
@@ -913,6 +945,12 @@ async function runRoguelite(ctx) {
     const portrait = await page.evaluate(() => { const i = document.querySelector('#km-portrait'); return i ? (i.getAttribute('src') || i.getAttribute('data-dcp-key') || '') : 'ohne'; });
     report.ok.push('kampagne: Beförderung zum Oberfähnrich (16 + Booster = 17 Karten), Porträt ' + (portrait ? 'gesetzt' : 'leer'));
     await kshot('hauptquartier_oberfaehnrich');
+    await page.waitForSelector('#wm-map path.wm-conquered[data-nation="Rothain"]', { timeout: 5000 });
+    const att2 = await page.locator('#wm-map .wm-attackable').count();
+    await page.click('#wm-map path[data-nation="Rothain"]');
+    if (!/Erobert/.test(await page.locator('#wm-info').textContent())) throw new Error('Info: Rothain nicht erobert');
+    await kshot('weltkarte_erobert');
+    report.ok.push('kampagne: Rothain erobert (schraffiert, Rang-Abzeichen), Front erweitert: ' + att2 + ' angreifbare Gebiete');
     // Akte: Rang aus der Kampagne
     const rk = await page.evaluate(() => DCCampaign.userRankId(localStorage, localStorage.getItem('dc_user_active') || '_'));
     if (rk !== 'OFhr') throw new Error('Akte-Rang: ' + rk);

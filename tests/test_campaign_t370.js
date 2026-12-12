@@ -4,6 +4,8 @@
  * Fähnrich-Start, Feldzug als Roguelite-Lauf mit Belohnungen nur aus dem Bestand, Beförderung bei Sieg,
  * Reset bei Niederlage, Booster, freie Feldzüge, Auto-Deck und Anpassen, Speichern, Altstand verwerfen,
  * Einbindung (Menü, Akte-Rang, Service Worker).
+ * t372 (0.696): Weltkarte (16 Gebiete, Nachbarschaften, Küsten), Gebietsstatus, Zielwahl, Sieg = erobert,
+ * Niederlage = verloren (lostRegions), Migration von 0.694-Ständen.
  * Aufruf von der Repo-Wurzel: node tests/test_campaign_t370.js
  */
 'use strict';
@@ -13,6 +15,7 @@ const L = require('../scripts/nation_pools/load_game.js');
 const w = L.loadGame({ quiet: true });
 const G = { window: w, console: { log() {}, warn() {} }, Math, JSON, Object, Array, String, Number, Error, Date };
 vm.runInNewContext(fs.readFileSync(path.join(L.WEB, 'js/data/roguelite.js'), 'utf8'), G);
+vm.runInNewContext(fs.readFileSync(path.join(L.WEB, 'js/data/worldmap.js'), 'utf8'), G);
 vm.runInNewContext(fs.readFileSync(path.join(L.WEB, 'js/data/campaign.js'), 'utf8'), G);
 const R = w.DCRoguelite, K = w.DCCampaign, C = w.DC_CATALOG;
 const byId = {}; C.cards.forEach((c) => { byId[c.id] = c; });
@@ -132,4 +135,64 @@ ok(/id="go-kampagne">Kampagne</.test(html) && !/go-roguelite/.test(html), 'Menü
 ok(/rank: campaignRank\(uid\) \|\| 'Fhr'/.test(html), 'Offiziersakte speichert den Kampagnen-Rang statt einer freien Wahl');
 ok(/rl && rl\.rank/.test(app) && /DCCampaignUI\.matchEnded/.test(app), 'app.js: Porträt im Kampagnen-Rang, Ergebnis an die Kampagne');
 ok(sw.includes("'./js/data/campaign.js'") && sw.includes("'./js/ui/campaign-ui.js'") && !sw.includes('roguelite-ui'), 'Service Worker');
+
+/* 10. t372 (0.696): Weltkarte und Gebiete */
+{
+  const MP = w.DCWorldMap;
+  const ns = MP.nations();
+  ok(ns.length === 16 && ns.slice().sort().join() === R.nations().slice().sort().join(), 'Weltkarte: 16 Gebiete = 16 Nationen');
+  ns.forEach((n) => {
+    ok(/^M[\d.,L]+Z$/.test(MP.REGIONS[n].path), n + ': Fläche');
+    ok(MP.neighbors(n).length >= 2 && MP.neighbors(n).every((m) => MP.neighbors(m).includes(n)), n + ': Nachbarn symmetrisch');
+  });
+  ok(Object.keys(MP.distances('Rothain')).length === 16, 'Karte zusammenhängend');
+  ok(MP.neighbors('Rothain').includes('Steinmark'), 'Rothain grenzt an Steinmark');
+  ok(['Averon', 'Namar', 'Merovan', 'Sahr'].every((n) => MP.REGIONS[n].coast) && !MP.REGIONS.Lyr.coast && !MP.REGIONS.Dargan.coast, 'Küsten (Averon, Namar, Merovan, Sahr) und Binnenland (Lyr, Dargan) wie in der Lore');
+  ok(MP.neighbors('Dargan').includes('Sahr') && MP.neighbors('Lyr').length >= 4, 'Flussaue Dargan an Sahr, Gebirge Lyr zwischen vielen Nationen');
+
+  const pr = K.emptyProfile();
+  K.begin(C, pr, 'Rothain');
+  const st = K.state(pr);
+  let ts = K.territoryStatus(st);
+  ok(ts.Rothain === 'home', 'Heimatgebiet');
+  ok(MP.neighbors('Rothain').every((n) => ts[n] === 'attackable'), 'Nachbarn angreifbar');
+  ok(ns.filter((n) => ts[n] === 'locked').length === 15 - MP.neighbors('Rothain').length, 'Rest nicht erreichbar');
+  ok(!K.setTarget(pr, 'Namar') && !K.canAttack(st, 'Rothain'), 'Nicht angrenzendes Gebiet / Heimat nicht wählbar');
+  ok(K.setTarget(pr, 'Lyr') && K.targetOf(st) === 'Lyr', 'Ziel Lyr gewählt');
+  const r1 = K.startCampaign(C, pr, 11);
+  ok(r1.target === 'Lyr' && r1.nodes.filter((n) => n.enemy).every((n) => n.enemy.nation === 'Lyr'), 'Feldzug gegen Lyr: alle Gegner aus Lyr');
+  K.recordResult(C, pr, false);
+  ts = K.territoryStatus(st);
+  ok(ts.Lyr === 'lost' && st.territories.Lyr.losses === 1 && st.lostRegions.join() === 'Lyr', 'Niederlage: Lyr als verloren markiert (lostRegions)');
+  ok(st.history.length === 1 && st.history[0].target === 'Lyr' && st.history[0].won === false, 'Historie: abgewiesener Vorstoß');
+  ok(K.canAttack(st, 'Lyr') && st.rank === 0, 'Verlorenes Gebiet bleibt angreifbar, Rang bleibt');
+  K.closeRun(pr);
+  const r2 = K.startCampaign(C, pr, 12, 'Lyr');
+  r2.current = 6;
+  K.recordResult(C, pr, true);
+  ts = K.territoryStatus(st);
+  ok(ts.Lyr === 'conquered' && st.territories.Lyr.wins === 1 && st.territories.Lyr.losses === 1 && st.territories.Lyr.rank === 'OFhr', 'Sieg: Lyr erobert (Rang-Abzeichen OFhr)');
+  ok(st.lostRegions.length === 0, 'lostRegions geleert');
+  ok(MP.neighbors('Lyr').filter((n) => n !== 'Rothain').every((n) => ts[n] === 'conquered' || ts[n] === 'attackable' || ts[n] === 'lost'), 'Front rückt vor: Nachbarn von Lyr angreifbar');
+  ok(K.territoryInfo(C, st, 'Sahr').canAttack && /Beförderung zum Leutnant/.test(K.territoryInfo(C, st, 'Sahr').reward), 'Info-Panel: Belohnung');
+  const svgS = MP.svg(ts, { home: 'Rothain', target: 'Sahr', selected: 'Sahr' });
+  ok((svgS.match(/class="wm-region wm-/g) || []).length === 16 && /wm-compass/.test(svgS) && /wm-scale/.test(svgS), 'SVG: 16 Gebiete, Kompass, Maßstab');
+  ok(/data-nation="Lyr" data-status="conquered"[^>]*fill="url\(#wm-hatch\)"/.test(svgS) && /wm-target/.test(svgS), 'SVG: erobert schraffiert, Ziel markiert');
+  K.closeRun(pr);
+  // Gesamtlauf: 15 Siege = alle Gebiete
+  for (let i = 0; i < 14; i++) { const rr = K.startCampaign(C, pr, 100 + i); rr.current = 6; K.recordResult(C, pr, true); K.chooseBooster(pr, null); K.closeRun(pr); }
+  ts = K.territoryStatus(st);
+  ok(st.rank === 15 && ns.filter((n) => ts[n] === 'conquered').length === 15, 'GFM: alle 15 Gebiete erobert');
+  ok(K.attackable(st).length === 15, 'Freie Feldzüge: jedes Gebiet wählbar');
+  // Rückwärtskompatibel: Stand aus 0.694 ohne Gebiete
+  const mem2 = { d: {}, getItem(k) { return k in this.d ? this.d[k] : null; }, setItem(k, v) { this.d[k] = String(v); }, removeItem(k) { delete this.d[k]; } };
+  const old = K.emptyProfile(); K.begin(C, old, 'Steinmark');
+  const os = K.state(old); delete os.territories; delete os.lostRegions; delete os.history; delete os.target; os.rank = 3;
+  mem2.setItem('dc_campaign', JSON.stringify({ v: 1, users: { u: old } }));
+  const back2 = K.load(mem2, 'u').nations.Steinmark;
+  ok(Object.values(back2.territories).filter((t) => t.status === 'conquered').length === 3 && Array.isArray(back2.lostRegions) && back2.target === null, 'Stand 0.694: 3 Gebiete nachgetragen');
+}
+const html2 = fs.readFileSync(path.join(L.WEB, 'index.html'), 'utf8');
+ok(html2.indexOf('js/data/worldmap.js') > 0 && html2.indexOf('js/data/worldmap.js') < html2.indexOf('js/data/campaign.js'), 'worldmap.js vor campaign.js');
+ok(fs.readFileSync(path.join(L.WEB, 'sw.js'), 'utf8').includes("'./js/data/worldmap.js'"), 'Weltkarte im Offline-Cache');
 console.log('test_campaign_t370: ' + checks + ' Prüfungen OK');

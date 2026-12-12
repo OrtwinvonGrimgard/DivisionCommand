@@ -4,6 +4,17 @@
 
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
+## 0.696 Alpha – 12.12.2026
+
+Weltkarte der Kampagne (t372). Spielregeln und Kartenwerte unverändert.
+
+- **Neu `web/js/data/worldmap.js` (DCWorldMap):** Kontinent mit 16 aneinandergrenzenden Gebieten (Voronoi-Zerlegung, Daten fest eingetragen), Nachbarschaften, Küsten, Flüssen (Dargan/Sahr, Eldran), Gebirge Lyr, Inseln Namar, Kompassrose und Maßstab; SVG ohne externe Abhängigkeiten. Lage nach `docs/nationen/LORE_NATIONEN.md` (Raumtypen der Nationen).
+- **Gebietsmechanik (`campaign.js`):** Heimat, erobert, verloren, angreifbar, nicht erreichbar. Angreifbar sind Nachbarn der Heimat und eroberter Gebiete; jeder Feldzug geht gegen das gewählte Zielgebiet (alle Gegner aus dieser Nation). Sieg = erobert (Rangabzeichen), Niederlage/Aufgeben = Vorstoß abgewiesen (Gebiet verloren, bleibt angreifbar). 15 Siege = alle 15 Gebiete = GFM; danach freie Feldzüge auf jedes Gebiet. Speicherstand `dc_campaign` um `territories`, `lostRegions`, `target`, `history` erweitert; Stände aus 0.694 bekommen je Rang ein erobertes Gebiet nachgetragen.
+- **Bildschirm (`campaign-ui.js`):** Weltkarte im Hauptquartier mit Info-Feld (Status, Gegnerstufe, Siege/Niederlagen, Belohnung), Legende, Zielwahl per Klick und Knopf „Feldzug gegen … beginnen“; im Feldzug Zielanzeige und Umschalten Weltkarte ↔ Knoten; Sieg-/Niederlagenmeldung nennt das Gebiet.
+- **Offline:** `sw.js` Cache `divcmd-alpha49d`, ASSETS mit `worldmap.js`.
+- **Tests:** `test_campaign_t370.js` (512 Prüfungen, neu: Karte, Status, Zielwahl, Sieg/Niederlage, Migration), Kampagnen-Schritt in `playwright_ui_play.mjs` (Weltkarte, Zielwahl, verloren, erobert), Cache-Name in allen Tests.
+- **Version 0.696** an allen bekannten Stellen.
+
 ## 0.694 Alpha – 10.12.2026
 
 Kampagne, Etappe K1 (t370). Spielregeln und Kartenwerte unverändert; neuer Modus ersetzt den eigenständigen Roguelite.

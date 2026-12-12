@@ -8,6 +8,8 @@
  * Als Generalfeldmarschall (Rang 16) sind alle 100 Nationskarten frei; danach folgen „freie Feldzüge“
  * (gleicher Ablauf, komplette Division, keine neuen Freischaltungen, nur Statistik).
  * Freischaltplan: PLANS (handgeprüft für Rothain und Steinmark), sonst generische Vorlage planFor().
+ * t372 (0.696): Weltkarte – jeder Feldzug geht gegen ein angreifbares Nachbargebiet (DCWorldMap); Sieg = Gebiet
+ * erobert, Niederlage = Vorstoß abgewiesen (Gebiet „verloren“, territories/lostRegions/history im Speicherstand).
  * Design: docs/design/KAMPAGNE_MODUS.md. Im Browser: window.DCCampaign.
  */
 (function (root) {
@@ -78,6 +80,7 @@
   /* PLANS_END */
 
   function R() { return root.DCRoguelite; }
+  function M() { return root.DCWorldMap; }
   function cat(c) { return c || root.DC_CATALOG; }
   function byIdMap(catalog) { var m = {}; (cat(catalog).cards || []).forEach(function (c) { m[c.id] = c; }); return m; }
   function rarity(c) { return R() ? R().rarityOf(c) : String(c.rarity || 'bronze'); }
@@ -193,12 +196,114 @@
   function emptyNation(catalog, nation) {
     var docs = R() ? R().nationDoctrines(nation) : [];
     return { nation: nation, rank: 0, unlocked: plan(catalog, nation)[0].slice(), doctrine: docs[0] || null, deck: null,
-      run: null, booster: null, stats: { runs: 0, wins: 0, losses: 0, free: 0 }, promotions: [] };
+      run: null, booster: null, stats: { runs: 0, wins: 0, losses: 0, free: 0 }, promotions: [],
+      territories: {}, lostRegions: [], target: null, history: [] };
+  }
+
+  /* ---------- Weltkarte und Gebiete (t372, 0.696) ---------- */
+  /**
+   * Status aller 16 Gebiete aus Sicht der Kampagne: home | conquered | lost | attackable | locked.
+   * Angreifbar ist jedes noch nicht eroberte Gebiet, das an die Heimat oder ein erobertes Gebiet grenzt
+   * (ein abgewiesenes Gebiet bleibt angreifbar und zeigt „verloren“). Als GFM ist jedes Gebiet wählbar.
+   */
+  function territoryStatus(st) {
+    var out = {}, map = M();
+    if (!st || !map) return out;
+    var t = st.territories || {};
+    var own = {}; own[st.nation] = 1;
+    map.nations().forEach(function (n) { if (t[n] && t[n].status === 'conquered') own[n] = 1; });
+    map.nations().forEach(function (n) {
+      if (n === st.nation) out[n] = 'home';
+      else if (own[n]) out[n] = 'conquered';
+      else if (t[n] && t[n].status === 'lost') out[n] = 'lost';
+      else out[n] = map.neighbors(n).some(function (m) { return own[m]; }) ? 'attackable' : 'locked';
+    });
+    return out;
+  }
+  /** Kann der nächste Feldzug gegen n gehen? */
+  function canAttack(st, n) {
+    if (!st || !n || n === st.nation || !M() || !M().REGIONS[n]) return false;
+    if (isFree(st)) return true;
+    var s0 = territoryStatus(st)[n];
+    return s0 === 'attackable' || s0 === 'lost';
+  }
+  /** Angreifbare Gebiete, nahe zuerst (Grenzen ab Heimat), dann alphabetisch. */
+  function attackable(st) {
+    if (!st || !M()) return [];
+    var d = M().distances(st.nation);
+    return M().nations().filter(function (n) { return canAttack(st, n); })
+      .sort(function (a, b) { return (d[a] - d[b]) || a.localeCompare(b); });
+  }
+  /** Ziel des nächsten Feldzugs: gewähltes Ziel, sonst das erste angreifbare Gebiet. */
+  function targetOf(st) {
+    if (st && st.target && canAttack(st, st.target)) return st.target;
+    var l = attackable(st);
+    return l[0] || null;
+  }
+  /** Ziel auf der Karte wählen. */
+  function setTarget(profile, n) {
+    var st = state(profile);
+    if (!st || !canAttack(st, n)) return false;
+    st.target = n;
+    return true;
+  }
+  /** Kurzinfo eines Gebiets für das Info-Panel. */
+  function territoryInfo(catalog, st, n) {
+    var t = (st.territories || {})[n] || {};
+    var stat = territoryStatus(st)[n] || 'locked';
+    var next = !isFree(st) ? plan(catalog, st.nation)[st.rank + 1] : [];
+    return { nation: n, status: stat, wins: t.wins || 0, losses: t.losses || 0, rank: t.rank || null,
+      tier: tierCap(st.rank), canAttack: canAttack(st, n), free: isFree(st),
+      reward: isFree(st) ? 'freier Feldzug: keine neuen Karten' : 'Beförderung zum ' + RANKS[st.rank + 1].title + ' und ' + (next ? next.length : 0) + ' neue Karten' };
+  }
+  function syncLost(st) {
+    var t = st.territories || {};
+    st.lostRegions = Object.keys(t).filter(function (n) { return t[n].status === 'lost'; }).sort();
+  }
+  /** Ergebnis eines Feldzugs auf das Zielgebiet buchen. */
+  function bookTerritory(st, won) {
+    var n = (st.run && st.run.target) || targetOf(st);
+    if (!n) return;
+    if (st.run) st.run.target = n;
+    var t = st.territories[n] || (st.territories[n] = { status: null, wins: 0, losses: 0 });
+    if (won) {
+      t.wins += 1;
+      if (t.status !== 'conquered') { t.status = 'conquered'; t.rank = RANKS[Math.min(MAX_RANK, st.rank + (isFree(st) ? 0 : 1))].id; t.at = Date.now(); }
+    } else {
+      t.losses += 1;
+      if (t.status !== 'conquered') { t.status = 'lost'; t.lostAt = Date.now(); }
+    }
+    st.history.push({ target: n, won: !!won, rank: RANKS[st.rank].id, at: Date.now() });
+    if (st.history.length > 60) st.history = st.history.slice(-60);
+    if (won && st.target === n) st.target = null;
+    syncLost(st);
+  }
+  /**
+   * Stände aus 0.694 (ohne Gebiete): je erreichtem Rang ein Gebiet als erobert nachtragen (nächste zuerst).
+   * @returns {boolean} geändert
+   */
+  function migrateTerritories(st) {
+    var changed = false;
+    if (!st.territories || typeof st.territories !== 'object') { st.territories = {}; changed = true; }
+    if (!Array.isArray(st.history)) { st.history = []; changed = true; }
+    if (!Array.isArray(st.lostRegions)) { st.lostRegions = []; changed = true; }
+    if (st.target === undefined) { st.target = null; changed = true; }
+    if (!M()) return changed;
+    var conquered = function () { return Object.keys(st.territories).filter(function (n) { return st.territories[n].status === 'conquered'; }).length; };
+    while (conquered() < Math.min(st.rank, MAX_RANK)) {
+      var l = attackable(st);
+      if (!l.length) break;
+      st.territories[l[0]] = { status: 'conquered', wins: 1, losses: 0, rank: RANKS[conquered() + 1].id, at: 0, migrated: true };
+      changed = true;
+    }
+    syncLost(st);
+    return changed;
   }
   function emptyProfile() { return { active: null, nations: {} }; }
   /** Kampagne einer Nation beginnen oder fortsetzen (Start immer als Fähnrich). */
   function begin(catalog, profile, nation) {
     if (!profile.nations[nation]) profile.nations[nation] = emptyNation(catalog, nation);
+    migrateTerritories(profile.nations[nation]);
     profile.active = nation;
     return profile.nations[nation];
   }
@@ -213,12 +318,16 @@
     return autoDeck(catalog, st.unlocked, deckSize(st.rank));
   }
   /** Neuer Feldzug (Roguelite-Lauf) mit dem Feldzug-Deck; Belohnungen nur aus dem Bestand. */
-  function startCampaign(catalog, profile, seed) {
+  function startCampaign(catalog, profile, seed, target) {
+    if (target) setTarget(profile, target);
     var st = state(profile);
     if (!st) throw new Error('Kampagne: keine Nation gewählt');
+    var target = targetOf(st);
     var run = R().newRun(catalog, st.nation, seed >>> 0, null, {
-      doctrine: st.doctrine, deck: deckFor(catalog, st), pool: st.unlocked.slice(), tierCap: tierCap(st.rank)
+      doctrine: st.doctrine, deck: deckFor(catalog, st), pool: st.unlocked.slice(), tierCap: tierCap(st.rank), enemy: target || undefined
     });
+    run.target = target;
+    st.target = target;
     run.campaign = { rank: st.rank, rankId: rankOf(st).id, free: isFree(st) };
     st.run = run;
     st.booster = null;
@@ -233,8 +342,8 @@
     if (!st || !st.run) return profile;
     var tmp = { run: st.run, meta: { runs: 0, wins: 0, losses: 0, bestNode: 0, unlocked: [] } };
     R().recordResult(catalog, tmp, won);
-    if (st.run.status === 'won') finishWon(catalog, st);
-    else if (st.run.status === 'lost') { st.stats.runs++; st.stats.losses++; }
+    if (st.run.status === 'won') { bookTerritory(st, true); finishWon(catalog, st); }
+    else if (st.run.status === 'lost') { st.stats.runs++; st.stats.losses++; bookTerritory(st, false); }
     return profile;
   }
   function finishWon(catalog, st) {
@@ -282,6 +391,7 @@
     if (!st || !st.run || st.run.status !== 'active') return profile;
     R().abandon({ run: st.run, meta: { runs: 0, wins: 0, losses: 0, bestNode: 0, unlocked: [] } });
     st.stats.runs++; st.stats.losses++;
+    bookTerritory(st, false);
     return profile;
   }
   /** Angepasstes Deck setzen (null = automatisch). */
@@ -318,6 +428,7 @@
       st.stats = Object.assign({ runs: 0, wins: 0, losses: 0, free: 0 }, st.stats || {});
       if (!Array.isArray(st.promotions)) st.promotions = [];
       if (st.run && (!Array.isArray(st.run.deck) || !Array.isArray(st.run.nodes))) st.run = null;
+      migrateTerritories(st);
     });
     if (p.active && !p.nations[p.active]) p.active = null;
     return p;
@@ -347,6 +458,7 @@
     planFor: planFor, plan: plan, unlockedUpTo: unlockedUpTo, deckSize: deckSize, autoDeck: autoDeck, checkDeck: checkDeck,
     emptyProfile: emptyProfile, begin: begin, state: state, rankOf: rankOf, isFree: isFree, tierCap: tierCap, deckFor: deckFor,
     startCampaign: startCampaign, recordResult: recordResult, chooseBooster: chooseBooster, closeRun: closeRun, abandon: abandon,
-    setDeck: setDeck, bestRank: bestRank, load: load, save: save, migrateLegacy: migrateLegacy, userRankId: userRankId
+    setDeck: setDeck, bestRank: bestRank, territoryStatus: territoryStatus, canAttack: canAttack, attackable: attackable,
+    targetOf: targetOf, setTarget: setTarget, territoryInfo: territoryInfo, migrateTerritories: migrateTerritories, load: load, save: save, migrateLegacy: migrateLegacy, userRankId: userRankId
   };
 })(typeof window !== 'undefined' ? window : this);
