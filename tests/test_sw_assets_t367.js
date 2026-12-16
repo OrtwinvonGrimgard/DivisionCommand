@@ -24,10 +24,15 @@ const set = new Set(assets.concat(thumbs));
 let checks = 0;
 const ok = (c, m) => { assert.ok(c, m); checks++; };
 
-ok(/const CACHE = 'divcmd-alpha49d'/.test(sw), 'Cache-Name divcmd-alpha49d');
+ok(/const CACHE = 'divcmd-alpha49e'/.test(sw), 'Cache-Name divcmd-alpha49e');
 ok(/keys\.filter\(k => KEEP\.indexOf\(k\) < 0\)/.test(sw) && /caches\.delete/.test(sw), 'alte Caches werden beim activate gelöscht');
 ok(!/cache\.addAll/.test(sw), 'kein addAll (eine fehlende Datei darf nicht die ganze Installation verhindern)');
 ok(/ignoreSearch: true/.test(sw), 'Cache-Treffer ohne Rücksicht auf ?v=');
+// t373 (0.698): Installation nur App-Hülle, Kleinbilder im Hintergrund, Audio/Video/Range ohne Service Worker
+ok(/ASSETS\.map\(u =>/.test(sw) && !/ASSETS\.concat\(THUMBS\)/.test(sw), 'Installation lädt nur ASSETS, nicht die 1.746 Kleinbilder');
+ok(/'dc-warm'/.test(sw) && /'dc-warm'/.test(html), 'Kleinbilder werden per dc-warm im Hintergrund geladen');
+ok(/request\.headers\.has\('range'\)/.test(sw) && /function isMedia/.test(sw), 'Range-Anfragen und Medien gehen am Service Worker vorbei');
+ok(/const KEEP = \[CACHE, THUMB_CACHE, CARD_CACHE\]/.test(sw), 'versionsfeste Caches für Kleinbilder und Kartenbilder');
 
 // Alle Vorab-Einträge existieren
 const missingDisk = assets.concat(thumbs).filter((a) => a !== './' && !fs.existsSync(path.join(WEB, a.slice(2))));

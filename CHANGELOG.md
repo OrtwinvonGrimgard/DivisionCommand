@@ -4,6 +4,15 @@
 
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
+## 0.698 Alpha – 16.12.2026
+
+Grafik und Musik nach Updates repariert (t373). Spielregeln und Kartenwerte unverändert.
+
+- **Ursache:** Seit 0.688 lud der Service Worker bei jeder Installation, also nach jedem Versionswechsel, die App-Hülle und alle 1.746 Karten-Kleinbilder (1.851 Dateien) auf einmal neu und warf dabei den Kartenbild-Cache weg. Diese Anfragen konkurrierten mit den Bildern und der Musik der offenen Seite. Außerdem liefen Musik (WAV, 20–50 MB je Stück) und Titelvideo über den Service Worker: Er legte sie als ganze Antwort in den Cache und beantwortete daraus auch Teilanfragen (Range). Solange er Musik oder Video streamte, konnte ein neuer Service Worker nicht übernehmen.
+- **`sw.js` (Cache `divcmd-alpha49e`):** Installation lädt nur die App-Hülle (ASSETS). Kleinbilder in versionsfestem Cache `divcmd-thumbs-1`, im Hintergrund nachgeladen (Nachricht `dc-warm` 20 s nach dem Start, höchstens 2 Anfragen gleichzeitig). Kartenbilder in versionsfestem `divcmd-cards-1` (genaue URL). Audio, Video und jede Range-Anfrage gehen ohne Service Worker direkt an den Browser. Alle übrigen Anfragen Netz zuerst, Cache nur als Offline-Rückfall; nur vollständige 200-Antworten werden gespeichert. Alte Caches werden beim Aktivieren gelöscht.
+- **Neuer Test `tests/playwright_media_t373.mjs` (`npm run media-play`, Gate `media-play`):** alter SW aus v0.692 installiert, Update auf den aktuellen, Spiel neu geöffnet; frische Installation. Prüft Bilder (keines mit naturalWidth 0) auf Titel, Kampagne und Bibliothek, Menümusik spielbereit innerhalb 10 s, zwei Musikstücke laden, springen ans Ende und spielen, Audio/Video nicht über den SW, alte Caches gelöscht. `playwright_offline_t367.mjs` an die Hintergrund-Kleinbilder angepasst.
+- **Version 0.698** an allen bekannten Stellen.
+
 ## 0.696 Alpha – 12.12.2026
 
 Weltkarte der Kampagne (t372). Spielregeln und Kartenwerte unverändert.

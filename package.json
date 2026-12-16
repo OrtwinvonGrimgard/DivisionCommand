@@ -23,7 +23,8 @@
     "lan-play": "node tests/playwright_lan_t283.mjs",
     "funcs-play": "node tests/playwright_funcs_t283.mjs",
     "botseq-play": "node tests/playwright_botseq_t291.mjs",
-    "audio-play": "node tests/playwright_audio_t296.mjs"
+    "audio-play": "node tests/playwright_audio_t296.mjs",
+    "media-play": "node tests/playwright_media_t373.mjs"
   },
   "repository": {
     "type": "git",

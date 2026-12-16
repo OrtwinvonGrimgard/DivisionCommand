@@ -1,8 +1,8 @@
 /**
- * Service Worker: legt das Offline-Cache (`divcmd-alpha49d`) für App-Shell
+ * Service Worker: legt das Offline-Cache (`divcmd-alpha49e`) für App-Shell
  * und Kern-Assets an. Bei geänderten Karten/Assets die Cache-Version erhöhen.
  */
-const CACHE = 'divcmd-alpha49d';
+const CACHE = 'divcmd-alpha49e';
 const ASSETS = [
   './',
   './index.html',
@@ -115,7 +115,7 @@ const ASSETS = [
 
 /* t367 (0.688): Kartenbilder (faces-v2) sind zusammen ~366 MB und werden nicht vorab gecacht.
    Sie kommen bei Bedarf in den Laufzeit-Cache (Obergrenze CARD_CACHE_MAX). Ist ein Kartenbild offline
-   nicht im Cache, springt das Kleinbild (faces-v2-thumb, ~44 MB, vorab gecacht) ein. */
+   nicht im Cache, springt das Kleinbild (faces-v2-thumb, ~44 MB, ab 0.698 im Hintergrund geladen) ein. */
 const THUMB_DIR = './assets/cards/faces-v2-thumb/';
 const THUMBS = [
   './assets/cards/faces-v2-thumb/dc_au_feldzeichen.webp',
@@ -1865,13 +1865,19 @@ const THUMBS = [
   './assets/cards/faces-v2-thumb/dc_tac_vorgeschobener_meldetrupp.webp',
   './assets/cards/faces-v2-thumb/dc_tok_minenfeld.webp',
 ];
-const CARD_CACHE = CACHE + '-cards';
+/* t373 (0.698): Kleinbilder und Kartenbilder liegen in versionsfesten Caches. Ein neuer Cache-Name (Update)
+   lädt sie deshalb nicht erneut; geprüft wird über die genaue URL (inklusive ?v=), damit geänderte Bilder neu kommen. */
+const THUMB_CACHE = 'divcmd-thumbs-1';
+const CARD_CACHE = 'divcmd-cards-1';
 const CARD_CACHE_MAX = 400;
-const KEEP = [CACHE, CARD_CACHE];
+const KEEP = [CACHE, THUMB_CACHE, CARD_CACHE];
 
-/* Vorab-Cache einzeln statt addAll: eine fehlende Datei verhindert nicht mehr die ganze Installation. */
+/* t373 (0.698): Die Installation lädt nur die App-Hülle (ASSETS, ca. 110 Dateien). Bis 0.696 lud sie zusätzlich
+   alle 1.746 Kleinbilder auf einmal; nach jedem Update konkurrierten diese Anfragen mit den Bildern und der Musik
+   der offenen Seite, die dadurch lange (bei langsamem Server minutenlang) leer bzw. stumm blieb. Die Kleinbilder
+   lädt jetzt warmThumbs() später im Hintergrund, mit höchstens 2 Anfragen gleichzeitig. */
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => Promise.all(ASSETS.concat(THUMBS).map(u =>
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(ASSETS.map(u =>
     c.add(new Request(u, { cache: 'reload' })).catch(err => console.warn('[sw] nicht gecacht:', u, err && err.message))
   ))).then(() => self.skipWaiting()));
 });
@@ -1880,40 +1886,70 @@ self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => KEEP.indexOf(k) < 0).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
-/* Cache-Treffer ohne Rücksicht auf ?v=… (die Seite lädt Skripte mit Versionsparameter). */
+let warming = null;
+async function warmThumbs() {
+  const c = await caches.open(THUMB_CACHE);
+  const have = new Set((await c.keys()).map(r => r.url));
+  const todo = THUMBS.map(u => new URL(u, self.registration.scope).href).filter(u => !have.has(u));
+  let i = 0;
+  async function worker() {
+    while (i < todo.length) {
+      const u = todo[i++];
+      try { const res = await fetch(u); if (res.ok) await c.put(u, res); } catch (err) { return; } // offline: später erneut
+    }
+  }
+  await Promise.all([worker(), worker()]);
+  return todo.length;
+}
+self.addEventListener('message', e => {
+  if (!e.data || e.data.type !== 'dc-warm') return;
+  if (!warming) warming = warmThumbs().catch(() => 0).then(n => { warming = null; return n; });
+  e.waitUntil(warming);
+});
+
+/* Cache-Treffer für die App-Hülle ohne Rücksicht auf ?v=… (nur als Offline-Rückfall, Code kommt immer zuerst vom Netz). */
 const OPTS = { ignoreSearch: true };
 
+let trimming = false;
 async function trimCardCache() {
-  const c = await caches.open(CARD_CACHE);
-  const keys = await c.keys();
-  for (let i = 0; i < keys.length - CARD_CACHE_MAX; i++) await c.delete(keys[i]);
+  if (trimming) return;
+  trimming = true;
+  try {
+    const c = await caches.open(CARD_CACHE);
+    const keys = await c.keys();
+    for (let i = 0; i < keys.length - CARD_CACHE_MAX; i++) await c.delete(keys[i]);
+  } finally { trimming = false; }
 }
 
-function isCardFace(url) {
-  return /\/assets\/cards\/faces-v2\/[^/?]+\.webp(\?|$)/.test(url);
+function isCardFace(path) {
+  return /\/assets\/cards\/faces-v2\/[^/]+\.webp$/.test(path);
+}
+function isMedia(path) {
+  return /\.(wav|mp3|ogg|oga|m4a|aac|flac|mp4|webm|m4v|mov)$/i.test(path);
 }
 
 async function cardFace(request) {
-  const hit = await caches.match(request, OPTS);
+  const hit = await caches.match(request, { cacheName: CARD_CACHE });
   if (hit) return hit;
   try {
     const res = await fetch(request);
-    if (res && res.ok) {
+    if (res && res.status === 200 && res.type === 'basic') {
       const copy = res.clone();
       caches.open(CARD_CACHE).then(c => c.put(request, copy)).then(trimCardCache).catch(() => {});
     }
     return res;
   } catch (err) {
     const name = new URL(request.url).pathname.split('/').pop();
-    const thumb = THUMBS.indexOf(THUMB_DIR + name) >= 0 ? await caches.match(THUMB_DIR + name, OPTS) : null;
+    const thumb = THUMBS.indexOf(THUMB_DIR + name) >= 0 ? await caches.match(new URL(THUMB_DIR + name, self.registration.scope).href, OPTS) : null;
     return thumb || Response.error();
   }
 }
 
-async function networkFirst(request) {
+/* Netz zuerst (Code, Navigation, Bilder): Updates kommen sofort an; der Cache ist nur der Offline-Rückfall. */
+async function networkFirst(request, store) {
   try {
     const res = await fetch(request);
-    if (res && res.ok && request.method === 'GET') {
+    if (store && res && res.status === 200 && res.type === 'basic') {
       const copy = res.clone();
       caches.open(CACHE).then(c => c.put(request, copy)).catch(() => {});
     }
@@ -1929,28 +1965,16 @@ async function networkFirst(request) {
   }
 }
 
-async function cacheFirst(request) {
-  const hit = await caches.match(request, OPTS);
-  if (hit) return hit;
-  try {
-    const res = await fetch(request);
-    if (res && res.ok && request.method === 'GET') {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(request, copy)).catch(() => {});
-    }
-    return res;
-  } catch (err) {
-    return Response.error();
-  }
-}
-
 self.addEventListener('fetch', e => {
   const request = e.request;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.indexOf('/api/') >= 0) return;
+  /* t373 (0.698): Musik, Geräusche und Videos sowie jede Range-Anfrage gehen ohne Service Worker direkt an den
+     Browser (HTTP-Cache, echte Teilantworten). Bis 0.696 legte der Service Worker die WAV-Dateien (20–50 MB) als
+     ganze 200-Antwort in den Cache und beantwortete damit auch Teilanfragen des Audio-Elements. */
+  if (request.headers.has('range') || isMedia(url.pathname) || request.destination === 'audio' || request.destination === 'video') return;
   if (isCardFace(url.pathname)) { e.respondWith(cardFace(request)); return; }
-  const isCode = /\.(html?|js|css|json)$/i.test(url.pathname) || request.mode === 'navigate';
-  e.respondWith(isCode ? networkFirst(request) : cacheFirst(request));
+  e.respondWith(networkFirst(request, true));
 });
