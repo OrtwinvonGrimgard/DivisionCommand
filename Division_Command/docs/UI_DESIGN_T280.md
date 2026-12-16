@@ -78,3 +78,12 @@ Eigene SVG-Symbole (`assets/ui/icons.svg`, Strich 1.6 px, 24er Raster, `currentC
 - **Dialoge:**
   - Eine Hauptaktion (gold), Nebenaktionen dunkel, Gefahr rot.
   - Esc schließt den obersten Dialog zuerst: Kartenansicht → Bot-Dialog → Seite.
+
+
+## Gefechtsstand am Spieltisch (t374, Version 0.700)
+Das Tisch-HUD besteht aus Gegenständen auf dem Kartentisch, nicht aus Web-Boxen (`web/css/table-hud.css`, Abschnitt t374; Handy in `mobile.css`).
+- **Befehlspult** (`#cmd-me`, rechts neben der Hand): die Plakette des Betrachters. Große Messingzahl = AP, darunter Befehlsmarken (`assets/ui/hud-token.webp`), ausgegebene Marken als leere Mulde. Stempel „am Zug“.
+- **Siegpunkt-Frontskala** (`#sp-front`, Mitte der Kopfleiste): eigene Orden links, Ziel in der Messingscheibe, Gegner rechts (`hud-medal.webp`).
+- **Stabsplakette** (`#cmd-foe`, Gegnerleiste): Gegner mit seinen Marken und Hand/Deck.
+- **Material:** Leder (`hud-leather.webp`) als Fläche, Messing (`hud-brass.webp`) für Schilder, Rahmen und den Zugende-Stempel, Nieten in den Ecken.
+- `app.js` verlegt die Plaketten bei jedem Zeichnen (`placeHudPlates`); IDs `#ap0`/`#ap1` und ihr Text („N AP“, „SP a/b“, „Hand n · Deck n“) bleiben für Tests und Tutorial.

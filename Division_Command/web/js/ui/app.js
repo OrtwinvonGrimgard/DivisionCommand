@@ -672,7 +672,7 @@
       eventPlaying = false; eventFlying = false;
       var ov = $('#overlay');
       if (ov) ov.style.display = 'none';
-      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.698 Alpha');
+      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.700 Alpha');
       window.dcTimerHold = true;
       render();
       // t256: Münzwurf erst nach dem Einblend-Countdown zeigen. Vorher lag er unter dem
@@ -3510,16 +3510,55 @@ document.querySelectorAll('#my-front .slot.empty, #my-support .slot.empty').forE
     var pips = '';
     for (var i = 0; i < pipN; i++) pips += '<i class="pp-pip' + (i < ap ? ' on' : '') + '"></i>';
     var pct = Math.max(0, Math.min(100, Math.round(vp / need * 100)));
+    // t374: Befehlspult (eigene Seite) bzw. Stabsplakette (Gegner): große AP-Zahl, Befehlsmarken als Münzen.
     var html = '<span class="pp-row pp-top"><span class="pp-name">' + escapeHtml(p.name) + '</span>' +
-      (isActive ? '<span class="pp-turn">am Zug</span>' : '') + '</span>' +
-      '<span class="pp-row pp-bot">' +
-      '<span class="pp-ap" title="Aktionspunkte: ' + ap + note + '"><span class="pp-pips" aria-hidden="true">' + pips + '</span><b>' + ap + ' AP' + escapeHtml(note) + '</b></span>' +
+      (isActive && !isViewer ? '<span class="pp-turn">am Zug</span>' : '') + '</span>' +
+      '<span class="pp-ap" title="Aktionspunkte: ' + ap + escapeHtml(note) + '">' +
+      (isActive && isViewer ? '<span class="pp-turn">am Zug</span>' : '') +
+      '<span class="pp-lbl" aria-hidden="true">Befehls&shy;marken</span>' +
+      '<span class="pp-apval"><b class="pp-apn">' + ap + '</b><span class="pp-apu"> AP</span>' + (note ? '<span class="pp-apnote">' + escapeHtml(note) + '</span>' : '') + '</span>' +
+      '<span class="pp-pips" aria-hidden="true">' + pips + '</span></span>' +
       '<span class="pp-sp" title="Siegpunkte: ' + vp + ' von ' + need + '"><span class="pp-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span><b>SP ' + vp + '/' + need + '</b></span>' +
-      '<span class="pp-cnt">Hand ' + p.hand.length + ' · Deck ' + p.deck.length + '</span></span>';
+      '<span class="pp-cnt">Hand ' + p.hand.length + ' · Deck ' + p.deck.length + '</span>';
     if (el.innerHTML !== html) el.innerHTML = html;
     el.classList.toggle('you', !!isViewer);
     el.classList.toggle('active', !!isActive);
+    el.classList.toggle('ap-empty', ap === 0);
     el.classList.add('pplate');
+  }
+  /**
+   * t374: Plaketten an den Tisch verlegen – eigene als Befehlspult neben die Hand (#cmd-me),
+   * Gegner als Stabsplakette in die Gegnerleiste (#cmd-foe). Ohne Plätze bleiben sie in der Kopfleiste.
+   * @param {number} viewer Sitz des Betrachters
+   */
+  function placeHudPlates(viewer) {
+    var mine = document.getElementById('ap' + viewer), theirs = document.getElementById('ap' + (viewer === 0 ? 1 : 0));
+    var cm = document.getElementById('cmd-me'), cf = document.getElementById('cmd-foe');
+    if (cm && mine && mine.parentNode !== cm) cm.appendChild(mine);
+    if (cf && theirs && theirs.parentNode !== cf) cf.appendChild(theirs);
+  }
+  /**
+   * t374: Siegpunkt-Frontskala in der Kopfleiste: eigene Orden links, Ziel in der Mitte, Gegner rechts.
+   * @param {object} me Betrachter
+   * @param {object} foe Gegner
+   * @param {number} vpNeed Siegpunkte zum Sieg
+   */
+  function hudSpFront(me, foe, vpNeed) {
+    var el = document.getElementById('sp-front');
+    if (!el || !me || !foe) return;
+    var need = Math.max(1, Number(vpNeed) || 5), slots = Math.min(need, 10);
+    function side(p, cls) {
+      var v = Number(p.vp) || 0, m = '';
+      for (var i = 0; i < slots; i++) m += '<i class="spf-m' + (i < v ? ' on' : '') + '"></i>';
+      var lead = v >= need - 1 ? ' near' : '';
+      return '<span class="spf-side ' + cls + lead + '"><span class="spf-name">' + escapeHtml(p.name) + '</span>' +
+        '<span class="spf-medals" aria-hidden="true">' + m + '</span><b class="spf-val">' + v + '</b></span>';
+    }
+    var html = side(me, 'me') + '<span class="spf-goal" title="Siegpunkte zum Sieg"><small>Ziel</small><b>' + need + '</b><small>SP</small></span>' + side(foe, 'foe');
+    if (el.innerHTML !== html) el.innerHTML = html;
+    var t = 'Siegpunkte: ' + me.name + ' ' + (Number(me.vp) || 0) + ', ' + foe.name + ' ' + (Number(foe.vp) || 0) + ' – Sieg bei ' + need;
+    if (el.title !== t) el.title = t;
+    el.setAttribute('aria-label', t);
   }
   /**
    * Zeigt den Mulligan-Knopf nur, wenn der lokale Spieler ihn jetzt nehmen darf (nicht im Tutorial, nicht für den Bot).
@@ -3572,6 +3611,8 @@ document.querySelectorAll('#my-front .slot.empty, #my-support .slot.empty').forE
     var apTurn = Number((engine.rules && engine.rules.ap_per_turn) || 5);
     hudPlate($('#ap0'), p0, apNote0, vpNeed, apTurn, viewer === 0, st.active === 0);
     hudPlate($('#ap1'), p1, apNote1, vpNeed, apTurn, viewer === 1, st.active === 1);
+    placeHudPlates(viewer);
+    hudSpFront(me, foe, vpNeed);
     var scn = document.getElementById('hud-scn');
     if (scn) scn.textContent = hudScenarioName();
     // Handkarten

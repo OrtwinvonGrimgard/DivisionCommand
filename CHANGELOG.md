@@ -4,6 +4,21 @@
 
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
+## 0.700 Alpha – 16.12.2026
+
+Gefechtsstand am Spieltisch (t374). Spielregeln und Kartenwerte unverändert.
+
+- **Leitidee:** Das HUD sind Gegenstände auf dem Kartentisch im Stabszelt statt Statuszeilen am Rand. Aktionspunkte und Siegpunkte sitzen dort, wo der Kommandeur beim Befehlen hinschaut.
+- **Befehlspult (AP, eigene Seite):** Die eigene Plakette (`#ap0`/`#ap1` des Betrachters) liegt jetzt in `#cmd-me` direkt rechts neben der Hand: große Messingzahl, darunter die Befehlsmarken als Münzen (`hud-token.webp`); ausgegebene Marken bleiben als leere Mulde sichtbar, bei 0 AP rote Zahl und „erschöpft“. Stempel „am Zug“ im Pult.
+- **Siegpunkt-Frontskala (SP):** Neue Anzeige `#sp-front` mitten in der Kopfleiste: eigene Orden links (füllen sich zur Mitte), Ziel als Messingscheibe in der Mitte, Gegner rechts (rötliche Orden, `hud-medal.webp`); ein Punkt vor dem Sieg leuchtet die Zahl.
+- **Stabsplakette (Gegner):** Gegnerplakette in `#cmd-foe` in der Gegnerleiste mit seinen Marken (Reserve für Feindkontakt) und Hand/Deck.
+- **Lagetafel und Befehlsspalte:** Kopfleiste als Leder-Lagetafel mit Messingkante; Befehlsspalte als Lederpanels mit Messingschildern und Nieten; Zugende als Messing-Befehlsstempel mit Siegel. Bis 1700 px Breite liegen Deck und Friedhof übereinander, damit Hand und Pult Platz haben.
+- **Handy:** Frontskala kompakt in der Kopfleiste, Befehlspult statt Namensschild über der Hand, Stabsplakette kompakt in der Gegnerleiste. 2,5D-Ansicht angepasst.
+- **Grafiken:** `assets/ui/hud-token.webp`, `hud-medal.webp`, `hud-brass.webp`, `hud-leather.webp` (zusammen rund 27 KB). Offline: `sw.js` Cache `divcmd-alpha49f`, die vier Grafiken in der App-Hülle.
+- **Tutorial:** Schritt „Ihr Auftrag: 5 Siegpunkte“ zeigt auf die Frontskala.
+- **Tests:** `test_table_hud_t279.js` prüft Befehlspult, Stabsplakette, Frontskala, Grafiken und Cache; Cache-Name in allen Tests; Hilfsskript `tools/hud_shots_t374.mjs` für Vorher/Nachher-Bilder.
+- **Version 0.700** an allen bekannten Stellen.
+
 ## 0.698 Alpha – 16.12.2026
 
 Grafik und Musik nach Updates repariert (t373). Spielregeln und Kartenwerte unverändert.

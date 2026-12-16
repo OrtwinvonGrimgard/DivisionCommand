@@ -215,7 +215,7 @@
       focus: function () { return []; } },
     { id: 'goal', chapter: 0, kind: 'info', title: 'Ihr Auftrag: 5 Siegpunkte',
       text: 'Wer zuerst <b>5 SP</b> hat, gewinnt. Elite zerstören: <b>+2</b>. Abschnitt halten (Durchbruch): <b>+1</b>. Doktrin-Ziel erfüllen: <b>+1</b>. Beide Seiten stehen bei 2.',
-      focus: function () { return ['#ap0', '#ap1']; } },
+      focus: function () { return ['#sp-front']; } },
     { id: 'front', chapter: 0, kind: 'info', title: 'Die Front',
       text: 'Drei Abschnitte – linke Flanke, Zentrum, rechte Flanke – mit je drei Stellungen. Unten Ihre Linie, oben der Feind. Bewegt wird nur, wenn eine Karte es erlaubt.',
       focus: function () { return ['#my-front', '#enemy-front']; } },

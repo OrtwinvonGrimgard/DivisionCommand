@@ -388,3 +388,247 @@ body:has(#app .table) #dc-version { display: none !important; }
 .modal.bot-react .br-cap { display: block; font-size: 12px; margin-top: 4px; line-height: 1.2; color: #f1e6c8; text-align: center; }
 .modal.bot-react .acts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 @media (prefers-reduced-motion: reduce) { .bot-hl, .bot-hl-target, .bot-ticker.bt-pop { animation: none; } }
+
+
+/* =====================================================================================
+ * t374 – Gefechtsstand: das HUD als Gegenstände auf dem Kartentisch im Stabszelt.
+ *  - Kopfleiste = Lagetafel: in der Mitte die Siegpunkt-Frontskala (#sp-front) mit Orden,
+ *    links das Divisionsschild, rechts Partie und Zug.
+ *  - Eigene Plakette = Befehlspult direkt rechts neben der Hand (#cmd-me): große Messingzahl
+ *    und eine Reihe Befehlsmarken (Münzen) – ausgegebene Marken bleiben als leere Mulde sichtbar.
+ *  - Gegnerplakette = Stabsplakette in der Gegnerleiste (#cmd-foe) mit seinen Marken (Reserve für Feindkontakt).
+ *  - Zugende als Befehlsstempel, Befehlsspalte als Lederpanels mit Messingschildern.
+ * Grafiken: assets/ui/hud-token.webp, hud-medal.webp, hud-brass.webp, hud-leather.webp.
+ * ===================================================================================== */
+#app {
+  --gs-brass-hi: #f3d68a; --gs-brass: #c69a45; --gs-brass-lo: #6e4c1c;
+  --gs-ink: #f4e8c8; --gs-foe: #e3a08f;
+  --gs-num: "Oswald", "Bahnschrift", "Arial Narrow", "DejaVu Sans Condensed", sans-serif;
+  --gs-serif: Cinzel, Georgia, "DejaVu Serif", serif;
+  --gs-plate-bg: url("../assets/ui/hud-leather.webp") center / 256px auto repeat;
+  --gs-brass-bg: url("../assets/ui/hud-brass.webp") center / 320px auto repeat;
+  --gs-rivets:
+    radial-gradient(circle at 6px 6px, #f6dc94 0 1.2px, #7a5420 2.2px, transparent 2.8px),
+    radial-gradient(circle at calc(100% - 6px) 6px, #f6dc94 0 1.2px, #7a5420 2.2px, transparent 2.8px),
+    radial-gradient(circle at 6px calc(100% - 6px), #f6dc94 0 1.2px, #7a5420 2.2px, transparent 2.8px),
+    radial-gradient(circle at calc(100% - 6px) calc(100% - 6px), #f6dc94 0 1.2px, #7a5420 2.2px, transparent 2.8px);
+}
+.pp-sr, #app .pplate .pp-sp { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; padding: 0 !important; margin: -1px !important; border: 0 !important; }
+
+/* ---------- Lagetafel (Kopfleiste) ---------- */
+#app .topbar {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  background:
+    linear-gradient(180deg, rgba(20, 10, 6, .35), rgba(0, 0, 0, .55)),
+    var(--gs-plate-bg) !important;
+  border-bottom: 2px solid transparent !important;
+  border-image: linear-gradient(90deg, rgba(110, 76, 28, .2), var(--gs-brass) 20%, var(--gs-brass-hi) 50%, var(--gs-brass) 80%, rgba(110, 76, 28, .2)) 1 !important;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, .6), inset 0 -6px 10px rgba(0, 0, 0, .35) !important;
+}
+#app .topbar h1 { grid-column: 1; grid-row: 1; justify-self: start; }
+#app .topbar .sp-front { grid-column: 2; grid-row: 1; }
+#app .topbar .hud-center { grid-column: 3; grid-row: 1; justify-self: end !important; align-items: flex-end !important; background: none !important; border: 0 !important; box-shadow: none !important; }
+#app .topbar .sp:not(:has(.pplate)) { display: none !important; }
+#app .topbar .sp:has(.pplate) { grid-column: 3; grid-row: 1; justify-self: end; }
+#app .topbar .hud-scn { color: #b99a5a; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+#app .topbar .hud-center { overflow: hidden; }
+#app .topbar #turnmeta { font-family: var(--gs-serif); letter-spacing: .04em; color: var(--gs-ink); text-shadow: 0 1px 0 #000; }
+
+/* Siegpunkt-Frontskala */
+#app .sp-front {
+  --spf-m: calc(var(--hud-h) * .5);
+  display: flex; align-items: center; gap: 10px; box-sizing: border-box;
+  height: calc(var(--hud-h) - 6px); padding: 0 12px !important; min-width: 0; max-width: 100%;
+  border-radius: 6px; border: 1px solid rgba(243, 214, 138, .55) !important;
+  background:
+    var(--gs-rivets),
+    linear-gradient(180deg, rgba(255, 240, 200, .10), rgba(0, 0, 0, .35)),
+    linear-gradient(90deg, rgba(48, 30, 12, .55), rgba(20, 12, 6, .25) 50%, rgba(70, 14, 10, .55)),
+    var(--gs-brass-bg) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 236, 180, .35), inset 0 -2px 4px rgba(0, 0, 0, .55), 0 3px 8px rgba(0, 0, 0, .6) !important;
+}
+#app .sp-front:empty { display: none; }
+#app .spf-side { display: flex; align-items: center; gap: 7px; min-width: 0; }
+#app .spf-side.foe { flex-direction: row-reverse; }
+#app .spf-medals { display: flex; gap: 2px; flex: none; }
+#app .spf-side.me .spf-medals { flex-direction: row-reverse; }
+#app .spf-m {
+  display: block; width: var(--spf-m); height: var(--spf-m); flex: none;
+  background: url("../assets/ui/hud-medal.webp") center / contain no-repeat;
+  filter: grayscale(1) brightness(.32) contrast(1.4); opacity: .75;
+}
+#app .spf-m.on { filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .7)); opacity: 1; }
+#app .spf-side.foe .spf-m.on { filter: hue-rotate(-28deg) saturate(.8) brightness(.92) drop-shadow(0 2px 2px rgba(0, 0, 0, .7)); }
+#app .spf-name {
+  font-family: var(--gs-serif); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: #f6e6b8; text-shadow: 0 1px 1px #000, 0 0 4px rgba(0, 0, 0, .9);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px;
+}
+#app .spf-val {
+  font-family: var(--gs-num); font-size: calc(var(--hud-h) * .52); line-height: 1; font-weight: 700;
+  color: #fff1c8; text-shadow: 0 1px 0 #000, 0 0 6px rgba(0, 0, 0, .8); min-width: .7em; text-align: center;
+}
+#app .spf-side.foe .spf-val { color: #ffd2c4; }
+#app .spf-side.near .spf-val { color: #ffe27a; text-shadow: 0 1px 0 #000, 0 0 10px rgba(255, 196, 64, .8); }
+#app .spf-goal {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none;
+  width: calc(var(--hud-h) * .95); height: calc(var(--hud-h) * .95); margin: -6px 0; border-radius: 50%;
+  background: radial-gradient(circle at 40% 32%, #4a1a12, #1d0806 70%) !important;
+  border: 2px solid var(--gs-brass-hi); box-shadow: 0 0 0 2px #3b2508, 0 3px 6px rgba(0, 0, 0, .7), inset 0 0 8px rgba(0, 0, 0, .8);
+  color: var(--gs-brass-hi); line-height: .95; position: relative; z-index: 1;
+}
+#app .spf-goal small { font-size: 7.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #d9b768; }
+#app .spf-goal b { font-family: var(--gs-num); font-size: calc(var(--hud-h) * .36); color: #fff0c4; }
+
+/* ---------- Plaketten am Tisch: gemeinsame Basis ---------- */
+#app .cmd-slot { display: flex; align-items: center; min-width: 0; pointer-events: none; }
+#app .cmd-slot:empty { display: none; }
+html body #app .cmd-slot .badge.pplate {
+  position: relative; pointer-events: auto; box-sizing: border-box; letter-spacing: 0;
+  border: 2px solid transparent !important; border-radius: 8px !important; padding: 0 !important;
+  background:
+    var(--gs-rivets) padding-box,
+    linear-gradient(180deg, rgba(255, 230, 170, .07), rgba(0, 0, 0, .35)) padding-box,
+    var(--gs-plate-bg) padding-box,
+    linear-gradient(145deg, var(--gs-brass-hi), var(--gs-brass) 35%, var(--gs-brass-lo) 70%, var(--gs-brass)) border-box !important;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .6), inset 0 0 14px rgba(0, 0, 0, .55) !important;
+  color: var(--gs-ink); font-weight: 500; animation: none !important;
+}
+#app .cmd-slot .pplate .pp-name { font-family: var(--gs-serif); font-weight: 700; letter-spacing: .05em; color: var(--gs-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+#app .cmd-slot .pplate:not(.you) .pp-name { color: var(--gs-foe); }
+#app .cmd-slot .pplate .pp-turn {
+  flex: none; font-family: var(--gs-num); font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+  padding: 1px 5px; border-radius: 2px; transform: rotate(-3deg);
+  color: #f6d9c8; background: transparent; border: 1.5px solid #c8402e; box-shadow: inset 0 0 0 1px rgba(200, 64, 46, .35);
+  text-shadow: 0 0 1px #c8402e;
+}
+#app .cmd-slot .pplate .pp-pips { display: flex; flex-wrap: wrap; gap: 3px; }
+#app .cmd-slot .pplate .pp-pip {
+  display: block; width: var(--tok); height: var(--tok); transform: none; border: 0; border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, rgba(0, 0, 0, .75), rgba(0, 0, 0, .35) 62%, rgba(255, 220, 150, .12) 72%, transparent 76%);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, .8), 0 1px 0 rgba(255, 230, 170, .12);
+}
+#app .cmd-slot .pplate .pp-pip.on {
+  background: url("../assets/ui/hud-token.webp") center / contain no-repeat;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, .65);
+}
+#app .cmd-slot .pplate:not(.you) .pp-pip.on { filter: sepia(.4) hue-rotate(-20deg) saturate(.9) brightness(.88); }
+#app .cmd-slot .pplate .pp-apn { font-family: var(--gs-num); font-weight: 700; line-height: .9; color: #fff0c4; text-shadow: 0 1px 0 #2a1806, 0 2px 4px rgba(0, 0, 0, .9); }
+#app .cmd-slot .pplate .pp-apu { font-family: var(--gs-num); font-weight: 700; letter-spacing: .08em; color: var(--gs-brass-hi); }
+#app .cmd-slot .pplate .pp-apnote { font-size: 9px; color: #d8c49a; margin-left: 3px; }
+#app .cmd-slot .pplate.ap-empty .pp-apn { color: #e07a62; }
+#app .cmd-slot .pplate .pp-cnt { font-size: 10px; color: #cbb88e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Befehlspult (eigene Seite) ---------- */
+html body #app #cmd-me .badge.pplate.you {
+  --pult-w: clamp(118px, calc(var(--bottom-h) * .98), 214px);
+  --tok: calc((var(--pult-w) - 42px) / 5);
+  display: grid; grid-template-rows: auto 1fr auto; align-content: stretch; gap: 2px;
+  width: var(--pult-w); height: calc(var(--bottom-h) - 4px); min-width: 0; padding: 6px 9px 5px !important;
+}
+#app #cmd-me .pplate .pp-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-width: 0; }
+#app #cmd-me .pplate .pp-name { font-size: clamp(9.5px, calc(var(--bottom-h) * .072), 14px); }
+#app #cmd-me .pplate .pp-turn { grid-area: turn; justify-self: end; align-self: end; font-size: clamp(7.5px, calc(var(--bottom-h) * .055), 10px); }
+#app #cmd-me .pplate .pp-ap:has(.pp-turn) .pp-lbl { align-self: start; }
+#app #cmd-me .pplate .pp-ap { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "val turn" "val lbl" "pips pips"; align-items: end; align-content: center; column-gap: 6px; row-gap: 4px; min-height: 0; }
+#app #cmd-me .pplate .pp-apval { grid-area: val; display: flex; align-items: baseline; gap: 3px; }
+#app #cmd-me .pplate .pp-lbl {
+  grid-area: lbl; align-self: center; justify-self: end;
+  font-family: var(--gs-serif); font-size: clamp(7px, calc(var(--bottom-h) * .052), 10px); letter-spacing: .14em; text-transform: uppercase; text-align: right;
+  color: #d8bd7a; line-height: 1.15; max-width: 7em; hyphens: manual;
+}
+#app #cmd-me .pplate .pp-apn { font-size: clamp(30px, calc(var(--bottom-h) * .34), 64px); }
+#app #cmd-me .pplate .pp-apu { font-size: clamp(11px, calc(var(--bottom-h) * .1), 19px); }
+#app #cmd-me .pplate .pp-pips { grid-area: pips; justify-content: flex-start; }
+#app #cmd-me .pplate .pp-cnt { font-size: clamp(8.5px, calc(var(--bottom-h) * .062), 12px); border-top: 1px solid rgba(201, 168, 96, .28); padding-top: 2px; }
+html body #app #cmd-me .badge.pplate.you.active {
+  box-shadow: 0 0 0 1px rgba(243, 214, 138, .45), 0 0 18px rgba(243, 200, 100, .35), 0 6px 14px rgba(0, 0, 0, .6), inset 0 0 14px rgba(0, 0, 0, .55) !important;
+}
+#app #cmd-me .pplate.ap-empty .pp-lbl::after { content: " – erschöpft"; color: #e9967f; }
+
+/* ---------- Stabsplakette (Gegner) ---------- */
+html body #app #cmd-foe .badge.pplate {
+  --tok: clamp(11px, calc(var(--strip-h) * .22), 20px);
+  display: grid; grid-template-columns: auto auto; grid-template-areas: "top top" "ap cnt"; align-items: center; column-gap: 12px; row-gap: 3px;
+  height: calc(var(--strip-h) - 8px); max-height: 92px; padding: 3px 12px !important; min-width: 0; max-width: 100%;
+}
+#app #cmd-foe .pplate .pp-top { grid-area: top; display: flex; align-items: center; gap: 8px; min-width: 0; }
+#app #cmd-foe .pplate .pp-name { font-size: clamp(10px, calc(var(--strip-h) * .17), 14px); }
+#app #cmd-foe .pplate .pp-turn { font-size: 8px; }
+#app #cmd-foe .pplate .pp-ap { grid-area: ap; display: flex; align-items: center; gap: 6px; }
+#app #cmd-foe .pplate .pp-lbl { display: none; }
+#app #cmd-foe .pplate .pp-apval { display: flex; align-items: baseline; gap: 2px; }
+#app #cmd-foe .pplate .pp-apn { font-size: clamp(16px, calc(var(--strip-h) * .34), 28px); color: #ffe0d2; }
+#app #cmd-foe .pplate .pp-apu { font-size: 10px; color: #e7b79c; }
+#app #cmd-foe .pplate .pp-pips { flex-wrap: nowrap; }
+#app #cmd-foe .pplate .pp-cnt { grid-area: cnt; }
+html body #app #cmd-foe .badge.pplate.active { box-shadow: 0 0 0 1px rgba(227, 120, 100, .55), 0 0 16px rgba(200, 70, 50, .4), 0 6px 14px rgba(0, 0, 0, .6) !important; }
+
+/* Lage am Tisch (flache Ansicht) */
+@media (min-width: 900px) {
+  body:not(.dc-cam) #app .top-bar > #cmd-foe { grid-column: 2; justify-self: start; height: 100%; }
+  body:not(.dc-cam) #app .bottom-bar { grid-template-columns: auto minmax(0, 1fr) auto auto auto !important; }
+  body:not(.dc-cam) #app .bottom-bar > #cmd-me { align-self: end; }
+}
+/* Schmalere Tische: Deck und Friedhof übereinander, damit Hand und Befehlspult Platz haben */
+@media (min-width: 900px) and (max-width: 1700px) {
+  body:not(.dc-cam) #app #my-piles { flex-direction: column; gap: 4px !important; justify-content: flex-end; }
+  body:not(.dc-cam) #app .bottom-bar .pile,
+  body:not(.dc-cam) #app .bottom-bar .pile img {
+    height: calc((var(--bottom-h) - 8px) / 2) !important; width: calc((var(--bottom-h) - 8px) / 2 * .7) !important;
+  }
+  body:not(.dc-cam) #app .bottom-bar .pile span { font-size: 8px !important; line-height: 1.2 !important; padding: 0 !important; }
+  body:not(.dc-cam) #app .bottom-bar .pile b { font-size: 10px !important; line-height: 1.2 !important; padding: 0 !important; }
+}
+
+/* ---------- Befehlsspalte: Lederpanels, Messingschilder, Zugende als Befehlsstempel ---------- */
+html body #app .table-side .panel {
+  background: var(--gs-rivets), linear-gradient(180deg, rgba(255, 230, 170, .05), rgba(0, 0, 0, .4)), var(--gs-plate-bg) !important;
+  border: 1px solid rgba(198, 154, 69, .6) !important;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, .55), inset 0 0 12px rgba(0, 0, 0, .5) !important;
+}
+html body #app .table-side .panel > h2 {
+  display: block; width: fit-content; margin: 0 auto 7px !important; padding: 2px 12px !important;
+  font-family: var(--gs-serif); font-size: 10px; letter-spacing: .2em; color: #2a1a06 !important;
+  background: linear-gradient(180deg, rgba(255, 240, 200, .25), rgba(0, 0, 0, .15)), var(--gs-brass-bg);
+  border-radius: 2px; box-shadow: inset 0 1px 0 rgba(255, 240, 200, .5), 0 1px 3px rgba(0, 0, 0, .6);
+  text-shadow: 0 1px 0 rgba(255, 236, 180, .4);
+}
+html body #app #btn-end {
+  position: relative; padding-left: 32px !important; padding-right: 14px !important; font-family: var(--gs-serif) !important; font-weight: 700 !important; text-transform: uppercase; letter-spacing: .18em !important;
+  color: #1a0703 !important; text-shadow: 0 1px 0 rgba(255, 236, 180, .55);
+  background: linear-gradient(180deg, rgba(255, 244, 210, .28), rgba(80, 50, 10, .18) 55%, rgba(0, 0, 0, .28)), var(--gs-brass-bg) !important;
+  border: 2px solid #f3d68a !important; outline: 1px solid #5a3a10; outline-offset: -5px;
+  box-shadow: 0 4px 0 #4a3010, 0 7px 12px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 244, 210, .6) !important;
+}
+html body #app #btn-end::before {
+  content: ""; position: absolute; left: 9px; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #d2503a, #8e1f12 60%, #5a120a);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .6), inset 0 0 0 2px rgba(255, 160, 140, .18);
+}
+html body #app #btn-end:hover:not(:disabled) { filter: brightness(1.08); }
+html body #app #btn-end:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #4a3010, 0 3px 6px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 244, 210, .6) !important; }
+html body #app #btn-end:disabled { filter: grayscale(.6) brightness(.7); }
+
+@media (min-width: 1700px) and (min-height: 950px) {
+  #app .spf-name { font-size: 13px; max-width: 220px; }
+  #app .spf-goal small { font-size: 8.5px; }
+  #app .sp-front { gap: 14px; padding: 0 16px !important; }
+  html body #app .table-side .panel > h2 { font-size: 11.5px; }
+}
+@media (max-width: 1240px) {
+  #app .spf-name { max-width: 90px; font-size: 10px; }
+  #app .sp-front { gap: 7px; padding: 0 9px !important; }
+}
+@media (max-width: 1100px) {
+  #app .spf-name { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body #app #btn-end:active { transform: none; }
+}
+
+
+/* 2,5D-Ansicht: Gegnerleiste um den Platz der Stabsplakette erweitern */
+body.dc-cam #app .top-bar { grid-template-columns: auto minmax(0, 1fr) auto auto !important; }
+body.dc-cam #app .top-bar > #cmd-foe { justify-self: start; align-self: end; }
+

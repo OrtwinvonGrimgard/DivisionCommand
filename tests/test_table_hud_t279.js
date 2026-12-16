@@ -41,7 +41,7 @@ if (afterHud.includes('css/mobile.css')) {
   const mobileCss = fs.readFileSync(path.join(web, 'css/mobile.css'), 'utf8');
   assert(cssOnlyMediaQueries(mobileCss), 'mobile.css darf nur Media Queries enthalten (keine Desktop-Regeln außerhalb von @media)');
 }
-assert(sw.includes("'./css/table-hud.css'") && sw.includes("'divcmd-alpha49e'"), 'Offline-Cache alpha49a mit table-hud.css');
+assert(sw.includes("'./css/table-hud.css'") && sw.includes("'divcmd-alpha49f'"), 'Offline-Cache alpha49a mit table-hud.css');
 assert(html.includes('js/ui/app.js?v=alpha49a'));
 
 // Musiktitel nicht mehr absolut über der Kopfleiste, Höhenraster mit allen sieben Zeilen
@@ -69,7 +69,25 @@ const st = eng.state;
   assert(new RegExp(p.ap + ' AP').test(el.textContent) && /SP \d+\/\d+/.test(el.textContent) && /Hand \d+ · Deck \d+/.test(el.textContent));
   assert.equal(el.classList.contains('active'), st.active === i, 'aktiver Spieler markiert');
 });
-assert.equal(w.document.querySelectorAll('#app .topbar .pplate.you').length, 1, 'genau eine eigene Plakette');
+// t374: Gefechtsstand – eigene Plakette als Befehlspult neben der Hand, Gegner als Stabsplakette in seiner Leiste
+assert.equal(w.document.querySelectorAll('#cmd-me .pplate.you').length, 1, 'genau eine eigene Plakette (Befehlspult)');
+assert.equal(w.document.querySelectorAll('#cmd-foe .pplate:not(.you)').length, 1, 'Gegnerplakette in der Gegnerleiste');
+assert($('#cmd-me').parentElement.classList.contains('bottom-bar') && $('#cmd-foe').parentElement.classList.contains('top-bar'), 'Plätze am Tisch');
+assert.equal($('#cmd-me .pp-apn').textContent, String(st.players[w.dcViewer].ap), 'große AP-Zahl');
+// Siegpunkt-Frontskala: eigene Seite, Ziel, Gegner; Orden je SP bis zum Ziel
+const spf = $('#sp-front');
+assert(spf && spf.parentElement.classList.contains('topbar'), 'Frontskala in der Kopfleiste');
+assert(spf.querySelector('.spf-side.me') && spf.querySelector('.spf-side.foe') && spf.querySelector('.spf-goal b'), 'Frontskala dreiteilig');
+const need = Number(spf.querySelector('.spf-goal b').textContent);
+assert.equal(spf.querySelectorAll('.spf-side.me .spf-m').length, Math.min(need, 10), 'Ordensplätze = Ziel');
+assert.equal(spf.querySelectorAll('.spf-side.me .spf-m.on').length, Math.min(need, st.players[w.dcViewer].vp), 'eigene Orden = SP');
+assert(/Siegpunkte: .* – Sieg bei \d+/.test(spf.title), 'Frontskala-Titel');
+const tcss = css;
+assert(/hud-token\.webp/.test(tcss) && /hud-medal\.webp/.test(tcss), 'Befehlsmarken- und Ordensgrafik');
+['hud-token', 'hud-medal', 'hud-brass', 'hud-leather'].forEach((n) => {
+  assert(sw.includes("'./assets/ui/" + n + ".webp'"), n + ' im Offline-Cache');
+  assert(fs.statSync(path.join(web, 'assets/ui/' + n + '.webp')).size < 40000, n + ' kompakt');
+});
 // Zonenbeschriftung: Besitzer und Zone getrennt (flach nur Zone, 2.5D „Name — Zone“)
 const lab = $('#enemy-front-label');
 assert(lab.querySelector('.rl-who') && lab.querySelector('.rl-zone').textContent === 'Front' && / — Front$/.test(lab.title));
@@ -83,4 +101,4 @@ const before = $('#my-front-label').innerHTML;
 w.dcRender();
 assert.equal($('#my-front-label').innerHTML, before);
 assert.equal(h.errors.filter(e => !/requestAnimationFrame/.test(String(e))).length, 0, h.errors.join('\n'));
-console.log('PASS table hud t279: Kopfleiste dreiteilig, Plaketten mit AP/SP/Hand, Protokoll angedockt, Höhenraster, Cache alpha49a');
+console.log('PASS table hud t279: Kopfleiste dreiteilig, Befehlspult/Stabsplakette mit AP/SP/Hand, Frontskala, Protokoll angedockt, Höhenraster, Cache alpha49a');
