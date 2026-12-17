@@ -672,7 +672,7 @@
       eventPlaying = false; eventFlying = false;
       var ov = $('#overlay');
       if (ov) ov.style.display = 'none';
-      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.700 Alpha');
+      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.702 Alpha');
       window.dcTimerHold = true;
       render();
       // t256: Münzwurf erst nach dem Einblend-Countdown zeigen. Vorher lag er unter dem
@@ -3527,8 +3527,8 @@ document.querySelectorAll('#my-front .slot.empty, #my-support .slot.empty').forE
     el.classList.add('pplate');
   }
   /**
-   * t374: Plaketten an den Tisch verlegen – eigene als Befehlspult neben die Hand (#cmd-me),
-   * Gegner als Stabsplakette in die Gegnerleiste (#cmd-foe). Ohne Plätze bleiben sie in der Kopfleiste.
+   * t374/t377: Plaketten in die Kopfleiste verlegen – eigene links neben die Siegpunkt-Frontskala (#cmd-me),
+   * Gegner rechts daneben (#cmd-foe). Ohne Plätze bleiben sie in der Kopfleiste.
    * @param {number} viewer Sitz des Betrachters
    */
   function placeHudPlates(viewer) {

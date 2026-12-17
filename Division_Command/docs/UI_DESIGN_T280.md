@@ -80,6 +80,13 @@ Eigene SVG-Symbole (`assets/ui/icons.svg`, Strich 1.6 px, 24er Raster, `currentC
   - Esc schließt den obersten Dialog zuerst: Kartenansicht → Bot-Dialog → Seite.
 
 
+## AP in der Kopfleiste (t377, Version 0.702)
+Nach Rückmeldung: Das Befehlspult neben der Hand nahm den Handkarten Platz. Jetzt steht in der Kopfleiste das Gefechtsstands-Zentrum `#hud-cmd`: **[AP Spieler] [Siegpunkt-Frontskala] [AP Gegner]**.
+- Links (`#cmd-me`): eigene Plakette mit Messingzahl, Befehlsmarken als Münzen, leere Mulden für ausgegebene AP, Stempel „am Zug“, rot „erschöpft“ bei 0 AP.
+- Mitte (`#sp-front`): unveränderte Frontskala.
+- Rechts (`#cmd-foe`): Gegner-Plakette gespiegelt (Zahl außen), rötlich getönt.
+- Name, „N AP“, „SP a/b“ und „Hand n · Deck n“ bleiben im DOM (für Screenreader/Tests), sind in der kompakten Plakette aber ausgeblendet.
+
 ## Gefechtsstand am Spieltisch (t374, Version 0.700)
 Das Tisch-HUD besteht aus Gegenständen auf dem Kartentisch, nicht aus Web-Boxen (`web/css/table-hud.css`, Abschnitt t374; Handy in `mobile.css`).
 - **Befehlspult** (`#cmd-me`, rechts neben der Hand): die Plakette des Betrachters. Große Messingzahl = AP, darunter Befehlsmarken (`assets/ui/hud-token.webp`), ausgegebene Marken als leere Mulde. Stempel „am Zug“.

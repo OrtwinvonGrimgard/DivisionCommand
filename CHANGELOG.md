@@ -4,6 +4,17 @@
 
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
+## 0.702 Alpha – 17.12.2026
+
+AP beider Seiten in der Kopfleiste (t377, Rückmeldung zum Gefechtsstand aus 0.700). Spielregeln und Kartenwerte unverändert.
+
+- **AP in der Kopfleiste:** Die Aktionspunkte beider Seiten stehen jetzt kompakt in der oberen Leder-Lagetafel: eigene AP links neben der Siegpunkt-Frontskala, AP des Gegners rechts daneben (gespiegelt, rötlich getönt). Große Messingzahl, Befehlsmarken als Münzen (`hud-token.webp`) mit leeren Mulden für ausgegebene AP, Stempel „am Zug“ auf der Seite am Zug, rote Zahl und „erschöpft“ bei 0 AP.
+- **Mehr Platz für Karten:** Das große Befehlspult neben der Hand und die Stabsplakette in der Gegnerleiste entfallen. Die Hand hat unten wieder die volle Breite, Deck und Friedhof sitzen entspannter. Die frühere Stapelung von Deck und Friedhof unter 1700 px ist nicht mehr nötig.
+- **Plaketten erhalten:** `#ap0`/`#ap1` bleiben mit ihrem Text („N AP“, „SP a/b“, „Hand n · Deck n“) im DOM, nur optisch kompakt; Tests und Tutorial finden sie weiter. Tutorial-Schritte zu den AP zeigen auf `#ap0` in der Kopfleiste.
+- **Handy und 2,5D:** Kopfleiste [AP Spieler | SP | AP Gegner] plus Zuganzeige, auch in der 2,5D-Ansicht auf schmalen Geräten; auf sehr schmalen Handys ohne Siegpunkt-Orden.
+- **Offline:** `sw.js` Cache `divcmd-alpha49g`.
+- **Version 0.702** an allen bekannten Stellen.
+
 ## 0.700 Alpha – 16.12.2026
 
 Gefechtsstand am Spieltisch (t374). Spielregeln und Kartenwerte unverändert.

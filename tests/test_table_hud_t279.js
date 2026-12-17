@@ -41,7 +41,7 @@ if (afterHud.includes('css/mobile.css')) {
   const mobileCss = fs.readFileSync(path.join(web, 'css/mobile.css'), 'utf8');
   assert(cssOnlyMediaQueries(mobileCss), 'mobile.css darf nur Media Queries enthalten (keine Desktop-Regeln außerhalb von @media)');
 }
-assert(sw.includes("'./css/table-hud.css'") && sw.includes("'divcmd-alpha49f'"), 'Offline-Cache alpha49a mit table-hud.css');
+assert(sw.includes("'./css/table-hud.css'") && sw.includes("'divcmd-alpha49g'"), 'Offline-Cache alpha49a mit table-hud.css');
 assert(html.includes('js/ui/app.js?v=alpha49a'));
 
 // Musiktitel nicht mehr absolut über der Kopfleiste, Höhenraster mit allen sieben Zeilen
@@ -72,11 +72,11 @@ const st = eng.state;
 // t374: Gefechtsstand – eigene Plakette als Befehlspult neben der Hand, Gegner als Stabsplakette in seiner Leiste
 assert.equal(w.document.querySelectorAll('#cmd-me .pplate.you').length, 1, 'genau eine eigene Plakette (Befehlspult)');
 assert.equal(w.document.querySelectorAll('#cmd-foe .pplate:not(.you)').length, 1, 'Gegnerplakette in der Gegnerleiste');
-assert($('#cmd-me').parentElement.classList.contains('bottom-bar') && $('#cmd-foe').parentElement.classList.contains('top-bar'), 'Plätze am Tisch');
+assert($('#cmd-me').parentElement.id === 'hud-cmd' && $('#cmd-foe').parentElement.id === 'hud-cmd' && $('#hud-cmd').parentElement.classList.contains('topbar'), 'AP-Plaketten in der Kopfleiste');
 assert.equal($('#cmd-me .pp-apn').textContent, String(st.players[w.dcViewer].ap), 'große AP-Zahl');
 // Siegpunkt-Frontskala: eigene Seite, Ziel, Gegner; Orden je SP bis zum Ziel
 const spf = $('#sp-front');
-assert(spf && spf.parentElement.classList.contains('topbar'), 'Frontskala in der Kopfleiste');
+assert(spf && spf.parentElement.id === 'hud-cmd' && spf.parentElement.parentElement.classList.contains('topbar'), 'Frontskala in der Kopfleiste');
 assert(spf.querySelector('.spf-side.me') && spf.querySelector('.spf-side.foe') && spf.querySelector('.spf-goal b'), 'Frontskala dreiteilig');
 const need = Number(spf.querySelector('.spf-goal b').textContent);
 assert.equal(spf.querySelectorAll('.spf-side.me .spf-m').length, Math.min(need, 10), 'Ordensplätze = Ziel');

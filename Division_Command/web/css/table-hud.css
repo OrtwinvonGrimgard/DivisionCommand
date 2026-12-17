@@ -519,68 +519,11 @@ html body #app .cmd-slot .badge.pplate {
 #app .cmd-slot .pplate.ap-empty .pp-apn { color: #e07a62; }
 #app .cmd-slot .pplate .pp-cnt { font-size: 10px; color: #cbb88e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* ---------- Befehlspult (eigene Seite) ---------- */
-html body #app #cmd-me .badge.pplate.you {
-  --pult-w: clamp(118px, calc(var(--bottom-h) * .98), 214px);
-  --tok: calc((var(--pult-w) - 42px) / 5);
-  display: grid; grid-template-rows: auto 1fr auto; align-content: stretch; gap: 2px;
-  width: var(--pult-w); height: calc(var(--bottom-h) - 4px); min-width: 0; padding: 6px 9px 5px !important;
-}
-#app #cmd-me .pplate .pp-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-width: 0; }
-#app #cmd-me .pplate .pp-name { font-size: clamp(9.5px, calc(var(--bottom-h) * .072), 14px); }
-#app #cmd-me .pplate .pp-turn { grid-area: turn; justify-self: end; align-self: end; font-size: clamp(7.5px, calc(var(--bottom-h) * .055), 10px); }
-#app #cmd-me .pplate .pp-ap:has(.pp-turn) .pp-lbl { align-self: start; }
-#app #cmd-me .pplate .pp-ap { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "val turn" "val lbl" "pips pips"; align-items: end; align-content: center; column-gap: 6px; row-gap: 4px; min-height: 0; }
-#app #cmd-me .pplate .pp-apval { grid-area: val; display: flex; align-items: baseline; gap: 3px; }
-#app #cmd-me .pplate .pp-lbl {
-  grid-area: lbl; align-self: center; justify-self: end;
-  font-family: var(--gs-serif); font-size: clamp(7px, calc(var(--bottom-h) * .052), 10px); letter-spacing: .14em; text-transform: uppercase; text-align: right;
-  color: #d8bd7a; line-height: 1.15; max-width: 7em; hyphens: manual;
-}
-#app #cmd-me .pplate .pp-apn { font-size: clamp(30px, calc(var(--bottom-h) * .34), 64px); }
-#app #cmd-me .pplate .pp-apu { font-size: clamp(11px, calc(var(--bottom-h) * .1), 19px); }
-#app #cmd-me .pplate .pp-pips { grid-area: pips; justify-content: flex-start; }
-#app #cmd-me .pplate .pp-cnt { font-size: clamp(8.5px, calc(var(--bottom-h) * .062), 12px); border-top: 1px solid rgba(201, 168, 96, .28); padding-top: 2px; }
-html body #app #cmd-me .badge.pplate.you.active {
-  box-shadow: 0 0 0 1px rgba(243, 214, 138, .45), 0 0 18px rgba(243, 200, 100, .35), 0 6px 14px rgba(0, 0, 0, .6), inset 0 0 14px rgba(0, 0, 0, .55) !important;
-}
-#app #cmd-me .pplate.ap-empty .pp-lbl::after { content: " – erschöpft"; color: #e9967f; }
-
-/* ---------- Stabsplakette (Gegner) ---------- */
-html body #app #cmd-foe .badge.pplate {
-  --tok: clamp(11px, calc(var(--strip-h) * .22), 20px);
-  display: grid; grid-template-columns: auto auto; grid-template-areas: "top top" "ap cnt"; align-items: center; column-gap: 12px; row-gap: 3px;
-  height: calc(var(--strip-h) - 8px); max-height: 92px; padding: 3px 12px !important; min-width: 0; max-width: 100%;
-}
-#app #cmd-foe .pplate .pp-top { grid-area: top; display: flex; align-items: center; gap: 8px; min-width: 0; }
-#app #cmd-foe .pplate .pp-name { font-size: clamp(10px, calc(var(--strip-h) * .17), 14px); }
-#app #cmd-foe .pplate .pp-turn { font-size: 8px; }
-#app #cmd-foe .pplate .pp-ap { grid-area: ap; display: flex; align-items: center; gap: 6px; }
-#app #cmd-foe .pplate .pp-lbl { display: none; }
-#app #cmd-foe .pplate .pp-apval { display: flex; align-items: baseline; gap: 2px; }
-#app #cmd-foe .pplate .pp-apn { font-size: clamp(16px, calc(var(--strip-h) * .34), 28px); color: #ffe0d2; }
-#app #cmd-foe .pplate .pp-apu { font-size: 10px; color: #e7b79c; }
-#app #cmd-foe .pplate .pp-pips { flex-wrap: nowrap; }
-#app #cmd-foe .pplate .pp-cnt { grid-area: cnt; }
-html body #app #cmd-foe .badge.pplate.active { box-shadow: 0 0 0 1px rgba(227, 120, 100, .55), 0 0 16px rgba(200, 70, 50, .4), 0 6px 14px rgba(0, 0, 0, .6) !important; }
+/* t377: altes Befehlspult neben der Hand und Stabsplakette in der Gegnerleiste entfallen – siehe t377 unten */
 
 /* Lage am Tisch (flache Ansicht) */
 @media (min-width: 900px) {
-  body:not(.dc-cam) #app .top-bar > #cmd-foe { grid-column: 2; justify-self: start; height: 100%; }
-  body:not(.dc-cam) #app .bottom-bar { grid-template-columns: auto minmax(0, 1fr) auto auto auto !important; }
-  body:not(.dc-cam) #app .bottom-bar > #cmd-me { align-self: end; }
 }
-/* Schmalere Tische: Deck und Friedhof übereinander, damit Hand und Befehlspult Platz haben */
-@media (min-width: 900px) and (max-width: 1700px) {
-  body:not(.dc-cam) #app #my-piles { flex-direction: column; gap: 4px !important; justify-content: flex-end; }
-  body:not(.dc-cam) #app .bottom-bar .pile,
-  body:not(.dc-cam) #app .bottom-bar .pile img {
-    height: calc((var(--bottom-h) - 8px) / 2) !important; width: calc((var(--bottom-h) - 8px) / 2 * .7) !important;
-  }
-  body:not(.dc-cam) #app .bottom-bar .pile span { font-size: 8px !important; line-height: 1.2 !important; padding: 0 !important; }
-  body:not(.dc-cam) #app .bottom-bar .pile b { font-size: 10px !important; line-height: 1.2 !important; padding: 0 !important; }
-}
-
 /* ---------- Befehlsspalte: Lederpanels, Messingschilder, Zugende als Befehlsstempel ---------- */
 html body #app .table-side .panel {
   background: var(--gs-rivets), linear-gradient(180deg, rgba(255, 230, 170, .05), rgba(0, 0, 0, .4)), var(--gs-plate-bg) !important;
@@ -629,6 +572,67 @@ html body #app #btn-end:disabled { filter: grayscale(.6) brightness(.7); }
 
 
 /* 2,5D-Ansicht: Gegnerleiste um den Platz der Stabsplakette erweitern */
-body.dc-cam #app .top-bar { grid-template-columns: auto minmax(0, 1fr) auto auto !important; }
-body.dc-cam #app .top-bar > #cmd-foe { justify-self: start; align-self: end; }
 
+
+
+/* =====================================================================================
+ * t377 – AP beider Seiten in der Kopfleiste: [AP Spieler] [Siegpunkt-Frontskala] [AP Gegner].
+ * Das große Befehlspult neben der Hand und die Stabsplakette in der Gegnerleiste entfallen;
+ * die Plaketten #ap0/#ap1 (mit Text „N AP“, „SP a/b“, „Hand n · Deck n“) sitzen jetzt kompakt
+ * in #cmd-me / #cmd-foe innerhalb von #hud-cmd. Die Hand hat unten wieder die volle Breite.
+ * ===================================================================================== */
+#app .hud-cmd { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; }
+#app .hud-cmd > .sp-front { grid-column: auto; }
+
+html body #app .hud-cmd .cmd-slot .badge.pplate {
+  --tok: calc(var(--hud-h) * .3);
+  position: relative; pointer-events: auto; box-sizing: border-box; letter-spacing: 0;
+  display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; align-items: center;
+  column-gap: 7px; row-gap: 1px; min-width: 0; height: calc(var(--hud-h) - 6px); padding: 2px 9px !important;
+  border: 2px solid transparent !important; border-radius: 7px !important;
+  background:
+    var(--gs-rivets) padding-box,
+    linear-gradient(180deg, rgba(255, 230, 170, .08), rgba(0, 0, 0, .4)) padding-box,
+    var(--gs-plate-bg) padding-box,
+    linear-gradient(145deg, var(--gs-brass-hi), var(--gs-brass) 35%, var(--gs-brass-lo) 70%, var(--gs-brass)) border-box !important;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .6), inset 0 0 10px rgba(0, 0, 0, .5) !important;
+  color: var(--gs-ink); font-weight: 500; animation: none !important;
+}
+#app .hud-cmd .pplate .pp-top, #app .hud-cmd .pplate .pp-lbl, #app .hud-cmd .pplate .pp-cnt, #app .hud-cmd .pplate .pp-turn { display: none !important; }
+#app .hud-cmd .pplate .pp-ap { display: contents; }
+#app .hud-cmd .pplate .pp-apval { grid-column: 1; grid-row: 1 / span 2; display: flex; align-items: baseline; gap: 2px; white-space: nowrap; }
+#app .hud-cmd .pplate .pp-apn { font-family: var(--gs-num); font-weight: 700; line-height: .9; font-size: calc(var(--hud-h) * .58); color: #fff0c4; text-shadow: 0 1px 0 #2a1806, 0 2px 4px rgba(0, 0, 0, .9); }
+#app .hud-cmd .pplate .pp-apu { display: none; }
+#app .hud-cmd .pplate .pp-apnote { font-size: 8px; color: #d8c49a; margin-left: 2px; }
+#app .hud-cmd .pplate .pp-pips { grid-column: 2; grid-row: 1; display: flex; flex-wrap: nowrap; gap: 3px; align-self: end; }
+#app .hud-cmd .pplate .pp-pip {
+  display: block; width: var(--tok); height: var(--tok); transform: none; border: 0; border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, rgba(0, 0, 0, .75), rgba(0, 0, 0, .35) 62%, rgba(255, 220, 150, .12) 72%, transparent 76%);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, .8), 0 1px 0 rgba(255, 230, 170, .12);
+}
+#app .hud-cmd .pplate .pp-pip.on { background: url("../assets/ui/hud-token.webp") center / contain no-repeat; box-shadow: 0 2px 3px rgba(0, 0, 0, .65); }
+#app .hud-cmd .cmd-slot .pplate::after {
+  content: "AP"; grid-column: 2; grid-row: 2; align-self: start; justify-self: start;
+  font-family: var(--gs-serif); font-size: calc(var(--hud-h) * .15); letter-spacing: .16em; text-transform: uppercase; color: #d8bd7a; line-height: 1.2;
+}
+#app .hud-cmd .cmd-slot .pplate.active::after {
+  content: "am Zug"; font-family: var(--gs-num); font-weight: 700; letter-spacing: .12em;
+  padding: 0 4px; border-radius: 2px; transform: rotate(-3deg);
+  color: #f6d9c8; border: 1.5px solid #c8402e; box-shadow: inset 0 0 0 1px rgba(200, 64, 46, .35); text-shadow: 0 0 1px #c8402e;
+}
+#app .hud-cmd .cmd-slot .pplate.ap-empty::after { content: "erschöpft"; color: #f0a08a; letter-spacing: .1em; border: 0; box-shadow: none; transform: none; }
+#app .hud-cmd .pplate.ap-empty .pp-apn { color: #e07a62; }
+html body #app .hud-cmd .cmd-slot .badge.pplate.active { box-shadow: 0 0 0 1px rgba(243, 214, 138, .45), 0 0 14px rgba(243, 200, 100, .35), 0 3px 8px rgba(0, 0, 0, .6), inset 0 0 10px rgba(0, 0, 0, .5) !important; }
+
+/* Gegner rechts: gespiegelt – Zahl außen rechts, Marken zur Mitte; rötlich getönt */
+#app .hud-cmd #cmd-foe .pplate .pp-apval { grid-column: 2; }
+#app .hud-cmd #cmd-foe .pplate .pp-pips { grid-column: 1; justify-content: flex-end; }
+#app .hud-cmd #cmd-foe .pplate::after { grid-column: 1; justify-self: end; }
+#app .hud-cmd #cmd-foe .pplate .pp-apn { color: #ffe0d2; }
+#app .hud-cmd #cmd-foe .pplate .pp-pip.on { filter: sepia(.4) hue-rotate(-20deg) saturate(.9) brightness(.88); }
+html body #app .hud-cmd #cmd-foe .badge.pplate.active { box-shadow: 0 0 0 1px rgba(227, 120, 100, .55), 0 0 14px rgba(200, 70, 50, .4), 0 3px 8px rgba(0, 0, 0, .6) !important; }
+
+@media (max-width: 1240px) {
+  #app .hud-cmd { gap: 4px; }
+  html body #app .hud-cmd .cmd-slot .badge.pplate { padding: 2px 7px !important; column-gap: 5px; }
+}
