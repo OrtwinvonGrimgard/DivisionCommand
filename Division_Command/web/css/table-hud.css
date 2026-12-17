@@ -636,3 +636,28 @@ html body #app .hud-cmd #cmd-foe .badge.pplate.active { box-shadow: 0 0 0 1px rg
   #app .hud-cmd { gap: 4px; }
   html body #app .hud-cmd .cmd-slot .badge.pplate { padding: 2px 7px !important; column-gap: 5px; }
 }
+
+/* t377: Kopfleiste mit [AP Spieler | SP | AP Gegner] auf mittleren Breiten kompakter,
+   damit Titel links und Szenario/Musiktitel/Zuganzeige rechts vollständig Platz haben (Layout-Test 1024–1366). */
+@media (min-width: 821px) and (max-width: 1500px) {
+  #app .spf-name { display: none; }
+  #app .sp-front { --spf-m: calc(var(--hud-h) * .38); gap: 6px; padding: 0 8px !important; }
+  #app .hud-cmd { gap: 4px; }
+  html body #app .hud-cmd .cmd-slot .badge.pplate { --tok: calc(var(--hud-h) * .25); padding: 2px 6px !important; column-gap: 5px; }
+}
+@media (min-width: 821px) and (max-width: 1240px) {
+  #app .topbar { gap: 8px !important; }
+  #app .sp-front { --spf-m: calc(var(--hud-h) * .3); gap: 4px; padding: 0 6px !important; }
+  #app .spf-medals { gap: 1px; }
+  html body #app .hud-cmd .cmd-slot .badge.pplate { --tok: calc(var(--hud-h) * .21); padding: 2px 5px !important; column-gap: 4px; }
+  #app .topbar .hud-center { padding: 3px 6px !important; }
+}
+@media (min-width: 821px) and (max-width: 1400px) {
+  #app .topbar .hud-scn { letter-spacing: .05em; gap: 6px; }
+}
+/* t377: Auf mittleren Breiten stehen Szenario und Musiktitel untereinander (rechtsbündig),
+   damit auch lange Musiktitel („Requiem of the Fallen“) vollständig sichtbar bleiben. */
+@media (min-width: 821px) and (max-width: 1400px) {
+  #app .topbar .hud-scn { flex-direction: column; align-items: flex-end; gap: 0; line-height: 1.1; }
+  #app .topbar .hud-scn .nowplay { line-height: 1.1; }
+}
