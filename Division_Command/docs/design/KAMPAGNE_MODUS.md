@@ -1,4 +1,4 @@
-# Kampagnen-Modus – Konzept (Stand v0.696, Etappe K1 und Weltkarte gebaut)
+# Kampagnen-Modus – Konzept (Stand v0.704, Etappe K1, Weltkarte und Feldzugkarte mit Provinzen gebaut)
 
 Überarbeitet nach den zehn Entscheidungen des Nutzers vom 10.12.2026 (t370). Die Fassung v0.692 (3 Akte × 3 Feldzüge, Truppengattungs-Zweige, frei wählbarer Rang) ist damit ersetzt.
 
@@ -145,6 +145,32 @@ Dekor: Flüsse (Eldran → Dargan → Sahr, ein Nebenfluss Eldran/Merovan), Gebi
 
 **Speicherstand** (`dc_campaign`, je Nation): `territories` = { Nation: { status: conquered | lost, wins, losses, rank, at } }, `lostRegions` (Liste der verlorenen Gebiete), `target` (gewähltes Ziel), `history` (letzte 60 Feldzüge: Ziel, Ergebnis, Rang). **Rückwärtskompatibel:** Stände aus 0.694 bekommen je erreichtem Rang ein erobertes Gebiet nachgetragen (nächstgelegene zuerst, markiert als `migrated`). Ein laufender Feldzug ohne Ziel wird beim Ergebnis dem ersten angreifbaren Gebiet zugeordnet.
 
+## 6b. Feldzugkarte und Provinzen (v0.704, t378)
+
+Wunsch des Nutzers (17.12.2026): Beim Feldzug gegen eine Nation (z. B. Rothain gegen Lyr) eine vergrößerte Ansicht beider Länder mit einzelnen Gebieten, die in den Schlachten nacheinander erobert werden; mit dem letzten Gebiet, der Hauptstadt, ist das Land besiegt.
+
+**Provinzen.** Jede Nation hat **5 Provinzen** (`web/js/data/provinces.js`, window.DCProvinces, erzeugt von `scripts/campaign/gen_provinces_t378.js`, nicht von Hand ändern). Namen, Städte und Hauptstadt stammen aus `docs/nationen/LORE_NATIONEN.md` (vier Regionen plus Hauptstadt je Nation). **Lyr** hat laut Lore keine Hauptstadt; das letzte Gebiet ist das **Eidtal mit Talbruck** (Ort des Eidtreffens, „Eidstätte“). Einzige erfundene Stadt: Hüttental (Lyr).
+
+**Geometrie.** Die groben Gebiete aus `worldmap.js` (REGIONS) bleiben die Grundlage. Der Generator verfeinert jede Kante deterministisch (gemeinsame Grenzen deckungsgleich) und zerlegt jede Landesform per k-Means und Voronoi in 5 zusammenhängende Provinzen (lückenlos, Summe = Landesfläche). Dazu Geländesignaturen je Provinz, Küstenlinien, Grenzlinien.
+
+**Gefechte = Provinzen.** Ein Feldzug hat weiter 7 Knoten (Gefecht, Gefecht, Rast, Elite, Gefecht, Rast, Boss). Die **5 Gefechtsknoten** gehören 1:1 zu den 5 Provinzen in Eroberungsreihenfolge (`run.provinces`, `node.province`):
+
+1. erste Provinz = die der eigenen Front (Heimat und eroberte Gebiete) am nächsten,
+2. danach jeweils die nächste feindliche Provinz (Nähe zur Front plus Nähe zur zuletzt eroberten),
+3. die **Hauptstadt-Provinz immer zuletzt** = Boss-Knoten („Entscheidungsschlacht“).
+
+Die Reihenfolge wird beim Start aus der aktuellen Front berechnet. Rasten finden in der zuletzt gesicherten Provinz statt.
+
+- **Sieg in einem Gefecht:** Provinz erobert, Frontlinie rückt vor, die nächste Provinz ist „⚔ nächstes Gefecht“.
+- **Sieg in der Hauptstadt:** ganze Nation erobert; Beförderung, Freischaltung und Booster wie bisher; Front auf der Weltkarte erweitert sich.
+- **Niederlage oder Aufgeben:** „✕ Vorstoß abgewiesen“; beim nächsten Anlauf wieder ab der Grenze (Entscheidung 2). Rang und Karten bleiben. Weitester Vorstoß in `territories[n].reached` und auf der Weltkarte („· 2/5“).
+
+**Bedienung.** Hauptquartier: Reiter **„Weltkarte“** / **„Feldzugkarte: Ziel“** (Vorschau jedes Ziels; auch „🔍 Feldzugkarte …“ im Info-Feld). Klick auf eine Provinz zeigt ihre Info-Karte (Stadt, Gelände, Lore, Gefecht x von 5, Gegner-Stufe, bei der Hauptstadt die Belohnung). Im Feldzug: Feldzugkarte über der Knotenleiste (Knoten tragen Provinznamen); die Provinz des nächsten Gefechts startet per Knopf das Gefecht; „Weltkarte zeigen“ / „Feldzugkarte zeigen“ schaltet um. Seitenleiste mit Fortschrittsleiste, Provinzliste und Legende.
+
+**Weltkarte (v0.704).** Feinere Küsten und Grenzen, Küstenschraffur, Provinzgrenzen, Gelände, Flüsse, 16 Hauptstädte, Frontlinie um das eigene Reich, Planquadrate A–J / 1–7, Rahmen, Windrose, Maßstab. Weiterhin 16 klickbare Gebiete mit Status und Zielwahl per Klick.
+
+**Speicherstand.** Neu: `run.provinces`, `node.province`, `territories[n].reached`. Laufende Feldzüge aus 0.702 bekommen die Reihenfolge beim Laden (`ensureRunProvinces`).
+
 ## 7. Rang und Offiziersakte
 
 - Kein frei wählbarer Rang. Neue Akten beginnen als Fähnrich.
@@ -168,6 +194,7 @@ Diplomatie meint **neue Soforteinsätze mit staatlichem Bezug**, z. B. „Nichta
 | K0 | Konzept | v0.692, überarbeitet v0.694 |
 | K1 | Spielbare Kampagne: Nationswahl, Fähnrich-Start, Feldzug = Roguelite-Lauf, Beförderung mit Porträt, Freischaltplan bis GFM (Rothain, Steinmark festgeschrieben, 14 Nationen generisch), Booster, Reset bei Niederlage, Auto-Deck plus Anpassen, Speicherstand, Roguelite-Menü entfernt, Akte-Rang aus der Kampagne | **v0.694 gebaut** |
 | K1b | Weltkarte mit Gebieten (erobert/verloren), Zielwahl per Klick | **v0.696 gebaut** |
+| K1c | Feldzugkarte: 5 Provinzen je Nation, Gefechte erobern sie bis zur Hauptstadt; detailreiche Weltkarte | **v0.704 gebaut** |
 | K2 | Handgeprüfte Pläne für die übrigen 14 Nationen, Kampagnen-Übersicht aller Nationen | offen |
 | K3 | Fähigkeiten und Medaillen (Belohnungen außerhalb der Karten), Kartenfreischaltung sichtbar in der Bibliothek | offen |
 | K4 | Diplomatie-Soforteinsätze (neue Karten und Effekte) | offen |
@@ -178,6 +205,7 @@ Diplomatie meint **neue Soforteinsätze mit staatlichem Bezug**, z. B. „Nichta
 
 - `js/data/campaign.js` (window.DCCampaign): Ränge, Pläne (PLANS, planFor), autoDeck, checkDeck, begin, startCampaign, recordResult, chooseBooster, closeRun, abandon, setDeck, bestRank/userRankId, load/save, migrateLegacy.
 - `js/data/roguelite.js` (window.DCRoguelite) bleibt die Lauf-Engine; neu: `newRun(..., { deck, pool, tierCap })`, Belohnungen aus `run.pool`, `encounterFor().rank`.
+- `js/data/provinces.js` (window.DCProvinces, erzeugt): Landesformen, Küsten, Grenzlinien, 5 Provinzen je Nation, Gelände. `js/data/worldmap.js`: `svg()` (Weltkarte), `regionSvg()` (Feldzugkarte). `js/data/campaign.js`: `provinceOrder`, `fightNodes`, `nodeProvince`, `provincesTaken`, `campaignMap`, `ensureRunProvinces`.
 - `js/ui/campaign-ui.js` (window.DCCampaignUI) ersetzt `js/ui/roguelite-ui.js`; Bildschirm `#scr-kampagne`, Menüknopf `#go-kampagne`.
 - Tests: `tests/test_campaign_t370.js` (npm test), Kampagnen-Schritt in `tests/playwright_ui_play.mjs` (`DC_UI_ONLY=kampagne`), `tests/playwright_offline_t367.mjs` startet offline eine Kampagne.
 

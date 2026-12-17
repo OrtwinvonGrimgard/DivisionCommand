@@ -846,6 +846,37 @@ async function runRoguelite(ctx) {
     if (!/Rothain/.test(await page.locator('#rl-start').textContent()) || !(await page.locator('#wm-attack').count())) throw new Error('Zielwahl Rothain fehlt');
     await kshot('weltkarte_start');
     report.ok.push('kampagne: Weltkarte 16 Gebiete, Legende, Nachbarn angreifbar (' + wm.att.join(', ') + '), Ziel Rothain per Klick gewählt');
+    // t378: detailreiche Weltkarte und Feldzugkarte (5 Provinzen bis zur Hauptstadt) als Vorschau im Hauptquartier
+    const det = await page.evaluate(() => ({
+      caps: document.querySelectorAll('#wm-map .wm-capital').length,
+      decor: document.querySelectorAll('#wm-map .wm-decor use').length,
+      prov: document.querySelectorAll('#wm-map .wm-provlines path').length,
+      front: document.querySelectorAll('#wm-map .wm-frontline').length,
+      grid: document.querySelectorAll('#wm-map .wm-gridlbl').length,
+      compass: document.querySelectorAll('#wm-map .wm-compass').length
+    }));
+    if (det.caps !== 16 || det.decor < 300 || det.prov !== 80 || det.front < 3 || det.grid < 10 || det.compass !== 1) throw new Error('Weltkarte Details: ' + JSON.stringify(det));
+    report.ok.push('kampagne: Weltkarte detailreich (16 Hauptstädte, ' + det.decor + ' Geländesignaturen, 80 Provinzgrenzen, Frontlinie, Planquadrate, Windrose)');
+    await page.click('#km-tab-region');
+    await page.waitForSelector('#rg-map svg .rg-prov', { timeout: 5000 });
+    const rg0 = await page.evaluate(() => ({
+      target: document.querySelector('#rg-box').getAttribute('data-target'),
+      prov: document.querySelectorAll('#rg-map .rg-prov').length,
+      cap: document.querySelectorAll('#rg-map .rg-prov.rg-cap').length,
+      cur: [...document.querySelectorAll('#rg-map .rg-prov[data-state="current"]')].map((e) => e.getAttribute('data-prov')),
+      steps: document.querySelectorAll('#rg-steps li').length,
+      lastCap: document.querySelector('#rg-steps li:last-child').classList.contains('rg-step-cap'),
+      begin: !!document.querySelector('#rg-begin'),
+      box: (() => { const b = document.querySelector('#rg-map svg').getBoundingClientRect(); return [Math.round(b.width), Math.round(b.height)]; })()
+    }));
+    if (rg0.target !== 'Rothain' || rg0.prov !== 5 || rg0.cap !== 1 || rg0.cur.length !== 1 || rg0.steps !== 5 || !rg0.lastCap || !rg0.begin || rg0.box[0] < 300) throw new Error('Feldzugkarte Vorschau: ' + JSON.stringify(rg0));
+    await page.click('#rg-map .rg-prov.rg-cap');
+    const capInfo = await page.locator('#rg-info').textContent();
+    if (!/Hauptstadt Rothenburg/.test(capInfo) || !/ganz Rothain erobert/.test(capInfo)) throw new Error('Info Hauptstadt: ' + capInfo);
+    await kshot('feldzugkarte_vorschau');
+    await page.click('#km-tab-world');
+    await page.waitForSelector('#wm-map path.wm-selected[data-nation="Rothain"]', { timeout: 5000 });
+    report.ok.push('kampagne: Feldzugkarte Rothain – 5 Provinzen, Hauptstadt Rothenburg zuletzt, Umschalten Weltkarte ↔ Feldzugkarte');
     // Deck anpassen
     await page.click('#km-deck-edit');
     await page.waitForSelector('#km-edit-deck .rl-choice', { timeout: 5000 });
@@ -865,6 +896,16 @@ async function runRoguelite(ctx) {
     await page.click('#km-view-toggle');
     await page.waitForSelector('#rl-map .rl-node.current', { timeout: 5000 });
     report.ok.push('kampagne: Feldzug gegen Rothain, Umschalten Weltkarte ↔ Feldzug');
+    const rg1 = await page.evaluate(() => ({
+      prov: document.querySelectorAll('#rg-map .rg-prov').length,
+      cur: document.querySelectorAll('#rg-map .rg-prov[data-state="current"]').length,
+      taken: document.querySelectorAll('#rg-map .rg-prov[data-state="taken"]').length,
+      node1: document.querySelector('#rl-map .rl-node[data-i="0"]').textContent,
+      fight: !!document.querySelector('#rg-fight'),
+      front: document.querySelectorAll('#rg-map .rg-front').length
+    }));
+    if (rg1.prov !== 5 || rg1.cur !== 1 || rg1.taken !== 0 || !rg1.fight || rg1.front < 1 || !/Gefecht – /.test(rg1.node1)) throw new Error('Feldzugkarte im Feldzug: ' + JSON.stringify(rg1));
+    report.ok.push('kampagne: Feldzugkarte im Feldzug – Grenzprovinz ist das nächste Gefecht (' + rg1.node1 + '), Gefecht aus der Provinz startbar');
     const s1 = await stateOf();
     if (!s1.run || s1.run.doctrines.length !== 1 || s1.run.doctrines[0] !== s1.doctrine) throw new Error('Doktrin im Feldzug: ' + JSON.stringify(s1.run && s1.run.doctrines));
     await kshot('feldzug_karte');
@@ -922,6 +963,11 @@ async function runRoguelite(ctx) {
     await rlImages(page, '#rl-panel', 'Belohnung');
     await page.locator('#rl-panel .rl-choice').first().click();
     report.ok.push('kampagne: Belohnung 1 aus 3 aus dem Bestand');
+    await page.waitForSelector('#rg-map .rg-prov[data-state="taken"]', { timeout: 5000 });
+    const rg2 = await page.evaluate(() => ({ taken: document.querySelectorAll('#rg-map .rg-prov[data-state="taken"]').length, cur: document.querySelectorAll('#rg-map .rg-prov[data-state="current"]').length, head: document.querySelector('#rg-head').textContent }));
+    if (rg2.taken !== 1 || rg2.cur !== 1 || !/1 von 5 Provinzen erobert/.test(rg2.head)) throw new Error('Provinz 1 nicht erobert: ' + JSON.stringify(rg2));
+    await kshot('feldzugkarte_fortschritt');
+    report.ok.push('kampagne: Sieg im 1. Gefecht erobert die Grenzprovinz, nächste Provinz ist dran (1/5)');
     // Boss-Sieg simulieren → Beförderung
     await page.evaluate(() => {
       const u = localStorage.getItem('dc_user_active') || '_';
@@ -935,6 +981,9 @@ async function runRoguelite(ctx) {
     const promo = await page.locator('#rl-panel').textContent();
     if (!/Beförderung zum Oberfähnrich/.test(promo)) throw new Error('Keine Beförderung: ' + promo);
     if (await page.locator('#km-promoted .rl-card').count() !== 6) throw new Error('Beförderung ohne 6 neue Karten');
+    const rg3 = await page.evaluate(() => ({ taken: document.querySelectorAll('#rg-map .rg-prov[data-state="taken"]').length, phase: document.querySelector('#rg-box').getAttribute('data-phase') }));
+    if (rg3.taken !== 5 || rg3.phase !== 'won' || !/Hauptstadt Rothenburg gefallen/.test(promo)) throw new Error('Hauptstadt/Landeroberung: ' + JSON.stringify(rg3) + ' ' + promo);
+    report.ok.push('kampagne: Hauptstadt Rothenburg gefallen – alle 5 Provinzen erobert, ganz Rothain an Steinmark');
     await kshot('befoerderung');
     await page.click('#km-continue');
     await page.waitForSelector('#km-booster .rl-choice', { timeout: 5000 });

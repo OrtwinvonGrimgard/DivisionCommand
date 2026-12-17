@@ -6,6 +6,8 @@
  * Einbindung (Menü, Akte-Rang, Service Worker).
  * t372 (0.696): Weltkarte (16 Gebiete, Nachbarschaften, Küsten), Gebietsstatus, Zielwahl, Sieg = erobert,
  * Niederlage = verloren (lostRegions), Migration von 0.694-Ständen.
+ * t378 (0.704): Provinzen aller 16 Nationen (Lore, Geometrie lückenlos, Hauptstadt), Gefechte 1:1 auf Provinzen,
+ * sequenzielle Eroberung bis zur Hauptstadt = Landeroberung, Niederlage/Vorstoß, Feldzugkarte, Abwärtskompatibilität.
  * Aufruf von der Repo-Wurzel: node tests/test_campaign_t370.js
  */
 'use strict';
@@ -15,6 +17,7 @@ const L = require('../scripts/nation_pools/load_game.js');
 const w = L.loadGame({ quiet: true });
 const G = { window: w, console: { log() {}, warn() {} }, Math, JSON, Object, Array, String, Number, Error, Date };
 vm.runInNewContext(fs.readFileSync(path.join(L.WEB, 'js/data/roguelite.js'), 'utf8'), G);
+vm.runInNewContext(fs.readFileSync(path.join(L.WEB, 'js/data/provinces.js'), 'utf8'), G);
 vm.runInNewContext(fs.readFileSync(path.join(L.WEB, 'js/data/worldmap.js'), 'utf8'), G);
 vm.runInNewContext(fs.readFileSync(path.join(L.WEB, 'js/data/campaign.js'), 'utf8'), G);
 const R = w.DCRoguelite, K = w.DCCampaign, C = w.DC_CATALOG;
@@ -195,4 +198,117 @@ ok(sw.includes("'./js/data/campaign.js'") && sw.includes("'./js/ui/campaign-ui.j
 const html2 = fs.readFileSync(path.join(L.WEB, 'index.html'), 'utf8');
 ok(html2.indexOf('js/data/worldmap.js') > 0 && html2.indexOf('js/data/worldmap.js') < html2.indexOf('js/data/campaign.js'), 'worldmap.js vor campaign.js');
 ok(fs.readFileSync(path.join(L.WEB, 'sw.js'), 'utf8').includes("'./js/data/worldmap.js'"), 'Weltkarte im Offline-Cache');
+
+/* 11. t378 (0.704): Provinzen, Hauptstadt, Feldzugkarte */
+{
+  const PV = w.DCProvinces, MP = w.DCWorldMap;
+  const ns = MP.nations();
+  const CAPS = { Steinmark: 'Steinburg', Eldran: 'Aurelien', Rothain: 'Rothenburg', Averon: 'Novaris', Orthea: 'Asteron', Vesper: 'Velis', Karsk: 'Varkesh',
+    Caldris: 'Seren', Theryn: 'Novagrad', Vael: 'Vaalen', Sahr: 'Sarun', Namar: 'Maris', Merovan: 'Merovia', Dargan: 'Kalden', Lyr: null, Ossaria: 'Ossar' };
+  const lore = fs.readFileSync(path.join(L.WEB, '..', 'docs/nationen/LORE_NATIONEN.md'), 'utf8');
+  const pts = (d) => MP.parsePts(d);
+  const area = (P) => Math.abs(P.reduce((s, a, i) => { const b = P[(i + 1) % P.length]; return s + a[0] * b[1] - b[0] * a[1]; }, 0) / 2);
+  ok(PV && Object.keys(PV.NATIONS).length === 16 && ns.every((n) => PV.NATIONS[n]), 'Provinzen: 16 Nationen');
+  const allIds = new Set();
+  ns.forEach((n) => {
+    const N = PV.NATIONS[n], pv = N.provinces;
+    ok(pv.length === 5 && PV.PER_NATION === 5, n + ': 5 Provinzen (= 5 Gefechte eines Feldzugs)');
+    ok(pv.filter((p) => p.capital).length === 1, n + ': genau 1 Hauptstadt-Provinz');
+    ok(N.capital === CAPS[n] && (CAPS[n] === null || pv.find((p) => p.capital).city === CAPS[n]), n + ': Hauptstadt laut Lore (' + N.capital + ')');
+    ok(pv.every((p) => p.name && p.city && p.desc && PV.TERRAIN[p.terrain] && /^M[\d.,L-]+Z$/.test(p.path)), n + ': Namen, Stadt, Gelände, Fläche');
+    ok(pv.every((p) => lore.includes(p.city) || ['Hüttental'].includes(p.city)), n + ': Städte aus der Lore');
+    pv.forEach((p) => allIds.add(p.id));
+    ok(new Set(pv.map((p) => p.name)).size === 5, n + ': Provinznamen eindeutig');
+    const O = pts(N.outline), A = area(O);
+    const sum = pv.reduce((s, p) => s + area(pts(p.path)), 0);
+    ok(Math.abs(sum - A) / A < 0.005, n + ': Provinzen füllen die Landesform lückenlos (Abweichung ' + (100 * Math.abs(sum - A) / A).toFixed(2) + ' %)');
+    ok(pv.every((p) => area(pts(p.path)) / A > 0.08), n + ': keine Splitter-Provinz');
+    ok(pv.every((p) => MP.pointIn(pts(p.path), p.center)), n + ': Stadtpunkt liegt in der Provinz');
+    // Stichprobe: jeder Innenpunkt liegt in genau einer Provinz (keine Überlappung, keine Lücke)
+    const b = MP.bbox(N.outline); let bad = 0, tot = 0;
+    for (let x = b[0] + 1.3; x < b[2]; x += 6) for (let y = b[1] + 1.7; y < b[3]; y += 6) {
+      if (!MP.pointIn(O, [x, y])) continue;
+      tot++;
+      if (pv.filter((p) => MP.pointIn(pts(p.path), [x, y])).length !== 1) bad++;
+    }
+    ok(tot > 50 && bad / tot < 0.01, n + ': Stichprobe ' + tot + ' Punkte, ' + bad + ' ohne eindeutige Provinz');
+    ok(N.decor.length >= 15 && N.decor.every((d) => PV.TERRAIN[d[0]]), n + ': Geländesignaturen (' + N.decor.length + ')');
+    // Grenzen zu allen Nachbarn vorhanden (Frontlinie)
+    ok(MP.neighbors(n).every((m) => MP.border(n, m).length > 10), n + ': gemeinsame Grenzlinie zu jedem Nachbarn');
+    // Eroberungsreihenfolge aus Sicht jedes Nachbarn: 5 Provinzen, Hauptstadt zuletzt, erste an der Front
+    MP.neighbors(n).forEach((m) => {
+      const pr = K.emptyProfile(); K.begin(C, pr, m);
+      const o = K.provinceOrder(K.state(pr), n);
+      const cap = pv.find((p) => p.capital).id;
+      ok(o.length === 5 && new Set(o).size === 5 && o[4] === cap, n + ' aus ' + m + ': Reihenfolge, Hauptstadt zuletzt');
+      const bp = pts(MP.border(m, n));
+      const dist = (id) => Math.min(...bp.map((q) => Math.hypot(q[0] - pv.find((p) => p.id === id).center[0], q[1] - pv.find((p) => p.id === id).center[1])));
+      ok(o.slice(0, 4).every((id) => dist(o[0]) <= dist(id) + 1e-9), n + ' aus ' + m + ': erste Provinz liegt an der Front');
+    });
+  });
+  ok(allIds.size === 80, '80 Provinz-IDs eindeutig');
+
+  // Sequenzielle Eroberung Rothain → Lyr: Gefechte 1:1 auf Provinzen, Hauptstadt = Landeroberung
+  const pr = K.emptyProfile(); K.begin(C, pr, 'Rothain');
+  const st = K.state(pr);
+  K.setTarget(pr, 'Lyr');
+  const run = K.startCampaign(C, pr, 77);
+  const f = K.fightNodes(run);
+  ok(f.join() === '0,1,3,4,6' && run.provinces.length === 5, 'Feldzug: 5 Gefechte (Knoten 1, 2, 4, 5, 7) = 5 Provinzen');
+  ok(f.every((ni, k) => run.nodes[ni].province === run.provinces[k]) && run.nodes[6].province === PV.NATIONS.Lyr.provinces.find((p) => p.capital).id, 'Boss-Knoten = Hauptstadt-Provinz');
+  let m0 = K.campaignMap(st, 'Lyr');
+  ok(m0.phase === 'run' && m0.taken === 0 && m0.provinces[0].state === 'current' && m0.provinces.slice(1).every((p) => p.state === 'enemy') && m0.start, 'Start: erste Grenzprovinz ist das nächste Gefecht');
+  ok(m0.provinces[4].capital && m0.provinces[4].type === 'boss', 'Hauptstadt als Entscheidungsschlacht (Boss)');
+  let guard = 0;
+  for (let k = 0; k < 5; k++) {
+    while (!R.NODE_TYPES[run.nodes[run.current].type].fight && guard++ < 20) { R.rest(C, run, 'supply'); R.chooseReward(C, run, null); }
+    const mk = K.campaignMap(st, 'Lyr');
+    ok(mk.taken === k && mk.provinces[k].state === 'current' && mk.provinces[k].node === run.current, 'Vor Gefecht ' + (k + 1) + ': ' + k + ' Provinzen erobert, ' + mk.provinces[k].name + ' ist dran');
+    ok(K.nodeProvince(run, run.current).id === run.provinces[k], 'Knoten ' + (run.current + 1) + ' gehört zu Provinz ' + (k + 1));
+    K.recordResult(C, pr, true);
+    if (k < 4) {
+      ok(K.territoryStatus(st).Lyr === 'attackable' && st.rank === 0, 'Provinz ' + (k + 1) + ' erobert, Lyr noch nicht gefallen');
+      R.chooseReward(C, run, null);
+    }
+  }
+  const mw = K.campaignMap(st, 'Lyr');
+  ok(run.status === 'won' && mw.phase === 'won' && mw.taken === 5 && mw.provinces.every((p) => p.state === 'taken'), 'Hauptstadt eingenommen: alle 5 Provinzen erobert');
+  ok(K.territoryStatus(st).Lyr === 'conquered' && st.rank === 1 && st.territories.Lyr.reached === 5, 'Ganz Lyr erobert, Beförderung (Weltkarte)');
+  const rs = MP.regionSvg({ home: 'Rothain', target: 'Lyr', status: K.territoryStatus(st), provinces: mw.provinces, start: mw.start });
+  ok((rs.match(/class="rg-prov /g) || []).length === 5 && (rs.match(/data-state="taken"/g) || []).length === 5 && /rg-cap/.test(rs), 'Feldzugkarte: 5 Provinzen erobert, Hauptstadt markiert');
+  K.chooseBooster(pr, null); K.closeRun(pr);
+  const mc = K.campaignMap(st, 'Lyr');
+  ok(mc.phase === 'conquered' && mc.taken === 5, 'Nach dem Feldzug: Lyr bleibt vollständig erobert');
+
+  // Niederlage in Provinz 3: Vorstoß abgewiesen, weitester Vorstoß gemerkt, nächster Feldzug beginnt an der Grenze
+  K.setTarget(pr, 'Sahr');
+  const r2 = K.startCampaign(C, pr, 78);
+  ok(r2.provinces[0] && K.campaignMap(st, 'Sahr').start, 'Sahr: Vormarsch ab der neuen Front (über Lyr)');
+  K.recordResult(C, pr, true); R.chooseReward(C, r2, null);
+  K.recordResult(C, pr, true); R.chooseReward(C, r2, null);
+  R.rest(C, r2, 'supply'); R.chooseReward(C, r2, null);
+  K.recordResult(C, pr, false);
+  const ml = K.campaignMap(st, 'Sahr');
+  ok(ml.phase === 'lost' && ml.taken === 2 && ml.provinces[2].state === 'repelled' && st.territories.Sahr.reached === 2 && K.territoryStatus(st).Sahr === 'lost', 'Niederlage in Provinz 3: 2 erobert, Vorstoß abgewiesen, Weltkarte „verloren“');
+  const rsl = MP.regionSvg({ home: 'Rothain', target: 'Sahr', status: K.territoryStatus(st), provinces: ml.provinces, start: ml.start });
+  ok(/data-state="repelled"/.test(rsl) && /rg-front/.test(rsl), 'Feldzugkarte: abgewiesene Provinz und Frontlinie');
+  K.closeRun(pr);
+  const mp = K.campaignMap(st, 'Sahr');
+  ok(mp.phase === 'plan' && mp.taken === 0 && mp.reached === 2 && mp.provinces[0].state === 'current', 'Neuer Anlauf: Provinzen zurückgesetzt, weitester Vorstoß 2/5 sichtbar');
+  const wsv = MP.svg(K.territoryStatus(st), { home: 'Rothain', reached: { Sahr: 2 }, losses: { Sahr: 1 } });
+  ok((wsv.match(/class="wm-capital"/g) || []).length === 16 && /wm-frontline/.test(wsv) && /wm-decor/.test(wsv) && /wm-provlines/.test(wsv) && /2\/5/.test(wsv), 'Weltkarte: 16 Hauptstädte, Frontlinie, Gelände, Provinzgrenzen, Vorstoß 2/5');
+  ok((wsv.match(/class="wm-region wm-/g) || []).length === 16, 'Weltkarte: weiterhin 16 klickbare Gebiete');
+
+  // Abwärtskompatibel: laufender Feldzug aus 0.702 ohne Provinzen wird beim Laden ergänzt
+  const old = K.emptyProfile(); K.begin(C, old, 'Steinmark'); K.setTarget(old, 'Rothain');
+  const orun = K.startCampaign(C, old, 9);
+  delete orun.provinces; orun.nodes.forEach((n) => { delete n.province; }); orun.nodes[0].done = true; orun.current = 1;
+  const mem3 = { d: {}, getItem(k) { return k in this.d ? this.d[k] : null; }, setItem(k, v) { this.d[k] = String(v); }, removeItem(k) { delete this.d[k]; } };
+  mem3.setItem('dc_campaign', JSON.stringify({ v: 1, users: { u: old } }));
+  const lo = K.load(mem3, 'u').nations.Steinmark;
+  ok(lo.run.provinces.length === 5 && lo.run.nodes[0].province === lo.run.provinces[0] && K.provincesTaken(lo.run) === 1, 'Stand 0.702 mit laufendem Feldzug: Provinzen ergänzt, Fortschritt 1/5');
+}
+const html3 = fs.readFileSync(path.join(L.WEB, 'index.html'), 'utf8');
+ok(html3.indexOf('js/data/provinces.js') > 0 && html3.indexOf('js/data/provinces.js') < html3.indexOf('js/data/worldmap.js'), 'provinces.js vor worldmap.js');
+ok(fs.readFileSync(path.join(L.WEB, 'sw.js'), 'utf8').includes("'./js/data/provinces.js'"), 'Provinzen im Offline-Cache');
 console.log('test_campaign_t370: ' + checks + ' Prüfungen OK');

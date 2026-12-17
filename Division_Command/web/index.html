@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Division Command 0.702 Alpha</title>
+  <title>Division Command 0.704 Alpha</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#12140f">
   <link rel="stylesheet" href="css/app.css?v=t265">
@@ -48,7 +48,7 @@
   <template id="match-tpl">
   <div id="app">
     <header class="topbar">
-      <h1>DIVISION COMMAND <span class="ver">0.702 α</span></h1>
+      <h1>DIVISION COMMAND <span class="ver">0.704 α</span></h1>
       <div class="hud-center">
         <div class="hud-scn"><span id="hud-scn">Gefecht</span><span class="nowplay" id="nowplay"></span></div>
         <div class="meta" id="turnmeta">Lobby</div>
@@ -188,7 +188,7 @@
   <audio id="bgm" autoplay preload="auto" src="assets/audio/menue/Division%20Command%20(Remastered).wav"></audio>
   <audio id="bgm-battle" preload="auto"></audio>
   <div id="kick-veil"><p id="kick-msg">Viel Glück</p></div>
-  <div id="dc-version">Alpha 0.702</div>
+  <div id="dc-version">Alpha 0.704</div>
 
   <div id="title-root" class="boot-intro">
       <div class="title-world" id="title-world" aria-hidden="true">
@@ -201,7 +201,7 @@
       </div>
       <div class="title-brand">
         <img class="title-logo" src="assets/title-logo.png?v=6" alt="Division Command" width="1381" height="507">
-        <p class="sub ver-big" hidden>Alpha 0.702</p>
+        <p class="sub ver-big" hidden>Alpha 0.704</p>
       </div>
     <div class="title-panel" id="menu-panel">
       <div id="scr-boot" class="screen on splash">
@@ -301,7 +301,7 @@
 
       <div id="scr-library" class="screen">
         <h1 class="page-title">BIBLIOTHEK</h1>
-        <p class="tiny" id="lib-build">Stand 0.702</p>
+        <p class="tiny" id="lib-build">Stand 0.704</p>
         <p class="tiny lib-hint">Klick = große Ansicht · Doppelklick = eine Kopie ins Deck · im Deck: Doppelklick legt zurück. Kopien: Gold 1× · Silber 2× · Bronze 4× · 2 verschiedene Doktrinen.</p>
         <div class="lib-wrap">
           <div class="lib-main">
@@ -557,7 +557,7 @@
             </div>
 <button type="button" data-hilfe="stand">Entwicklungsstand</button>
             <div class="hilfe-sub" data-for="stand">
-              <button type="button" data-jump="version">Version 0.702</button>
+              <button type="button" data-jump="version">Version 0.704</button>
               <button type="button" data-jump="stand-engine">Regeln & Engine</button>
               <button type="button" data-jump="karten">Karten & Grafik</button>
               <button type="button" data-jump="stand-bot">Bot & Balance</button>
@@ -805,7 +805,8 @@
 
             <article class="hilfe-page dossier" id="hilfe-stand">
               <p class="tiny">Stand 12.&nbsp;November&nbsp;2026, nachgezählt im Code auf <code>main</code> nach t270 (Analyse t265, Kartenreparatur t267, Balance und Eindeutigkeit t268, einheitliche Schrift t270, Analyse t271). Alle Zahlen stammen aus Katalog, Tests und Messdateien im Repo.</p>
-              <h2 id="version">Version 0.702 Alpha</h2>
+              <h2 id="version">Version 0.704 Alpha</h2>
+              <p>Gesetzte Version 0.704 (Tag v0.704 vom 17.&nbsp;12.&nbsp;2026). Gegenüber 0.702: <b>Feldzugkarte mit Provinzen.</b> Jede Nation hat jetzt 5 Provinzen nach ihrer Lore, die Hauptstadt ist immer das letzte Gebiet. Die 5 Gefechte eines Feldzugs erobern die Provinzen nacheinander, von der Grenze bis zur Hauptstadt; fällt die Hauptstadt, ist das ganze Land erobert. Umschalter „Weltkarte“ / „Feldzugkarte“ in der Kampagne. Die Weltkarte ist detailreicher: feinere Küsten und Grenzen, Gelände, Flüsse, Hauptstädte, Frontlinie, Planquadrate und Windrose. Spielregeln unverändert.</p>
               <p>Gesetzte Version 0.702 (Tag v0.702 vom 17.&nbsp;12.&nbsp;2026). Gegenüber 0.700: <b>AP beider Seiten in der Kopfleiste.</b> Die Aktionspunkte stehen jetzt kompakt links (du) und rechts (Gegner) neben der Siegpunkt-Frontskala in der oberen Leiste. Das große Befehlspult neben der Hand entfällt, dadurch haben die Handkarten unten wieder die volle Breite. Spielregeln unverändert.</p>
               <p>Gesetzte Version 0.700 (Tag v0.700 vom 16.&nbsp;12.&nbsp;2026). Gegenüber 0.698: <b>Neuer Gefechtsstand am Spieltisch.</b> Aktionspunkte liegen als Befehlsmarken auf einem Befehlspult direkt neben der Hand, mit großer Zahl; ausgegebene Marken bleiben als leere Mulde sichtbar. Die Siegpunkte stehen als Frontskala mit Orden mitten in der Kopfleiste (eigene links, Gegner rechts, Ziel in der Mitte). Der Gegner hat eine Stabsplakette mit seinen Marken in seiner Leiste, Zugende ist ein Befehlsstempel. Spielregeln unverändert.</p>
               <p>Davor Version 0.698 (Tag v0.698 vom 16.&nbsp;12.&nbsp;2026). Gegenüber 0.696: <b>Grafik und Musik nach Updates repariert.</b> Der Offline-Speicher (Service Worker) lädt bei einem Update nur noch die App-Hülle; die Kleinbilder kommen später im Hintergrund. Musik, Geräusche und das Titelvideo laufen nicht mehr über den Offline-Speicher. Spielregeln unverändert.</p>
@@ -932,6 +933,7 @@
                   <tr><td>18.&nbsp;11.</td><td>t300 / Version 0.624: Linienkrieg, Auffangen, Gepanzerter Fuß und Entsatz abgeschwächt; Balance-Gate misst Nationen und Doktrinen bei jeder Änderung.</td></tr>
                   <tr><td>19.&nbsp;11.</td><td>t301 / Version 0.626: Etappensicherung heilt statt +1 DEF; Caldris 62,5/64,3&nbsp;% → 49,9/47,2&nbsp;%.</td></tr>
                   <tr><td>20.&nbsp;11.</td><td>t318 / Version 0.636: Neue Kartengrafik (Stil der kleinen Karten, eigenes festes Muster je Karte), Ausrüstung mit Winkeln je Stufe, Vorschaubilder für Laufband, Muster im Editor neu würfeln.</td></tr>
+                  <tr><td>17.&nbsp;12.</td><td>t378 / Version 0.704: Kampagne – Feldzugkarte mit 5 Provinzen je Nation (Gefechte erobern sie nacheinander bis zur Hauptstadt), detailreichere Weltkarte.</td></tr>
                   <tr><td>17.&nbsp;12.</td><td>t377 / Version 0.702: AP beider Seiten links und rechts neben den Siegpunkten in der Kopfleiste, Befehlspult neben der Hand entfernt – mehr Platz für die Handkarten.</td></tr>
                   <tr><td>16.&nbsp;12.</td><td>t374 / Version 0.700: Gefechtsstand am Spieltisch – Befehlspult mit AP-Marken neben der Hand, Siegpunkt-Frontskala, Stabsplakette des Gegners.</td></tr>
                   <tr><td>16.&nbsp;12.</td><td>t373 / Version 0.698: Grafik und Musik nach Updates repariert (Service Worker).</td></tr>
@@ -1070,8 +1072,9 @@
   <script src="js/ai/bot.js?v=alpha49a"></script>
   <script src="js/ai/bot-seq.js?v=alpha49a"></script>
   <script src="js/data/roguelite.js?v=t370"></script>
-  <script src="js/data/worldmap.js?v=t372"></script>
-  <script src="js/data/campaign.js?v=t372"></script>
+  <script src="js/data/provinces.js?v=t378"></script>
+  <script src="js/data/worldmap.js?v=t378"></script>
+  <script src="js/data/campaign.js?v=t378"></script>
   <script src="js/playtest/store.js?v=nochat1"></script>
   <script src="js/playtest/logger.js?v=alpha44a"></script>
   <script src="js/playtest/panel.js?v=pt2"></script>
@@ -1096,7 +1099,7 @@
   <script src="js/ui/hand-drag.js?v=handzoom2"></script>
   <script src="js/net.js?v=alpha44a"></script>
   <script src="js/ui/ui-screens.js?v=t280b"></script>
-  <script src="js/ui/campaign-ui.js?v=t372"></script>
+  <script src="js/ui/campaign-ui.js?v=t378"></script>
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js?v=mix1').catch(function () {});
@@ -1108,7 +1111,7 @@
       });
     }
     (function () {
-      document.title = window.DC_BUILD_LABEL || 'Division Command 0.702 Alpha';
+      document.title = window.DC_BUILD_LABEL || 'Division Command 0.704 Alpha';
       var dcVer = document.getElementById('dc-version');
       if (dcVer) dcVer.textContent = 'Alpha ' + (window.DC_VERSION || '0.624');
       var bgm = document.getElementById('bgm');

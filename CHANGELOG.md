@@ -4,6 +4,22 @@
 
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
+## 0.704 Alpha – 17.12.2026
+
+Kampagne: Feldzugkarte mit Provinzen und detailreichere Weltkarte (t378). Spielregeln, Kartenwerte und Freischaltplan unverändert.
+
+- **Provinzen:** Jede der 16 Nationen hat 5 Provinzen nach ihrer Lore (`docs/nationen/LORE_NATIONEN.md`: Regionen, Städte, Hauptstadt), z. B. Lyr: Die Pässe, Hochweide, Die stummen Täler, Die Hütten und Werke und als letztes Gebiet das Eidtal mit Talbruck (Lyr hat keine Hauptstadt, das Eidtreffen gilt als Sitz). Geometrie: Voronoi-Zerlegung der Landesform, lückenlos und ohne Überlappung (`js/data/provinces.js`, erzeugt von `scripts/campaign/gen_provinces_t378.js`).
+- **Gefechte = Provinzen:** Die 5 Gefechte eines Feldzugs (Gefecht, Gefecht, Elite, Gefecht, Boss) gehören 1:1 zu den Provinzen der Zielnation: Grenzprovinz an der eigenen Front zuerst, dann Richtung Landesinneres, die Hauptstadt ist die Entscheidungsschlacht (Boss). Jeder Sieg erobert die Provinz sofort; fällt die Hauptstadt, ist das ganze Land erobert (Beförderung, neue Karten, Front auf der Weltkarte wie bisher). Rasten finden in der zuletzt gesicherten Provinz statt.
+- **Feldzugkarte:** Vergrößerte Ansicht der Zielnation mit eigenem Aufmarschraum, Provinzgrenzen, Namen, Städten, Gelände, Hauptstadt-Stern, Frontlinie (rückt mit jeder eroberten Provinz vor), Vormarschpfeilen, Info-Karte je Provinz (Gelände, Lore, Gefecht x von 5, Gegner-Stufe, Hauptstadt-Hinweis mit Belohnung) und Fortschrittsleiste. Die aktuell angreifbare Provinz startet per Knopf direkt das nächste Gefecht; im Hauptquartier startet sie den Feldzug.
+- **Umschalten:** Reiter „Weltkarte“ / „Feldzugkarte“ im Hauptquartier (Vorschau jedes Ziels, auch über „Feldzugkarte …“ im Info-Feld der Weltkarte), im Feldzug Knopf „Weltkarte zeigen“ / „Feldzugkarte zeigen“.
+- **Weltkarte detailreicher:** feinere Küsten und Grenzen, Küstenschraffur, Provinzgrenzen, Geländesignaturen je Provinz (Gebirge, Hügel, Wald, Sumpf, Steppe, Acker, Industrie, Küste, Stadt), Flüsse, 16 Hauptstädte mit Namen, Staatsgrenzen, Frontlinie um das eigene Reich, Planquadrate A–J/1–7, Rahmen, Windrose, Maßstab, Papierstruktur. Abgewiesene Vorstöße zeigen den weitesten Vorstoß („2/5“).
+- **Niederlage:** Der Vorstoß endet in der umkämpften Provinz („Vorstoß abgewiesen“), beim nächsten Anlauf beginnt er wieder an der Grenze; Rang und Karten bleiben. Weitester Vorstoß in `territories[n].reached`.
+- **Speicherstand:** `run.provinces` (Reihenfolge) und `node.province`; laufende Feldzüge aus 0.702 bekommen die Reihenfolge beim Laden, der Fortschritt bleibt.
+- **Bildschirm:** Kampagnen-Bildschirm breiter (bis 1240 px); Handy: Karte über der Seitenleiste, größere Beschriftung.
+- **Tests:** `test_campaign_t370.js` prüft alle 16 Nationen (Provinzen, Hauptstadt laut Lore, lückenlose Geometrie, Grenzen, Eroberungsreihenfolge aus Sicht jedes Nachbarn), Eroberung bis zur Hauptstadt, Niederlage und Ladeweg alter Läufe (873 Prüfungen). `ui-kampagne` prüft Weltkarten-Details, Feldzugkarte in Vorschau und Feldzug, Eroberung der Grenzprovinz und Landeroberung über die Hauptstadt.
+- **Offline:** `sw.js` Cache `divcmd-alpha49h`, `js/data/provinces.js` in der App-Hülle.
+- **Version 0.704** an allen bekannten Stellen.
+
 ## 0.702 Alpha – 17.12.2026
 
 AP beider Seiten in der Kopfleiste (t377, Rückmeldung zum Gefechtsstand aus 0.700). Spielregeln und Kartenwerte unverändert.

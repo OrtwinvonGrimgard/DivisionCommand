@@ -10,6 +10,11 @@
  * Freischaltplan: PLANS (handgeprüft für Rothain und Steinmark), sonst generische Vorlage planFor().
  * t372 (0.696): Weltkarte – jeder Feldzug geht gegen ein angreifbares Nachbargebiet (DCWorldMap); Sieg = Gebiet
  * erobert, Niederlage = Vorstoß abgewiesen (Gebiet „verloren“, territories/lostRegions/history im Speicherstand).
+ * t378 (0.704): Provinzen – jede Zielnation hat 5 Provinzen (js/data/provinces.js, DCProvinces). Die 5 Gefechte eines
+ * Feldzugs (Gefecht, Gefecht, Elite, Gefecht, Boss) gehören 1:1 zu den Provinzen in Eroberungsreihenfolge
+ * (Grenzprovinzen an der eigenen Front zuerst, die Hauptstadt als Entscheidungsschlacht zuletzt; run.provinces).
+ * Hauptstadt gefallen = Feldzug gewonnen = ganze Nation erobert. Niederlage: Provinzfortschritt zurück auf 0
+ * (weitester Vorstoß bleibt als territories[n].reached sichtbar). Ältere Läufe bekommen die Reihenfolge beim Laden.
  * Design: docs/design/KAMPAGNE_MODUS.md. Im Browser: window.DCCampaign.
  */
 (function (root) {
@@ -81,6 +86,7 @@
 
   function R() { return root.DCRoguelite; }
   function M() { return root.DCWorldMap; }
+  function PV() { return root.DCProvinces || null; }
   function cat(c) { return c || root.DC_CATALOG; }
   function byIdMap(catalog) { var m = {}; (cat(catalog).cards || []).forEach(function (c) { m[c.id] = c; }); return m; }
   function rarity(c) { return R() ? R().rarityOf(c) : String(c.rarity || 'bronze'); }
@@ -256,6 +262,126 @@
       tier: tierCap(st.rank), canAttack: canAttack(st, n), free: isFree(st),
       reward: isFree(st) ? 'freier Feldzug: keine neuen Karten' : 'Beförderung zum ' + RANKS[st.rank + 1].title + ' und ' + (next ? next.length : 0) + ' neue Karten' };
   }
+
+  /* ---------- Provinzen der Zielnation (t378, 0.704) ---------- */
+  /** Eigene Nationen: Heimat und eroberte Gebiete. */
+  function ownNations(st) {
+    var t = st.territories || {};
+    return [st.nation].concat(Object.keys(t).filter(function (n) { return t[n].status === 'conquered' && n !== st.nation; }));
+  }
+  /** Grenzpunkte zwischen Zielnation und eigenen Gebieten (Front), sonst Mittelpunkte der eigenen Gebiete. */
+  function frontPoints(st, target) {
+    var map = M(), pts = [];
+    if (!map || !map.border) return pts;
+    ownNations(st).forEach(function (n) { var d = n !== target ? map.border(n, target) : ''; if (d) pts = pts.concat(map.parsePts(d)); });
+    if (!pts.length) ownNations(st).forEach(function (n) { if (n !== target && map.REGIONS[n]) pts.push(map.REGIONS[n].center); });
+    return pts;
+  }
+  function nearest(pts, q) {
+    var best = null, bd = 1e18;
+    pts.forEach(function (p) { var d = (p[0] - q[0]) * (p[0] - q[0]) + (p[1] - q[1]) * (p[1] - q[1]); if (d < bd) { bd = d; best = p; } });
+    return { p: best, d: Math.sqrt(bd) };
+  }
+  /**
+   * Eroberungsreihenfolge der 5 Provinzen einer Zielnation aus Sicht der Kampagne: die Provinz an der eigenen
+   * Front zuerst, dann jeweils die nächstgelegene noch feindliche Provinz, die Hauptstadt immer zuletzt.
+   * @returns {string[]} Provinz-IDs
+   */
+  function provinceOrder(st, target) {
+    var nat = PV() && PV().NATIONS[target];
+    if (!st || !nat) return [];
+    var pts = frontPoints(st, target);
+    var rest = nat.provinces.filter(function (x) { return !x.capital; });
+    var cap = nat.provinces.filter(function (x) { return x.capital; });
+    var out = [];
+    var dist = function (x) { return pts.length ? nearest(pts, x.center).d : 0; };
+    // erste Provinz: nächste an der Front; danach Vormarsch zur nächstgelegenen (Mischung aus Frontnähe und Nähe zur letzten)
+    while (rest.length) {
+      var last = out.length ? nat.provinces.filter(function (x) { return x.id === out[out.length - 1]; })[0] : null;
+      rest.sort(function (a, b) {
+        var da = dist(a) + (last ? Math.hypot(a.center[0] - last.center[0], a.center[1] - last.center[1]) : 0);
+        var db = dist(b) + (last ? Math.hypot(b.center[0] - last.center[0], b.center[1] - last.center[1]) : 0);
+        return (da - db) || a.id.localeCompare(b.id);
+      });
+      out.push(rest.shift().id);
+    }
+    return out.concat(cap.map(function (x) { return x.id; }));
+  }
+  /** Indizes der Gefechtsknoten eines Laufs (5 bei 7 Knoten). */
+  function fightNodes(run) {
+    var NT = R() ? R().NODE_TYPES : {};
+    return (run && run.nodes ? run.nodes : []).filter(function (n) { return NT[n.type] && NT[n.type].fight; }).map(function (n) { return n.i; });
+  }
+  /** Lauf mit Provinzreihenfolge versehen (auch für Läufe aus 0.696 ohne Provinzen). */
+  function ensureRunProvinces(st) {
+    var run = st && st.run;
+    if (!run || !run.target || !PV() || !PV().NATIONS[run.target]) return false;
+    var nat = PV().NATIONS[run.target];
+    var ok = Array.isArray(run.provinces) && run.provinces.length === nat.provinces.length &&
+      run.provinces.every(function (id) { return nat.provinces.some(function (x) { return x.id === id; }); });
+    if (ok) return false;
+    run.provinces = provinceOrder(st, run.target);
+    var f = fightNodes(run);
+    f.forEach(function (ni, k) { if (run.nodes[ni] && run.provinces[k]) run.nodes[ni].province = run.provinces[k]; });
+    return true;
+  }
+  /** Provinz eines Knotens (Gefecht: eigene Provinz; Rast: zuletzt gesicherte Provinz). */
+  function nodeProvince(run, i) {
+    if (!run || !Array.isArray(run.provinces) || !PV() || !PV().NATIONS[run.target]) return null;
+    var f = fightNodes(run), k = f.indexOf(i);
+    if (k < 0) { k = -1; f.forEach(function (ni, j) { if (ni < i) k = j; }); }
+    var id = run.provinces[k];
+    var x = id ? PV().NATIONS[run.target].provinces.filter(function (p) { return p.id === id; })[0] : null;
+    return x ? { id: x.id, name: x.name, city: x.city, capital: x.capital, terrain: x.terrain, order: k, fight: f.indexOf(i) >= 0 } : null;
+  }
+  /** Anzahl eroberter Provinzen eines Laufs. */
+  function provincesTaken(run) {
+    if (!run) return 0;
+    if (run.status === 'won') return fightNodes(run).length;
+    return fightNodes(run).filter(function (i) { return run.nodes[i].done; }).length;
+  }
+  /**
+   * Feldzugkarte einer Zielnation: Provinzen in Eroberungsreihenfolge mit Zustand
+   * taken (erobert) | current (nächstes Gefecht bzw. erstes Ziel) | repelled (Vorstoß abgewiesen) | enemy.
+   * phase: plan (vor dem Feldzug) | run | won | lost | conquered (Nation bereits erobert).
+   */
+  function campaignMap(st, target) {
+    var nat = PV() && target ? PV().NATIONS[target] : null;
+    if (!st || !nat) return null;
+    var run = st.run && st.run.target === target ? st.run : null;
+    if (run) ensureRunProvinces(st);
+    var t = (st.territories || {})[target] || {};
+    var order = run ? run.provinces : provinceOrder(st, target);
+    var f = run ? fightNodes(run) : [];
+    var phase = run ? (run.status === 'active' ? 'run' : run.status) : (t.status === 'conquered' && target !== st.nation ? 'conquered' : 'plan');
+    var firstOpen = -1;
+    if (run) for (var k = 0; k < f.length; k++) { if (!run.nodes[f[k]].done) { firstOpen = k; break; } }
+    var NT = R() ? R().NODE_TYPES : {};
+    var provs = order.map(function (id, k) {
+      var x = nat.provinces.filter(function (p) { return p.id === id; })[0];
+      var state = 'enemy';
+      if (phase === 'won' || phase === 'conquered') state = 'taken';
+      else if (run) {
+        var node = run.nodes[f[k]];
+        state = node && node.done ? 'taken' : k === firstOpen ? (phase === 'lost' ? 'repelled' : 'current') : 'enemy';
+      } else if (k === 0 && canAttack(st, target)) state = 'current';
+      var node2 = run ? run.nodes[f[k]] : null;
+      var tier = node2 ? node2.tier : Math.min(tierCap(st.rank), [1, 2, 4, 3, 5][k] || 5);
+      var type = node2 ? node2.type : ['gefecht', 'gefecht', 'elite', 'gefecht', 'boss'][k];
+      return { id: x.id, name: x.name, city: x.city, terrain: x.terrain, terrainLabel: (PV().TERRAIN || {})[x.terrain] || x.terrain,
+        desc: x.desc, capital: !!x.capital, order: k, state: state, node: run ? f[k] : null, tier: tier, type: type, typeLabel: (NT[type] || {}).label || type };
+    });
+    var taken = provs.filter(function (p) { return p.state === 'taken'; }).length;
+    var start = null;
+    var pts = frontPoints(st, target);
+    if (provs.length && pts.length) {
+      var first = nat.provinces.filter(function (p) { return p.id === provs[0].id; })[0];
+      start = nearest(pts, first.center).p;
+      if (start) { var cx = first.center; start = [start[0] + (start[0] - cx[0]) * 0.35, start[1] + (start[1] - cx[1]) * 0.35]; }
+    }
+    return { target: target, home: st.nation, capital: nat.capital, phase: phase, provinces: provs, taken: taken, total: provs.length,
+      reached: t.reached || 0, start: start, current: provs.filter(function (p) { return p.state === 'current' || p.state === 'repelled'; })[0] || null };
+  }
   function syncLost(st) {
     var t = st.territories || {};
     st.lostRegions = Object.keys(t).filter(function (n) { return t[n].status === 'lost'; }).sort();
@@ -266,6 +392,7 @@
     if (!n) return;
     if (st.run) st.run.target = n;
     var t = st.territories[n] || (st.territories[n] = { status: null, wins: 0, losses: 0 });
+    if (st.run && st.run.target === n) t.reached = Math.max(won ? 5 : 0, provincesTaken(st.run));
     if (won) {
       t.wins += 1;
       if (t.status !== 'conquered') { t.status = 'conquered'; t.rank = RANKS[Math.min(MAX_RANK, st.rank + (isFree(st) ? 0 : 1))].id; t.at = Date.now(); }
@@ -328,6 +455,9 @@
     });
     run.target = target;
     st.target = target;
+    st.run = run;
+    run.provinces = null;
+    ensureRunProvinces(st);
     run.campaign = { rank: st.rank, rankId: rankOf(st).id, free: isFree(st) };
     st.run = run;
     st.booster = null;
@@ -429,6 +559,7 @@
       if (!Array.isArray(st.promotions)) st.promotions = [];
       if (st.run && (!Array.isArray(st.run.deck) || !Array.isArray(st.run.nodes))) st.run = null;
       migrateTerritories(st);
+      ensureRunProvinces(st);
     });
     if (p.active && !p.nations[p.active]) p.active = null;
     return p;
@@ -459,6 +590,7 @@
     emptyProfile: emptyProfile, begin: begin, state: state, rankOf: rankOf, isFree: isFree, tierCap: tierCap, deckFor: deckFor,
     startCampaign: startCampaign, recordResult: recordResult, chooseBooster: chooseBooster, closeRun: closeRun, abandon: abandon,
     setDeck: setDeck, bestRank: bestRank, territoryStatus: territoryStatus, canAttack: canAttack, attackable: attackable,
-    targetOf: targetOf, setTarget: setTarget, territoryInfo: territoryInfo, migrateTerritories: migrateTerritories, load: load, save: save, migrateLegacy: migrateLegacy, userRankId: userRankId
+    targetOf: targetOf, setTarget: setTarget, territoryInfo: territoryInfo, migrateTerritories: migrateTerritories,
+    provinceOrder: provinceOrder, fightNodes: fightNodes, ensureRunProvinces: ensureRunProvinces, nodeProvince: nodeProvince, provincesTaken: provincesTaken, campaignMap: campaignMap, load: load, save: save, migrateLegacy: migrateLegacy, userRankId: userRankId
   };
 })(typeof window !== 'undefined' ? window : this);
