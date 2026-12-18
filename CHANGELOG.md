@@ -4,6 +4,16 @@
 
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
+## 0.708 Alpha – 18.12.2026
+
+Offiziersakte (Charakterwahl) neu geordnet (t381), damit mehr vom Hintergrundbild sichtbar ist. Spielregeln und Kartenwerte unverändert.
+
+- **Desktop:** Drei Spalten statt eines großen, mittigen Kastens. Name, Nation, Person, Uniform, Kopfbedeckung, Narben und Blickrichtung stehen in einer schmalen, leicht durchscheinenden Spalte links; Porträt, Rangvorschau und „Akte anlegen“ stehen rechts. Die Bildmitte bleibt frei. Das Logo über der Akte ist auf diesem Bildschirm ausgeblendet.
+- **Kompakter:** Nation in 4 Spalten, Person/Uniform/Kopfbedeckung mit flacheren Bildausschnitten; bei 1280 × 800 passt die ganze Auswahl ohne Scrollen.
+- **Handy:** Die Fläche der Akte ist weniger deckend, der Hintergrund scheint durch; das Porträt ist im Hochformat etwas kleiner.
+- **Offline:** `sw.js` Cache `divcmd-alpha49j`.
+- **Version 0.708** an allen bekannten Stellen.
+
 ## 0.706 Alpha – 18.12.2026
 
 Mützen-Layer für die übrigen 11 Nationen (t380): damit sind die Offiziersprofile aller 16 Nationen vollständig. Spielregeln und Kartenwerte unverändert.

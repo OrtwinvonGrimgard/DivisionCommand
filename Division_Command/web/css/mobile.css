@@ -511,3 +511,15 @@
 @media (max-width: 400px) {
   html body.dc-cam #app .spf-medals { display: none; }
 }
+
+/* t381 / 0.708: Offiziersakte (Charakterwahl) mobil – Hintergrund scheint durch eine weniger deckende Fläche;
+   Porträt etwas kleiner, damit Name und Nation früher sichtbar sind. */
+@media (max-width: 820px), (max-width: 940px) and (max-height: 500px) {
+  html.ui280 #title-root#title-root#title-root #scr-setup.on {
+    background: linear-gradient(180deg, rgba(40, 15, 12, .8), rgba(20, 6, 6, .84)) !important;
+    -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+  }
+}
+@media (max-width: 820px) and (orientation: portrait) {
+  html.ui280 #title-root#title-root#title-root #scr-setup.on .char-preview img { max-height: 34dvh !important; }
+}

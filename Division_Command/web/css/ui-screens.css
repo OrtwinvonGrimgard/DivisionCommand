@@ -672,3 +672,91 @@ html.ui280 #lib-zoom .zoom-pos {
   html.ui280 :is(#scr-setup, #scr-user).on .rank-preview { gap: 3px !important; }
   html.ui280 :is(#scr-setup, #scr-user).on .rank-preview button { min-height: 22px !important; padding: 1px 5px !important; }
 }
+
+/* =========================================================
+   t381 / 0.708: Offiziersakte (Charakterwahl) neu geordnet – Auswahl links, Porträt rechts,
+   Bildmitte des Hintergrundgemäldes (setup-back.jpg) bleibt frei.
+   Nur #scr-setup; „Benutzer“ (#scr-user) bleibt unverändert.
+   Desktop (> 820 px): das Aktionsmenü wird per Skript (index.html) in die Porträtkarte verschoben.
+   ========================================================= */
+@media (min-width: 941px), (min-width: 821px) and (min-height: 501px) {
+  html.ui280 #title-root#title-root:has(#scr-setup.on) > .title-brand { display: none !important; }
+  html.ui280 #title-root#title-root:has(#scr-setup.on) { padding: 16px !important; }
+  html.ui280 #title-root#title-root:has(#scr-setup.on) #menu-panel {
+    width: 100% !important; max-width: none !important; height: 100% !important; max-height: 100% !important;
+  }
+  html.ui280 #title-root#title-root #scr-setup.on {
+    grid-template-columns: clamp(380px, 31vw, 470px) minmax(0, 1fr) clamp(300px, 25vw, 400px) !important;
+    width: 100% !important; height: 100% !important; max-height: 100% !important;
+    column-gap: 0 !important; row-gap: 0 !important;
+    background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+    padding: 0 !important; zoom: 1 !important;
+  }
+  html.ui280 #title-root#title-root #scr-setup.on > * { grid-column: 1 !important; margin-top: 0 !important; margin-bottom: 0 !important; }
+  html.ui280 #title-root#title-root #scr-setup.on .char-fields { grid-column: 1 !important; margin-top: 0 !important; margin-bottom: 0 !important; }
+
+  /* Linke Spalte: eine durchgehende, leicht glasige Karte aus den einzelnen Blöcken */
+  html.ui280 #title-root#title-root #scr-setup.on > :not(.char-preview):not(p.tiny:first-child),
+  html.ui280 #title-root#title-root #scr-setup.on .char-fields {
+    margin-left: 0 !important; margin-right: 0 !important;
+    padding-left: 14px !important; padding-right: 14px !important;
+    background-color: rgba(18, 6, 5, .82) !important;
+    border-left: 1px solid rgba(201, 168, 96, .42) !important; border-right: 1px solid rgba(201, 168, 96, .42) !important;
+    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  }
+  html.ui280 #title-root#title-root #scr-setup.on .char-fields { padding-top: 10px !important; padding-bottom: 2px !important; }
+  html.ui280 #title-root#title-root #scr-setup.on > label.face-dir {
+    margin-top: 0 !important; padding-top: 8px !important; padding-bottom: 12px !important;
+    border-bottom: 1px solid rgba(201, 168, 96, .42) !important; border-radius: 0 0 10px 10px !important;
+  }
+  html.ui280 #title-root#title-root #scr-setup.on > p.char-pick-lbl { margin-top: 0 !important; padding-top: 8px !important; padding-bottom: 3px !important; }
+  html.ui280 #title-root#title-root #scr-setup.on > p.tiny:first-child {
+    grid-column: 1 !important; margin: 0 !important; padding: 10px 14px 8px !important;
+    font-size: 22px !important; border: 1px solid rgba(201, 168, 96, .42) !important; border-bottom: 1px solid var(--c-edge-strong) !important;
+    border-radius: 10px 10px 0 0 !important;
+  }
+  /* Nation: Name und Ölkette in einer Zeile, damit die Liste flacher wird */
+  html.ui280 #title-root#title-root #scr-setup.on .kit-grid.nations { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 4px !important; padding: 5px !important; }
+  html.ui280 #title-root#title-root #scr-setup.on .kit-grid.nations .kit-tile span { display: block !important; white-space: nowrap !important; overflow: hidden !important; padding: 3px 2px !important; font-size: 11px !important; line-height: 1.2 !important; }
+  html.ui280 #title-root#title-root #scr-setup.on .kit-grid.nations .kit-tile small { display: block !important; margin: 0 !important; font-size: 9px !important; line-height: 1.15 !important; }
+  /* Person / Uniform / Kopfbedeckung: quadratische Ausschnitte (Kopf/Schultern) */
+  html.ui280 #title-root#title-root #scr-setup.on .kit-grid.persons,
+  html.ui280 #title-root#title-root #scr-setup.on .kit-grid.uniforms,
+  html.ui280 #title-root#title-root #scr-setup.on .kit-grid.hats { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 5px !important; padding: 5px !important; }
+  html.ui280 #title-root#title-root #scr-setup.on :is(.kit-grid.persons, .kit-grid.uniforms, .kit-grid.hats) :is(.kit-tile, .portrait-pick) img {
+    aspect-ratio: 4 / 3 !important; object-position: top !important;
+  }
+
+  /* Rechte Spalte: Porträt, Rang, Rangvorschau und „Akte anlegen“ */
+  html.ui280 #title-root#title-root #scr-setup.on .char-preview {
+    grid-column: 3 !important; grid-row: 1 / span 30 !important; top: 0 !important;
+    margin: 0 !important; padding: 12px 12px 12px !important;
+    background: rgba(18, 6, 5, .82) !important; border: 1px solid rgba(201, 168, 96, .42) !important; border-radius: 10px !important;
+    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  }
+  html.ui280 #title-root#title-root #scr-setup.on .char-preview img { max-height: calc(100vh - 300px) !important; }
+  html.ui280 #title-root#title-root #scr-setup.on .char-preview > .menu {
+    position: static !important; margin: 6px 0 0 !important; padding: 0 !important; width: 100% !important;
+    background: none !important; border-top: 0 !important; display: flex !important; justify-content: stretch !important;
+  }
+  html.ui280 #title-root#title-root #scr-setup.on .char-preview > .menu::before { display: none !important; }
+  html.ui280 #title-root#title-root #scr-setup.on .char-preview > .menu > button { width: 100% !important; min-width: 0 !important; max-width: none !important; }
+}
+
+
+/* 1280×800 und ähnlich niedrige Fenster: linke Spalte etwas verdichten, damit alles ohne Scrollen sichtbar ist */
+@media (min-width: 821px) and (min-height: 501px) and (max-height: 860px) {
+  html.ui280 #title-root#title-root:has(#scr-setup.on) { padding: 10px !important; }
+  html.ui280 #title-root#title-root #scr-setup.on > p.tiny:first-child { padding: 6px 14px 5px !important; font-size: 20px !important; }
+  html.ui280 #title-root#title-root #scr-setup.on .char-fields { padding-top: 6px !important; }
+  html.ui280 #title-root#title-root #scr-setup.on > p.char-pick-lbl { padding-top: 5px !important; padding-bottom: 2px !important; }
+  html.ui280 #title-root#title-root #scr-setup.on .kit-grid.nations .kit-tile span { padding: 2px 2px !important; }
+  html.ui280 #title-root#title-root #scr-setup.on :is(.kit-grid.persons, .kit-grid.uniforms, .kit-grid.hats) :is(.kit-tile, .portrait-pick) img { aspect-ratio: 2 / 1 !important; }
+  html.ui280 #title-root#title-root #scr-setup.on > label.face-dir { padding-top: 5px !important; padding-bottom: 7px !important; }
+}
+/* Das Titel-Logo lag bisher hinter der deckenden Akte; jetzt bleibt es auf der Offiziersakte immer ausgeblendet. */
+html.ui280 #title-root#title-root#title-root:has(#scr-setup.on) > .title-brand { display: none !important; }
+/* Sehr große Fenster: Offiziersakte mitwachsen lassen */
+@media (min-width: 2300px) and (min-height: 1300px) {
+  html.ui280 #title-root#title-root #scr-setup.on { zoom: 1.15 !important; height: calc(100% / 1.15) !important; max-height: calc(100% / 1.15) !important; }
+}
