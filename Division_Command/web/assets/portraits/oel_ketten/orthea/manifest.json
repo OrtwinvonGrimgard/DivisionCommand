@@ -166,7 +166,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "orthea/mess/m1/muetzen/schirmmuetze/01_faehnrich.webp",
+        "orthea/mess/m1/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "orthea/mess/m1/muetzen/schirmmuetze/03_leutnant.webp",
+        "orthea/mess/m1/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "orthea/mess/m1/muetzen/schirmmuetze/05_hauptmann.webp",
+        "orthea/mess/m1/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "orthea/mess/m1/muetzen/schirmmuetze/07_major.webp",
+        "orthea/mess/m1/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "orthea/mess/m1/muetzen/schirmmuetze/09_oberst.webp",
+        "orthea/mess/m1/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "orthea/mess/m1/muetzen/schirmmuetze/11_generalmajor.webp",
+        "orthea/mess/m1/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "orthea/mess/m1/muetzen/schirmmuetze/13_general.webp",
+        "orthea/mess/m1/muetzen/schirmmuetze/14_generaloberst.webp",
+        "orthea/mess/m1/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "orthea/mess/m1/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "barett": {
+       "files": [
+        "orthea/mess/m1/muetzen/barett/01_faehnrich.webp",
+        "orthea/mess/m1/muetzen/barett/02_oberfaehnrich.webp",
+        "orthea/mess/m1/muetzen/barett/03_leutnant.webp",
+        "orthea/mess/m1/muetzen/barett/04_oberleutnant.webp",
+        "orthea/mess/m1/muetzen/barett/05_hauptmann.webp",
+        "orthea/mess/m1/muetzen/barett/06_stabshauptmann.webp",
+        "orthea/mess/m1/muetzen/barett/07_major.webp",
+        "orthea/mess/m1/muetzen/barett/08_oberstleutnant.webp",
+        "orthea/mess/m1/muetzen/barett/09_oberst.webp",
+        "orthea/mess/m1/muetzen/barett/10_brigadegeneral.webp",
+        "orthea/mess/m1/muetzen/barett/11_generalmajor.webp",
+        "orthea/mess/m1/muetzen/barett/12_generalleutnant.webp",
+        "orthea/mess/m1/muetzen/barett/13_general.webp",
+        "orthea/mess/m1/muetzen/barett/14_generaloberst.webp",
+        "orthea/mess/m1/muetzen/barett/15_feldmarschall.webp",
+        "orthea/mess/m1/muetzen/barett/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "m2": {
      "files": [
@@ -218,7 +260,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "orthea/mess/m2/muetzen/schirmmuetze/01_faehnrich.webp",
+        "orthea/mess/m2/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "orthea/mess/m2/muetzen/schirmmuetze/03_leutnant.webp",
+        "orthea/mess/m2/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "orthea/mess/m2/muetzen/schirmmuetze/05_hauptmann.webp",
+        "orthea/mess/m2/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "orthea/mess/m2/muetzen/schirmmuetze/07_major.webp",
+        "orthea/mess/m2/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "orthea/mess/m2/muetzen/schirmmuetze/09_oberst.webp",
+        "orthea/mess/m2/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "orthea/mess/m2/muetzen/schirmmuetze/11_generalmajor.webp",
+        "orthea/mess/m2/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "orthea/mess/m2/muetzen/schirmmuetze/13_general.webp",
+        "orthea/mess/m2/muetzen/schirmmuetze/14_generaloberst.webp",
+        "orthea/mess/m2/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "orthea/mess/m2/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "barett": {
+       "files": [
+        "orthea/mess/m2/muetzen/barett/01_faehnrich.webp",
+        "orthea/mess/m2/muetzen/barett/02_oberfaehnrich.webp",
+        "orthea/mess/m2/muetzen/barett/03_leutnant.webp",
+        "orthea/mess/m2/muetzen/barett/04_oberleutnant.webp",
+        "orthea/mess/m2/muetzen/barett/05_hauptmann.webp",
+        "orthea/mess/m2/muetzen/barett/06_stabshauptmann.webp",
+        "orthea/mess/m2/muetzen/barett/07_major.webp",
+        "orthea/mess/m2/muetzen/barett/08_oberstleutnant.webp",
+        "orthea/mess/m2/muetzen/barett/09_oberst.webp",
+        "orthea/mess/m2/muetzen/barett/10_brigadegeneral.webp",
+        "orthea/mess/m2/muetzen/barett/11_generalmajor.webp",
+        "orthea/mess/m2/muetzen/barett/12_generalleutnant.webp",
+        "orthea/mess/m2/muetzen/barett/13_general.webp",
+        "orthea/mess/m2/muetzen/barett/14_generaloberst.webp",
+        "orthea/mess/m2/muetzen/barett/15_feldmarschall.webp",
+        "orthea/mess/m2/muetzen/barett/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "f1": {
      "files": [
@@ -270,7 +354,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "orthea/mess/f1/muetzen/schirmmuetze/01_faehnrich.webp",
+        "orthea/mess/f1/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "orthea/mess/f1/muetzen/schirmmuetze/03_leutnant.webp",
+        "orthea/mess/f1/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "orthea/mess/f1/muetzen/schirmmuetze/05_hauptmann.webp",
+        "orthea/mess/f1/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "orthea/mess/f1/muetzen/schirmmuetze/07_major.webp",
+        "orthea/mess/f1/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "orthea/mess/f1/muetzen/schirmmuetze/09_oberst.webp",
+        "orthea/mess/f1/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "orthea/mess/f1/muetzen/schirmmuetze/11_generalmajor.webp",
+        "orthea/mess/f1/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "orthea/mess/f1/muetzen/schirmmuetze/13_general.webp",
+        "orthea/mess/f1/muetzen/schirmmuetze/14_generaloberst.webp",
+        "orthea/mess/f1/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "orthea/mess/f1/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "barett": {
+       "files": [
+        "orthea/mess/f1/muetzen/barett/01_faehnrich.webp",
+        "orthea/mess/f1/muetzen/barett/02_oberfaehnrich.webp",
+        "orthea/mess/f1/muetzen/barett/03_leutnant.webp",
+        "orthea/mess/f1/muetzen/barett/04_oberleutnant.webp",
+        "orthea/mess/f1/muetzen/barett/05_hauptmann.webp",
+        "orthea/mess/f1/muetzen/barett/06_stabshauptmann.webp",
+        "orthea/mess/f1/muetzen/barett/07_major.webp",
+        "orthea/mess/f1/muetzen/barett/08_oberstleutnant.webp",
+        "orthea/mess/f1/muetzen/barett/09_oberst.webp",
+        "orthea/mess/f1/muetzen/barett/10_brigadegeneral.webp",
+        "orthea/mess/f1/muetzen/barett/11_generalmajor.webp",
+        "orthea/mess/f1/muetzen/barett/12_generalleutnant.webp",
+        "orthea/mess/f1/muetzen/barett/13_general.webp",
+        "orthea/mess/f1/muetzen/barett/14_generaloberst.webp",
+        "orthea/mess/f1/muetzen/barett/15_feldmarschall.webp",
+        "orthea/mess/f1/muetzen/barett/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "f2": {
      "files": [
@@ -322,7 +448,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "orthea/mess/f2/muetzen/schirmmuetze/01_faehnrich.webp",
+        "orthea/mess/f2/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "orthea/mess/f2/muetzen/schirmmuetze/03_leutnant.webp",
+        "orthea/mess/f2/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "orthea/mess/f2/muetzen/schirmmuetze/05_hauptmann.webp",
+        "orthea/mess/f2/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "orthea/mess/f2/muetzen/schirmmuetze/07_major.webp",
+        "orthea/mess/f2/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "orthea/mess/f2/muetzen/schirmmuetze/09_oberst.webp",
+        "orthea/mess/f2/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "orthea/mess/f2/muetzen/schirmmuetze/11_generalmajor.webp",
+        "orthea/mess/f2/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "orthea/mess/f2/muetzen/schirmmuetze/13_general.webp",
+        "orthea/mess/f2/muetzen/schirmmuetze/14_generaloberst.webp",
+        "orthea/mess/f2/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "orthea/mess/f2/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "barett": {
+       "files": [
+        "orthea/mess/f2/muetzen/barett/01_faehnrich.webp",
+        "orthea/mess/f2/muetzen/barett/02_oberfaehnrich.webp",
+        "orthea/mess/f2/muetzen/barett/03_leutnant.webp",
+        "orthea/mess/f2/muetzen/barett/04_oberleutnant.webp",
+        "orthea/mess/f2/muetzen/barett/05_hauptmann.webp",
+        "orthea/mess/f2/muetzen/barett/06_stabshauptmann.webp",
+        "orthea/mess/f2/muetzen/barett/07_major.webp",
+        "orthea/mess/f2/muetzen/barett/08_oberstleutnant.webp",
+        "orthea/mess/f2/muetzen/barett/09_oberst.webp",
+        "orthea/mess/f2/muetzen/barett/10_brigadegeneral.webp",
+        "orthea/mess/f2/muetzen/barett/11_generalmajor.webp",
+        "orthea/mess/f2/muetzen/barett/12_generalleutnant.webp",
+        "orthea/mess/f2/muetzen/barett/13_general.webp",
+        "orthea/mess/f2/muetzen/barett/14_generaloberst.webp",
+        "orthea/mess/f2/muetzen/barett/15_feldmarschall.webp",
+        "orthea/mess/f2/muetzen/barett/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     }
    }
   },
@@ -378,7 +546,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "orthea/labor/m1/muetzen/schirmmuetze/01_faehnrich.webp",
+        "orthea/labor/m1/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "orthea/labor/m1/muetzen/schirmmuetze/03_leutnant.webp",
+        "orthea/labor/m1/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "orthea/labor/m1/muetzen/schirmmuetze/05_hauptmann.webp",
+        "orthea/labor/m1/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "orthea/labor/m1/muetzen/schirmmuetze/07_major.webp",
+        "orthea/labor/m1/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "orthea/labor/m1/muetzen/schirmmuetze/09_oberst.webp",
+        "orthea/labor/m1/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "orthea/labor/m1/muetzen/schirmmuetze/11_generalmajor.webp",
+        "orthea/labor/m1/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "orthea/labor/m1/muetzen/schirmmuetze/13_general.webp",
+        "orthea/labor/m1/muetzen/schirmmuetze/14_generaloberst.webp",
+        "orthea/labor/m1/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "orthea/labor/m1/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "barett": {
+       "files": [
+        "orthea/labor/m1/muetzen/barett/01_faehnrich.webp",
+        "orthea/labor/m1/muetzen/barett/02_oberfaehnrich.webp",
+        "orthea/labor/m1/muetzen/barett/03_leutnant.webp",
+        "orthea/labor/m1/muetzen/barett/04_oberleutnant.webp",
+        "orthea/labor/m1/muetzen/barett/05_hauptmann.webp",
+        "orthea/labor/m1/muetzen/barett/06_stabshauptmann.webp",
+        "orthea/labor/m1/muetzen/barett/07_major.webp",
+        "orthea/labor/m1/muetzen/barett/08_oberstleutnant.webp",
+        "orthea/labor/m1/muetzen/barett/09_oberst.webp",
+        "orthea/labor/m1/muetzen/barett/10_brigadegeneral.webp",
+        "orthea/labor/m1/muetzen/barett/11_generalmajor.webp",
+        "orthea/labor/m1/muetzen/barett/12_generalleutnant.webp",
+        "orthea/labor/m1/muetzen/barett/13_general.webp",
+        "orthea/labor/m1/muetzen/barett/14_generaloberst.webp",
+        "orthea/labor/m1/muetzen/barett/15_feldmarschall.webp",
+        "orthea/labor/m1/muetzen/barett/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "m2": {
      "files": [
@@ -430,7 +640,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "orthea/labor/m2/muetzen/schirmmuetze/01_faehnrich.webp",
+        "orthea/labor/m2/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "orthea/labor/m2/muetzen/schirmmuetze/03_leutnant.webp",
+        "orthea/labor/m2/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "orthea/labor/m2/muetzen/schirmmuetze/05_hauptmann.webp",
+        "orthea/labor/m2/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "orthea/labor/m2/muetzen/schirmmuetze/07_major.webp",
+        "orthea/labor/m2/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "orthea/labor/m2/muetzen/schirmmuetze/09_oberst.webp",
+        "orthea/labor/m2/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "orthea/labor/m2/muetzen/schirmmuetze/11_generalmajor.webp",
+        "orthea/labor/m2/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "orthea/labor/m2/muetzen/schirmmuetze/13_general.webp",
+        "orthea/labor/m2/muetzen/schirmmuetze/14_generaloberst.webp",
+        "orthea/labor/m2/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "orthea/labor/m2/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "barett": {
+       "files": [
+        "orthea/labor/m2/muetzen/barett/01_faehnrich.webp",
+        "orthea/labor/m2/muetzen/barett/02_oberfaehnrich.webp",
+        "orthea/labor/m2/muetzen/barett/03_leutnant.webp",
+        "orthea/labor/m2/muetzen/barett/04_oberleutnant.webp",
+        "orthea/labor/m2/muetzen/barett/05_hauptmann.webp",
+        "orthea/labor/m2/muetzen/barett/06_stabshauptmann.webp",
+        "orthea/labor/m2/muetzen/barett/07_major.webp",
+        "orthea/labor/m2/muetzen/barett/08_oberstleutnant.webp",
+        "orthea/labor/m2/muetzen/barett/09_oberst.webp",
+        "orthea/labor/m2/muetzen/barett/10_brigadegeneral.webp",
+        "orthea/labor/m2/muetzen/barett/11_generalmajor.webp",
+        "orthea/labor/m2/muetzen/barett/12_generalleutnant.webp",
+        "orthea/labor/m2/muetzen/barett/13_general.webp",
+        "orthea/labor/m2/muetzen/barett/14_generaloberst.webp",
+        "orthea/labor/m2/muetzen/barett/15_feldmarschall.webp",
+        "orthea/labor/m2/muetzen/barett/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "f1": {
      "files": [
@@ -482,7 +734,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "orthea/labor/f1/muetzen/schirmmuetze/01_faehnrich.webp",
+        "orthea/labor/f1/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "orthea/labor/f1/muetzen/schirmmuetze/03_leutnant.webp",
+        "orthea/labor/f1/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "orthea/labor/f1/muetzen/schirmmuetze/05_hauptmann.webp",
+        "orthea/labor/f1/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "orthea/labor/f1/muetzen/schirmmuetze/07_major.webp",
+        "orthea/labor/f1/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "orthea/labor/f1/muetzen/schirmmuetze/09_oberst.webp",
+        "orthea/labor/f1/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "orthea/labor/f1/muetzen/schirmmuetze/11_generalmajor.webp",
+        "orthea/labor/f1/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "orthea/labor/f1/muetzen/schirmmuetze/13_general.webp",
+        "orthea/labor/f1/muetzen/schirmmuetze/14_generaloberst.webp",
+        "orthea/labor/f1/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "orthea/labor/f1/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "barett": {
+       "files": [
+        "orthea/labor/f1/muetzen/barett/01_faehnrich.webp",
+        "orthea/labor/f1/muetzen/barett/02_oberfaehnrich.webp",
+        "orthea/labor/f1/muetzen/barett/03_leutnant.webp",
+        "orthea/labor/f1/muetzen/barett/04_oberleutnant.webp",
+        "orthea/labor/f1/muetzen/barett/05_hauptmann.webp",
+        "orthea/labor/f1/muetzen/barett/06_stabshauptmann.webp",
+        "orthea/labor/f1/muetzen/barett/07_major.webp",
+        "orthea/labor/f1/muetzen/barett/08_oberstleutnant.webp",
+        "orthea/labor/f1/muetzen/barett/09_oberst.webp",
+        "orthea/labor/f1/muetzen/barett/10_brigadegeneral.webp",
+        "orthea/labor/f1/muetzen/barett/11_generalmajor.webp",
+        "orthea/labor/f1/muetzen/barett/12_generalleutnant.webp",
+        "orthea/labor/f1/muetzen/barett/13_general.webp",
+        "orthea/labor/f1/muetzen/barett/14_generaloberst.webp",
+        "orthea/labor/f1/muetzen/barett/15_feldmarschall.webp",
+        "orthea/labor/f1/muetzen/barett/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "f2": {
      "files": [
@@ -534,11 +828,57 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "orthea/labor/f2/muetzen/schirmmuetze/01_faehnrich.webp",
+        "orthea/labor/f2/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "orthea/labor/f2/muetzen/schirmmuetze/03_leutnant.webp",
+        "orthea/labor/f2/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "orthea/labor/f2/muetzen/schirmmuetze/05_hauptmann.webp",
+        "orthea/labor/f2/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "orthea/labor/f2/muetzen/schirmmuetze/07_major.webp",
+        "orthea/labor/f2/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "orthea/labor/f2/muetzen/schirmmuetze/09_oberst.webp",
+        "orthea/labor/f2/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "orthea/labor/f2/muetzen/schirmmuetze/11_generalmajor.webp",
+        "orthea/labor/f2/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "orthea/labor/f2/muetzen/schirmmuetze/13_general.webp",
+        "orthea/labor/f2/muetzen/schirmmuetze/14_generaloberst.webp",
+        "orthea/labor/f2/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "orthea/labor/f2/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "barett": {
+       "files": [
+        "orthea/labor/f2/muetzen/barett/01_faehnrich.webp",
+        "orthea/labor/f2/muetzen/barett/02_oberfaehnrich.webp",
+        "orthea/labor/f2/muetzen/barett/03_leutnant.webp",
+        "orthea/labor/f2/muetzen/barett/04_oberleutnant.webp",
+        "orthea/labor/f2/muetzen/barett/05_hauptmann.webp",
+        "orthea/labor/f2/muetzen/barett/06_stabshauptmann.webp",
+        "orthea/labor/f2/muetzen/barett/07_major.webp",
+        "orthea/labor/f2/muetzen/barett/08_oberstleutnant.webp",
+        "orthea/labor/f2/muetzen/barett/09_oberst.webp",
+        "orthea/labor/f2/muetzen/barett/10_brigadegeneral.webp",
+        "orthea/labor/f2/muetzen/barett/11_generalmajor.webp",
+        "orthea/labor/f2/muetzen/barett/12_generalleutnant.webp",
+        "orthea/labor/f2/muetzen/barett/13_general.webp",
+        "orthea/labor/f2/muetzen/barett/14_generaloberst.webp",
+        "orthea/labor/f2/muetzen/barett/15_feldmarschall.webp",
+        "orthea/labor/f2/muetzen/barett/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     }
    }
   }
  },
- "headgear": "none",
- "headgear_types": []
+ "headgear": "layers",
+ "headgear_types": [
+  "schirmmuetze",
+  "barett"
+ ],
+ "headgear_note": "Base portraits are bareheaded. Caps are per-rank RGBA layers (Schirmmuetze + national second cap), fit-checked on each base; redrawn per portrait if they do not sit correctly."
 }

@@ -166,7 +166,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "vael/hell/m1/muetzen/schirmmuetze/01_faehnrich.webp",
+        "vael/hell/m1/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "vael/hell/m1/muetzen/schirmmuetze/03_leutnant.webp",
+        "vael/hell/m1/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "vael/hell/m1/muetzen/schirmmuetze/05_hauptmann.webp",
+        "vael/hell/m1/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "vael/hell/m1/muetzen/schirmmuetze/07_major.webp",
+        "vael/hell/m1/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "vael/hell/m1/muetzen/schirmmuetze/09_oberst.webp",
+        "vael/hell/m1/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "vael/hell/m1/muetzen/schirmmuetze/11_generalmajor.webp",
+        "vael/hell/m1/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "vael/hell/m1/muetzen/schirmmuetze/13_general.webp",
+        "vael/hell/m1/muetzen/schirmmuetze/14_generaloberst.webp",
+        "vael/hell/m1/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "vael/hell/m1/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "barett": {
+       "files": [
+        "vael/hell/m1/muetzen/barett/01_faehnrich.webp",
+        "vael/hell/m1/muetzen/barett/02_oberfaehnrich.webp",
+        "vael/hell/m1/muetzen/barett/03_leutnant.webp",
+        "vael/hell/m1/muetzen/barett/04_oberleutnant.webp",
+        "vael/hell/m1/muetzen/barett/05_hauptmann.webp",
+        "vael/hell/m1/muetzen/barett/06_stabshauptmann.webp",
+        "vael/hell/m1/muetzen/barett/07_major.webp",
+        "vael/hell/m1/muetzen/barett/08_oberstleutnant.webp",
+        "vael/hell/m1/muetzen/barett/09_oberst.webp",
+        "vael/hell/m1/muetzen/barett/10_brigadegeneral.webp",
+        "vael/hell/m1/muetzen/barett/11_generalmajor.webp",
+        "vael/hell/m1/muetzen/barett/12_generalleutnant.webp",
+        "vael/hell/m1/muetzen/barett/13_general.webp",
+        "vael/hell/m1/muetzen/barett/14_generaloberst.webp",
+        "vael/hell/m1/muetzen/barett/15_feldmarschall.webp",
+        "vael/hell/m1/muetzen/barett/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "m2": {
      "files": [
@@ -218,7 +260,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "vael/hell/m2/muetzen/schirmmuetze/01_faehnrich.webp",
+        "vael/hell/m2/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "vael/hell/m2/muetzen/schirmmuetze/03_leutnant.webp",
+        "vael/hell/m2/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "vael/hell/m2/muetzen/schirmmuetze/05_hauptmann.webp",
+        "vael/hell/m2/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "vael/hell/m2/muetzen/schirmmuetze/07_major.webp",
+        "vael/hell/m2/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "vael/hell/m2/muetzen/schirmmuetze/09_oberst.webp",
+        "vael/hell/m2/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "vael/hell/m2/muetzen/schirmmuetze/11_generalmajor.webp",
+        "vael/hell/m2/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "vael/hell/m2/muetzen/schirmmuetze/13_general.webp",
+        "vael/hell/m2/muetzen/schirmmuetze/14_generaloberst.webp",
+        "vael/hell/m2/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "vael/hell/m2/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "barett": {
+       "files": [
+        "vael/hell/m2/muetzen/barett/01_faehnrich.webp",
+        "vael/hell/m2/muetzen/barett/02_oberfaehnrich.webp",
+        "vael/hell/m2/muetzen/barett/03_leutnant.webp",
+        "vael/hell/m2/muetzen/barett/04_oberleutnant.webp",
+        "vael/hell/m2/muetzen/barett/05_hauptmann.webp",
+        "vael/hell/m2/muetzen/barett/06_stabshauptmann.webp",
+        "vael/hell/m2/muetzen/barett/07_major.webp",
+        "vael/hell/m2/muetzen/barett/08_oberstleutnant.webp",
+        "vael/hell/m2/muetzen/barett/09_oberst.webp",
+        "vael/hell/m2/muetzen/barett/10_brigadegeneral.webp",
+        "vael/hell/m2/muetzen/barett/11_generalmajor.webp",
+        "vael/hell/m2/muetzen/barett/12_generalleutnant.webp",
+        "vael/hell/m2/muetzen/barett/13_general.webp",
+        "vael/hell/m2/muetzen/barett/14_generaloberst.webp",
+        "vael/hell/m2/muetzen/barett/15_feldmarschall.webp",
+        "vael/hell/m2/muetzen/barett/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "f1": {
      "files": [
@@ -270,7 +354,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "vael/hell/f1/muetzen/schirmmuetze/01_faehnrich.webp",
+        "vael/hell/f1/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "vael/hell/f1/muetzen/schirmmuetze/03_leutnant.webp",
+        "vael/hell/f1/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "vael/hell/f1/muetzen/schirmmuetze/05_hauptmann.webp",
+        "vael/hell/f1/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "vael/hell/f1/muetzen/schirmmuetze/07_major.webp",
+        "vael/hell/f1/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "vael/hell/f1/muetzen/schirmmuetze/09_oberst.webp",
+        "vael/hell/f1/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "vael/hell/f1/muetzen/schirmmuetze/11_generalmajor.webp",
+        "vael/hell/f1/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "vael/hell/f1/muetzen/schirmmuetze/13_general.webp",
+        "vael/hell/f1/muetzen/schirmmuetze/14_generaloberst.webp",
+        "vael/hell/f1/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "vael/hell/f1/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "barett": {
+       "files": [
+        "vael/hell/f1/muetzen/barett/01_faehnrich.webp",
+        "vael/hell/f1/muetzen/barett/02_oberfaehnrich.webp",
+        "vael/hell/f1/muetzen/barett/03_leutnant.webp",
+        "vael/hell/f1/muetzen/barett/04_oberleutnant.webp",
+        "vael/hell/f1/muetzen/barett/05_hauptmann.webp",
+        "vael/hell/f1/muetzen/barett/06_stabshauptmann.webp",
+        "vael/hell/f1/muetzen/barett/07_major.webp",
+        "vael/hell/f1/muetzen/barett/08_oberstleutnant.webp",
+        "vael/hell/f1/muetzen/barett/09_oberst.webp",
+        "vael/hell/f1/muetzen/barett/10_brigadegeneral.webp",
+        "vael/hell/f1/muetzen/barett/11_generalmajor.webp",
+        "vael/hell/f1/muetzen/barett/12_generalleutnant.webp",
+        "vael/hell/f1/muetzen/barett/13_general.webp",
+        "vael/hell/f1/muetzen/barett/14_generaloberst.webp",
+        "vael/hell/f1/muetzen/barett/15_feldmarschall.webp",
+        "vael/hell/f1/muetzen/barett/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "f2": {
      "files": [
@@ -322,7 +448,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "vael/hell/f2/muetzen/schirmmuetze/01_faehnrich.webp",
+        "vael/hell/f2/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "vael/hell/f2/muetzen/schirmmuetze/03_leutnant.webp",
+        "vael/hell/f2/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "vael/hell/f2/muetzen/schirmmuetze/05_hauptmann.webp",
+        "vael/hell/f2/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "vael/hell/f2/muetzen/schirmmuetze/07_major.webp",
+        "vael/hell/f2/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "vael/hell/f2/muetzen/schirmmuetze/09_oberst.webp",
+        "vael/hell/f2/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "vael/hell/f2/muetzen/schirmmuetze/11_generalmajor.webp",
+        "vael/hell/f2/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "vael/hell/f2/muetzen/schirmmuetze/13_general.webp",
+        "vael/hell/f2/muetzen/schirmmuetze/14_generaloberst.webp",
+        "vael/hell/f2/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "vael/hell/f2/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "barett": {
+       "files": [
+        "vael/hell/f2/muetzen/barett/01_faehnrich.webp",
+        "vael/hell/f2/muetzen/barett/02_oberfaehnrich.webp",
+        "vael/hell/f2/muetzen/barett/03_leutnant.webp",
+        "vael/hell/f2/muetzen/barett/04_oberleutnant.webp",
+        "vael/hell/f2/muetzen/barett/05_hauptmann.webp",
+        "vael/hell/f2/muetzen/barett/06_stabshauptmann.webp",
+        "vael/hell/f2/muetzen/barett/07_major.webp",
+        "vael/hell/f2/muetzen/barett/08_oberstleutnant.webp",
+        "vael/hell/f2/muetzen/barett/09_oberst.webp",
+        "vael/hell/f2/muetzen/barett/10_brigadegeneral.webp",
+        "vael/hell/f2/muetzen/barett/11_generalmajor.webp",
+        "vael/hell/f2/muetzen/barett/12_generalleutnant.webp",
+        "vael/hell/f2/muetzen/barett/13_general.webp",
+        "vael/hell/f2/muetzen/barett/14_generaloberst.webp",
+        "vael/hell/f2/muetzen/barett/15_feldmarschall.webp",
+        "vael/hell/f2/muetzen/barett/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     }
    }
   },
@@ -378,7 +546,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "vael/kontor/m1/muetzen/schirmmuetze/01_faehnrich.webp",
+        "vael/kontor/m1/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "vael/kontor/m1/muetzen/schirmmuetze/03_leutnant.webp",
+        "vael/kontor/m1/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "vael/kontor/m1/muetzen/schirmmuetze/05_hauptmann.webp",
+        "vael/kontor/m1/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "vael/kontor/m1/muetzen/schirmmuetze/07_major.webp",
+        "vael/kontor/m1/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "vael/kontor/m1/muetzen/schirmmuetze/09_oberst.webp",
+        "vael/kontor/m1/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "vael/kontor/m1/muetzen/schirmmuetze/11_generalmajor.webp",
+        "vael/kontor/m1/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "vael/kontor/m1/muetzen/schirmmuetze/13_general.webp",
+        "vael/kontor/m1/muetzen/schirmmuetze/14_generaloberst.webp",
+        "vael/kontor/m1/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "vael/kontor/m1/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "barett": {
+       "files": [
+        "vael/kontor/m1/muetzen/barett/01_faehnrich.webp",
+        "vael/kontor/m1/muetzen/barett/02_oberfaehnrich.webp",
+        "vael/kontor/m1/muetzen/barett/03_leutnant.webp",
+        "vael/kontor/m1/muetzen/barett/04_oberleutnant.webp",
+        "vael/kontor/m1/muetzen/barett/05_hauptmann.webp",
+        "vael/kontor/m1/muetzen/barett/06_stabshauptmann.webp",
+        "vael/kontor/m1/muetzen/barett/07_major.webp",
+        "vael/kontor/m1/muetzen/barett/08_oberstleutnant.webp",
+        "vael/kontor/m1/muetzen/barett/09_oberst.webp",
+        "vael/kontor/m1/muetzen/barett/10_brigadegeneral.webp",
+        "vael/kontor/m1/muetzen/barett/11_generalmajor.webp",
+        "vael/kontor/m1/muetzen/barett/12_generalleutnant.webp",
+        "vael/kontor/m1/muetzen/barett/13_general.webp",
+        "vael/kontor/m1/muetzen/barett/14_generaloberst.webp",
+        "vael/kontor/m1/muetzen/barett/15_feldmarschall.webp",
+        "vael/kontor/m1/muetzen/barett/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "m2": {
      "files": [
@@ -430,7 +640,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "vael/kontor/m2/muetzen/schirmmuetze/01_faehnrich.webp",
+        "vael/kontor/m2/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "vael/kontor/m2/muetzen/schirmmuetze/03_leutnant.webp",
+        "vael/kontor/m2/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "vael/kontor/m2/muetzen/schirmmuetze/05_hauptmann.webp",
+        "vael/kontor/m2/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "vael/kontor/m2/muetzen/schirmmuetze/07_major.webp",
+        "vael/kontor/m2/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "vael/kontor/m2/muetzen/schirmmuetze/09_oberst.webp",
+        "vael/kontor/m2/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "vael/kontor/m2/muetzen/schirmmuetze/11_generalmajor.webp",
+        "vael/kontor/m2/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "vael/kontor/m2/muetzen/schirmmuetze/13_general.webp",
+        "vael/kontor/m2/muetzen/schirmmuetze/14_generaloberst.webp",
+        "vael/kontor/m2/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "vael/kontor/m2/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "barett": {
+       "files": [
+        "vael/kontor/m2/muetzen/barett/01_faehnrich.webp",
+        "vael/kontor/m2/muetzen/barett/02_oberfaehnrich.webp",
+        "vael/kontor/m2/muetzen/barett/03_leutnant.webp",
+        "vael/kontor/m2/muetzen/barett/04_oberleutnant.webp",
+        "vael/kontor/m2/muetzen/barett/05_hauptmann.webp",
+        "vael/kontor/m2/muetzen/barett/06_stabshauptmann.webp",
+        "vael/kontor/m2/muetzen/barett/07_major.webp",
+        "vael/kontor/m2/muetzen/barett/08_oberstleutnant.webp",
+        "vael/kontor/m2/muetzen/barett/09_oberst.webp",
+        "vael/kontor/m2/muetzen/barett/10_brigadegeneral.webp",
+        "vael/kontor/m2/muetzen/barett/11_generalmajor.webp",
+        "vael/kontor/m2/muetzen/barett/12_generalleutnant.webp",
+        "vael/kontor/m2/muetzen/barett/13_general.webp",
+        "vael/kontor/m2/muetzen/barett/14_generaloberst.webp",
+        "vael/kontor/m2/muetzen/barett/15_feldmarschall.webp",
+        "vael/kontor/m2/muetzen/barett/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "f1": {
      "files": [
@@ -482,7 +734,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "vael/kontor/f1/muetzen/schirmmuetze/01_faehnrich.webp",
+        "vael/kontor/f1/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "vael/kontor/f1/muetzen/schirmmuetze/03_leutnant.webp",
+        "vael/kontor/f1/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "vael/kontor/f1/muetzen/schirmmuetze/05_hauptmann.webp",
+        "vael/kontor/f1/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "vael/kontor/f1/muetzen/schirmmuetze/07_major.webp",
+        "vael/kontor/f1/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "vael/kontor/f1/muetzen/schirmmuetze/09_oberst.webp",
+        "vael/kontor/f1/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "vael/kontor/f1/muetzen/schirmmuetze/11_generalmajor.webp",
+        "vael/kontor/f1/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "vael/kontor/f1/muetzen/schirmmuetze/13_general.webp",
+        "vael/kontor/f1/muetzen/schirmmuetze/14_generaloberst.webp",
+        "vael/kontor/f1/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "vael/kontor/f1/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "barett": {
+       "files": [
+        "vael/kontor/f1/muetzen/barett/01_faehnrich.webp",
+        "vael/kontor/f1/muetzen/barett/02_oberfaehnrich.webp",
+        "vael/kontor/f1/muetzen/barett/03_leutnant.webp",
+        "vael/kontor/f1/muetzen/barett/04_oberleutnant.webp",
+        "vael/kontor/f1/muetzen/barett/05_hauptmann.webp",
+        "vael/kontor/f1/muetzen/barett/06_stabshauptmann.webp",
+        "vael/kontor/f1/muetzen/barett/07_major.webp",
+        "vael/kontor/f1/muetzen/barett/08_oberstleutnant.webp",
+        "vael/kontor/f1/muetzen/barett/09_oberst.webp",
+        "vael/kontor/f1/muetzen/barett/10_brigadegeneral.webp",
+        "vael/kontor/f1/muetzen/barett/11_generalmajor.webp",
+        "vael/kontor/f1/muetzen/barett/12_generalleutnant.webp",
+        "vael/kontor/f1/muetzen/barett/13_general.webp",
+        "vael/kontor/f1/muetzen/barett/14_generaloberst.webp",
+        "vael/kontor/f1/muetzen/barett/15_feldmarschall.webp",
+        "vael/kontor/f1/muetzen/barett/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "f2": {
      "files": [
@@ -534,11 +828,57 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "vael/kontor/f2/muetzen/schirmmuetze/01_faehnrich.webp",
+        "vael/kontor/f2/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "vael/kontor/f2/muetzen/schirmmuetze/03_leutnant.webp",
+        "vael/kontor/f2/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "vael/kontor/f2/muetzen/schirmmuetze/05_hauptmann.webp",
+        "vael/kontor/f2/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "vael/kontor/f2/muetzen/schirmmuetze/07_major.webp",
+        "vael/kontor/f2/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "vael/kontor/f2/muetzen/schirmmuetze/09_oberst.webp",
+        "vael/kontor/f2/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "vael/kontor/f2/muetzen/schirmmuetze/11_generalmajor.webp",
+        "vael/kontor/f2/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "vael/kontor/f2/muetzen/schirmmuetze/13_general.webp",
+        "vael/kontor/f2/muetzen/schirmmuetze/14_generaloberst.webp",
+        "vael/kontor/f2/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "vael/kontor/f2/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "barett": {
+       "files": [
+        "vael/kontor/f2/muetzen/barett/01_faehnrich.webp",
+        "vael/kontor/f2/muetzen/barett/02_oberfaehnrich.webp",
+        "vael/kontor/f2/muetzen/barett/03_leutnant.webp",
+        "vael/kontor/f2/muetzen/barett/04_oberleutnant.webp",
+        "vael/kontor/f2/muetzen/barett/05_hauptmann.webp",
+        "vael/kontor/f2/muetzen/barett/06_stabshauptmann.webp",
+        "vael/kontor/f2/muetzen/barett/07_major.webp",
+        "vael/kontor/f2/muetzen/barett/08_oberstleutnant.webp",
+        "vael/kontor/f2/muetzen/barett/09_oberst.webp",
+        "vael/kontor/f2/muetzen/barett/10_brigadegeneral.webp",
+        "vael/kontor/f2/muetzen/barett/11_generalmajor.webp",
+        "vael/kontor/f2/muetzen/barett/12_generalleutnant.webp",
+        "vael/kontor/f2/muetzen/barett/13_general.webp",
+        "vael/kontor/f2/muetzen/barett/14_generaloberst.webp",
+        "vael/kontor/f2/muetzen/barett/15_feldmarschall.webp",
+        "vael/kontor/f2/muetzen/barett/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     }
    }
   }
  },
- "headgear": "none",
- "headgear_types": []
+ "headgear": "layers",
+ "headgear_types": [
+  "schirmmuetze",
+  "barett"
+ ],
+ "headgear_note": "Base portraits are bareheaded. Caps are per-rank RGBA layers (Schirmmuetze + national second cap), fit-checked on each base; redrawn per portrait if they do not sit correctly."
 }

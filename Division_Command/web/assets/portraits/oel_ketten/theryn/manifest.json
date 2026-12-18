@@ -166,7 +166,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "theryn/masse/m1/muetzen/schirmmuetze/01_faehnrich.webp",
+        "theryn/masse/m1/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "theryn/masse/m1/muetzen/schirmmuetze/03_leutnant.webp",
+        "theryn/masse/m1/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "theryn/masse/m1/muetzen/schirmmuetze/05_hauptmann.webp",
+        "theryn/masse/m1/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "theryn/masse/m1/muetzen/schirmmuetze/07_major.webp",
+        "theryn/masse/m1/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "theryn/masse/m1/muetzen/schirmmuetze/09_oberst.webp",
+        "theryn/masse/m1/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "theryn/masse/m1/muetzen/schirmmuetze/11_generalmajor.webp",
+        "theryn/masse/m1/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "theryn/masse/m1/muetzen/schirmmuetze/13_general.webp",
+        "theryn/masse/m1/muetzen/schirmmuetze/14_generaloberst.webp",
+        "theryn/masse/m1/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "theryn/masse/m1/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "feldmuetze": {
+       "files": [
+        "theryn/masse/m1/muetzen/feldmuetze/01_faehnrich.webp",
+        "theryn/masse/m1/muetzen/feldmuetze/02_oberfaehnrich.webp",
+        "theryn/masse/m1/muetzen/feldmuetze/03_leutnant.webp",
+        "theryn/masse/m1/muetzen/feldmuetze/04_oberleutnant.webp",
+        "theryn/masse/m1/muetzen/feldmuetze/05_hauptmann.webp",
+        "theryn/masse/m1/muetzen/feldmuetze/06_stabshauptmann.webp",
+        "theryn/masse/m1/muetzen/feldmuetze/07_major.webp",
+        "theryn/masse/m1/muetzen/feldmuetze/08_oberstleutnant.webp",
+        "theryn/masse/m1/muetzen/feldmuetze/09_oberst.webp",
+        "theryn/masse/m1/muetzen/feldmuetze/10_brigadegeneral.webp",
+        "theryn/masse/m1/muetzen/feldmuetze/11_generalmajor.webp",
+        "theryn/masse/m1/muetzen/feldmuetze/12_generalleutnant.webp",
+        "theryn/masse/m1/muetzen/feldmuetze/13_general.webp",
+        "theryn/masse/m1/muetzen/feldmuetze/14_generaloberst.webp",
+        "theryn/masse/m1/muetzen/feldmuetze/15_feldmarschall.webp",
+        "theryn/masse/m1/muetzen/feldmuetze/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "m2": {
      "files": [
@@ -218,7 +260,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "theryn/masse/m2/muetzen/schirmmuetze/01_faehnrich.webp",
+        "theryn/masse/m2/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "theryn/masse/m2/muetzen/schirmmuetze/03_leutnant.webp",
+        "theryn/masse/m2/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "theryn/masse/m2/muetzen/schirmmuetze/05_hauptmann.webp",
+        "theryn/masse/m2/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "theryn/masse/m2/muetzen/schirmmuetze/07_major.webp",
+        "theryn/masse/m2/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "theryn/masse/m2/muetzen/schirmmuetze/09_oberst.webp",
+        "theryn/masse/m2/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "theryn/masse/m2/muetzen/schirmmuetze/11_generalmajor.webp",
+        "theryn/masse/m2/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "theryn/masse/m2/muetzen/schirmmuetze/13_general.webp",
+        "theryn/masse/m2/muetzen/schirmmuetze/14_generaloberst.webp",
+        "theryn/masse/m2/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "theryn/masse/m2/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "feldmuetze": {
+       "files": [
+        "theryn/masse/m2/muetzen/feldmuetze/01_faehnrich.webp",
+        "theryn/masse/m2/muetzen/feldmuetze/02_oberfaehnrich.webp",
+        "theryn/masse/m2/muetzen/feldmuetze/03_leutnant.webp",
+        "theryn/masse/m2/muetzen/feldmuetze/04_oberleutnant.webp",
+        "theryn/masse/m2/muetzen/feldmuetze/05_hauptmann.webp",
+        "theryn/masse/m2/muetzen/feldmuetze/06_stabshauptmann.webp",
+        "theryn/masse/m2/muetzen/feldmuetze/07_major.webp",
+        "theryn/masse/m2/muetzen/feldmuetze/08_oberstleutnant.webp",
+        "theryn/masse/m2/muetzen/feldmuetze/09_oberst.webp",
+        "theryn/masse/m2/muetzen/feldmuetze/10_brigadegeneral.webp",
+        "theryn/masse/m2/muetzen/feldmuetze/11_generalmajor.webp",
+        "theryn/masse/m2/muetzen/feldmuetze/12_generalleutnant.webp",
+        "theryn/masse/m2/muetzen/feldmuetze/13_general.webp",
+        "theryn/masse/m2/muetzen/feldmuetze/14_generaloberst.webp",
+        "theryn/masse/m2/muetzen/feldmuetze/15_feldmarschall.webp",
+        "theryn/masse/m2/muetzen/feldmuetze/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "f1": {
      "files": [
@@ -270,7 +354,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "theryn/masse/f1/muetzen/schirmmuetze/01_faehnrich.webp",
+        "theryn/masse/f1/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "theryn/masse/f1/muetzen/schirmmuetze/03_leutnant.webp",
+        "theryn/masse/f1/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "theryn/masse/f1/muetzen/schirmmuetze/05_hauptmann.webp",
+        "theryn/masse/f1/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "theryn/masse/f1/muetzen/schirmmuetze/07_major.webp",
+        "theryn/masse/f1/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "theryn/masse/f1/muetzen/schirmmuetze/09_oberst.webp",
+        "theryn/masse/f1/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "theryn/masse/f1/muetzen/schirmmuetze/11_generalmajor.webp",
+        "theryn/masse/f1/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "theryn/masse/f1/muetzen/schirmmuetze/13_general.webp",
+        "theryn/masse/f1/muetzen/schirmmuetze/14_generaloberst.webp",
+        "theryn/masse/f1/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "theryn/masse/f1/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "feldmuetze": {
+       "files": [
+        "theryn/masse/f1/muetzen/feldmuetze/01_faehnrich.webp",
+        "theryn/masse/f1/muetzen/feldmuetze/02_oberfaehnrich.webp",
+        "theryn/masse/f1/muetzen/feldmuetze/03_leutnant.webp",
+        "theryn/masse/f1/muetzen/feldmuetze/04_oberleutnant.webp",
+        "theryn/masse/f1/muetzen/feldmuetze/05_hauptmann.webp",
+        "theryn/masse/f1/muetzen/feldmuetze/06_stabshauptmann.webp",
+        "theryn/masse/f1/muetzen/feldmuetze/07_major.webp",
+        "theryn/masse/f1/muetzen/feldmuetze/08_oberstleutnant.webp",
+        "theryn/masse/f1/muetzen/feldmuetze/09_oberst.webp",
+        "theryn/masse/f1/muetzen/feldmuetze/10_brigadegeneral.webp",
+        "theryn/masse/f1/muetzen/feldmuetze/11_generalmajor.webp",
+        "theryn/masse/f1/muetzen/feldmuetze/12_generalleutnant.webp",
+        "theryn/masse/f1/muetzen/feldmuetze/13_general.webp",
+        "theryn/masse/f1/muetzen/feldmuetze/14_generaloberst.webp",
+        "theryn/masse/f1/muetzen/feldmuetze/15_feldmarschall.webp",
+        "theryn/masse/f1/muetzen/feldmuetze/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "f2": {
      "files": [
@@ -322,7 +448,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "theryn/masse/f2/muetzen/schirmmuetze/01_faehnrich.webp",
+        "theryn/masse/f2/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "theryn/masse/f2/muetzen/schirmmuetze/03_leutnant.webp",
+        "theryn/masse/f2/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "theryn/masse/f2/muetzen/schirmmuetze/05_hauptmann.webp",
+        "theryn/masse/f2/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "theryn/masse/f2/muetzen/schirmmuetze/07_major.webp",
+        "theryn/masse/f2/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "theryn/masse/f2/muetzen/schirmmuetze/09_oberst.webp",
+        "theryn/masse/f2/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "theryn/masse/f2/muetzen/schirmmuetze/11_generalmajor.webp",
+        "theryn/masse/f2/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "theryn/masse/f2/muetzen/schirmmuetze/13_general.webp",
+        "theryn/masse/f2/muetzen/schirmmuetze/14_generaloberst.webp",
+        "theryn/masse/f2/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "theryn/masse/f2/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "feldmuetze": {
+       "files": [
+        "theryn/masse/f2/muetzen/feldmuetze/01_faehnrich.webp",
+        "theryn/masse/f2/muetzen/feldmuetze/02_oberfaehnrich.webp",
+        "theryn/masse/f2/muetzen/feldmuetze/03_leutnant.webp",
+        "theryn/masse/f2/muetzen/feldmuetze/04_oberleutnant.webp",
+        "theryn/masse/f2/muetzen/feldmuetze/05_hauptmann.webp",
+        "theryn/masse/f2/muetzen/feldmuetze/06_stabshauptmann.webp",
+        "theryn/masse/f2/muetzen/feldmuetze/07_major.webp",
+        "theryn/masse/f2/muetzen/feldmuetze/08_oberstleutnant.webp",
+        "theryn/masse/f2/muetzen/feldmuetze/09_oberst.webp",
+        "theryn/masse/f2/muetzen/feldmuetze/10_brigadegeneral.webp",
+        "theryn/masse/f2/muetzen/feldmuetze/11_generalmajor.webp",
+        "theryn/masse/f2/muetzen/feldmuetze/12_generalleutnant.webp",
+        "theryn/masse/f2/muetzen/feldmuetze/13_general.webp",
+        "theryn/masse/f2/muetzen/feldmuetze/14_generaloberst.webp",
+        "theryn/masse/f2/muetzen/feldmuetze/15_feldmarschall.webp",
+        "theryn/masse/f2/muetzen/feldmuetze/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     }
    }
   },
@@ -378,7 +546,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "theryn/glaube/m1/muetzen/schirmmuetze/01_faehnrich.webp",
+        "theryn/glaube/m1/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "theryn/glaube/m1/muetzen/schirmmuetze/03_leutnant.webp",
+        "theryn/glaube/m1/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "theryn/glaube/m1/muetzen/schirmmuetze/05_hauptmann.webp",
+        "theryn/glaube/m1/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "theryn/glaube/m1/muetzen/schirmmuetze/07_major.webp",
+        "theryn/glaube/m1/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "theryn/glaube/m1/muetzen/schirmmuetze/09_oberst.webp",
+        "theryn/glaube/m1/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "theryn/glaube/m1/muetzen/schirmmuetze/11_generalmajor.webp",
+        "theryn/glaube/m1/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "theryn/glaube/m1/muetzen/schirmmuetze/13_general.webp",
+        "theryn/glaube/m1/muetzen/schirmmuetze/14_generaloberst.webp",
+        "theryn/glaube/m1/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "theryn/glaube/m1/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "feldmuetze": {
+       "files": [
+        "theryn/glaube/m1/muetzen/feldmuetze/01_faehnrich.webp",
+        "theryn/glaube/m1/muetzen/feldmuetze/02_oberfaehnrich.webp",
+        "theryn/glaube/m1/muetzen/feldmuetze/03_leutnant.webp",
+        "theryn/glaube/m1/muetzen/feldmuetze/04_oberleutnant.webp",
+        "theryn/glaube/m1/muetzen/feldmuetze/05_hauptmann.webp",
+        "theryn/glaube/m1/muetzen/feldmuetze/06_stabshauptmann.webp",
+        "theryn/glaube/m1/muetzen/feldmuetze/07_major.webp",
+        "theryn/glaube/m1/muetzen/feldmuetze/08_oberstleutnant.webp",
+        "theryn/glaube/m1/muetzen/feldmuetze/09_oberst.webp",
+        "theryn/glaube/m1/muetzen/feldmuetze/10_brigadegeneral.webp",
+        "theryn/glaube/m1/muetzen/feldmuetze/11_generalmajor.webp",
+        "theryn/glaube/m1/muetzen/feldmuetze/12_generalleutnant.webp",
+        "theryn/glaube/m1/muetzen/feldmuetze/13_general.webp",
+        "theryn/glaube/m1/muetzen/feldmuetze/14_generaloberst.webp",
+        "theryn/glaube/m1/muetzen/feldmuetze/15_feldmarschall.webp",
+        "theryn/glaube/m1/muetzen/feldmuetze/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "m2": {
      "files": [
@@ -430,7 +640,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "theryn/glaube/m2/muetzen/schirmmuetze/01_faehnrich.webp",
+        "theryn/glaube/m2/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "theryn/glaube/m2/muetzen/schirmmuetze/03_leutnant.webp",
+        "theryn/glaube/m2/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "theryn/glaube/m2/muetzen/schirmmuetze/05_hauptmann.webp",
+        "theryn/glaube/m2/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "theryn/glaube/m2/muetzen/schirmmuetze/07_major.webp",
+        "theryn/glaube/m2/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "theryn/glaube/m2/muetzen/schirmmuetze/09_oberst.webp",
+        "theryn/glaube/m2/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "theryn/glaube/m2/muetzen/schirmmuetze/11_generalmajor.webp",
+        "theryn/glaube/m2/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "theryn/glaube/m2/muetzen/schirmmuetze/13_general.webp",
+        "theryn/glaube/m2/muetzen/schirmmuetze/14_generaloberst.webp",
+        "theryn/glaube/m2/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "theryn/glaube/m2/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "feldmuetze": {
+       "files": [
+        "theryn/glaube/m2/muetzen/feldmuetze/01_faehnrich.webp",
+        "theryn/glaube/m2/muetzen/feldmuetze/02_oberfaehnrich.webp",
+        "theryn/glaube/m2/muetzen/feldmuetze/03_leutnant.webp",
+        "theryn/glaube/m2/muetzen/feldmuetze/04_oberleutnant.webp",
+        "theryn/glaube/m2/muetzen/feldmuetze/05_hauptmann.webp",
+        "theryn/glaube/m2/muetzen/feldmuetze/06_stabshauptmann.webp",
+        "theryn/glaube/m2/muetzen/feldmuetze/07_major.webp",
+        "theryn/glaube/m2/muetzen/feldmuetze/08_oberstleutnant.webp",
+        "theryn/glaube/m2/muetzen/feldmuetze/09_oberst.webp",
+        "theryn/glaube/m2/muetzen/feldmuetze/10_brigadegeneral.webp",
+        "theryn/glaube/m2/muetzen/feldmuetze/11_generalmajor.webp",
+        "theryn/glaube/m2/muetzen/feldmuetze/12_generalleutnant.webp",
+        "theryn/glaube/m2/muetzen/feldmuetze/13_general.webp",
+        "theryn/glaube/m2/muetzen/feldmuetze/14_generaloberst.webp",
+        "theryn/glaube/m2/muetzen/feldmuetze/15_feldmarschall.webp",
+        "theryn/glaube/m2/muetzen/feldmuetze/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "f1": {
      "files": [
@@ -482,7 +734,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "theryn/glaube/f1/muetzen/schirmmuetze/01_faehnrich.webp",
+        "theryn/glaube/f1/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "theryn/glaube/f1/muetzen/schirmmuetze/03_leutnant.webp",
+        "theryn/glaube/f1/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "theryn/glaube/f1/muetzen/schirmmuetze/05_hauptmann.webp",
+        "theryn/glaube/f1/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "theryn/glaube/f1/muetzen/schirmmuetze/07_major.webp",
+        "theryn/glaube/f1/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "theryn/glaube/f1/muetzen/schirmmuetze/09_oberst.webp",
+        "theryn/glaube/f1/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "theryn/glaube/f1/muetzen/schirmmuetze/11_generalmajor.webp",
+        "theryn/glaube/f1/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "theryn/glaube/f1/muetzen/schirmmuetze/13_general.webp",
+        "theryn/glaube/f1/muetzen/schirmmuetze/14_generaloberst.webp",
+        "theryn/glaube/f1/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "theryn/glaube/f1/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "feldmuetze": {
+       "files": [
+        "theryn/glaube/f1/muetzen/feldmuetze/01_faehnrich.webp",
+        "theryn/glaube/f1/muetzen/feldmuetze/02_oberfaehnrich.webp",
+        "theryn/glaube/f1/muetzen/feldmuetze/03_leutnant.webp",
+        "theryn/glaube/f1/muetzen/feldmuetze/04_oberleutnant.webp",
+        "theryn/glaube/f1/muetzen/feldmuetze/05_hauptmann.webp",
+        "theryn/glaube/f1/muetzen/feldmuetze/06_stabshauptmann.webp",
+        "theryn/glaube/f1/muetzen/feldmuetze/07_major.webp",
+        "theryn/glaube/f1/muetzen/feldmuetze/08_oberstleutnant.webp",
+        "theryn/glaube/f1/muetzen/feldmuetze/09_oberst.webp",
+        "theryn/glaube/f1/muetzen/feldmuetze/10_brigadegeneral.webp",
+        "theryn/glaube/f1/muetzen/feldmuetze/11_generalmajor.webp",
+        "theryn/glaube/f1/muetzen/feldmuetze/12_generalleutnant.webp",
+        "theryn/glaube/f1/muetzen/feldmuetze/13_general.webp",
+        "theryn/glaube/f1/muetzen/feldmuetze/14_generaloberst.webp",
+        "theryn/glaube/f1/muetzen/feldmuetze/15_feldmarschall.webp",
+        "theryn/glaube/f1/muetzen/feldmuetze/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "f2": {
      "files": [
@@ -534,11 +828,57 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "theryn/glaube/f2/muetzen/schirmmuetze/01_faehnrich.webp",
+        "theryn/glaube/f2/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "theryn/glaube/f2/muetzen/schirmmuetze/03_leutnant.webp",
+        "theryn/glaube/f2/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "theryn/glaube/f2/muetzen/schirmmuetze/05_hauptmann.webp",
+        "theryn/glaube/f2/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "theryn/glaube/f2/muetzen/schirmmuetze/07_major.webp",
+        "theryn/glaube/f2/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "theryn/glaube/f2/muetzen/schirmmuetze/09_oberst.webp",
+        "theryn/glaube/f2/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "theryn/glaube/f2/muetzen/schirmmuetze/11_generalmajor.webp",
+        "theryn/glaube/f2/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "theryn/glaube/f2/muetzen/schirmmuetze/13_general.webp",
+        "theryn/glaube/f2/muetzen/schirmmuetze/14_generaloberst.webp",
+        "theryn/glaube/f2/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "theryn/glaube/f2/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "feldmuetze": {
+       "files": [
+        "theryn/glaube/f2/muetzen/feldmuetze/01_faehnrich.webp",
+        "theryn/glaube/f2/muetzen/feldmuetze/02_oberfaehnrich.webp",
+        "theryn/glaube/f2/muetzen/feldmuetze/03_leutnant.webp",
+        "theryn/glaube/f2/muetzen/feldmuetze/04_oberleutnant.webp",
+        "theryn/glaube/f2/muetzen/feldmuetze/05_hauptmann.webp",
+        "theryn/glaube/f2/muetzen/feldmuetze/06_stabshauptmann.webp",
+        "theryn/glaube/f2/muetzen/feldmuetze/07_major.webp",
+        "theryn/glaube/f2/muetzen/feldmuetze/08_oberstleutnant.webp",
+        "theryn/glaube/f2/muetzen/feldmuetze/09_oberst.webp",
+        "theryn/glaube/f2/muetzen/feldmuetze/10_brigadegeneral.webp",
+        "theryn/glaube/f2/muetzen/feldmuetze/11_generalmajor.webp",
+        "theryn/glaube/f2/muetzen/feldmuetze/12_generalleutnant.webp",
+        "theryn/glaube/f2/muetzen/feldmuetze/13_general.webp",
+        "theryn/glaube/f2/muetzen/feldmuetze/14_generaloberst.webp",
+        "theryn/glaube/f2/muetzen/feldmuetze/15_feldmarschall.webp",
+        "theryn/glaube/f2/muetzen/feldmuetze/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     }
    }
   }
  },
- "headgear": "none",
- "headgear_types": []
+ "headgear": "layers",
+ "headgear_types": [
+  "schirmmuetze",
+  "feldmuetze"
+ ],
+ "headgear_note": "Base portraits are bareheaded. Caps are per-rank RGBA layers (Schirmmuetze + national second cap), fit-checked on each base; redrawn per portrait if they do not sit correctly."
 }

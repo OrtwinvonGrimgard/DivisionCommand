@@ -52,8 +52,8 @@ let checked = new Set(); let chains = 0;
 for (const n of oil) {
   assert.deepEqual(n.persons, ['m1', 'm2', 'f1', 'f2'], n.id + ' Personen');
   assert.equal(n.uniforms.length, 2, n.id + ' zwei Uniformen');
-  // t353/t354/t355/t356/t357/t358/t359/t360/t361/t362/t363: Steinmark, Vael, Vesper, Eldran, Namar, Orthea, Dargan, Lyr, Caldris, Merovan und Theryn sind ohne Mützen-Ebenen freigegeben (Mützen folgen); alle anderen haben zwei Mützen.
-  assert.equal(n.headgear.length, ['steinmark', 'vael', 'vesper', 'eldran', 'namar', 'orthea', 'dargan', 'lyr', 'caldris', 'merovan', 'theryn'].includes(n.id) ? 0 : 2, n.id + ' Mützen');
+  // t380 (0.706): alle 16 Nationen haben zwei Mützen-Ebenen (Schirmmütze + nationale Zweitmütze).
+  assert.equal(n.headgear.length, 2, n.id + ' Mützen');
   assert.deepEqual(n.scars, ['wange', 'braue', 'kiefer']);
   for (const u of n.uniforms) for (const p of n.persons) {
     chains++;
@@ -77,7 +77,7 @@ for (const n of oil) {
   }
 }
 assert.equal(chains, 128, '128 Ketten');
-assert.equal(checked.size, 5 * 408 + 11 * 152, 'alle 3712 Dateien verknüpft (Steinmark, Vael, Vesper, Eldran, Namar, Orthea, Dargan, Lyr, Caldris, Merovan, Theryn ohne Mützen: je 128 Basis + 24 Narben)');
+assert.equal(checked.size, 16 * 408, 'alle 6528 Dateien verknüpft (16 Nationen: je 128 Basis + 24 Narben + 256 Mützen)');
 
 // 4) Migration alter Kit-IDs und Spielerakten.
 assert.equal(P.kitId(P.parseKit('f03-kampf-none')), 'oel-rothain-dienstrock-m1-none-none');
@@ -119,24 +119,24 @@ assert.equal(stKit.face, 'f16');
 assert(P.hatsForKit(stKit).slice(1).every(h => !h.available && h.note === 'folgt'));
 assert(P.scarsForKit(stKit).every(s => !s.available && s.note === 'folgt'));
 assert.equal(P.uniformsForKit(stKit).filter(u => u.available).length, 1);
-// t353: Steinmark – Ölkette ohne Mützen (Mützen „folgt“), Narben und beide Uniformen verfügbar.
+// t353: Steinmark – Ölkette mit Mützen (seit 0.706), Narben und beide Uniformen verfügbar.
 const sm = P.normalize({ nation: 'steinmark', person: 'f2', uniform: 'litze', hat: 'schirmmuetze', scars: ['wange'] });
-assert.equal(P.kitId(sm), 'oel-steinmark-litze-f2-none-wange');
-assert(P.hatsForKit(sm).slice(1).every(h => !h.available && h.note === 'folgt'));
+assert.equal(P.kitId(sm), 'oel-steinmark-litze-f2-schirmmuetze-wange');
+assert(P.hatsForKit(sm).every(h => h.available));
 assert(P.scarsForKit(sm).every(s => s.available));
 assert.deepEqual(P.uniformsForKit(sm).map(u => u.id + ':' + u.available), ['koppel:true', 'litze:true']);
 assert(P.layers(P.kitId(sm), 'Gfm')[0].includes('steinmark/litze/f2/16_generalfeldmarschall'));
-// t354: Vael – Ölkette ohne Mützen (Mützen „folgt“), Narben und beide Uniformen verfügbar.
+// t354: Vael – Ölkette mit Mützen (seit 0.706), Narben und beide Uniformen verfügbar.
 const vl = P.normalize({ nation: 'vael', person: 'f1', uniform: 'kontor', hat: 'barett', scars: ['braue'] });
-assert.equal(P.kitId(vl), 'oel-vael-kontor-f1-none-braue');
-assert(P.hatsForKit(vl).slice(1).every(h => !h.available && h.note === 'folgt'));
+assert.equal(P.kitId(vl), 'oel-vael-kontor-f1-barett-braue');
+assert(P.hatsForKit(vl).every(h => h.available));
 assert(P.scarsForKit(vl).every(s => s.available));
 assert.deepEqual(P.uniformsForKit(vl).map(u => u.id + ':' + u.label + ':' + u.available), ['hell:Helle Dienstjacke:true', 'kontor:Kontorjacke:true']);
 assert(P.layers(P.kitId(vl), 'Gfm')[0].includes('vael/kontor/f1/16_generalfeldmarschall'));
-// t355: Vesper – Ölkette ohne Mützen (Mützen „folgt“), Narben und beide Uniformen verfügbar.
+// t355: Vesper – Ölkette mit Mützen (seit 0.706), Narben und beide Uniformen verfügbar.
 const vp = P.normalize({ nation: 'vesper', person: 'f2', uniform: 'kommando', hat: 'barett', scars: ['kiefer'] });
-assert.equal(P.kitId(vp), 'oel-vesper-kommando-f2-none-kiefer');
-assert(P.hatsForKit(vp).slice(1).every(h => !h.available && h.note === 'folgt'));
+assert.equal(P.kitId(vp), 'oel-vesper-kommando-f2-barett-kiefer');
+assert(P.hatsForKit(vp).every(h => h.available));
 assert(P.scarsForKit(vp).every(s => s.available));
 assert.deepEqual(P.uniformsForKit(vp).map(u => u.id + ':' + u.label + ':' + u.available), ['siegel:Siegelrock:true', 'kommando:Kommandoanzug:true']);
 assert(P.layers(P.kitId(vp), 'Gfm')[0].includes('vesper/kommando/f2/16_generalfeldmarschall'));

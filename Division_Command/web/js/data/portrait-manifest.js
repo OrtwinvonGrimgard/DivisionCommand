@@ -725,7 +725,10 @@ window.DC_PORTRAIT_MANIFEST = {
      "label": "Koppelrock",
      "persons": {
       "m1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -733,7 +736,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "m2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -741,7 +747,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -749,7 +758,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -763,7 +775,10 @@ window.DC_PORTRAIT_MANIFEST = {
      "label": "Litzenjacke",
      "persons": {
       "m1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -771,7 +786,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "m2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -779,7 +797,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -787,7 +808,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -803,7 +827,10 @@ window.DC_PORTRAIT_MANIFEST = {
     "f1",
     "f2"
    ],
-   "headgear": [],
+   "headgear": [
+    "schirmmuetze",
+    "feldmuetze"
+   ],
    "scars": [
     "wange",
     "braue",
@@ -824,7 +851,10 @@ window.DC_PORTRAIT_MANIFEST = {
      "label": "Helle Dienstjacke",
      "persons": {
       "m1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -832,7 +862,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "m2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -840,7 +873,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -848,7 +884,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -862,7 +901,10 @@ window.DC_PORTRAIT_MANIFEST = {
      "label": "Kontorjacke",
      "persons": {
       "m1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -870,7 +912,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "m2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -878,7 +923,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -886,7 +934,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -902,7 +953,10 @@ window.DC_PORTRAIT_MANIFEST = {
     "f1",
     "f2"
    ],
-   "headgear": [],
+   "headgear": [
+    "schirmmuetze",
+    "barett"
+   ],
    "scars": [
     "wange",
     "braue",
@@ -923,7 +977,10 @@ window.DC_PORTRAIT_MANIFEST = {
      "label": "Siegelrock",
      "persons": {
       "m1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -931,7 +988,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "m2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -939,7 +999,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -947,7 +1010,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -961,7 +1027,10 @@ window.DC_PORTRAIT_MANIFEST = {
      "label": "Kommandoanzug",
      "persons": {
       "m1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -969,7 +1038,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "m2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -977,7 +1049,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -985,7 +1060,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1001,7 +1079,10 @@ window.DC_PORTRAIT_MANIFEST = {
     "f1",
     "f2"
    ],
-   "headgear": [],
+   "headgear": [
+    "schirmmuetze",
+    "barett"
+   ],
    "scars": [
     "wange",
     "braue",
@@ -1019,7 +1100,10 @@ window.DC_PORTRAIT_MANIFEST = {
      "label": "Blassgrüner Institutionsrock",
      "persons": {
       "m1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1027,7 +1111,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "m2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1035,7 +1122,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1043,7 +1133,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1057,7 +1150,10 @@ window.DC_PORTRAIT_MANIFEST = {
      "label": "Sanitätsjacke",
      "persons": {
       "m1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1065,7 +1161,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "m2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1073,7 +1172,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1081,7 +1183,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1097,7 +1202,10 @@ window.DC_PORTRAIT_MANIFEST = {
     "f1",
     "f2"
    ],
-   "headgear": [],
+   "headgear": [
+    "schirmmuetze",
+    "barett"
+   ],
    "scars": [
     "wange",
     "braue",
@@ -1115,7 +1223,10 @@ window.DC_PORTRAIT_MANIFEST = {
      "label": "Nussbrauner gerader Rock",
      "persons": {
       "m1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1123,7 +1234,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "m2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1131,7 +1245,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1139,7 +1256,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1153,7 +1273,10 @@ window.DC_PORTRAIT_MANIFEST = {
      "label": "Rock mit papierheller Manschette",
      "persons": {
       "m1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1161,7 +1284,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "m2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1169,7 +1295,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1177,7 +1306,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1193,7 +1325,10 @@ window.DC_PORTRAIT_MANIFEST = {
     "f1",
     "f2"
    ],
-   "headgear": [],
+   "headgear": [
+    "schirmmuetze",
+    "feldmuetze"
+   ],
    "scars": [
     "wange",
     "braue",
@@ -1211,7 +1346,10 @@ window.DC_PORTRAIT_MANIFEST = {
      "label": "Steingrüner Rock mit Befestigungskragen",
      "persons": {
       "m1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1219,7 +1357,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "m2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1227,7 +1368,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1235,7 +1379,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1249,7 +1396,10 @@ window.DC_PORTRAIT_MANIFEST = {
      "label": "Parlamentsjacke",
      "persons": {
       "m1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1257,7 +1407,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "m2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1265,7 +1418,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1273,7 +1429,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1289,7 +1448,10 @@ window.DC_PORTRAIT_MANIFEST = {
     "f1",
     "f2"
    ],
-   "headgear": [],
+   "headgear": [
+    "schirmmuetze",
+    "feldmuetze"
+   ],
    "scars": [
     "wange",
     "braue",
@@ -1307,7 +1469,10 @@ window.DC_PORTRAIT_MANIFEST = {
      "label": "Schiefergraue Kurzjacke",
      "persons": {
       "m1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1315,7 +1480,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "m2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1323,7 +1491,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1331,7 +1502,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1345,7 +1519,10 @@ window.DC_PORTRAIT_MANIFEST = {
      "label": "Schiefergraue Jacke mit hohem Kragen und Umhang",
      "persons": {
       "m1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1353,7 +1530,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "m2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1361,7 +1541,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1369,7 +1552,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1385,7 +1571,10 @@ window.DC_PORTRAIT_MANIFEST = {
     "f1",
     "f2"
    ],
-   "headgear": [],
+   "headgear": [
+    "schirmmuetze",
+    "feldmuetze"
+   ],
    "scars": [
     "wange",
     "braue",
@@ -1403,7 +1592,10 @@ window.DC_PORTRAIT_MANIFEST = {
      "label": "Expeditionsrock mit heller Paspel",
      "persons": {
       "m1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1411,7 +1603,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "m2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1419,7 +1614,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1427,7 +1625,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1441,7 +1642,10 @@ window.DC_PORTRAIT_MANIFEST = {
      "label": "Marschjacke",
      "persons": {
       "m1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1449,7 +1653,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "m2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1457,7 +1664,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1465,7 +1675,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1481,7 +1694,10 @@ window.DC_PORTRAIT_MANIFEST = {
     "f1",
     "f2"
    ],
-   "headgear": [],
+   "headgear": [
+    "schirmmuetze",
+    "barett"
+   ],
    "scars": [
     "wange",
     "braue",
@@ -1499,7 +1715,10 @@ window.DC_PORTRAIT_MANIFEST = {
      "label": "Dunkelblauer Marinerock zweireihig",
      "persons": {
       "m1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1507,7 +1726,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "m2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1515,7 +1737,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1523,7 +1748,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1537,7 +1765,10 @@ window.DC_PORTRAIT_MANIFEST = {
      "label": "Hafenjacke mit offenem Kragen",
      "persons": {
       "m1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1545,7 +1776,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "m2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1553,7 +1787,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1561,7 +1798,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1577,7 +1817,10 @@ window.DC_PORTRAIT_MANIFEST = {
     "f1",
     "f2"
    ],
-   "headgear": [],
+   "headgear": [
+    "schirmmuetze",
+    "barett"
+   ],
    "scars": [
     "wange",
     "braue",
@@ -1595,7 +1838,10 @@ window.DC_PORTRAIT_MANIFEST = {
      "label": "Hellgrauer Rock mit feiner Linie",
      "persons": {
       "m1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1603,7 +1849,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "m2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1611,7 +1860,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1619,7 +1871,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1633,7 +1888,10 @@ window.DC_PORTRAIT_MANIFEST = {
      "label": "Labor-Dienstjacke",
      "persons": {
       "m1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1641,7 +1899,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "m2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1649,7 +1910,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1657,7 +1921,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "barett"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1673,7 +1940,10 @@ window.DC_PORTRAIT_MANIFEST = {
     "f1",
     "f2"
    ],
-   "headgear": [],
+   "headgear": [
+    "schirmmuetze",
+    "barett"
+   ],
    "scars": [
     "wange",
     "braue",
@@ -1691,7 +1961,10 @@ window.DC_PORTRAIT_MANIFEST = {
      "label": "Rotbraune Massenjacke",
      "persons": {
       "m1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1699,7 +1972,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "m2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1707,7 +1983,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1715,7 +1994,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1729,7 +2011,10 @@ window.DC_PORTRAIT_MANIFEST = {
      "label": "Schlichte Glaubensjacke mit glattem Balken",
      "persons": {
       "m1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1737,7 +2022,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "m2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1745,7 +2033,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f1": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1753,7 +2044,10 @@ window.DC_PORTRAIT_MANIFEST = {
        ]
       },
       "f2": {
-       "caps": [],
+       "caps": [
+        "schirmmuetze",
+        "feldmuetze"
+       ],
        "scars": [
         "wange",
         "braue",
@@ -1769,7 +2063,10 @@ window.DC_PORTRAIT_MANIFEST = {
     "f1",
     "f2"
    ],
-   "headgear": [],
+   "headgear": [
+    "schirmmuetze",
+    "feldmuetze"
+   ],
    "scars": [
     "wange",
     "braue",
@@ -1790,5 +2087,5 @@ window.DC_PORTRAIT_MANIFEST = {
    "scars": []
   }
  ],
- "files": 3712
+ "files": 6528
 };

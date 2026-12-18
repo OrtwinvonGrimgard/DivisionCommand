@@ -166,7 +166,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "dargan/gerade/m1/muetzen/schirmmuetze/01_faehnrich.webp",
+        "dargan/gerade/m1/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "dargan/gerade/m1/muetzen/schirmmuetze/03_leutnant.webp",
+        "dargan/gerade/m1/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "dargan/gerade/m1/muetzen/schirmmuetze/05_hauptmann.webp",
+        "dargan/gerade/m1/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "dargan/gerade/m1/muetzen/schirmmuetze/07_major.webp",
+        "dargan/gerade/m1/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "dargan/gerade/m1/muetzen/schirmmuetze/09_oberst.webp",
+        "dargan/gerade/m1/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "dargan/gerade/m1/muetzen/schirmmuetze/11_generalmajor.webp",
+        "dargan/gerade/m1/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "dargan/gerade/m1/muetzen/schirmmuetze/13_general.webp",
+        "dargan/gerade/m1/muetzen/schirmmuetze/14_generaloberst.webp",
+        "dargan/gerade/m1/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "dargan/gerade/m1/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "feldmuetze": {
+       "files": [
+        "dargan/gerade/m1/muetzen/feldmuetze/01_faehnrich.webp",
+        "dargan/gerade/m1/muetzen/feldmuetze/02_oberfaehnrich.webp",
+        "dargan/gerade/m1/muetzen/feldmuetze/03_leutnant.webp",
+        "dargan/gerade/m1/muetzen/feldmuetze/04_oberleutnant.webp",
+        "dargan/gerade/m1/muetzen/feldmuetze/05_hauptmann.webp",
+        "dargan/gerade/m1/muetzen/feldmuetze/06_stabshauptmann.webp",
+        "dargan/gerade/m1/muetzen/feldmuetze/07_major.webp",
+        "dargan/gerade/m1/muetzen/feldmuetze/08_oberstleutnant.webp",
+        "dargan/gerade/m1/muetzen/feldmuetze/09_oberst.webp",
+        "dargan/gerade/m1/muetzen/feldmuetze/10_brigadegeneral.webp",
+        "dargan/gerade/m1/muetzen/feldmuetze/11_generalmajor.webp",
+        "dargan/gerade/m1/muetzen/feldmuetze/12_generalleutnant.webp",
+        "dargan/gerade/m1/muetzen/feldmuetze/13_general.webp",
+        "dargan/gerade/m1/muetzen/feldmuetze/14_generaloberst.webp",
+        "dargan/gerade/m1/muetzen/feldmuetze/15_feldmarschall.webp",
+        "dargan/gerade/m1/muetzen/feldmuetze/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "m2": {
      "files": [
@@ -218,7 +260,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "dargan/gerade/m2/muetzen/schirmmuetze/01_faehnrich.webp",
+        "dargan/gerade/m2/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "dargan/gerade/m2/muetzen/schirmmuetze/03_leutnant.webp",
+        "dargan/gerade/m2/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "dargan/gerade/m2/muetzen/schirmmuetze/05_hauptmann.webp",
+        "dargan/gerade/m2/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "dargan/gerade/m2/muetzen/schirmmuetze/07_major.webp",
+        "dargan/gerade/m2/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "dargan/gerade/m2/muetzen/schirmmuetze/09_oberst.webp",
+        "dargan/gerade/m2/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "dargan/gerade/m2/muetzen/schirmmuetze/11_generalmajor.webp",
+        "dargan/gerade/m2/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "dargan/gerade/m2/muetzen/schirmmuetze/13_general.webp",
+        "dargan/gerade/m2/muetzen/schirmmuetze/14_generaloberst.webp",
+        "dargan/gerade/m2/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "dargan/gerade/m2/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "feldmuetze": {
+       "files": [
+        "dargan/gerade/m2/muetzen/feldmuetze/01_faehnrich.webp",
+        "dargan/gerade/m2/muetzen/feldmuetze/02_oberfaehnrich.webp",
+        "dargan/gerade/m2/muetzen/feldmuetze/03_leutnant.webp",
+        "dargan/gerade/m2/muetzen/feldmuetze/04_oberleutnant.webp",
+        "dargan/gerade/m2/muetzen/feldmuetze/05_hauptmann.webp",
+        "dargan/gerade/m2/muetzen/feldmuetze/06_stabshauptmann.webp",
+        "dargan/gerade/m2/muetzen/feldmuetze/07_major.webp",
+        "dargan/gerade/m2/muetzen/feldmuetze/08_oberstleutnant.webp",
+        "dargan/gerade/m2/muetzen/feldmuetze/09_oberst.webp",
+        "dargan/gerade/m2/muetzen/feldmuetze/10_brigadegeneral.webp",
+        "dargan/gerade/m2/muetzen/feldmuetze/11_generalmajor.webp",
+        "dargan/gerade/m2/muetzen/feldmuetze/12_generalleutnant.webp",
+        "dargan/gerade/m2/muetzen/feldmuetze/13_general.webp",
+        "dargan/gerade/m2/muetzen/feldmuetze/14_generaloberst.webp",
+        "dargan/gerade/m2/muetzen/feldmuetze/15_feldmarschall.webp",
+        "dargan/gerade/m2/muetzen/feldmuetze/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "f1": {
      "files": [
@@ -270,7 +354,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "dargan/gerade/f1/muetzen/schirmmuetze/01_faehnrich.webp",
+        "dargan/gerade/f1/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "dargan/gerade/f1/muetzen/schirmmuetze/03_leutnant.webp",
+        "dargan/gerade/f1/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "dargan/gerade/f1/muetzen/schirmmuetze/05_hauptmann.webp",
+        "dargan/gerade/f1/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "dargan/gerade/f1/muetzen/schirmmuetze/07_major.webp",
+        "dargan/gerade/f1/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "dargan/gerade/f1/muetzen/schirmmuetze/09_oberst.webp",
+        "dargan/gerade/f1/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "dargan/gerade/f1/muetzen/schirmmuetze/11_generalmajor.webp",
+        "dargan/gerade/f1/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "dargan/gerade/f1/muetzen/schirmmuetze/13_general.webp",
+        "dargan/gerade/f1/muetzen/schirmmuetze/14_generaloberst.webp",
+        "dargan/gerade/f1/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "dargan/gerade/f1/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "feldmuetze": {
+       "files": [
+        "dargan/gerade/f1/muetzen/feldmuetze/01_faehnrich.webp",
+        "dargan/gerade/f1/muetzen/feldmuetze/02_oberfaehnrich.webp",
+        "dargan/gerade/f1/muetzen/feldmuetze/03_leutnant.webp",
+        "dargan/gerade/f1/muetzen/feldmuetze/04_oberleutnant.webp",
+        "dargan/gerade/f1/muetzen/feldmuetze/05_hauptmann.webp",
+        "dargan/gerade/f1/muetzen/feldmuetze/06_stabshauptmann.webp",
+        "dargan/gerade/f1/muetzen/feldmuetze/07_major.webp",
+        "dargan/gerade/f1/muetzen/feldmuetze/08_oberstleutnant.webp",
+        "dargan/gerade/f1/muetzen/feldmuetze/09_oberst.webp",
+        "dargan/gerade/f1/muetzen/feldmuetze/10_brigadegeneral.webp",
+        "dargan/gerade/f1/muetzen/feldmuetze/11_generalmajor.webp",
+        "dargan/gerade/f1/muetzen/feldmuetze/12_generalleutnant.webp",
+        "dargan/gerade/f1/muetzen/feldmuetze/13_general.webp",
+        "dargan/gerade/f1/muetzen/feldmuetze/14_generaloberst.webp",
+        "dargan/gerade/f1/muetzen/feldmuetze/15_feldmarschall.webp",
+        "dargan/gerade/f1/muetzen/feldmuetze/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "f2": {
      "files": [
@@ -322,7 +448,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "dargan/gerade/f2/muetzen/schirmmuetze/01_faehnrich.webp",
+        "dargan/gerade/f2/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "dargan/gerade/f2/muetzen/schirmmuetze/03_leutnant.webp",
+        "dargan/gerade/f2/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "dargan/gerade/f2/muetzen/schirmmuetze/05_hauptmann.webp",
+        "dargan/gerade/f2/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "dargan/gerade/f2/muetzen/schirmmuetze/07_major.webp",
+        "dargan/gerade/f2/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "dargan/gerade/f2/muetzen/schirmmuetze/09_oberst.webp",
+        "dargan/gerade/f2/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "dargan/gerade/f2/muetzen/schirmmuetze/11_generalmajor.webp",
+        "dargan/gerade/f2/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "dargan/gerade/f2/muetzen/schirmmuetze/13_general.webp",
+        "dargan/gerade/f2/muetzen/schirmmuetze/14_generaloberst.webp",
+        "dargan/gerade/f2/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "dargan/gerade/f2/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "feldmuetze": {
+       "files": [
+        "dargan/gerade/f2/muetzen/feldmuetze/01_faehnrich.webp",
+        "dargan/gerade/f2/muetzen/feldmuetze/02_oberfaehnrich.webp",
+        "dargan/gerade/f2/muetzen/feldmuetze/03_leutnant.webp",
+        "dargan/gerade/f2/muetzen/feldmuetze/04_oberleutnant.webp",
+        "dargan/gerade/f2/muetzen/feldmuetze/05_hauptmann.webp",
+        "dargan/gerade/f2/muetzen/feldmuetze/06_stabshauptmann.webp",
+        "dargan/gerade/f2/muetzen/feldmuetze/07_major.webp",
+        "dargan/gerade/f2/muetzen/feldmuetze/08_oberstleutnant.webp",
+        "dargan/gerade/f2/muetzen/feldmuetze/09_oberst.webp",
+        "dargan/gerade/f2/muetzen/feldmuetze/10_brigadegeneral.webp",
+        "dargan/gerade/f2/muetzen/feldmuetze/11_generalmajor.webp",
+        "dargan/gerade/f2/muetzen/feldmuetze/12_generalleutnant.webp",
+        "dargan/gerade/f2/muetzen/feldmuetze/13_general.webp",
+        "dargan/gerade/f2/muetzen/feldmuetze/14_generaloberst.webp",
+        "dargan/gerade/f2/muetzen/feldmuetze/15_feldmarschall.webp",
+        "dargan/gerade/f2/muetzen/feldmuetze/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     }
    }
   },
@@ -378,7 +546,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "dargan/zeile/m1/muetzen/schirmmuetze/01_faehnrich.webp",
+        "dargan/zeile/m1/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "dargan/zeile/m1/muetzen/schirmmuetze/03_leutnant.webp",
+        "dargan/zeile/m1/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "dargan/zeile/m1/muetzen/schirmmuetze/05_hauptmann.webp",
+        "dargan/zeile/m1/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "dargan/zeile/m1/muetzen/schirmmuetze/07_major.webp",
+        "dargan/zeile/m1/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "dargan/zeile/m1/muetzen/schirmmuetze/09_oberst.webp",
+        "dargan/zeile/m1/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "dargan/zeile/m1/muetzen/schirmmuetze/11_generalmajor.webp",
+        "dargan/zeile/m1/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "dargan/zeile/m1/muetzen/schirmmuetze/13_general.webp",
+        "dargan/zeile/m1/muetzen/schirmmuetze/14_generaloberst.webp",
+        "dargan/zeile/m1/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "dargan/zeile/m1/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "feldmuetze": {
+       "files": [
+        "dargan/zeile/m1/muetzen/feldmuetze/01_faehnrich.webp",
+        "dargan/zeile/m1/muetzen/feldmuetze/02_oberfaehnrich.webp",
+        "dargan/zeile/m1/muetzen/feldmuetze/03_leutnant.webp",
+        "dargan/zeile/m1/muetzen/feldmuetze/04_oberleutnant.webp",
+        "dargan/zeile/m1/muetzen/feldmuetze/05_hauptmann.webp",
+        "dargan/zeile/m1/muetzen/feldmuetze/06_stabshauptmann.webp",
+        "dargan/zeile/m1/muetzen/feldmuetze/07_major.webp",
+        "dargan/zeile/m1/muetzen/feldmuetze/08_oberstleutnant.webp",
+        "dargan/zeile/m1/muetzen/feldmuetze/09_oberst.webp",
+        "dargan/zeile/m1/muetzen/feldmuetze/10_brigadegeneral.webp",
+        "dargan/zeile/m1/muetzen/feldmuetze/11_generalmajor.webp",
+        "dargan/zeile/m1/muetzen/feldmuetze/12_generalleutnant.webp",
+        "dargan/zeile/m1/muetzen/feldmuetze/13_general.webp",
+        "dargan/zeile/m1/muetzen/feldmuetze/14_generaloberst.webp",
+        "dargan/zeile/m1/muetzen/feldmuetze/15_feldmarschall.webp",
+        "dargan/zeile/m1/muetzen/feldmuetze/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "m2": {
      "files": [
@@ -430,7 +640,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "dargan/zeile/m2/muetzen/schirmmuetze/01_faehnrich.webp",
+        "dargan/zeile/m2/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "dargan/zeile/m2/muetzen/schirmmuetze/03_leutnant.webp",
+        "dargan/zeile/m2/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "dargan/zeile/m2/muetzen/schirmmuetze/05_hauptmann.webp",
+        "dargan/zeile/m2/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "dargan/zeile/m2/muetzen/schirmmuetze/07_major.webp",
+        "dargan/zeile/m2/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "dargan/zeile/m2/muetzen/schirmmuetze/09_oberst.webp",
+        "dargan/zeile/m2/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "dargan/zeile/m2/muetzen/schirmmuetze/11_generalmajor.webp",
+        "dargan/zeile/m2/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "dargan/zeile/m2/muetzen/schirmmuetze/13_general.webp",
+        "dargan/zeile/m2/muetzen/schirmmuetze/14_generaloberst.webp",
+        "dargan/zeile/m2/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "dargan/zeile/m2/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "feldmuetze": {
+       "files": [
+        "dargan/zeile/m2/muetzen/feldmuetze/01_faehnrich.webp",
+        "dargan/zeile/m2/muetzen/feldmuetze/02_oberfaehnrich.webp",
+        "dargan/zeile/m2/muetzen/feldmuetze/03_leutnant.webp",
+        "dargan/zeile/m2/muetzen/feldmuetze/04_oberleutnant.webp",
+        "dargan/zeile/m2/muetzen/feldmuetze/05_hauptmann.webp",
+        "dargan/zeile/m2/muetzen/feldmuetze/06_stabshauptmann.webp",
+        "dargan/zeile/m2/muetzen/feldmuetze/07_major.webp",
+        "dargan/zeile/m2/muetzen/feldmuetze/08_oberstleutnant.webp",
+        "dargan/zeile/m2/muetzen/feldmuetze/09_oberst.webp",
+        "dargan/zeile/m2/muetzen/feldmuetze/10_brigadegeneral.webp",
+        "dargan/zeile/m2/muetzen/feldmuetze/11_generalmajor.webp",
+        "dargan/zeile/m2/muetzen/feldmuetze/12_generalleutnant.webp",
+        "dargan/zeile/m2/muetzen/feldmuetze/13_general.webp",
+        "dargan/zeile/m2/muetzen/feldmuetze/14_generaloberst.webp",
+        "dargan/zeile/m2/muetzen/feldmuetze/15_feldmarschall.webp",
+        "dargan/zeile/m2/muetzen/feldmuetze/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "f1": {
      "files": [
@@ -482,7 +734,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "dargan/zeile/f1/muetzen/schirmmuetze/01_faehnrich.webp",
+        "dargan/zeile/f1/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "dargan/zeile/f1/muetzen/schirmmuetze/03_leutnant.webp",
+        "dargan/zeile/f1/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "dargan/zeile/f1/muetzen/schirmmuetze/05_hauptmann.webp",
+        "dargan/zeile/f1/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "dargan/zeile/f1/muetzen/schirmmuetze/07_major.webp",
+        "dargan/zeile/f1/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "dargan/zeile/f1/muetzen/schirmmuetze/09_oberst.webp",
+        "dargan/zeile/f1/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "dargan/zeile/f1/muetzen/schirmmuetze/11_generalmajor.webp",
+        "dargan/zeile/f1/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "dargan/zeile/f1/muetzen/schirmmuetze/13_general.webp",
+        "dargan/zeile/f1/muetzen/schirmmuetze/14_generaloberst.webp",
+        "dargan/zeile/f1/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "dargan/zeile/f1/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "feldmuetze": {
+       "files": [
+        "dargan/zeile/f1/muetzen/feldmuetze/01_faehnrich.webp",
+        "dargan/zeile/f1/muetzen/feldmuetze/02_oberfaehnrich.webp",
+        "dargan/zeile/f1/muetzen/feldmuetze/03_leutnant.webp",
+        "dargan/zeile/f1/muetzen/feldmuetze/04_oberleutnant.webp",
+        "dargan/zeile/f1/muetzen/feldmuetze/05_hauptmann.webp",
+        "dargan/zeile/f1/muetzen/feldmuetze/06_stabshauptmann.webp",
+        "dargan/zeile/f1/muetzen/feldmuetze/07_major.webp",
+        "dargan/zeile/f1/muetzen/feldmuetze/08_oberstleutnant.webp",
+        "dargan/zeile/f1/muetzen/feldmuetze/09_oberst.webp",
+        "dargan/zeile/f1/muetzen/feldmuetze/10_brigadegeneral.webp",
+        "dargan/zeile/f1/muetzen/feldmuetze/11_generalmajor.webp",
+        "dargan/zeile/f1/muetzen/feldmuetze/12_generalleutnant.webp",
+        "dargan/zeile/f1/muetzen/feldmuetze/13_general.webp",
+        "dargan/zeile/f1/muetzen/feldmuetze/14_generaloberst.webp",
+        "dargan/zeile/f1/muetzen/feldmuetze/15_feldmarschall.webp",
+        "dargan/zeile/f1/muetzen/feldmuetze/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "f2": {
      "files": [
@@ -534,11 +828,57 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "dargan/zeile/f2/muetzen/schirmmuetze/01_faehnrich.webp",
+        "dargan/zeile/f2/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "dargan/zeile/f2/muetzen/schirmmuetze/03_leutnant.webp",
+        "dargan/zeile/f2/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "dargan/zeile/f2/muetzen/schirmmuetze/05_hauptmann.webp",
+        "dargan/zeile/f2/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "dargan/zeile/f2/muetzen/schirmmuetze/07_major.webp",
+        "dargan/zeile/f2/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "dargan/zeile/f2/muetzen/schirmmuetze/09_oberst.webp",
+        "dargan/zeile/f2/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "dargan/zeile/f2/muetzen/schirmmuetze/11_generalmajor.webp",
+        "dargan/zeile/f2/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "dargan/zeile/f2/muetzen/schirmmuetze/13_general.webp",
+        "dargan/zeile/f2/muetzen/schirmmuetze/14_generaloberst.webp",
+        "dargan/zeile/f2/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "dargan/zeile/f2/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "feldmuetze": {
+       "files": [
+        "dargan/zeile/f2/muetzen/feldmuetze/01_faehnrich.webp",
+        "dargan/zeile/f2/muetzen/feldmuetze/02_oberfaehnrich.webp",
+        "dargan/zeile/f2/muetzen/feldmuetze/03_leutnant.webp",
+        "dargan/zeile/f2/muetzen/feldmuetze/04_oberleutnant.webp",
+        "dargan/zeile/f2/muetzen/feldmuetze/05_hauptmann.webp",
+        "dargan/zeile/f2/muetzen/feldmuetze/06_stabshauptmann.webp",
+        "dargan/zeile/f2/muetzen/feldmuetze/07_major.webp",
+        "dargan/zeile/f2/muetzen/feldmuetze/08_oberstleutnant.webp",
+        "dargan/zeile/f2/muetzen/feldmuetze/09_oberst.webp",
+        "dargan/zeile/f2/muetzen/feldmuetze/10_brigadegeneral.webp",
+        "dargan/zeile/f2/muetzen/feldmuetze/11_generalmajor.webp",
+        "dargan/zeile/f2/muetzen/feldmuetze/12_generalleutnant.webp",
+        "dargan/zeile/f2/muetzen/feldmuetze/13_general.webp",
+        "dargan/zeile/f2/muetzen/feldmuetze/14_generaloberst.webp",
+        "dargan/zeile/f2/muetzen/feldmuetze/15_feldmarschall.webp",
+        "dargan/zeile/f2/muetzen/feldmuetze/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     }
    }
   }
  },
- "headgear": "none",
- "headgear_types": []
+ "headgear": "layers",
+ "headgear_types": [
+  "schirmmuetze",
+  "feldmuetze"
+ ],
+ "headgear_note": "Base portraits are bareheaded. Caps are per-rank RGBA layers (Schirmmuetze + national second cap), fit-checked on each base; redrawn per portrait if they do not sit correctly."
 }

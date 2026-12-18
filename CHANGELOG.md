@@ -4,6 +4,17 @@
 
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
+## 0.706 Alpha – 18.12.2026
+
+Mützen-Layer für die übrigen 11 Nationen (t380): damit sind die Offiziersprofile aller 16 Nationen vollständig. Spielregeln und Kartenwerte unverändert.
+
+- **Neue Layer:** Steinmark, Eldran, Dargan, Lyr, Theryn (Schirmmütze + Feldmütze) und Vael, Vesper, Namar, Orthea, Caldris, Merovan (Schirmmütze + Barett), je 256 RGBA-Layer (2 Uniformen × 4 Personen × 2 Typen × 16 Ränge) = 2.816 Dateien, 864 × 1152, unter `web/assets/portraits/oel_ketten/<nation>/<uniform>/<person>/muetzen/<typ>/NN_rang.webp`.
+- **Stil:** Ölporträt-Stil der Basen; Farben, Metall und Abzeichen nach Lore je Nation; mit steigendem Rang prächtiger (Paspel, Kordeln, Stickerei am Schirm, größeres Abzeichen).
+- **Einbindung:** Nationsmanifeste mit `headgear: "layers"`, `headgear_types` und `muetzen` je Person; `portrait-manifest.js` neu gebaut (6.528 Dateien). Die Offiziersakte zeigt bei allen 16 Nationen Ohne / Schirmmütze / Zweitmütze ohne „folgt“.
+- **Tests:** `test_portraits_t349.js` erwartet jetzt Mützen bei allen 16 Nationen (16 × 408 Dateien).
+- **Offline:** `sw.js` Cache `divcmd-alpha49i`.
+- **Version 0.706** an allen bekannten Stellen.
+
 ## 0.704 Alpha – 17.12.2026
 
 Kampagne: Feldzugkarte mit Provinzen und detailreichere Weltkarte (t378). Spielregeln, Kartenwerte und Freischaltplan unverändert.

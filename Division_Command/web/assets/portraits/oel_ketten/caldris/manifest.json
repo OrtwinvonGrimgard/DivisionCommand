@@ -166,7 +166,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "caldris/institut/m1/muetzen/schirmmuetze/01_faehnrich.webp",
+        "caldris/institut/m1/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "caldris/institut/m1/muetzen/schirmmuetze/03_leutnant.webp",
+        "caldris/institut/m1/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "caldris/institut/m1/muetzen/schirmmuetze/05_hauptmann.webp",
+        "caldris/institut/m1/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "caldris/institut/m1/muetzen/schirmmuetze/07_major.webp",
+        "caldris/institut/m1/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "caldris/institut/m1/muetzen/schirmmuetze/09_oberst.webp",
+        "caldris/institut/m1/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "caldris/institut/m1/muetzen/schirmmuetze/11_generalmajor.webp",
+        "caldris/institut/m1/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "caldris/institut/m1/muetzen/schirmmuetze/13_general.webp",
+        "caldris/institut/m1/muetzen/schirmmuetze/14_generaloberst.webp",
+        "caldris/institut/m1/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "caldris/institut/m1/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "barett": {
+       "files": [
+        "caldris/institut/m1/muetzen/barett/01_faehnrich.webp",
+        "caldris/institut/m1/muetzen/barett/02_oberfaehnrich.webp",
+        "caldris/institut/m1/muetzen/barett/03_leutnant.webp",
+        "caldris/institut/m1/muetzen/barett/04_oberleutnant.webp",
+        "caldris/institut/m1/muetzen/barett/05_hauptmann.webp",
+        "caldris/institut/m1/muetzen/barett/06_stabshauptmann.webp",
+        "caldris/institut/m1/muetzen/barett/07_major.webp",
+        "caldris/institut/m1/muetzen/barett/08_oberstleutnant.webp",
+        "caldris/institut/m1/muetzen/barett/09_oberst.webp",
+        "caldris/institut/m1/muetzen/barett/10_brigadegeneral.webp",
+        "caldris/institut/m1/muetzen/barett/11_generalmajor.webp",
+        "caldris/institut/m1/muetzen/barett/12_generalleutnant.webp",
+        "caldris/institut/m1/muetzen/barett/13_general.webp",
+        "caldris/institut/m1/muetzen/barett/14_generaloberst.webp",
+        "caldris/institut/m1/muetzen/barett/15_feldmarschall.webp",
+        "caldris/institut/m1/muetzen/barett/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "m2": {
      "files": [
@@ -218,7 +260,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "caldris/institut/m2/muetzen/schirmmuetze/01_faehnrich.webp",
+        "caldris/institut/m2/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "caldris/institut/m2/muetzen/schirmmuetze/03_leutnant.webp",
+        "caldris/institut/m2/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "caldris/institut/m2/muetzen/schirmmuetze/05_hauptmann.webp",
+        "caldris/institut/m2/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "caldris/institut/m2/muetzen/schirmmuetze/07_major.webp",
+        "caldris/institut/m2/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "caldris/institut/m2/muetzen/schirmmuetze/09_oberst.webp",
+        "caldris/institut/m2/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "caldris/institut/m2/muetzen/schirmmuetze/11_generalmajor.webp",
+        "caldris/institut/m2/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "caldris/institut/m2/muetzen/schirmmuetze/13_general.webp",
+        "caldris/institut/m2/muetzen/schirmmuetze/14_generaloberst.webp",
+        "caldris/institut/m2/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "caldris/institut/m2/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "barett": {
+       "files": [
+        "caldris/institut/m2/muetzen/barett/01_faehnrich.webp",
+        "caldris/institut/m2/muetzen/barett/02_oberfaehnrich.webp",
+        "caldris/institut/m2/muetzen/barett/03_leutnant.webp",
+        "caldris/institut/m2/muetzen/barett/04_oberleutnant.webp",
+        "caldris/institut/m2/muetzen/barett/05_hauptmann.webp",
+        "caldris/institut/m2/muetzen/barett/06_stabshauptmann.webp",
+        "caldris/institut/m2/muetzen/barett/07_major.webp",
+        "caldris/institut/m2/muetzen/barett/08_oberstleutnant.webp",
+        "caldris/institut/m2/muetzen/barett/09_oberst.webp",
+        "caldris/institut/m2/muetzen/barett/10_brigadegeneral.webp",
+        "caldris/institut/m2/muetzen/barett/11_generalmajor.webp",
+        "caldris/institut/m2/muetzen/barett/12_generalleutnant.webp",
+        "caldris/institut/m2/muetzen/barett/13_general.webp",
+        "caldris/institut/m2/muetzen/barett/14_generaloberst.webp",
+        "caldris/institut/m2/muetzen/barett/15_feldmarschall.webp",
+        "caldris/institut/m2/muetzen/barett/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "f1": {
      "files": [
@@ -270,7 +354,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "caldris/institut/f1/muetzen/schirmmuetze/01_faehnrich.webp",
+        "caldris/institut/f1/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "caldris/institut/f1/muetzen/schirmmuetze/03_leutnant.webp",
+        "caldris/institut/f1/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "caldris/institut/f1/muetzen/schirmmuetze/05_hauptmann.webp",
+        "caldris/institut/f1/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "caldris/institut/f1/muetzen/schirmmuetze/07_major.webp",
+        "caldris/institut/f1/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "caldris/institut/f1/muetzen/schirmmuetze/09_oberst.webp",
+        "caldris/institut/f1/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "caldris/institut/f1/muetzen/schirmmuetze/11_generalmajor.webp",
+        "caldris/institut/f1/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "caldris/institut/f1/muetzen/schirmmuetze/13_general.webp",
+        "caldris/institut/f1/muetzen/schirmmuetze/14_generaloberst.webp",
+        "caldris/institut/f1/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "caldris/institut/f1/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "barett": {
+       "files": [
+        "caldris/institut/f1/muetzen/barett/01_faehnrich.webp",
+        "caldris/institut/f1/muetzen/barett/02_oberfaehnrich.webp",
+        "caldris/institut/f1/muetzen/barett/03_leutnant.webp",
+        "caldris/institut/f1/muetzen/barett/04_oberleutnant.webp",
+        "caldris/institut/f1/muetzen/barett/05_hauptmann.webp",
+        "caldris/institut/f1/muetzen/barett/06_stabshauptmann.webp",
+        "caldris/institut/f1/muetzen/barett/07_major.webp",
+        "caldris/institut/f1/muetzen/barett/08_oberstleutnant.webp",
+        "caldris/institut/f1/muetzen/barett/09_oberst.webp",
+        "caldris/institut/f1/muetzen/barett/10_brigadegeneral.webp",
+        "caldris/institut/f1/muetzen/barett/11_generalmajor.webp",
+        "caldris/institut/f1/muetzen/barett/12_generalleutnant.webp",
+        "caldris/institut/f1/muetzen/barett/13_general.webp",
+        "caldris/institut/f1/muetzen/barett/14_generaloberst.webp",
+        "caldris/institut/f1/muetzen/barett/15_feldmarschall.webp",
+        "caldris/institut/f1/muetzen/barett/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "f2": {
      "files": [
@@ -322,7 +448,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "caldris/institut/f2/muetzen/schirmmuetze/01_faehnrich.webp",
+        "caldris/institut/f2/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "caldris/institut/f2/muetzen/schirmmuetze/03_leutnant.webp",
+        "caldris/institut/f2/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "caldris/institut/f2/muetzen/schirmmuetze/05_hauptmann.webp",
+        "caldris/institut/f2/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "caldris/institut/f2/muetzen/schirmmuetze/07_major.webp",
+        "caldris/institut/f2/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "caldris/institut/f2/muetzen/schirmmuetze/09_oberst.webp",
+        "caldris/institut/f2/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "caldris/institut/f2/muetzen/schirmmuetze/11_generalmajor.webp",
+        "caldris/institut/f2/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "caldris/institut/f2/muetzen/schirmmuetze/13_general.webp",
+        "caldris/institut/f2/muetzen/schirmmuetze/14_generaloberst.webp",
+        "caldris/institut/f2/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "caldris/institut/f2/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "barett": {
+       "files": [
+        "caldris/institut/f2/muetzen/barett/01_faehnrich.webp",
+        "caldris/institut/f2/muetzen/barett/02_oberfaehnrich.webp",
+        "caldris/institut/f2/muetzen/barett/03_leutnant.webp",
+        "caldris/institut/f2/muetzen/barett/04_oberleutnant.webp",
+        "caldris/institut/f2/muetzen/barett/05_hauptmann.webp",
+        "caldris/institut/f2/muetzen/barett/06_stabshauptmann.webp",
+        "caldris/institut/f2/muetzen/barett/07_major.webp",
+        "caldris/institut/f2/muetzen/barett/08_oberstleutnant.webp",
+        "caldris/institut/f2/muetzen/barett/09_oberst.webp",
+        "caldris/institut/f2/muetzen/barett/10_brigadegeneral.webp",
+        "caldris/institut/f2/muetzen/barett/11_generalmajor.webp",
+        "caldris/institut/f2/muetzen/barett/12_generalleutnant.webp",
+        "caldris/institut/f2/muetzen/barett/13_general.webp",
+        "caldris/institut/f2/muetzen/barett/14_generaloberst.webp",
+        "caldris/institut/f2/muetzen/barett/15_feldmarschall.webp",
+        "caldris/institut/f2/muetzen/barett/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     }
    }
   },
@@ -378,7 +546,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "caldris/sanitaet/m1/muetzen/schirmmuetze/01_faehnrich.webp",
+        "caldris/sanitaet/m1/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "caldris/sanitaet/m1/muetzen/schirmmuetze/03_leutnant.webp",
+        "caldris/sanitaet/m1/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "caldris/sanitaet/m1/muetzen/schirmmuetze/05_hauptmann.webp",
+        "caldris/sanitaet/m1/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "caldris/sanitaet/m1/muetzen/schirmmuetze/07_major.webp",
+        "caldris/sanitaet/m1/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "caldris/sanitaet/m1/muetzen/schirmmuetze/09_oberst.webp",
+        "caldris/sanitaet/m1/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "caldris/sanitaet/m1/muetzen/schirmmuetze/11_generalmajor.webp",
+        "caldris/sanitaet/m1/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "caldris/sanitaet/m1/muetzen/schirmmuetze/13_general.webp",
+        "caldris/sanitaet/m1/muetzen/schirmmuetze/14_generaloberst.webp",
+        "caldris/sanitaet/m1/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "caldris/sanitaet/m1/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "barett": {
+       "files": [
+        "caldris/sanitaet/m1/muetzen/barett/01_faehnrich.webp",
+        "caldris/sanitaet/m1/muetzen/barett/02_oberfaehnrich.webp",
+        "caldris/sanitaet/m1/muetzen/barett/03_leutnant.webp",
+        "caldris/sanitaet/m1/muetzen/barett/04_oberleutnant.webp",
+        "caldris/sanitaet/m1/muetzen/barett/05_hauptmann.webp",
+        "caldris/sanitaet/m1/muetzen/barett/06_stabshauptmann.webp",
+        "caldris/sanitaet/m1/muetzen/barett/07_major.webp",
+        "caldris/sanitaet/m1/muetzen/barett/08_oberstleutnant.webp",
+        "caldris/sanitaet/m1/muetzen/barett/09_oberst.webp",
+        "caldris/sanitaet/m1/muetzen/barett/10_brigadegeneral.webp",
+        "caldris/sanitaet/m1/muetzen/barett/11_generalmajor.webp",
+        "caldris/sanitaet/m1/muetzen/barett/12_generalleutnant.webp",
+        "caldris/sanitaet/m1/muetzen/barett/13_general.webp",
+        "caldris/sanitaet/m1/muetzen/barett/14_generaloberst.webp",
+        "caldris/sanitaet/m1/muetzen/barett/15_feldmarschall.webp",
+        "caldris/sanitaet/m1/muetzen/barett/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "m2": {
      "files": [
@@ -430,7 +640,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "caldris/sanitaet/m2/muetzen/schirmmuetze/01_faehnrich.webp",
+        "caldris/sanitaet/m2/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "caldris/sanitaet/m2/muetzen/schirmmuetze/03_leutnant.webp",
+        "caldris/sanitaet/m2/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "caldris/sanitaet/m2/muetzen/schirmmuetze/05_hauptmann.webp",
+        "caldris/sanitaet/m2/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "caldris/sanitaet/m2/muetzen/schirmmuetze/07_major.webp",
+        "caldris/sanitaet/m2/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "caldris/sanitaet/m2/muetzen/schirmmuetze/09_oberst.webp",
+        "caldris/sanitaet/m2/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "caldris/sanitaet/m2/muetzen/schirmmuetze/11_generalmajor.webp",
+        "caldris/sanitaet/m2/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "caldris/sanitaet/m2/muetzen/schirmmuetze/13_general.webp",
+        "caldris/sanitaet/m2/muetzen/schirmmuetze/14_generaloberst.webp",
+        "caldris/sanitaet/m2/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "caldris/sanitaet/m2/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "barett": {
+       "files": [
+        "caldris/sanitaet/m2/muetzen/barett/01_faehnrich.webp",
+        "caldris/sanitaet/m2/muetzen/barett/02_oberfaehnrich.webp",
+        "caldris/sanitaet/m2/muetzen/barett/03_leutnant.webp",
+        "caldris/sanitaet/m2/muetzen/barett/04_oberleutnant.webp",
+        "caldris/sanitaet/m2/muetzen/barett/05_hauptmann.webp",
+        "caldris/sanitaet/m2/muetzen/barett/06_stabshauptmann.webp",
+        "caldris/sanitaet/m2/muetzen/barett/07_major.webp",
+        "caldris/sanitaet/m2/muetzen/barett/08_oberstleutnant.webp",
+        "caldris/sanitaet/m2/muetzen/barett/09_oberst.webp",
+        "caldris/sanitaet/m2/muetzen/barett/10_brigadegeneral.webp",
+        "caldris/sanitaet/m2/muetzen/barett/11_generalmajor.webp",
+        "caldris/sanitaet/m2/muetzen/barett/12_generalleutnant.webp",
+        "caldris/sanitaet/m2/muetzen/barett/13_general.webp",
+        "caldris/sanitaet/m2/muetzen/barett/14_generaloberst.webp",
+        "caldris/sanitaet/m2/muetzen/barett/15_feldmarschall.webp",
+        "caldris/sanitaet/m2/muetzen/barett/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "f1": {
      "files": [
@@ -482,7 +734,49 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "caldris/sanitaet/f1/muetzen/schirmmuetze/01_faehnrich.webp",
+        "caldris/sanitaet/f1/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "caldris/sanitaet/f1/muetzen/schirmmuetze/03_leutnant.webp",
+        "caldris/sanitaet/f1/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "caldris/sanitaet/f1/muetzen/schirmmuetze/05_hauptmann.webp",
+        "caldris/sanitaet/f1/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "caldris/sanitaet/f1/muetzen/schirmmuetze/07_major.webp",
+        "caldris/sanitaet/f1/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "caldris/sanitaet/f1/muetzen/schirmmuetze/09_oberst.webp",
+        "caldris/sanitaet/f1/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "caldris/sanitaet/f1/muetzen/schirmmuetze/11_generalmajor.webp",
+        "caldris/sanitaet/f1/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "caldris/sanitaet/f1/muetzen/schirmmuetze/13_general.webp",
+        "caldris/sanitaet/f1/muetzen/schirmmuetze/14_generaloberst.webp",
+        "caldris/sanitaet/f1/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "caldris/sanitaet/f1/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "barett": {
+       "files": [
+        "caldris/sanitaet/f1/muetzen/barett/01_faehnrich.webp",
+        "caldris/sanitaet/f1/muetzen/barett/02_oberfaehnrich.webp",
+        "caldris/sanitaet/f1/muetzen/barett/03_leutnant.webp",
+        "caldris/sanitaet/f1/muetzen/barett/04_oberleutnant.webp",
+        "caldris/sanitaet/f1/muetzen/barett/05_hauptmann.webp",
+        "caldris/sanitaet/f1/muetzen/barett/06_stabshauptmann.webp",
+        "caldris/sanitaet/f1/muetzen/barett/07_major.webp",
+        "caldris/sanitaet/f1/muetzen/barett/08_oberstleutnant.webp",
+        "caldris/sanitaet/f1/muetzen/barett/09_oberst.webp",
+        "caldris/sanitaet/f1/muetzen/barett/10_brigadegeneral.webp",
+        "caldris/sanitaet/f1/muetzen/barett/11_generalmajor.webp",
+        "caldris/sanitaet/f1/muetzen/barett/12_generalleutnant.webp",
+        "caldris/sanitaet/f1/muetzen/barett/13_general.webp",
+        "caldris/sanitaet/f1/muetzen/barett/14_generaloberst.webp",
+        "caldris/sanitaet/f1/muetzen/barett/15_feldmarschall.webp",
+        "caldris/sanitaet/f1/muetzen/barett/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     },
     "f2": {
      "files": [
@@ -534,11 +828,57 @@
        ]
       }
      },
-     "scar_mode": "multi (freely combinable)"
+     "scar_mode": "multi (freely combinable)",
+     "muetzen": {
+      "schirmmuetze": {
+       "files": [
+        "caldris/sanitaet/f2/muetzen/schirmmuetze/01_faehnrich.webp",
+        "caldris/sanitaet/f2/muetzen/schirmmuetze/02_oberfaehnrich.webp",
+        "caldris/sanitaet/f2/muetzen/schirmmuetze/03_leutnant.webp",
+        "caldris/sanitaet/f2/muetzen/schirmmuetze/04_oberleutnant.webp",
+        "caldris/sanitaet/f2/muetzen/schirmmuetze/05_hauptmann.webp",
+        "caldris/sanitaet/f2/muetzen/schirmmuetze/06_stabshauptmann.webp",
+        "caldris/sanitaet/f2/muetzen/schirmmuetze/07_major.webp",
+        "caldris/sanitaet/f2/muetzen/schirmmuetze/08_oberstleutnant.webp",
+        "caldris/sanitaet/f2/muetzen/schirmmuetze/09_oberst.webp",
+        "caldris/sanitaet/f2/muetzen/schirmmuetze/10_brigadegeneral.webp",
+        "caldris/sanitaet/f2/muetzen/schirmmuetze/11_generalmajor.webp",
+        "caldris/sanitaet/f2/muetzen/schirmmuetze/12_generalleutnant.webp",
+        "caldris/sanitaet/f2/muetzen/schirmmuetze/13_general.webp",
+        "caldris/sanitaet/f2/muetzen/schirmmuetze/14_generaloberst.webp",
+        "caldris/sanitaet/f2/muetzen/schirmmuetze/15_feldmarschall.webp",
+        "caldris/sanitaet/f2/muetzen/schirmmuetze/16_generalfeldmarschall.webp"
+       ]
+      },
+      "barett": {
+       "files": [
+        "caldris/sanitaet/f2/muetzen/barett/01_faehnrich.webp",
+        "caldris/sanitaet/f2/muetzen/barett/02_oberfaehnrich.webp",
+        "caldris/sanitaet/f2/muetzen/barett/03_leutnant.webp",
+        "caldris/sanitaet/f2/muetzen/barett/04_oberleutnant.webp",
+        "caldris/sanitaet/f2/muetzen/barett/05_hauptmann.webp",
+        "caldris/sanitaet/f2/muetzen/barett/06_stabshauptmann.webp",
+        "caldris/sanitaet/f2/muetzen/barett/07_major.webp",
+        "caldris/sanitaet/f2/muetzen/barett/08_oberstleutnant.webp",
+        "caldris/sanitaet/f2/muetzen/barett/09_oberst.webp",
+        "caldris/sanitaet/f2/muetzen/barett/10_brigadegeneral.webp",
+        "caldris/sanitaet/f2/muetzen/barett/11_generalmajor.webp",
+        "caldris/sanitaet/f2/muetzen/barett/12_generalleutnant.webp",
+        "caldris/sanitaet/f2/muetzen/barett/13_general.webp",
+        "caldris/sanitaet/f2/muetzen/barett/14_generaloberst.webp",
+        "caldris/sanitaet/f2/muetzen/barett/15_feldmarschall.webp",
+        "caldris/sanitaet/f2/muetzen/barett/16_generalfeldmarschall.webp"
+       ]
+      }
+     }
     }
    }
   }
  },
- "headgear": "none",
- "headgear_types": []
+ "headgear": "layers",
+ "headgear_types": [
+  "schirmmuetze",
+  "barett"
+ ],
+ "headgear_note": "Base portraits are bareheaded. Caps are per-rank RGBA layers (Schirmmuetze + national second cap), fit-checked on each base; redrawn per portrait if they do not sit correctly."
 }
