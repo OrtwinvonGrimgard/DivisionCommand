@@ -74,7 +74,7 @@ Je Slice: **Umfang** (Ende zu Ende, von Daten über Engine bis Oberfläche), **S
 
 ### VS-01 Kernspiel & Regeln
 
-- **Umfang:** Front mit 9 Stellungen in 3 Abschnitten, Support, Niemandsland; Reaktionsfenster; Trophy-Siegmodus (5 SP); Hotseat; Mulligan; Deckgröße.
+- **Umfang:** Front mit 9 Stellungen in 3 Abschnitten, Support, Niemandsland; Reaktionsfenster; Trophy-Siegmodus (Gefecht 10 SP, Starthand 7); Hotseat; Mulligan; Deckgröße.
 - **Status: fertig.** Regelwerk, Engine und Hilfe stimmen seit t283 überein (§20.1, §23.4, §24 korrigiert). Fuzz und Smoke laufen ohne Hänger.
 - **Code:** `web/js/engine/engine.js` (alleinige Regelautorität), `victory_trophy.js`, `doctrine_runtime.js`, `tactical_runtime.js`, `web/js/data/catalog.js`.
 - **Docs:** `regeln/RULES_v0.5_GRUNDKONZEPT.md`, `regeln/SIEGBEDINGUNGEN.md`, `regeln/REGEL_FREEZE.md`, `regeln/MECHANICS_REACTIVE.md`, `balance/STARTSPIELER_T257.md`.
@@ -423,6 +423,8 @@ Die Reihenfolge folgt den „Offenen Punkten nach Priorität“ aus t271 und den
 **Bei reinen Doku-Änderungen** (wie t286) genügen `npm test` und `verify.py`.
 
 **CI (seit t289):** Auf GitHub laufen bei jedem Push/PR auf `main` automatisch `npm test`, `verify.py`, Fuzz und Audit (`.github/workflows/ci.yml`, [`technik/CI.md`](technik/CI.md)). Das ersetzt die lokalen Browser-Gates und `smoke 400` nicht; ein roter Lauf auf der Actions-Seite des Repos ist vor dem nächsten Push zu beheben.
+
+**Letzter Gate-Lauf (20.12.2026, t386, Version 0.710, Berlin):** Lauf bis 18:06 (`run_gates_0710.sh`, Log `/workspace/t325-portraits/gates_0710.log`): 20 von 22 Gates grün im ersten Durchgang, darunter `npm test`, `balance-quick`, `tutorial-play`, `ui-kampagne`, `ui-play-31337` und `ui-play-1234`. Rot waren `mobile-play` (360x740 `karte_gewaehlt`: Knöpfe der Soforteinsatz-Leiste 34 px) und `media-play` (`page.reload: Timeout 120000ms exceeded` nach bestandenen Phasen A und B1; der Test kennt den neuen Cache `divcmd-alpha49k`, `test_sw_assets_t367` war grün – Timeout ohne Bezug zur Änderung). Je eine Wiederholung: `media-play` grün. `mobile-play` erneut rot (390x844, gleicher Befund). Ursache gefunden: `#instant-bar` hängt direkt an `<body>` und fiel nicht unter die 44-px-Regel in `mobile.css`; der Befund trat nur auf, wenn die gewählte Handkarte ein Soforteinsatz war. Fix: eigene 44-px-Regel für die Knöpfe von `#instant-bar` in `web/css/mobile.css`. Danach `mobile-play` grün (0 Probleme, Log `/workspace/t325-portraits/fix_mobile_0710.log`) und `npm test` grün. Bilanz: 22 von 22 Gates grün (`media-play` nach einer Wiederholung, `mobile-play` nach Fix).
 
 **Letzter Gate-Lauf (18.12.2026, t381, Version 0.708, Berlin):** Lauf 14:51–15:52 (`run_gates_0708.sh`, Log `/workspace/t325-portraits/gates_0708.log`): 21 von 22 Gates grün im ersten Durchgang, darunter `npm test`, `layout-test`, `screens-test`, `media-play`, `ui-play-31337` und `ui-play-1234`. Rot war `mobile-play` (1 Befund: 360x740 `karte_gewaehlt`, Knöpfe der Soforteinsatz-Leiste 34 px – der bekannte, zustandsabhängige 34-px-Befund aus v0.702/v0.704/v0.706; die Offiziersakte selbst hatte in allen Größen 0 Befunde). Eine Wiederholung von `mobile-play` (15:52–15:55, Log `/workspace/t325-portraits/mobile_0708_retry.log`): grün, 0 Probleme. Bilanz: 22 von 22 Gates grün (`mobile-play` nach einer Wiederholung).
 

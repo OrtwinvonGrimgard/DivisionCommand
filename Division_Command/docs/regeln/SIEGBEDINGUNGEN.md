@@ -21,7 +21,7 @@ Doktrin-SP sind **nicht nationenbezogen**, sondern an die 36 Doktrinen gebunden 
 
 ### 2.1 Siegschwelle
 
-**10 SP** *(Gefecht seit v0.710; vorher 5 SP; Kampagne/Roguelite 5 SP, Boss 6 SP; Tutorial 5 SP)* (`trophy_vp_to_win`, Default 5). `_checkVictory` beendet bei `vp >= 5`.
+**10 SP** *(Gefecht seit v0.710; vorher 5 SP; Kampagne/Roguelite 5 SP, Boss 6 SP; Tutorial 5 SP)* (`trophy_vp_to_win`, Default 10). `_checkVictory` beendet bei `vp >= trophy_vp_to_win`.
 
 ### 2.2 SP-Quellen (Engine) — Defaults nach Tuning (Kandidat **K**)
 

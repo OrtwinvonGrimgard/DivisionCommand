@@ -523,3 +523,8 @@
 @media (max-width: 820px) and (orientation: portrait) {
   html.ui280 #title-root#title-root#title-root #scr-setup.on .char-preview img { max-height: 34dvh !important; }
 }
+
+/* t386: Soforteinsatz-Leiste (#instant-bar, direkt in <body>) war von der 44-px-Regel nicht erfasst – Touch-Ziele auch hier mindestens 44 px */
+@media (max-width: 820px), (max-width: 940px) and (max-height: 500px) {
+  body > #instant-bar#instant-bar button { min-height: 44px !important; box-sizing: border-box; }
+}

@@ -17,7 +17,7 @@ Das Spiel verbindet Deckbuilding und reaktive Karteneffekte mit taktischer Posit
 - Lineare Front mit Abschnitten (9 Stellungen, 3 Abschnitte)
 - 16 Nationen mit eigener Lore, Kriegsphilosophie und taktischer Doktrin
 - Reaktive Trigger und Bedingungen (Verlust, Handlung, Einschränkung, Kette)
-- Trophy-Siegmodus (5 SP über Elite, Durchbruch, Doktrin-Ziele)
+- Trophy-Siegmodus (Gefecht 10 SP, Kampagne/Roguelite/Tutorial 5 SP; über Elite, Durchbruch, Doktrin-Ziele)
 - Großer Kartenpool: 1.746 Karten-IDs, davon 1.709 Deckkarten (16 × 100 Nationenkarten + 109 neutrale), dazu 36 Doktrinen und 1 Token; im Deckbau frei mischbar
 
 ---
@@ -69,7 +69,7 @@ Design-Ebene (`MECHANICS_REACTIVE.md`):
 Militärische Engine-Trigger: ON_AIR, ON_ARTILLERY, ON_MG, ON_AT, ON_RECON, SUPPRESS, ON_ENGINEER etc. Bedingungen über `if` (minUnits, section, damaged, enemyLess).
 
 ### 3.4 Siegbedingungen (Trophy-Modus, Default)
-- 5 SP zum Sieg.
+- 10 SP zum Sieg im Gefecht (seit v0.710; Kampagne/Roguelite/Tutorial 5 SP).
 - Quellen: Elite zerstört (+2), Durchbruch (+1, max. 3× pro Abschnitt, Cooldown), Doktrin-Ziel (+1, thematisch).
 - Sicherheitsnetz ab Zug 26 (leere Front) / 28 (SP-Vergleich).
 - Münzwurf für Startspieler; der Startspieler hat im ersten Zug 3 AP und zieht nicht, der Zweite zieht beim ersten Zugwechsel normal.
