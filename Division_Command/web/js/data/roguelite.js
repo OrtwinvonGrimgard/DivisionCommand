@@ -376,9 +376,12 @@
     return false;
   }
 
+  /** Grundregeln im Roguelite/Kampagne (unabhängig vom Gefecht: 5 Starthand, 5 SP; Boss-Modifikator überschreibt auf 6 SP). */
+  var BASE_RULES = { hand_start: 5, trophy_vp_to_win: 5, vp_to_win: 5 };
+
   /** Summe der Regel-Overrides aller Modifikatoren eines Knotens. */
   function rulesFor(node) {
-    var out = {};
+    var out = Object.assign({}, BASE_RULES);
     (node && node.modifiers || []).forEach(function (id) {
       var m = MODIFIERS[id];
       if (m && m.rules) Object.keys(m.rules).forEach(function (k) { out[k] = m.rules[k]; });

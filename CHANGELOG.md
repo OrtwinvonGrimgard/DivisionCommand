@@ -4,6 +4,17 @@
 
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
+## 0.710 Alpha – 20.12.2026
+
+Gefechtsregeln angepasst (t386): 7 Handkarten und 10 Siegpunkte statt 5. Kartenwerte und Kartenbibliothek unverändert.
+
+- **Handkarten (Gefecht):** Starthand `hand_start` von 5 auf 7 angehoben (`max_hand` bleibt 7; Mulligan zieht 7).
+- **Siegpunkte (Gefecht):** `trophy_vp_to_win`, `vp_to_win` und `VP_WIN` von 5 auf 10 angehoben.
+- **HUD:** Siegpunkt-Frontskala (`#sp-front`) stellt bei mehr als 5 SP zwei kompakte Fünferreihen dar, damit alle Auflösungen ab 1024×576 ohne Überlappung bleiben.
+- **Andere Modi unverändert:** Kampagne/Roguelite halten eigene Grundregeln (Starthand 5, 5 SP, Boss 6 SP) über `roguelite.js`; Tutorial bleibt bei 5 SP (`tutorial/scenario.js`).
+- **Offline:** `sw.js` Cache `divcmd-alpha49k`.
+- **Version 0.710** an allen bekannten Stellen.
+
 ## 0.708 Alpha – 18.12.2026
 
 Offiziersakte (Charakterwahl) neu geordnet (t381), damit mehr vom Hintergrundbild sichtbar ist. Spielregeln und Kartenwerte unverändert.

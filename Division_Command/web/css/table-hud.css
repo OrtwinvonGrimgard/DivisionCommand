@@ -452,6 +452,9 @@ body:has(#app .table) #dc-version { display: none !important; }
 #app .spf-side.foe { flex-direction: row-reverse; }
 #app .spf-medals { display: flex; gap: 2px; flex: none; }
 #app .spf-side.me .spf-medals { flex-direction: row-reverse; }
+#app .sp-front.sp-two-row .spf-medals { display: grid; grid-template-columns: repeat(5, calc(var(--spf-m) * .72)); gap: 1px 2px; direction: rtl; }
+#app .sp-front.sp-two-row .spf-side.foe .spf-medals { direction: ltr; }
+#app .sp-front.sp-two-row .spf-m { width: calc(var(--spf-m) * .72); height: calc(var(--spf-m) * .72); }
 #app .spf-m {
   display: block; width: var(--spf-m); height: var(--spf-m); flex: none;
   background: url("../assets/ui/hud-medal.webp") center / contain no-repeat;

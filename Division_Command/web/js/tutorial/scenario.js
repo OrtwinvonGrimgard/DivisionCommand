@@ -102,6 +102,7 @@
    */
   function setup(eng, who) {
     who = who || {};
+    eng.rules = Object.assign({}, eng.rules, { trophy_vp_to_win: 5, vp_to_win: 5 });
     eng.createMatch({
       seed: SEED, mode: 'tutorial', startPlayer: 0,
       name0: who.name || 'Rekrut', name1: 'Übungsgegner',

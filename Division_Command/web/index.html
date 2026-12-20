@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Division Command 0.708 Alpha</title>
+  <title>Division Command 0.710 Alpha</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#12140f">
   <link rel="stylesheet" href="css/app.css?v=t265">
@@ -48,7 +48,7 @@
   <template id="match-tpl">
   <div id="app">
     <header class="topbar">
-      <h1>DIVISION COMMAND <span class="ver">0.708 α</span></h1>
+      <h1>DIVISION COMMAND <span class="ver">0.710 α</span></h1>
       <div class="hud-center">
         <div class="hud-scn"><span id="hud-scn">Gefecht</span><span class="nowplay" id="nowplay"></span></div>
         <div class="meta" id="turnmeta">Lobby</div>
@@ -188,7 +188,7 @@
   <audio id="bgm" autoplay preload="auto" src="assets/audio/menue/Division%20Command%20(Remastered).wav"></audio>
   <audio id="bgm-battle" preload="auto"></audio>
   <div id="kick-veil"><p id="kick-msg">Viel Glück</p></div>
-  <div id="dc-version">Alpha 0.708</div>
+  <div id="dc-version">Alpha 0.710</div>
 
   <div id="title-root" class="boot-intro">
       <div class="title-world" id="title-world" aria-hidden="true">
@@ -201,7 +201,7 @@
       </div>
       <div class="title-brand">
         <img class="title-logo" src="assets/title-logo.png?v=6" alt="Division Command" width="1381" height="507">
-        <p class="sub ver-big" hidden>Alpha 0.708</p>
+        <p class="sub ver-big" hidden>Alpha 0.710</p>
       </div>
     <div class="title-panel" id="menu-panel">
       <div id="scr-boot" class="screen on splash">
@@ -301,7 +301,7 @@
 
       <div id="scr-library" class="screen">
         <h1 class="page-title">BIBLIOTHEK</h1>
-        <p class="tiny" id="lib-build">Stand 0.708</p>
+        <p class="tiny" id="lib-build">Stand 0.710</p>
         <p class="tiny lib-hint">Klick = große Ansicht · Doppelklick = eine Kopie ins Deck · im Deck: Doppelklick legt zurück. Kopien: Gold 1× · Silber 2× · Bronze 4× · 2 verschiedene Doktrinen.</p>
         <div class="lib-wrap">
           <div class="lib-main">
@@ -557,7 +557,7 @@
             </div>
 <button type="button" data-hilfe="stand">Entwicklungsstand</button>
             <div class="hilfe-sub" data-for="stand">
-              <button type="button" data-jump="version">Version 0.708</button>
+              <button type="button" data-jump="version">Version 0.710</button>
               <button type="button" data-jump="stand-engine">Regeln & Engine</button>
               <button type="button" data-jump="karten">Karten & Grafik</button>
               <button type="button" data-jump="stand-bot">Bot & Balance</button>
@@ -615,7 +615,7 @@
               <p>Das Spiel soll vom Blauhelm bis zum Abgrund der Kriegsführung reichen: Logistik, Aufklärung und Versorgung auf der einen Seite, Propaganda, Opfer und Flächenwirkung auf der anderen. Klassen sind Infanterie, Rad und Kette. Artillerie und Panzer sind Klassen, keine Tags. Tags vergibt du selbst und hängst die Effekte später daran.</p>
 
               <h2 id="regeln">Spielregeln</h2>
-              <p>Eine Partie gewinnt vor allem über <strong>Siegpunkte (SP)</strong>: zuerst <strong>5 SP</strong> (Trophy-Modus). SP kommen aus Elite-Kills (+2), Durchbrüchen (Abschnitt halten, bis 3× pro Flanke), Doktrin-Zielen und Karten. Ab Zug 26 gilt das Sicherheitsnetz (keine Front → Niederlage), ab Zug 28 entscheidet die SP-Wertung. Aufgabe und weißer Frieden bleiben. Der Ablagestapel kann neu gemischt werden, wenn das Deck leer ist. Ein Deck hat genau 60 Karten plus 2 verschiedene Doktrinen; Deckbau und Partiestart lassen andere Größen nicht zu. Eigene Decks dürfen Karten aller Nationen und neutrale Karten frei mischen; die Nationenpools sind Identität und Filter, keine Deckbausperre. Die Starthand hat 5 Karten, die Hand darf auf 7 wachsen. <strong>Mulligan:</strong> einmal je Partie im ersten eigenen Zug, vor jeder anderen Aktion, für 1&nbsp;AP die ganze Hand ins Deck mischen und 5 neue Karten ziehen. Wer beginnt, entscheidet der <strong>Münzwurf</strong>. Beide Spieler haben im <strong>ersten Zug 5 AP</strong>. Der Startspieler zieht in Zug 1 keine Karte; der zweite Spieler zieht zu Beginn seines ersten Zuges eine Karte (5→6). Kopienlimit nach Seltenheit: <strong>Bronze höchstens 4×</strong>, <strong>Silber 2×</strong>, <strong>Gold 1×</strong> (gleiche Namen zählen zusammen). Zwei verschiedene Doktrinen liegen offen und gelten die Partie über.</p>
+              <p>Eine Partie gewinnt vor allem über <strong>Siegpunkte (SP)</strong>: zuerst <strong>10 SP</strong> (Trophy-Modus im Gefecht; Kampagne/Roguelite 5 SP, Boss 6 SP; Tutorial 5 SP). SP kommen aus Elite-Kills (+2), Durchbrüchen (Abschnitt halten, bis 3× pro Flanke), Doktrin-Zielen und Karten. Ab Zug 26 gilt das Sicherheitsnetz (keine Front → Niederlage), ab Zug 28 entscheidet die SP-Wertung. Aufgabe und weißer Frieden bleiben. Der Ablagestapel kann neu gemischt werden, wenn das Deck leer ist. Ein Deck hat genau 60 Karten plus 2 verschiedene Doktrinen; Deckbau und Partiestart lassen andere Größen nicht zu. Eigene Decks dürfen Karten aller Nationen und neutrale Karten frei mischen; die Nationenpools sind Identität und Filter, keine Deckbausperre. Die Starthand im Gefecht hat 7 Karten (Handlimit 7; Kampagne/Roguelite bleiben bei Starthand 5). <strong>Mulligan:</strong> einmal je Partie im ersten eigenen Zug, vor jeder anderen Aktion, für 1&nbsp;AP die ganze Hand ins Deck mischen und 7 neue Karten ziehen. Wer beginnt, entscheidet der <strong>Münzwurf</strong>. Beide Spieler haben im <strong>ersten Zug 5 AP</strong>. Der Startspieler zieht in Zug 1 keine Karte; der zweite Spieler zieht zu Beginn seines ersten Zuges eine Karte (bei voller Hand von 7 Karten geht sie auf den Ablagestapel, außer es wurde zuvor eine Reaktion gespielt). Kopienlimit nach Seltenheit: <strong>Bronze höchstens 4×</strong>, <strong>Silber 2×</strong>, <strong>Gold 1×</strong> (gleiche Namen zählen zusammen). Zwei verschiedene Doktrinen liegen offen und gelten die Partie über.</p>
               <p>Einheiten kommen auf eine eigene Frontstellung <strong>offen</strong> (nicht verdeckt) und handeln erst im nächsten eigenen Zug. Frisch gelegt sind sie <strong>eingegraben</strong>: ein Schild-Symbol zeigt den Schutz — nicht angreifbar und nicht Ziel gezielter Effekte bis zum Beginn des nächsten eigenen Zugs, plus +1 DEF. Flächenschaden (z.&nbsp;B. „Allen Feinden … Schaden“) trifft trotzdem. Unterstützung kommt in den Support und bleibt dort, bis sie zerstört, entfernt oder ausgeschaltet wird. Einsätze wirken sofort und gehen danach auf den Ablagestapel. Ausrüstung hängt an einer Einheit, wenn ihr Text das sagt. Doktrinen werden nicht gespielt, sie liegen von Anfang an offen.</p>
               <p>Ein Angriff kostet 1 AP. Soforteinsätze und Ausrüstung kosten den auf der Karte gedruckten AP-Wert (Rabatte gelten; Soforteinsätze mindestens 0 AP). Schaden senkt die Stabilität. Bei 0 ist die Einheit weg. Die Stellung bleibt leer. Niemand rückt automatisch nach. Der Verteidiger schlägt zurück, falls sie den Treffer übersteht und ihr Text das nicht verbietet. Bei Artillerie-Angriffen nur, wenn die angegriffene Einheit die Artillerie selbst mit ihrer Reichweite erreichen könnte. Eingegrabene Einheiten erscheinen nicht als legale Angriffsziele.</p>
               <p><strong>Steilfeuer I–V</strong> steuert die Artillerie-Reichweite (Chip auf der Karte), nicht den Schaden. I = Reichweite 3 (Mörser), II = 5 (Haubitzen), III = 7 (Werfer/Raketen), IV = jede Fronteinheit, V = ganze Front plus Supportzone (+2 AP Aufpreis, gesamt 3 AP; Frontangriff bleibt 1 AP). Fernschuss (+1) nur bei I–III. Das frühere Wort „Indirektes Feuer“ entfällt. Ziel anklicken, Kampf läuft von selbst.</p>
@@ -805,7 +805,8 @@
 
             <article class="hilfe-page dossier" id="hilfe-stand">
               <p class="tiny">Stand 12.&nbsp;November&nbsp;2026, nachgezählt im Code auf <code>main</code> nach t270 (Analyse t265, Kartenreparatur t267, Balance und Eindeutigkeit t268, einheitliche Schrift t270, Analyse t271). Alle Zahlen stammen aus Katalog, Tests und Messdateien im Repo.</p>
-              <h2 id="version">Version 0.708 Alpha</h2>
+              <h2 id="version">Version 0.710 Alpha</h2>
+              <p>Gesetzte Version 0.710 (Tag v0.710 vom 20.&nbsp;12.&nbsp;2026). Gegenüber 0.708: <b>Gefechtsregeln angepasst.</b> Das Gefecht wird mit 7 Handkarten gespielt (Starthand 5 → 7, Handlimit 7 unverändert; Mulligan zieht 7) und geht um 10 Siegpunkte statt 5 (<code>trophy_vp_to_win</code> / <code>vp_to_win</code> 5 → 10). Die Siegpunkt-Frontskala zeigt bei mehr als 5 SP zwei kompakte Fünferreihen. Kampagne/Roguelite (Starthand 5, 5 SP, Boss 6 SP) und Tutorial (5 SP) bleiben unverändert. Offline-Cache: <code>divcmd-alpha49k</code>.</p>
               <p>Gesetzte Version 0.708 (Tag v0.708 vom 18.&nbsp;12.&nbsp;2026). Gegenüber 0.706: <b>Offiziersakte neu geordnet.</b> Am Desktop stehen Name, Nation, Person, Uniform, Kopfbedeckung und Narben in einer schmalen, leicht durchscheinenden Spalte links; Porträt, Rangvorschau und „Akte anlegen“ stehen rechts. Die Bildmitte des Hintergrunds bleibt frei. Auf dem Handy scheint der Hintergrund durch eine weniger deckende Fläche. Spielregeln unverändert.</p>
               <p>Gesetzte Version 0.706 (Tag v0.706 vom 18.&nbsp;12.&nbsp;2026). Gegenüber 0.704: <b>Mützen für alle 16 Nationen.</b> Die Offiziersakte bietet jetzt auch für Steinmark, Vael, Vesper, Eldran, Namar, Orthea, Dargan, Lyr, Caldris, Merovan und Theryn die Schirmmütze und die nationale Zweitmütze (Feldmütze oder Barett) als eigene Ebenen an, je Rang passend aufgesetzt und mit dem Rang prächtiger. Spielregeln unverändert.</p>
               <p>Gesetzte Version 0.704 (Tag v0.704 vom 17.&nbsp;12.&nbsp;2026). Gegenüber 0.702: <b>Feldzugkarte mit Provinzen.</b> Jede Nation hat jetzt 5 Provinzen nach ihrer Lore, die Hauptstadt ist immer das letzte Gebiet. Die 5 Gefechte eines Feldzugs erobern die Provinzen nacheinander, von der Grenze bis zur Hauptstadt; fällt die Hauptstadt, ist das ganze Land erobert. Umschalter „Weltkarte“ / „Feldzugkarte“ in der Kampagne. Die Weltkarte ist detailreicher: feinere Küsten und Grenzen, Gelände, Flüsse, Hauptstädte, Frontlinie, Planquadrate und Windrose. Spielregeln unverändert.</p>
@@ -935,6 +936,7 @@
                   <tr><td>18.&nbsp;11.</td><td>t300 / Version 0.624: Linienkrieg, Auffangen, Gepanzerter Fuß und Entsatz abgeschwächt; Balance-Gate misst Nationen und Doktrinen bei jeder Änderung.</td></tr>
                   <tr><td>19.&nbsp;11.</td><td>t301 / Version 0.626: Etappensicherung heilt statt +1 DEF; Caldris 62,5/64,3&nbsp;% → 49,9/47,2&nbsp;%.</td></tr>
                   <tr><td>20.&nbsp;11.</td><td>t318 / Version 0.636: Neue Kartengrafik (Stil der kleinen Karten, eigenes festes Muster je Karte), Ausrüstung mit Winkeln je Stufe, Vorschaubilder für Laufband, Muster im Editor neu würfeln.</td></tr>
+                  <tr><td>20.&nbsp;12.</td><td>t386 / Version 0.710: Gefecht auf 7 Handkarten (Starthand 5→7, Handlimit 7) und 10 Siegpunkte (5→10) umgestellt; zweireihige SP-Frontskala bei &gt;5 SP; Kampagne/Roguelite (5 Starthand, 5 SP / Boss 6 SP) und Tutorial (5 SP) unverändert; Cache divcmd-alpha49k.</td></tr>
                   <tr><td>18.&nbsp;12.</td><td>t381 / Version 0.708: Offiziersakte (Charakterwahl) neu geordnet – Auswahl links, Porträt rechts, freie Bildmitte, mehr vom Hintergrundbild sichtbar.</td></tr>
                   <tr><td>18.&nbsp;12.</td><td>t380 / Version 0.706: Mützen-Layer (Schirmmütze + Feldmütze bzw. Barett) für die übrigen 11 Nationen – alle 16 Nationen in der Offiziersakte vollständig.</td></tr>
                   <tr><td>17.&nbsp;12.</td><td>t378 / Version 0.704: Kampagne – Feldzugkarte mit 5 Provinzen je Nation (Gefechte erobern sie nacheinander bis zur Hauptstadt), detailreichere Weltkarte.</td></tr>
@@ -1115,7 +1117,7 @@
       });
     }
     (function () {
-      document.title = window.DC_BUILD_LABEL || 'Division Command 0.708 Alpha';
+      document.title = window.DC_BUILD_LABEL || 'Division Command 0.710 Alpha';
       var dcVer = document.getElementById('dc-version');
       if (dcVer) dcVer.textContent = 'Alpha ' + (window.DC_VERSION || '0.624');
       var bgm = document.getElementById('bgm');

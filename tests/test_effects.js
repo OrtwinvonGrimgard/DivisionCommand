@@ -462,6 +462,7 @@ function main() {
     const u = putUnit(eng, 0, infCard().id, 'C', 0);
     equipOn(eng, u, 'dc_b_aktenzeichen_352');
     u.def = Math.max(1, (u.defMax || u.def) - 1);
+    if (eng.player(0).hand.length >= (eng.rules.max_hand || 7)) eng.player(0).hand.pop();
     const handBefore = eng.player(0).hand.length;
     eng._heal(u, 1);
     assert(eng.player(0).hand.length === handBefore + 1, 'Aktenzeichen draw on heal');

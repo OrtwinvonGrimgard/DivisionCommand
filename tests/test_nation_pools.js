@@ -131,7 +131,7 @@ for (const c of NP) {
     const hid = dummy(eng, 1, 'R', 2, 30); hid.facedown = true;
     const enemyL = L.put(eng, 1, codes.includes('IGNORE_DEF') ? 't_wallpz' : 't_wall', 'L', 0); enemyL.def = enemyL.defMax = 30;
     const nb = dummy(eng, 0, 'C', 1, 10);
-    const pk = q.hand.length; q.hand.push(eng.instFromId(INF.id, 1));
+    if (q.hand.length >= 7) q.hand = q.hand.slice(0, 6); const pk = q.hand.length; q.hand.push(eng.instFromId(INF.id, 1));
     const nbDef0 = stats(eng, nb).def;
     const { inst, spent, expect } = deploy(eng, c, 'C', 0);
     assert.equal(spent, expect, c.id + ' AP-Kosten');
@@ -227,7 +227,7 @@ for (const c of NP) {
       if (oa) { assert.equal(d0 - tgt.def, atkNow + (oa.param.bonus || 0), c.id + ' Bonus'); if (oa.param.self) assert(hd0 - host.def >= oa.param.self, c.id + ' Eigenschaden'); }
       if (first) { host.attackUsed = false; assert.equal(stats(eng, host).atk, atkNow - first.param.atk, c.id + ' erster Angriff verbraucht'); }
     }
-    if (c.effects.some((e) => e.code === 'ON_DESTROY_DRAW')) { for (let i = 0; i < 3; i++) p.deck.push(eng.instFromId(INF.id, 0)); const h0 = p.hand.length; eng._destroy(eng.findInst(host.uid)); assert.equal(p.hand.length, h0 + c.effects.find((e) => e.code === 'ON_DESTROY_DRAW').param.draw, c.id + ' Ziehen'); }
+    if (c.effects.some((e) => e.code === 'ON_DESTROY_DRAW')) { p.hand = p.hand.slice(0, 4); for (let i = 0; i < 3; i++) p.deck.push(eng.instFromId(INF.id, 0)); const h0 = p.hand.length; eng._destroy(eng.findInst(host.uid)); assert.equal(p.hand.length, h0 + c.effects.find((e) => e.code === 'ON_DESTROY_DRAW').param.draw, c.id + ' Ziehen'); }
   } else if (c.typ === 'Unterstützung') {
     const own = dummy(eng, 0, 'C', 0, 10), foe = dummy(eng, 1, 'C', 0, 10);
     const so = stats(eng, own), sf = stats(eng, foe);
@@ -251,7 +251,7 @@ for (const c of NP) {
     assert.equal(stats(eng, foe).atk, Math.max(0, sf.atk - (has('AURA_ENEMY_ATK') ? 1 : 0)), c.id + ' Feind ATK');
     if (has('REDUCE_DAMAGE')) { const d0 = own.def; eng._damage(own, 2, {}); assert.equal(d0 - own.def, 1, c.id + ' −1'); }
     if (has('TURN_DRAW') || has('TURN_AP')) {
-      const ctl = fresh(); for (const e of [eng, ctl]) for (let i = 0; i < 6; i++) e.player(0).deck.push(e.instFromId(INF.id, 0));
+      const ctl = fresh(); for (const e of [eng, ctl]) { e.player(0).hand = e.player(0).hand.slice(0, 4); for (let i = 0; i < 6; i++) e.player(0).deck.push(e.instFromId(INF.id, 0)); }
       for (const e of [eng, ctl]) { e.dispatch({ type: 'END_TURN', player: 0 }); e.dispatch({ type: 'END_TURN', player: 1 }); }
       if (has('TURN_DRAW')) assert.equal(eng.player(0).hand.length - p.hand.length, 0); // gleicher Spieler
       const dh = eng.player(0).hand.length - ctl.player(0).hand.length, dap = eng.player(0).ap - ctl.player(0).ap;

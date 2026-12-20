@@ -6680,7 +6680,7 @@
       return Number(p.ap || 0) >= Number(this.rules.mulligan_ap != null ? this.rules.mulligan_ap : 1);
     }
     /**
-     * Mulligan: ganze Hand ins Deck mischen, neue Starthand (`hand_start`, 5) ziehen, `mulligan_ap` (1) AP zahlen.
+     * Mulligan: ganze Hand ins Deck mischen, neue Starthand (`hand_start`, 7) ziehen, `mulligan_ap` (1) AP zahlen.
      * Einmal je Partie, nur vor der ersten eigenen Aktion im ersten Zug.
      * @param {number} pid 0|1
      * @returns {{ok: boolean, error?: string}}
@@ -6689,13 +6689,13 @@
       if (!this.canMulligan(pid)) return { ok: false, error: 'Mulligan nur im ersten eigenen Zug vor jeder anderen Aktion (1 AP)' };
       const p = this.player(pid);
       const cost = Number(this.rules.mulligan_ap != null ? this.rules.mulligan_ap : 1);
-      const n = Number(this.rules.mulligan_hand || this.rules.hand_start || 5);
+      const n = Number(this.rules.mulligan_hand || this.rules.hand_start || 7);
       p.ap -= cost;
       p.deck = p.deck.concat(p.hand);
       this._shuffle(p.deck);
       p.hand = [];
       p.flags.mulliganDone = true;
-      // Neue Starthand ohne Einzel-Ziehereignisse (sonst fünf „zieht eine Karte“-Einblendungen); ein Sammelereignis folgt.
+      // Neue Starthand ohne Einzel-Ziehereignisse (sonst sieben „zieht eine Karte“-Einblendungen); ein Sammelereignis folgt.
       const wasMuted = this.state._muteEvents;
       this.state._muteEvents = true;
       try { this._draw(p, n); } finally { this.state._muteEvents = wasMuted; }

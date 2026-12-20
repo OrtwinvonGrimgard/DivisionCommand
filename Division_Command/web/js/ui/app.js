@@ -672,7 +672,7 @@
       eventPlaying = false; eventFlying = false;
       var ov = $('#overlay');
       if (ov) ov.style.display = 'none';
-      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.708 Alpha');
+      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.710 Alpha');
       window.dcTimerHold = true;
       render();
       // t256: Münzwurf erst nach dem Einblend-Countdown zeigen. Vorher lag er unter dem
@@ -3546,7 +3546,7 @@ document.querySelectorAll('#my-front .slot.empty, #my-support .slot.empty').forE
   function hudSpFront(me, foe, vpNeed) {
     var el = document.getElementById('sp-front');
     if (!el || !me || !foe) return;
-    var need = Math.max(1, Number(vpNeed) || 5), slots = Math.min(need, 10);
+    var need = Math.max(1, Number(vpNeed) || 10), slots = Math.min(need, 10);
     function side(p, cls) {
       var v = Number(p.vp) || 0, m = '';
       for (var i = 0; i < slots; i++) m += '<i class="spf-m' + (i < v ? ' on' : '') + '"></i>';
@@ -3554,6 +3554,7 @@ document.querySelectorAll('#my-front .slot.empty, #my-support .slot.empty').forE
       return '<span class="spf-side ' + cls + lead + '"><span class="spf-name">' + escapeHtml(p.name) + '</span>' +
         '<span class="spf-medals" aria-hidden="true">' + m + '</span><b class="spf-val">' + v + '</b></span>';
     }
+    el.classList.toggle('sp-two-row', slots > 5);
     var html = side(me, 'me') + '<span class="spf-goal" title="Siegpunkte zum Sieg"><small>Ziel</small><b>' + need + '</b><small>SP</small></span>' + side(foe, 'foe');
     if (el.innerHTML !== html) el.innerHTML = html;
     var t = 'Siegpunkte: ' + me.name + ' ' + (Number(me.vp) || 0) + ', ' + foe.name + ' ' + (Number(foe.vp) || 0) + ' – Sieg bei ' + need;
@@ -3607,7 +3608,7 @@ document.querySelectorAll('#my-front .slot.empty, #my-support .slot.empty').forE
     var apNote1 = (st.turn === 1 && st.startCoin && st.startCoin.winner === 1 && st.active === 1) ? startNote : '';
     var vpNeed = (engine._trophyVpToWin && engine._trophyActive && engine._trophyActive())
       ? engine._trophyVpToWin()
-      : (Number((engine.rules && engine.rules.vp_to_win) || 5));
+      : (Number((engine.rules && engine.rules.vp_to_win) || 10));
     var apTurn = Number((engine.rules && engine.rules.ap_per_turn) || 5);
     hudPlate($('#ap0'), p0, apNote0, vpNeed, apTurn, viewer === 0, st.active === 0);
     hudPlate($('#ap1'), p1, apNote1, vpNeed, apTurn, viewer === 1, st.active === 1);

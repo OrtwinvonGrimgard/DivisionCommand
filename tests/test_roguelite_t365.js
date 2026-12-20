@@ -92,7 +92,7 @@ fights.forEach((n) => {
 ok(fights[0].bot.model === 'schloter' && run.nodes[6].bot.model === 'test', 'Schwierigkeit steigt: Schloter → Test');
 ok(fights[0].enemy.cards.length < run.nodes[6].enemy.cards.length, 'Gegnerdeck wächst bis zum Boss');
 const enc = R.encounterFor(run);
-ok(enc && enc.deck0.length === 20 && enc.deck1.length === 20 && enc.botCfg.model === 'schloter' && Object.keys(enc.rules).length === 0, 'encounterFor Knoten 1');
+ok(enc && enc.deck0.length === 20 && enc.deck1.length === 20 && enc.botCfg.model === 'schloter' && enc.rules.trophy_vp_to_win === 5 && enc.rules.hand_start === 5, 'encounterFor Knoten 1 (Roguelite-Grundregeln 5 SP / 5 Starthand)');
 const boss = JSON.parse(JSON.stringify(run)); boss.current = 6;
 ok(R.encounterFor(boss).rules.trophy_vp_to_win === 6, 'Boss-Modifikator als Regel-Override');
 ok(R.rulesFor({ modifiers: ['plus_ap'] }).ap_per_turn === 6, '+1 AP nur als Modifikator');
@@ -248,7 +248,7 @@ pr.current = 6;
 const eb = play(R.encounterFor(pr), 5002);
 ok(eb.rules.trophy_vp_to_win === 6 && eb.rules.ap_per_turn === 5, 'Boss: Override nur für diese Partie');
 ok(eb.state.winner === 0 || eb.state.winner === 1, 'Boss (20 gegen 40) endet mit Sieger, Zug ' + eb.state.turn);
-ok(new w.DCEngine.Engine(C, { seed: 1 }).rules.trophy_vp_to_win === 5, 'Ohne Override Standardregeln');
+ok(new w.DCEngine.Engine(C, { seed: 1 }).rules.trophy_vp_to_win === 10, 'Ohne Override Standardregeln (Gefecht 10 SP)');
 
 /* ---------- 9. Einbindung (statisch) ---------- */
 const html = fs.readFileSync(path.join(L.WEB, 'index.html'), 'utf8');

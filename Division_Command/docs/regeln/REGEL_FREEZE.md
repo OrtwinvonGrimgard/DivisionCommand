@@ -12,7 +12,7 @@ Quelle der Wahrheit: `web/js/data/catalog.js` → `rules` + [SIEGBEDINGUNGEN.md]
 
 | Knob | Wert |
 |---|---|
-| `trophy_vp_to_win` | 5 |
+| `trophy_vp_to_win` | 10 *(Gefecht seit v0.710; vorher 5; Kampagne/Roguelite 5, Boss 6; Tutorial 5)* |
 | `trophy_elite_vp` | 2 |
 | `trophy_durchbruch_max_claims` | 3 |
 | `trophy_durchbruch_cooldown` | 2 |
@@ -28,7 +28,7 @@ Playtest-Zielbild: VP-Siege ≥70 %, Sicherheitsnetz ≤25 %, Median ~14–18 Z�
 
 - `opening_coin`: true (Münzwurf, seed-deterministisch; LAN über Host-State).
 - `opening_starter_ap_penalty`: **0** → beide Spieler **5 AP im ersten Zug** (t257; vorher 2 → 3 AP seit t238, davor 1 → 4 AP).
-- Starthände 5/5; Startspieler zieht in Zug 1 nicht; Zweiter +1 Karte beim Zugbeginn.
+- Starthände im Gefecht 7/7 (`hand_start: 7`, `max_hand: 7`, seit v0.710; vorher 5/5; Kampagne/Roguelite 5/5); Startspieler zieht in Zug 1 nicht; Zweiter +1 Karte beim Zugbeginn (bei voller Hand Ablage).
 
 ## Weitere eingefrorene Kernregeln (Nov 2026)
 

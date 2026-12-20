@@ -218,11 +218,13 @@ function put(eng, pid, cardId, section, row) {
   });
   assert(eng.player(0).hand.length === DC_CATALOG.rules.hand_start, 'P1 opening = hand_start');
   assert(eng.player(1).hand.length === DC_CATALOG.rules.hand_start, 'P2 opening = hand_start (no extra opening card)');
+  const deckBefore = eng.player(1).deck.length;
   const before = eng.player(1).hand.length;
   eng.player(0).hand = eng.player(0).hand.slice(0, 7);
   eng.dispatch({ type: 'END_TURN', player: 0 });
   assert(eng.state.active === 1, 'P2 becomes active');
-  assert(eng.player(1).hand.length === before + 1, 'P2 drew +1 at turn start, got ' + eng.player(1).hand.length);
+  assert(eng.player(1).deck.length === deckBefore - 1, 'P2 drew 1 from deck at turn start');
+  assert(eng.player(1).hand.length === Math.min(DC_CATALOG.rules.max_hand, before + 1), 'P2 hand respects max_hand after turn-start draw, got ' + eng.player(1).hand.length);
 }
 
 

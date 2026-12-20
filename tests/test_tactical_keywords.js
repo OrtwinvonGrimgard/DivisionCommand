@@ -156,7 +156,7 @@ test('Einsatzaufschlag nach Heranführung/Ablösung; nur erfolgreicher Einsatz v
  p.ap=2;act(e,1,'CHOOSE_SLOT',{slot:{section:'C',row:0}});assert.equal(p.ap,0);assert(!e.player(0).flags.tacInterdict);assert.equal(e.findInst(c.uid).zone,'front');
 });
 test('kostenloser Hand-/Ablage-Einsatz kostet unter Anmarschstörung genau 1 AP',()=>{
- for(const from of ['hand','grave']){const {e}=interdiction('L');end(e);const p=e.player(1),c=e.instFromId('tac_inf',1);p.ap=0;p[from].push(c);
+ for(const from of ['hand','grave']){const {e}=interdiction('L');end(e);const p=e.player(1),c=e.instFromId('tac_inf',1);p.ap=0;p[from]=[c];
   const fx=from==='hand'?{code:'PLAY_FREE'}:{code:'RETURN_UNIT_GRAVE',param:{def:2}};
   e._applyEffect(p,null,fx);assert(p[from].includes(c));assert(!p.front.L[0]);assert(e.player(0).flags.tacInterdict);
   p.ap=1;e._applyEffect(p,null,fx);assert.equal(p.ap,0);assert.equal(p.front.L[0].uid,c.uid);assert(!e.player(0).flags.tacInterdict);

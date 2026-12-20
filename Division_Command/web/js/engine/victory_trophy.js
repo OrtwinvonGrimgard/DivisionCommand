@@ -2,7 +2,7 @@
  * Trophy-Siegmodus (`victory_mode: 'trophy'`, Kandidat K).
  *
  * Vorgabe im Katalog ist Trophy; Legacy `classic` bleibt wählbar.
- * Knöpfe (K): 5 SP, Safety 26/28, Doktrin-Bedarf ×0,65, Elite +2 SP.
+ * Knöpfe (K): 10 SP, Safety 26/28, Doktrin-Bedarf ×0,65, Elite +2 SP.
  * Doktrin-Ziele sind nicht nationsgebunden. Siehe `docs/regeln/SIEGBEDINGUNGEN.md`.
  *
  * Installiert sich am Engine-Prototyp, sobald die Datei nach `engine.js` lädt.
@@ -50,7 +50,7 @@
     dc_dok_zielangriff: { id: 'dc_dok_zielangriff', name: 'Zielangriff', label: '3 gegnerische Fronteinheiten zerstören', need: 3, event: 'enemy_front_kill'}
   };
 
-  var VP_WIN = 5;
+  var VP_WIN = 10;
   var SAFETY_EMPTY_FROM = 26;
   var SAFETY_VP_CAP_TURN = 28;
 
