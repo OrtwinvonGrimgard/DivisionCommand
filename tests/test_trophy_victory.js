@@ -76,6 +76,7 @@ function makeTrophy(doctrine0, doctrine1) {
     name0: 'A', name1: 'B',
     startPlayer: 0,
   });
+  eng.player(0).hand = []; eng.player(1).hand = []; // t388: keine zufälligen Reaktionskarten aus der gemischten Starthand
   assert(eng._trophyActive(), 'trophy active');
   assert(eng._trophyVpToWin() === 5, 'vp to win 5');
   return eng;

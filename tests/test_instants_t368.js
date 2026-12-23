@@ -62,7 +62,7 @@ ok(fails > 0, 'Fehlschläge kamen vor');
 ok(playable >= 20 && needTarget >= 10 && noTarget >= 3, 'im eigenen Zug spielbar: ' + playable + ' (mit Ziel ' + needTarget + ', ohne ' + noTarget + ')');
 
 // 3) Konkrete Karten aus dem Spieltest im eigenen Zug
-for (const name of ['Absetzung', 'Unterschreiben', 'Methodischer Vorstoß', 'Treueeid', 'Märtyrersegen', 'Schutzblatt', 'Zweite Linie', 'Napalm']) {
+for (const name of ['Abberufung', 'Befehl abzeichnen', 'Methodischer Vorstoß', 'Treueeid', 'Märtyrersegen', 'Schutzblatt', 'Zweite Linie', 'Napalm']) {
   const { eng, pid, p } = board(3);
   const card = eng.instFromId(idOf(name), pid); p.hand = [card];
   const ex = eng.explainPlay(pid, card.uid);

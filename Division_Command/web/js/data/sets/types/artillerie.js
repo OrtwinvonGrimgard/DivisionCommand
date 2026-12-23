@@ -67,8 +67,23 @@ window.DC_SET_TYPES["Artillerie"] = [
       "leicht",
       "moerser"
     ],
-    "text": "Steilfeuer I.",
-    "effects": [],
+    "text": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.",
+    "effects": [
+      {
+        "code": "NML_ABILITY",
+        "param": {
+          "ap": 1,
+          "reach": "section",
+          "ops": [
+            {
+              "op": "lay",
+              "token": "dc_tok_nebel",
+              "side": "any"
+            }
+          ]
+        }
+      }
+    ],
     "flavor": "Ein Schuss ein Treffer! Aber wir nehmen sicherheitshalber drei…",
     "image": "artillerie/A059.jpg",
     "max_copies": 2,
@@ -77,7 +92,7 @@ window.DC_SET_TYPES["Artillerie"] = [
       "Fernschuss"
     ],
     "rules": [
-      "Steilfeuer I."
+      "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt."
     ],
     "rarity": "bronze"
   },
@@ -193,7 +208,7 @@ window.DC_SET_TYPES["Artillerie"] = [
     "status": "live",
     "typ": "Einheit",
     "klasse": "Artillerie",
-    "name": "Kaliberzeile",
+    "name": "Kaliberbatterie",
     "ap": 4,
     "atk": 4,
     "def": 2,
@@ -225,7 +240,7 @@ window.DC_SET_TYPES["Artillerie"] = [
     "status": "live",
     "typ": "Einheit",
     "klasse": "Artillerie",
-    "name": "Munitionskehle",
+    "name": "Nachschubbatterie",
     "ap": 2,
     "atk": 2,
     "def": 2,
@@ -258,7 +273,7 @@ window.DC_SET_TYPES["Artillerie"] = [
     "status": "live",
     "typ": "Einheit",
     "klasse": "Artillerie",
-    "name": "Flächenauftrag",
+    "name": "Flächenbeschuss",
     "ap": 4,
     "atk": 3,
     "def": 3,
@@ -497,7 +512,7 @@ window.DC_SET_TYPES["Artillerie"] = [
     "status": "live",
     "typ": "Einheit",
     "klasse": "Artillerie",
-    "name": "Wellenbrecher",
+    "name": "Brandungsbatterie",
     "ap": 4,
     "atk": 5,
     "def": 1,
@@ -1737,7 +1752,7 @@ window.DC_SET_TYPES["Artillerie"] = [
     "status": "live",
     "typ": "Einheit",
     "klasse": "Artillerie",
-    "name": "Stumpfrohr",
+    "name": "Kurzrohrgeschütz",
     "ap": 3,
     "atk": 3,
     "def": 3,
@@ -2029,7 +2044,7 @@ window.DC_SET_TYPES["Artillerie"] = [
     "status": "live",
     "typ": "Einheit",
     "klasse": "Artillerie",
-    "name": "Manschettenrohr",
+    "name": "Manschetten-Batterie",
     "ap": 3,
     "atk": 3,
     "def": 3,
@@ -2489,7 +2504,7 @@ window.DC_SET_TYPES["Artillerie"] = [
     "status": "live",
     "typ": "Einheit",
     "klasse": "Artillerie",
-    "name": "Verspätungsfeuer",
+    "name": "Verzögerungsfeuer",
     "ap": 2,
     "atk": 3,
     "def": 1,
@@ -4110,7 +4125,7 @@ window.DC_SET_TYPES["Artillerie"] = [
     "status": "live",
     "typ": "Einheit",
     "klasse": "Artillerie",
-    "name": "Untersuchungsalve",
+    "name": "Untersuchungssalve",
     "ap": 5,
     "atk": 6,
     "def": 2,
@@ -4440,7 +4455,7 @@ window.DC_SET_TYPES["Artillerie"] = [
     "status": "live",
     "typ": "Einheit",
     "klasse": "Artillerie",
-    "name": "Feuerleit",
+    "name": "Feuerleitbatterie",
     "ap": 4,
     "atk": 4,
     "def": 2,
@@ -4569,5 +4584,47 @@ window.DC_SET_TYPES["Artillerie"] = [
     "max_copies": 1,
     "collector": "B442",
     "rarity": "bronze"
+  },
+  {
+    "id": "dc_nml_gaswerfer",
+    "set": "set_alpha",
+    "status": "live",
+    "typ": "Einheit",
+    "klasse": "Artillerie",
+    "name": "Gaswerfertrupp",
+    "ap": 3,
+    "atk": 2,
+    "def": 2,
+    "verdeckt_ok": true,
+    "tags": [
+      "einheit",
+      "artillerie",
+      "gasmaske"
+    ],
+    "text": "Gegen Giftgas immun. 2 AP, statt Angriff: Giftgas vor einen Gegner im Abschnitt.",
+    "effects": [
+      {
+        "code": "NML_ABILITY",
+        "param": {
+          "ap": 2,
+          "reach": "section",
+          "ops": [
+            {
+              "op": "lay",
+              "token": "dc_tok_giftgas",
+              "side": "enemy"
+            }
+          ]
+        }
+      }
+    ],
+    "flavor": "Der Wind hat das letzte Wort.",
+    "art_status": "platzhalter",
+    "max_copies": 4,
+    "collector": "A209",
+    "rarity": "gold",
+    "rules": [
+      "Gegen Giftgas immun. 2 AP, statt Angriff: Giftgas vor einen Gegner im Abschnitt."
+    ]
   }
 ];

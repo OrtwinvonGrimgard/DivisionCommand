@@ -40,9 +40,9 @@ function num(s) { if (s == null) return null; const n = parseInt(s, 10); return 
  * Textaussagen: Art, Zahl, Satz. Familien = Effektcodes, die diese Aussage tragen können (Regex).
  */
 const CLAIMS = [
-  { kind: 'draw', re: /\b(?:ziehe|ziehst du|ziehen|zieht)\s+(\d+|eine?n?)\b/gi, fam: /DRAW|PEEK|DISCARD|ARMAGEDDON|CARD|HAND|DECK|TUTOR|SEARCH|INF|RECRUIT|CYCLE/ },
+  { kind: 'draw', re: /\b(?:ziehe|ziehst du|ziehen|zieht)\s+(\d+|eine?n?)\b/gi, fam: /NML_SECTION|DRAW|PEEK|DISCARD|ARMAGEDDON|CARD|HAND|DECK|TUTOR|SEARCH|INF|RECRUIT|CYCLE/ },
   { kind: 'dmg', re: /(\d+)\s+Schaden/g, fam: /DAMAGE|DMG|STRIKE|NAPALM|BOMB|FIRE|SCHADEN|MINE|SHOT|ATTACK|ART|SNIPE|BARRAGE|SALVO|KILL|AMBUSH|ÜBERLEG|UEBERLEG/ },
-  { kind: 'heal', re: /\bheil(?:e|t|en)?\s+(?:[^.;:]*?\s)?(\d+)/gi, fam: /HEAL|MEDIZIN|REPAIR|LAZARETT|REGEN|RESTORE|EQUIP_ON_REST|REPLACE_UNIT/ },
+  { kind: 'heal', re: /\bheil(?:e|t|en)?\s+(?:[^.;:]*?\s)?(\d+)/gi, fam: /NML_SECTION|HEAL|MEDIZIN|REPAIR|LAZARETT|REGEN|RESTORE|EQUIP_ON_REST|REPLACE_UNIT/ },
   { kind: 'atk', re: /([+−-]\s?\d+)\s*ATK/g, fam: /ATK|BUFF|STAT|CM|AURA|VS_|MARK|REVEAL|FLANK|SELF|BONUS|LEAD|FUEHR|STRIKE|UMGEHEN|PAIN|COND|FIRST|STANDARD|REST/ },
   { kind: 'def', re: /([+−-]\s?\d+)\s*DEF/g, fam: /DEF|BUFF|STAT|CM|AURA|FLANK|MOVE|OUT_OF|NO_MOVE|FUEHR|MEDIZIN|COND|HEAL|STANDARD|REST|PLAY_INF|EQUIP_ON_ATTACK/ },
   { kind: 'ap', re: /([+−-]\s?\d+)\s*AP\b|erh[äa]lt(?:st)?\s+(\d+)\s+AP/g, fam: /AP|COST|DISCOUNT|REFUND/ },

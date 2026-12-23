@@ -4,8 +4,8 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 
 ## Steinmark (40 neue Karten)
 
-### Paragraphenzug
-`dc_np_steinmark_paragraphenzug` · Einheit · Bronze · 2 AP
+### Vorschriftenzug
+`dc_np_steinmark_paragraphenzug` · Einheit · Bronze · 3 AP
 
 - **Heranführung** (Wenn diese Einheit ins Spiel kommt, kostet die nächste Einheit, die du in diesem Zug ausspielst, 1 AP weniger (mindestens 1).)
 
@@ -100,7 +100,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Abgenommen, gestempelt, unzerstörbar – laut Gutachten.*
 
 ### Feuerplanrohr
-`dc_np_steinmark_feuerplanrohr` · Einheit · Bronze · 3 AP
+`dc_np_steinmark_feuerplanrohr` · Einheit · Bronze · 2 AP
 
 - Kurztext: Steilfeuer II.
 - Steilfeuer II.
@@ -121,10 +121,9 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 `dc_np_steinmark_normmoerser` · Einheit · Bronze · 2 AP
 
 - **Zuteilung** (Ziehe 1 Karte, wenn sie ins Spiel kommt.)
-- Kurztext: Steilfeuer I.
-- Steilfeuer I.
-- Die Einheit zählt für alle Regeln als Artillerie.
-- Effektcodes: –
+- Kurztext: Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.
+- Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.
+- Effektcodes: NML_ABILITY
 - *Kleines Rohr, große Akte.*
 
 ### Messbatterie Grenzstein
@@ -150,7 +149,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Drei Unterschriften, ein Einschlag.*
 
 ### Vermessungstrupp
-`dc_np_steinmark_vermessungstrupp` · Einheit · Bronze · 1 AP
+`dc_np_steinmark_vermessungstrupp` · Einheit · Bronze · 2 AP
 
 - Kurztext: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. Fähigkeit (1 AP): erneut.
 - Beim Ausspielen (kostenlos): Hat der Gegner verdeckte Fronteinheiten, wählst du genau eine davon; sie wird aufgedeckt. Ohne verdeckte Ziele passiert nichts.
@@ -159,7 +158,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Maßband, Theodolit, Funkgerät.*
 
 ### Lagebildmelder
-`dc_np_steinmark_lagebildmelder` · Einheit · Bronze · 2 AP
+`dc_np_steinmark_lagebildmelder` · Einheit · Bronze · 3 AP
 
 - **Zuteilung** (Ziehe 1 Karte, wenn sie ins Spiel kommt.)
 - Kurztext: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. Fähigkeit (1 AP): erneut.
@@ -169,7 +168,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Zivile und militärische Lage auf einem Blatt.*
 
 ### Grenzbeobachter
-`dc_np_steinmark_grenzbeobachter` · Einheit · undefined · 2 AP
+`dc_np_steinmark_grenzbeobachter` · Einheit · undefined · 3 AP
 
 - **Hinterhalt** (Hat +2 ATK bei ihrem ersten Angriff nach dem Aufdecken.)
 - **Absetzen** (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)
@@ -182,7 +181,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - Effektcodes: AUFKLAERUNG, RELOCATE_HIDE
 - *Sieht, meldet, verschwindet im Protokoll.*
 
-### Bundesrichter-Kompanie
+### Feldgericht-Kompanie
 `dc_np_steinmark_bundesrichter_kompanie` · Einheit · undefined · 4 AP
 
 - Kurztext: Benachbarte eigene Fronteinheiten +2 DEF.
@@ -202,17 +201,19 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 ### Bezirksarchiv
 `dc_np_steinmark_bezirksarchiv` · Unterstützung · undefined · 3 AP
 
-- Kurztext: Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert.
+- Kurztext: Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert. Wähle beim Ausspielen einen Abschnitt: eigene Einheiten dort +1 ATK.
 - Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert.
-- Effektcodes: TURN_DRAW
+- Beim Ausspielen wählst du einen eigenen Frontabschnitt. Solange diese Unterstützung liegt, haben deine Einheiten in diesem Abschnitt +1 ATK.
+- Effektcodes: TURN_DRAW, CM
 - *Jede Lage hat eine Vorlage.*
 
 ### Ordnungsamt Front
 `dc_np_steinmark_ordnungsamt_front` · Unterstützung · undefined · 3 AP
 
-- Kurztext: Jeder Schaden an deinen Fronteinheiten −1.
+- Kurztext: Jeder Schaden an deinen Fronteinheiten −1. Zu Beginn deines Zuges: heile 1 DEF an einer beschädigten eigenen Einheit.
 - Jeder einzelne Schaden, den eine deiner Fronteinheiten erleidet, wird um 1 verringert (mindestens 0). Mehrere solcher Karten addieren sich.
-- Effektcodes: REDUCE_DAMAGE
+- Zu Beginn jedes deiner Züge heilt eine beschädigte eigene Fronteinheit bis zu 1 DEF (höchstens bis zur maximalen DEF), solange diese Unterstützung liegt.
+- Effektcodes: REDUCE_DAMAGE, CM
 - *Schaden wird gemeldet, geprüft und gemindert.*
 
 ### Verfahrenshoheit
@@ -225,44 +226,48 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Wer das Verfahren führt, führt den Krieg.*
 
 ### Formale Freigabe
-`dc_np_steinmark_formale_freigabe` · Soforteinsatz · Bronze · 1 AP
+`dc_np_steinmark_formale_freigabe` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Eine eigene Fronteinheit: +1 ATK bis Zugende, +1 DEF dauerhaft.
+- Kurztext: Eine eigene Fronteinheit: +1 ATK bis Zugende, +1 DEF dauerhaft. Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1).
 - Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +1 ATK bis zum Ende dieses Zuges. Sie erhält +1 DEF; der Bonus ist dauerhaft und erhöht auch ihre maximale DEF.
-- Effektcodes: BUFF
+- Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 1 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
+- Effektcodes: BUFF, COST_NEXT
 - *Stempel drauf, Feuer frei.*
 
 ### Sachstandsbericht
-`dc_np_steinmark_sachstandsbericht` · Soforteinsatz · Bronze · 2 AP
+`dc_np_steinmark_sachstandsbericht` · Soforteinsatz · Bronze · 3 AP
 
-- Kurztext: Ziehe 2 Karten.
+- Kurztext: Ziehe 2 Karten. Heile 1 DEF an einer eigenen Fronteinheit.
 - Ziehe 2 Karten von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
-- Effektcodes: DRAW
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie heilt bis zu 1 DEF, höchstens bis zu ihrer maximalen DEF. Unbeschädigte Ziele erhalten nichts.
+- Effektcodes: DRAW, HEAL
 - *Zwei Seiten, nichts ausgelassen.*
 
 ### Planmäßige Ablösung
 `dc_np_steinmark_planmaessige_abloesung` · Soforteinsatz · Bronze · 1 AP
 
-- Kurztext: Heile 2 DEF an einer eigenen Fronteinheit.
-- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie heilt bis zu 2 DEF, höchstens bis zu ihrer maximalen DEF. Unbeschädigte Ziele erhalten nichts.
-- Effektcodes: HEAL
+- Kurztext: Heile 1 DEF an einer eigenen Fronteinheit. Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1).
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie heilt bis zu 1 DEF, höchstens bis zu ihrer maximalen DEF. Unbeschädigte Ziele erhalten nichts.
+- Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 1 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
+- Effektcodes: HEAL, COST_NEXT
 - *Pünktlich zum Schichtwechsel.*
 
 ### Beweisaufnahme
-`dc_np_steinmark_beweisaufnahme` · Soforteinsatz · Bronze · 1 AP
+`dc_np_steinmark_beweisaufnahme` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Wähle eine gegnerische Fronteinheit: sie wird aufgedeckt und gilt als beobachtet. Ziehe 1 Karte.
+- Kurztext: Wähle eine gegnerische Fronteinheit: sie wird aufgedeckt und gilt als beobachtet. Ziehe 2 Karten.
 - Ziel: eine gegnerische Fronteinheit (Pflichtwahl). Ist sie verdeckt, wird sie aufgedeckt. Sie gilt als „beobachtet“ (für Aufklärungs-Doktrinen wie Lokalisierung relevant). Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
-- Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
+- Ziehe 2 Karten von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
 - Effektcodes: MARK_OBSERVED, DRAW
 - *Erst wird festgestellt, dann wird entschieden.*
 
 ### Feuerplan ausgelöst
 `dc_np_steinmark_feuerplan_ausgeloest` · Soforteinsatz · undefined · 2 AP
 
-- Kurztext: Füge einer gegnerischen Fronteinheit 2 Schaden zu.
+- Kurztext: Füge einer gegnerischen Fronteinheit 2 Schaden zu. Ziehe 1 Karte.
 - Ziel: eine gegnerische Fronteinheit (Pflichtwahl, auch verdeckt). Sie erleidet 2 Schaden; Schadensminderungen gelten. Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
-- Effektcodes: DEAL_DAMAGE
+- Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
+- Effektcodes: DEAL_DAMAGE, DRAW
 - *Bewegung im markierten Raum – Feuer nach Plan.*
 
 ### Normverband schließen
@@ -274,7 +279,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Abstände korrigiert, Lücken geschlossen.*
 
 ### Methodischer Vorstoß
-`dc_np_steinmark_methodischer_vorstoss` · Soforteinsatz · Bronze · 2 AP
+`dc_np_steinmark_methodischer_vorstoss` · Soforteinsatz · Bronze · 3 AP
 
 - Kurztext: Wähle einen eigenen Abschnitt: alle eigenen Einheiten dort +1 ATK bis Zugende.
 - Ziel: ein eigener Frontabschnitt (links, Mitte oder rechts; Pflichtwahl). Jede eigene Einheit dort hat bis zum Ende dieses Zuges +1 ATK. Auch leere Abschnitte dürfen gewählt werden (dann ohne Wirkung).
@@ -284,18 +289,20 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 ### Beschaffungsvorlauf
 `dc_np_steinmark_beschaffungsvorlauf` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1). Ziehe 1 Karte.
+- Kurztext: Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1). Ziehe 1 Karte. Wähle eine gegnerische Fronteinheit: sie wird aufgedeckt und gilt als beobachtet.
 - Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 1 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
 - Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
-- Effektcodes: COST_NEXT, DRAW
+- Ziel: eine gegnerische Fronteinheit (Pflichtwahl). Ist sie verdeckt, wird sie aufgedeckt. Sie gilt als „beobachtet“ (für Aufklärungs-Doktrinen wie Lokalisierung relevant). Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
+- Effektcodes: COST_NEXT, DRAW, MARK_OBSERVED
 - *Ausgeschrieben im Frieden, geliefert im Krieg.*
 
 ### Dienstweg
-`dc_np_steinmark_dienstweg` · Soforteinsatz · Bronze · 1 AP
+`dc_np_steinmark_dienstweg` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Ziehe 2, dann wirf deine älteste Handkarte ab.
+- Kurztext: Ziehe 2, dann wirf deine älteste Handkarte ab. Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1).
 - Ziehe 2 Karten. Danach wird automatisch die am längsten gehaltene Handkarte (ganz links) abgeworfen – keine freie Wahl. Handlimit 7: Überzählige gezogene Karten gehen auf den Friedhof.
-- Effektcodes: DRAW_DISCARD
+- Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 1 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
+- Effektcodes: DRAW_DISCARD, COST_NEXT
 - *Was zu spät kommt, landet in der Ablage.*
 
 ### Großer Feuerplan
@@ -308,32 +315,35 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Der ganze Apparat für ein einziges Ziel.*
 
 ### Stahlhelm Bundesnorm
-`dc_np_steinmark_stahlhelm_bundesnorm` · Ausrüstung · Bronze · 1 AP
+`dc_np_steinmark_stahlhelm_bundesnorm` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Träger +2 DEF.
-- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +2 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
-- Effektcodes: EQUIP_STAT
+- Kurztext: Träger +1 ATK und +2 DEF. Wird der Träger zerstört, ziehst du 1 Karte.
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Infanterie). Solange sie angelegt ist, hat der Träger +1 ATK und +2 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Wird der Träger zerstört, ziehst du 1 Karte.
+- Effektcodes: EQUIP_STAT, ON_DESTROY_DRAW
 - *Passt jedem Kopf der Republik.*
 
 ### Dienstgewehr Muster Vier
-`dc_np_steinmark_dienstgewehr_muster_vier` · Ausrüstung · Bronze · 1 AP
+`dc_np_steinmark_dienstgewehr_muster_vier` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Träger +1 ATK.
+- Kurztext: Träger +1 ATK. Solange der Träger beschädigt ist: +1 ATK.
 - Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Infanterie). Solange sie angelegt ist, hat der Träger +1 ATK. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
-- Effektcodes: EQUIP_STAT
+- Solange der Träger unter seiner maximalen DEF steht (beschädigt), hat er +1 ATK.
+- Effektcodes: EQUIP_STAT, EQUIP_COND_ATK
 - *Gewartet nach Dienstvorschrift.*
 
 ### Prüfplakette
-`dc_np_steinmark_pruefplakette` · Ausrüstung · Bronze · 1 AP
+`dc_np_steinmark_pruefplakette` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Träger +1 DEF. Wird der Träger zerstört, ziehst du 1 Karte.
+- Kurztext: Träger +1 DEF. Wird der Träger zerstört, ziehst du 1 Karte. Erster Angriff des Trägers: +1 ATK.
 - Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
 - Wird der Träger zerstört, ziehst du 1 Karte.
-- Effektcodes: EQUIP_STAT, ON_DESTROY_DRAW
+- Der erste Angriff, den der Träger nach dem Anlegen ausführt, erfolgt mit +1 ATK. Danach entfällt der Bonus.
+- Effektcodes: EQUIP_STAT, ON_DESTROY_DRAW, CARRIER_FIRST_ATTACK_ATK
 - *Selbst der Verlust wird dokumentiert.*
 
 ### Schusstafel Bezirk
-`dc_np_steinmark_schusstafel_bezirk` · Ausrüstung · undefined · 1 AP
+`dc_np_steinmark_schusstafel_bezirk` · Ausrüstung · undefined · 2 AP
 
 - Kurztext: Erster Angriff des Trägers: +2 ATK.
 - Der erste Angriff, den der Träger nach dem Anlegen ausführt, erfolgt mit +2 ATK. Danach entfällt der Bonus.
@@ -344,15 +354,15 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 `dc_np_steinmark_schutzweste_klasse_drei` · Ausrüstung · undefined · 2 AP
 
 - **Erstschadenschutz** (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)
-- Kurztext: Träger +1 DEF.
-- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Kurztext: Erster Schaden am Träger wird ignoriert. Träger +1 ATK.
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 ATK. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
 - Einmalig: Der erste Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach hat diese Ausrüstung keine Schutzwirkung mehr.
 - Erstschadenschutz (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)
 - Effektcodes: EQUIP_STAT, EQUIP_IGNORE_FIRST_DAMAGE
 - *Norm erfüllt, Treffer abgefangen.*
 
 ### Zielfernrohr Norm
-`dc_np_steinmark_zielfernrohr_norm` · Ausrüstung · Bronze · 1 AP
+`dc_np_steinmark_zielfernrohr_norm` · Ausrüstung · Bronze · 2 AP
 
 - Kurztext: Angriffe des Trägers: +1 Schaden.
 - Jeder Angriff des Trägers verursacht 1 Schaden zusätzlich zu seinem ATK. Der Gegenschlag bleibt unverändert.
@@ -510,7 +520,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Misst den Gegner, nicht die Schonung.*
 
 ### Biometriespäher
-`dc_np_karsk_biometriespaeher` · Einheit · Bronze · 2 AP
+`dc_np_karsk_biometriespaeher` · Einheit · Bronze · 4 AP
 
 - Kurztext: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. Fähigkeit (1 AP): erneut.
 - Beim Ausspielen (kostenlos): Hat der Gegner verdeckte Fronteinheiten, wählst du genau eine davon; sie wird aufgedeckt. Ohne verdeckte Ziele passiert nichts.
@@ -546,11 +556,12 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Schmerzrezeptoren abgeschaltet.*
 
 ### Medizinisch-technische Kette
-`dc_np_karsk_medizinisch_technische_kette` · Unterstützung · undefined · 3 AP
+`dc_np_karsk_medizinisch_technische_kette` · Unterstützung · undefined · 4 AP
 
-- Kurztext: Jeder Schaden an deinen Fronteinheiten −1.
+- Kurztext: Jeder Schaden an deinen Fronteinheiten −1. Wähle beim Ausspielen einen Abschnitt: eigene Einheiten dort +1 DEF.
 - Jeder einzelne Schaden, den eine deiner Fronteinheiten erleidet, wird um 1 verringert (mindestens 0). Mehrere solcher Karten addieren sich.
-- Effektcodes: REDUCE_DAMAGE
+- Beim Ausspielen wählst du einen eigenen Frontabschnitt. Solange diese Unterstützung liegt, haben deine Einheiten in diesem Abschnitt +1 DEF.
+- Effektcodes: REDUCE_DAMAGE, CM
 - *Repariert Körper wie Maschinen.*
 
 ### Stoßzentrale
@@ -562,11 +573,12 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Alles für den einen Stoß.*
 
 ### Implantatwerk
-`dc_np_karsk_implantatwerk` · Unterstützung · undefined · 3 AP
+`dc_np_karsk_implantatwerk` · Unterstützung · undefined · 4 AP
 
-- Kurztext: Zu Beginn deines Zuges: +1 AP.
+- Kurztext: Zu Beginn deines Zuges: +1 AP. Zu Beginn deines Zuges: heile 1 DEF an einer beschädigten eigenen Einheit.
 - Zu Beginn jedes deiner Züge erhältst du 1 zusätzlichen AP, solange diese Unterstützung liegt.
-- Effektcodes: TURN_AP
+- Zu Beginn jedes deiner Züge heilt eine beschädigte eigene Fronteinheit bis zu 1 DEF (höchstens bis zur maximalen DEF), solange diese Unterstützung liegt.
+- Effektcodes: TURN_AP, CM
 - *Leistung ist eine Fertigungsfrage.*
 
 ### Stimulans
@@ -579,10 +591,10 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Drei Minuten wie ein Gott, danach Schmerzen.*
 
 ### Wundverschluss
-`dc_np_karsk_wundverschluss` · Soforteinsatz · Bronze · 1 AP
+`dc_np_karsk_wundverschluss` · Soforteinsatz · Bronze · 0 AP
 
-- Kurztext: Heile 2 DEF an einer eigenen Fronteinheit.
-- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie heilt bis zu 2 DEF, höchstens bis zu ihrer maximalen DEF. Unbeschädigte Ziele erhalten nichts.
+- Kurztext: Heile 1 DEF an einer eigenen Fronteinheit.
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie heilt bis zu 1 DEF, höchstens bis zu ihrer maximalen DEF. Unbeschädigte Ziele erhalten nichts.
 - Effektcodes: HEAL
 - *Wunde geschlossen, Befehl bleibt.*
 
@@ -595,7 +607,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - Effektcodes: EXTRA_ATTACK, SELF_DAMAGE
 - *Durch die Lücke, egal was es kostet.*
 
-### Maßschlag
+### Dosierter Schlag
 `dc_np_karsk_massschlag` · Soforteinsatz · undefined · 2 AP
 
 - Kurztext: Füge einer gegnerischen Fronteinheit 3 Schaden zu.
@@ -603,12 +615,13 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - Effektcodes: DEAL_DAMAGE
 - *Dosiert auf tödlich.*
 
-### Nervenboost
-`dc_np_karsk_nervenboost` · Soforteinsatz · Bronze · 1 AP
+### Nervenimpuls
+`dc_np_karsk_nervenboost` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Eine eigene Fronteinheit: +2 ATK bis Zugende.
+- Kurztext: Eine eigene Fronteinheit: +2 ATK bis Zugende. Ziehe 1 Karte.
 - Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +2 ATK bis zum Ende dieses Zuges.
-- Effektcodes: BUFF
+- Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
+- Effektcodes: BUFF, DRAW
 - *Reflexe auf Maximum.*
 
 ### Körper über Gewissen
@@ -621,11 +634,12 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Die Rechnung kennt kein Zögern.*
 
 ### Leistungsprotokoll
-`dc_np_karsk_leistungsprotokoll` · Soforteinsatz · Bronze · 1 AP
+`dc_np_karsk_leistungsprotokoll` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Ziehe 1 Karte.
+- Kurztext: Ziehe 1 Karte. Eine eigene Fronteinheit: +1 ATK bis Zugende.
 - Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
-- Effektcodes: DRAW
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +1 ATK bis zum Ende dieses Zuges.
+- Effektcodes: DRAW, BUFF
 - *Verluste sind eingeplant.*
 
 ### Durchbruch erzwingen
@@ -636,12 +650,13 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - Effektcodes: BUFF_SECTION
 - *Der ganze Abschnitt stößt vor.*
 
-### Nachlieferung Körperteile
+### Prothesen-Nachlieferung
 `dc_np_karsk_nachlieferung_koerperteile` · Soforteinsatz · Bronze · 1 AP
 
-- Kurztext: Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1).
+- Kurztext: Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1). Wähle eine gegnerische Fronteinheit: sie wird aufgedeckt und gilt als beobachtet.
 - Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 1 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
-- Effektcodes: COST_NEXT
+- Ziel: eine gegnerische Fronteinheit (Pflichtwahl). Ist sie verdeckt, wird sie aufgedeckt. Sie gilt als „beobachtet“ (für Aufklärungs-Doktrinen wie Lokalisierung relevant). Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
+- Effektcodes: COST_NEXT, MARK_OBSERVED
 - *Ersatz ist bestellt.*
 
 ### Der eine Stoß
@@ -662,19 +677,21 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Stärker, schneller – und es tut weh.*
 
 ### Nervenverstärker
-`dc_np_karsk_nervenverstaerker` · Ausrüstung · Bronze · 1 AP
+`dc_np_karsk_nervenverstaerker` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Solange der Träger beschädigt ist: +2 ATK.
+- Kurztext: Solange der Träger beschädigt ist: +2 ATK. Wird der Träger zerstört, ziehst du 1 Karte.
 - Solange der Träger unter seiner maximalen DEF steht (beschädigt), hat er +2 ATK.
-- Effektcodes: EQUIP_COND_ATK
+- Wird der Träger zerstört, ziehst du 1 Karte.
+- Effektcodes: EQUIP_COND_ATK, ON_DESTROY_DRAW
 - *Schmerz macht schneller.*
 
 ### Filtermaske Karsk
-`dc_np_karsk_filtermaske_karsk` · Ausrüstung · Bronze · 1 AP
+`dc_np_karsk_filtermaske_karsk` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Träger +2 DEF.
+- Kurztext: Träger +2 DEF. Erster Angriff des Trägers: +1 ATK.
 - Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Infanterie). Solange sie angelegt ist, hat der Träger +2 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
-- Effektcodes: EQUIP_STAT
+- Der erste Angriff, den der Träger nach dem Anlegen ausführt, erfolgt mit +1 ATK. Danach entfällt der Bonus.
+- Effektcodes: EQUIP_STAT, CARRIER_FIRST_ATTACK_ATK
 - *Atmet, wo andere sterben.*
 
 ### Stoßbajonett
@@ -765,7 +782,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Trägt die Gläubigen zur Front.*
 
 ### Glaubenskette
-`dc_np_theryn_glaubenskette` · Einheit · Bronze · 3 AP
+`dc_np_theryn_glaubenskette` · Einheit · Bronze · 2 AP
 
 - **Staffelangriff** (Hat +1 ATK, wenn in diesem Zug bereits eine andere eigene Einheit angegriffen hat.)
 
@@ -788,7 +805,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - Effektcodes: –
 - *Geweiht und gepanzert.*
 
-### Der Wagen des Rufes
+### Panzer des Aufrufs
 `dc_np_theryn_der_wagen_des_rufes` · Einheit · Gold · 5 AP
 
 - **Gefechtsbereit** (Kann im Zug des Einsatzes angreifen. Sie erhält keinen Eingraben-Schutz und keinen Eingraben-Bonus.)
@@ -799,7 +816,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Wer ihn hört, folgt.*
 
 ### Sammelfeuer
-`dc_np_theryn_sammelfeuer` · Einheit · Bronze · 3 AP
+`dc_np_theryn_sammelfeuer` · Einheit · Bronze · 2 AP
 
 - **Staffelangriff** (Hat +1 ATK, wenn in diesem Zug bereits eine andere eigene Einheit angegriffen hat.)
 - Kurztext: Steilfeuer II.
@@ -809,7 +826,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Feuer deckt die Nachrücker.*
 
 ### Glockenbatterie
-`dc_np_theryn_glockenbatterie` · Einheit · Bronze · 2 AP
+`dc_np_theryn_glockenbatterie` · Einheit · Bronze · 1 AP
 
 - **Nachsetzen** (Hat +2 ATK gegen Ziele, die in diesem Zug bereits Schaden erlitten haben.)
 - Kurztext: Steilfeuer II.
@@ -821,10 +838,9 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 ### Wellenmörser
 `dc_np_theryn_wellenmoerser` · Einheit · Bronze · 3 AP
 
-- Kurztext: Steilfeuer I.
-- Steilfeuer I.
-- Die Einheit zählt für alle Regeln als Artillerie.
-- Effektcodes: –
+- Kurztext: Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.
+- Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.
+- Effektcodes: NML_ABILITY
 - *Einfach, massig, wirksam.*
 
 ### Vorbereitungsfeuer
@@ -848,7 +864,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Der Ruf geht über das ganze Feld.*
 
 ### Pilgerkundschafter
-`dc_np_theryn_pilgerkundschafter` · Einheit · Bronze · 1 AP
+`dc_np_theryn_pilgerkundschafter` · Einheit · Bronze · 2 AP
 
 - **Gefechtsbereit** (Kann im Zug des Einsatzes angreifen. Sie erhält keinen Eingraben-Schutz und keinen Eingraben-Bonus.)
 - Kurztext: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. Fähigkeit (1 AP): erneut.
@@ -894,19 +910,21 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Segnet die Welle.*
 
 ### Ruf zum Aufgebot
-`dc_np_theryn_ruf_zum_aufgebot` · Unterstützung · undefined · 3 AP
+`dc_np_theryn_ruf_zum_aufgebot` · Unterstützung · undefined · 4 AP
 
-- Kurztext: Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert.
+- Kurztext: Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert. Jeder Schaden an deinen Fronteinheiten −1.
 - Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert.
-- Effektcodes: TURN_DRAW
+- Jeder einzelne Schaden, den eine deiner Fronteinheiten erleidet, wird um 1 verringert (mindestens 0). Mehrere solcher Karten addieren sich.
+- Effektcodes: TURN_DRAW, REDUCE_DAMAGE
 - *Immer neue Gläubige.*
 
 ### Banner der Pflicht
-`dc_np_theryn_banner_der_pflicht` · Unterstützung · undefined · 4 AP
+`dc_np_theryn_banner_der_pflicht` · Unterstützung · undefined · 5 AP
 
-- Kurztext: Deine Fronteinheiten +1 ATK.
+- Kurztext: Deine Fronteinheiten +1 ATK. Wähle beim Ausspielen einen Abschnitt: eigene Einheiten dort +1 DEF.
 - Solange diese Unterstützung liegt, haben alle deine Fronteinheiten +1 ATK.
-- Effektcodes: AURA_FRONT_ATK
+- Beim Ausspielen wählst du einen eigenen Frontabschnitt. Solange diese Unterstützung liegt, haben deine Einheiten in diesem Abschnitt +1 DEF.
+- Effektcodes: AURA_FRONT_ATK, CM
 - *Unter dem Banner wird gekämpft.*
 
 ### Glaubensaufgebot
@@ -919,58 +937,61 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Die Welle endet nie.*
 
 ### Alle sind gerufen
-`dc_np_theryn_alle_sind_gerufen` · Soforteinsatz · Bronze · 1 AP
+`dc_np_theryn_alle_sind_gerufen` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1).
+- Kurztext: Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1). Füge einer gegnerischen Fronteinheit 1 Schaden zu.
 - Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 1 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
-- Effektcodes: COST_NEXT
+- Ziel: eine gegnerische Fronteinheit (Pflichtwahl, auch verdeckt). Sie erleidet 1 Schaden; Schadensminderungen gelten. Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
+- Effektcodes: COST_NEXT, DEAL_DAMAGE
 - *Jeder ist gerufen.*
 
 ### Sturm der Gläubigen
-`dc_np_theryn_sturm_der_glaeubigen` · Soforteinsatz · undefined · 2 AP
+`dc_np_theryn_sturm_der_glaeubigen` · Soforteinsatz · undefined · 1 AP
 
-- Kurztext: Wähle einen eigenen Abschnitt: deine Infanterie dort +2 ATK bis Zugende.
-- Ziel: ein eigener Frontabschnitt (links, Mitte oder rechts; Pflichtwahl). Jede eigene Infanterie-Einheit dort hat bis zum Ende dieses Zuges +2 ATK. Auch leere Abschnitte dürfen gewählt werden (dann ohne Wirkung).
+- Kurztext: Wähle einen eigenen Abschnitt: deine Infanterie dort +1 ATK bis Zugende.
+- Ziel: ein eigener Frontabschnitt (links, Mitte oder rechts; Pflichtwahl). Jede eigene Infanterie-Einheit dort hat bis zum Ende dieses Zuges +1 ATK. Auch leere Abschnitte dürfen gewählt werden (dann ohne Wirkung).
 - Effektcodes: BUFF_SECTION
 - *Jetzt alle.*
 
 ### Lücke füllen
 `dc_np_theryn_luecke_fuellen` · Soforteinsatz · Bronze · 1 AP
 
-- Kurztext: Ziehe 1 Karte.
-- Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
+- Kurztext: Ziehe 2 Karten.
+- Ziehe 2 Karten von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
 - Effektcodes: DRAW
 - *Wo einer fällt, kommt der nächste.*
 
 ### Gebet vor der Schlacht
-`dc_np_theryn_gebet_vor_der_schlacht` · Soforteinsatz · Bronze · 1 AP
+`dc_np_theryn_gebet_vor_der_schlacht` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Eine eigene Fronteinheit: +1 ATK bis Zugende, +1 DEF dauerhaft.
+- Kurztext: Eine eigene Fronteinheit: +1 ATK bis Zugende, +1 DEF dauerhaft. Heile 1 DEF an einer eigenen Fronteinheit.
 - Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +1 ATK bis zum Ende dieses Zuges. Sie erhält +1 DEF; der Bonus ist dauerhaft und erhöht auch ihre maximale DEF.
-- Effektcodes: BUFF
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie heilt bis zu 1 DEF, höchstens bis zu ihrer maximalen DEF. Unbeschädigte Ziele erhalten nichts.
+- Effektcodes: BUFF, HEAL
 - *Gestärkt im Glauben.*
 
 ### Märtyrersegen
 `dc_np_theryn_maertyrersegen` · Soforteinsatz · Bronze · 1 AP
 
-- Kurztext: Heile 2 DEF an einer eigenen Fronteinheit.
-- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie heilt bis zu 2 DEF, höchstens bis zu ihrer maximalen DEF. Unbeschädigte Ziele erhalten nichts.
-- Effektcodes: HEAL
+- Kurztext: Heile 1 DEF an einer eigenen Fronteinheit. Eine eigene Fronteinheit: +1 ATK bis Zugende.
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie heilt bis zu 1 DEF, höchstens bis zu ihrer maximalen DEF. Unbeschädigte Ziele erhalten nichts.
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +1 ATK bis zum Ende dieses Zuges.
+- Effektcodes: HEAL, BUFF
 - *Die Wunden sind heilig.*
 
 ### Welle binden
-`dc_np_theryn_welle_binden` · Soforteinsatz · Bronze · 2 AP
+`dc_np_theryn_welle_binden` · Soforteinsatz · Bronze · 3 AP
 
-- Kurztext: Wähle einen eigenen Abschnitt: deine Infanterie dort +1 DEF dauerhaft.
-- Ziel: ein eigener Frontabschnitt (Pflichtwahl). Jede eigene Infanterie-Einheit, die jetzt dort steht, erhält +1 DEF; der Bonus bleibt dauerhaft und erhöht auch die maximale DEF. Später gelegte Einheiten erhalten nichts.
+- Kurztext: Wähle einen eigenen Abschnitt: deine Infanterie dort +2 DEF dauerhaft.
+- Ziel: ein eigener Frontabschnitt (Pflichtwahl). Jede eigene Infanterie-Einheit, die jetzt dort steht, erhält +2 DEF; der Bonus bleibt dauerhaft und erhöht auch die maximale DEF. Später gelegte Einheiten erhalten nichts.
 - Effektcodes: BUFF_SECTION
 - *Die Welle hält.*
 
 ### Eifer
 `dc_np_theryn_eifer` · Soforteinsatz · Bronze · 1 AP
 
-- Kurztext: Eine eigene Fronteinheit: +3 ATK bis Zugende. Danach erleidet sie 1 Schaden.
-- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +3 ATK bis zum Ende dieses Zuges.
+- Kurztext: Eine eigene Fronteinheit: +2 ATK bis Zugende, +1 DEF dauerhaft. Danach erleidet sie 1 Schaden.
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +2 ATK bis zum Ende dieses Zuges. Sie erhält +1 DEF; der Bonus ist dauerhaft und erhöht auch ihre maximale DEF.
 - Preis: Dieselbe eigene Einheit erleidet danach 1 Schaden. Sinkt ihre DEF auf 0, wird sie zerstört.
 - Effektcodes: BUFF, SELF_DAMAGE
 - *Der Eifer verzehrt.*
@@ -986,13 +1007,13 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 ### Der eine Schlag
 `dc_np_theryn_der_eine_schlag` · Soforteinsatz · undefined · 3 AP
 
-- Kurztext: Füge einer gegnerischen Fronteinheit 3 Schaden zu.
-- Ziel: eine gegnerische Fronteinheit (Pflichtwahl, auch verdeckt). Sie erleidet 3 Schaden; Schadensminderungen gelten. Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
+- Kurztext: Füge einer gegnerischen Fronteinheit 4 Schaden zu.
+- Ziel: eine gegnerische Fronteinheit (Pflichtwahl, auch verdeckt). Sie erleidet 4 Schaden; Schadensminderungen gelten. Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
 - Effektcodes: DEAL_DAMAGE
 - *Gott führt die Hand.*
 
 ### Heilige Woge
-`dc_np_theryn_heilige_woge` · Soforteinsatz · Gold · 4 AP
+`dc_np_theryn_heilige_woge` · Soforteinsatz · Gold · 3 AP
 
 - Kurztext: Wähle einen eigenen Abschnitt: deine Infanterie dort +3 ATK bis Zugende.
 - Ziel: ein eigener Frontabschnitt (links, Mitte oder rechts; Pflichtwahl). Jede eigene Infanterie-Einheit dort hat bis zum Ende dieses Zuges +3 ATK. Auch leere Abschnitte dürfen gewählt werden (dann ohne Wirkung).
@@ -1002,56 +1023,62 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 ### Pilgerschild
 `dc_np_theryn_pilgerschild` · Ausrüstung · Bronze · 1 AP
 
-- Kurztext: Träger +2 DEF.
-- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Infanterie). Solange sie angelegt ist, hat der Träger +2 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
-- Effektcodes: EQUIP_STAT
+- Kurztext: Träger +1 DEF. Wird der Träger zerstört, ziehst du 1 Karte.
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Infanterie). Solange sie angelegt ist, hat der Träger +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Wird der Träger zerstört, ziehst du 1 Karte.
+- Effektcodes: EQUIP_STAT, ON_DESTROY_DRAW
 - *Gesegnet vom Abt.*
 
 ### Glaubenszeichen
-`dc_np_theryn_glaubenszeichen` · Ausrüstung · Bronze · 1 AP
+`dc_np_theryn_glaubenszeichen` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Wird der Träger zerstört, ziehst du 1 Karte.
+- Kurztext: Wird der Träger zerstört, ziehst du 1 Karte. Angriffe des Trägers: +1 Schaden.
 - Wird der Träger zerstört, ziehst du 1 Karte.
-- Effektcodes: ON_DESTROY_DRAW
+- Jeder Angriff des Trägers verursacht 1 Schaden zusätzlich zu seinem ATK. Der Gegenschlag bleibt unverändert.
+- Effektcodes: ON_DESTROY_DRAW, EQUIP_ON_ATTACK_DAMAGE
 - *Wer fällt, ruft den Nächsten.*
 
 ### Bannerstange
-`dc_np_theryn_bannerstange` · Ausrüstung · Bronze · 1 AP
+`dc_np_theryn_bannerstange` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Träger +1 ATK und +1 DEF.
-- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 ATK und +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Kurztext: Träger +2 ATK und +1 DEF.
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +2 ATK und +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
 - Effektcodes: EQUIP_STAT
 - *Banner und Waffe zugleich.*
 
 ### Reliquie
-`dc_np_theryn_reliquie` · Ausrüstung · undefined · 1 AP
+`dc_np_theryn_reliquie` · Ausrüstung · undefined · 3 AP
 
 - **Erstschadenschutz** (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)
+- Kurztext: Erster Schaden am Träger wird ignoriert. Wird der Träger zerstört, ziehst du 2 Karten.
 - Einmalig: Der erste Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach hat diese Ausrüstung keine Schutzwirkung mehr.
+- Wird der Träger zerstört, ziehst du 2 Karten.
 - Erstschadenschutz (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)
-- Effektcodes: EQUIP_IGNORE_FIRST_DAMAGE
+- Effektcodes: EQUIP_IGNORE_FIRST_DAMAGE, ON_DESTROY_DRAW
 - *Ein Wunder rettet.*
 
 ### Eiferklinge
-`dc_np_theryn_eiferklinge` · Ausrüstung · Bronze · 1 AP
+`dc_np_theryn_eiferklinge` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Angriffe des Trägers: +1 Schaden.
+- Kurztext: Angriffe des Trägers: +1 Schaden. Träger +1 ATK und +1 DEF.
 - Jeder Angriff des Trägers verursacht 1 Schaden zusätzlich zu seinem ATK. Der Gegenschlag bleibt unverändert.
-- Effektcodes: EQUIP_ON_ATTACK_DAMAGE
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Infanterie). Solange sie angelegt ist, hat der Träger +1 ATK und +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Effektcodes: EQUIP_ON_ATTACK_DAMAGE, EQUIP_STAT
 - *Geschärft im Gebet.*
 
 ### Gebetsband
-`dc_np_theryn_gebetsband` · Ausrüstung · undefined · 1 AP
+`dc_np_theryn_gebetsband` · Ausrüstung · undefined · 2 AP
 
-- Kurztext: Solange der Träger beschädigt ist: +2 ATK.
+- Kurztext: Solange der Träger beschädigt ist: +2 ATK. Angriffe des Trägers: +1 Schaden.
 - Solange der Träger unter seiner maximalen DEF steht (beschädigt), hat er +2 ATK.
-- Effektcodes: EQUIP_COND_ATK
+- Jeder Angriff des Trägers verursacht 1 Schaden zusätzlich zu seinem ATK. Der Gegenschlag bleibt unverändert.
+- Effektcodes: EQUIP_COND_ATK, EQUIP_ON_ATTACK_DAMAGE
 - *Im Schmerz näher am Glauben.*
 
 ## Vael (40 neue Karten)
 
 ### Werkschutzzug
-`dc_np_vael_werkschutzzug` · Einheit · Bronze · 2 AP
+`dc_np_vael_werkschutzzug` · Einheit · Bronze · 3 AP
 
 - Kurztext: Keine Sonderfähigkeit.
 - Keine Zusatzregel – kämpft ausschließlich mit ATK und DEF nach den Grundregeln.
@@ -1066,7 +1093,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - Effektcodes: –
 - *Bringt, was verbraucht wird.*
 
-### Bodenhalter
+### Stellungshalter
 `dc_np_vael_bodenhalter` · Einheit · Bronze · 2 AP
 
 - Kurztext: Benachbarte eigene Infanterie +1 DEF.
@@ -1084,7 +1111,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Bezahlt pro Treffer.*
 
 ### Reparaturtrupp
-`dc_np_vael_reparaturtrupp` · Einheit · Bronze · 2 AP
+`dc_np_vael_reparaturtrupp` · Einheit · Bronze · 3 AP
 
 - **Zuteilung** (Ziehe 1 Karte, wenn sie ins Spiel kommt.)
 
@@ -1092,7 +1119,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Repariert Rohre im Feuer.*
 
 ### Aktionärsgarde
-`dc_np_vael_aktionaersgarde` · Einheit · undefined · 3 AP
+`dc_np_vael_aktionaersgarde` · Einheit · undefined · 4 AP
 
 - Kurztext: Keine Sonderfähigkeit.
 - Keine Zusatzregel – kämpft ausschließlich mit ATK und DEF nach den Grundregeln.
@@ -1143,7 +1170,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Der Kurs steigt mit jedem Treffer.*
 
 ### Walzenbatterie
-`dc_np_vael_walzenbatterie` · Einheit · Bronze · 3 AP
+`dc_np_vael_walzenbatterie` · Einheit · Bronze · 4 AP
 
 - **Durchschlag** (Ignoriert 1 DEF des Ziels. Eingegrabene Ziele bleiben tabu (Eingraben schützt weiter vor gezielten Angriffen).)
 - Kurztext: Steilfeuer II.
@@ -1163,7 +1190,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Hauptsache, es knallt.*
 
 ### Volltreffer-Haubitze
-`dc_np_vael_volltreffer_haubitze` · Einheit · Gold · 5 AP
+`dc_np_vael_volltreffer_haubitze` · Einheit · Gold · 4 AP
 
 - **Zuteilung** (Ziehe 1 Karte, wenn sie ins Spiel kommt.)
 - **Staffelangriff** (Hat +1 ATK, wenn in diesem Zug bereits eine andere eigene Einheit angegriffen hat.)
@@ -1175,13 +1202,12 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Jeder Schuss ein Abschluss.*
 
 ### Munitionsmörser
-`dc_np_vael_munitionsmoerser` · Einheit · Bronze · 2 AP
+`dc_np_vael_munitionsmoerser` · Einheit · Bronze · 3 AP
 
 - **Fernschuss** (Hat +1 Reichweite (bei Steilfeuer nur Stufen I–III; IV/V bereits ganze Front).)
-- Kurztext: Steilfeuer I.
-- Steilfeuer I.
-- Die Einheit zählt für alle Regeln als Artillerie.
-- Effektcodes: –
+- Kurztext: Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.
+- Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.
+- Effektcodes: NML_ABILITY
 - *Billig in der Herstellung.*
 
 ### Feuerwalzen-Rohr
@@ -1196,7 +1222,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Die Walze rollt.*
 
 ### Zielerfasser
-`dc_np_vael_zielerfasser` · Einheit · Bronze · 1 AP
+`dc_np_vael_zielerfasser` · Einheit · Bronze · 2 AP
 
 - **Heranführung** (Wenn diese Einheit ins Spiel kommt, kostet die nächste Einheit, die du in diesem Zug ausspielst, 1 AP weniger (mindestens 1).)
 - Kurztext: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. Fähigkeit (1 AP): erneut.
@@ -1206,7 +1232,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Findet Ziele für die Walze.*
 
 ### Verbrauchsprüfer
-`dc_np_vael_verbrauchspruefer` · Einheit · Bronze · 2 AP
+`dc_np_vael_verbrauchspruefer` · Einheit · Bronze · 3 AP
 
 - **Zuteilung** (Ziehe 1 Karte, wenn sie ins Spiel kommt.)
 - Kurztext: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. Fähigkeit (1 AP): erneut.
@@ -1242,11 +1268,12 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Plant in Quartalen.*
 
 ### Rüstungswerk
-`dc_np_vael_ruestungswerk` · Unterstützung · undefined · 3 AP
+`dc_np_vael_ruestungswerk` · Unterstützung · undefined · 5 AP
 
-- Kurztext: Zu Beginn deines Zuges: +1 AP.
+- Kurztext: Zu Beginn deines Zuges: +1 AP. Jeder Schaden an deinen Fronteinheiten −1.
 - Zu Beginn jedes deiner Züge erhältst du 1 zusätzlichen AP, solange diese Unterstützung liegt.
-- Effektcodes: TURN_AP
+- Jeder einzelne Schaden, den eine deiner Fronteinheiten erleidet, wird um 1 verringert (mindestens 0). Mehrere solcher Karten addieren sich.
+- Effektcodes: TURN_AP, REDUCE_DAMAGE
 - *Läuft rund um die Uhr.*
 
 ### Munitionslager
@@ -1267,11 +1294,12 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Der Krieg ist ein Geschäft.*
 
 ### Ersatz ab Lager
-`dc_np_vael_ersatz_ab_lager` · Soforteinsatz · Bronze · 1 AP
+`dc_np_vael_ersatz_ab_lager` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1).
+- Kurztext: Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1). Wähle einen eigenen Abschnitt: alle eigenen Einheiten dort +1 DEF dauerhaft.
 - Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 1 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
-- Effektcodes: COST_NEXT
+- Ziel: ein eigener Frontabschnitt (Pflichtwahl). Jede eigene Einheit, die jetzt dort steht, erhält +1 DEF; der Bonus bleibt dauerhaft und erhöht auch die maximale DEF. Später gelegte Einheiten erhalten nichts.
+- Effektcodes: COST_NEXT, BUFF_SECTION
 - *Neues Material, alte Front.*
 
 ### Rollende Walze
@@ -1283,11 +1311,12 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Alle Rohre zugleich.*
 
 ### Lieferschein eingetroffen
-`dc_np_vael_lieferschein_eingetroffen` · Soforteinsatz · Bronze · 2 AP
+`dc_np_vael_lieferschein_eingetroffen` · Soforteinsatz · Bronze · 3 AP
 
-- Kurztext: Ziehe 2 Karten.
+- Kurztext: Ziehe 2 Karten. Eine eigene Fronteinheit: +1 ATK bis Zugende.
 - Ziehe 2 Karten von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
-- Effektcodes: DRAW
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +1 ATK bis zum Ende dieses Zuges.
+- Effektcodes: DRAW, BUFF
 - *Lieferung eingetroffen.*
 
 ### Bezahlter Treffer
@@ -1309,40 +1338,43 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 ### Reparatur im Feld
 `dc_np_vael_reparatur_im_feld` · Soforteinsatz · Bronze · 1 AP
 
-- Kurztext: Heile 2 DEF an einer eigenen Fronteinheit.
-- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie heilt bis zu 2 DEF, höchstens bis zu ihrer maximalen DEF. Unbeschädigte Ziele erhalten nichts.
-- Effektcodes: HEAL
+- Kurztext: Heile 1 DEF an einer eigenen Fronteinheit. Eine eigene Fronteinheit: +1 DEF dauerhaft.
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie heilt bis zu 1 DEF, höchstens bis zu ihrer maximalen DEF. Unbeschädigte Ziele erhalten nichts.
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +1 DEF; der Bonus ist dauerhaft und erhöht auch ihre maximale DEF.
+- Effektcodes: HEAL, BUFF
 - *Geschweißt und weiter.*
 
 ### Auftragsbuch
-`dc_np_vael_auftragsbuch` · Soforteinsatz · Bronze · 1 AP
+`dc_np_vael_auftragsbuch` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Ziehe 2, dann wirf deine älteste Handkarte ab.
+- Kurztext: Ziehe 2, dann wirf deine älteste Handkarte ab. Heile 1 DEF an einer eigenen Fronteinheit.
 - Ziehe 2 Karten. Danach wird automatisch die am längsten gehaltene Handkarte (ganz links) abgeworfen – keine freie Wahl. Handlimit 7: Überzählige gezogene Karten gehen auf den Friedhof.
-- Effektcodes: DRAW_DISCARD
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie heilt bis zu 1 DEF, höchstens bis zu ihrer maximalen DEF. Unbeschädigte Ziele erhalten nichts.
+- Effektcodes: DRAW_DISCARD, HEAL
 - *Verluste sind Aufträge.*
 
 ### Großlieferung
-`dc_np_vael_grosslieferung` · Soforteinsatz · undefined · 2 AP
+`dc_np_vael_grosslieferung` · Soforteinsatz · undefined · 3 AP
 
-- Kurztext: Deine nächste Einheit oder Unterstützung kostet 2 AP weniger (mind. 1).
-- Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 2 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
+- Kurztext: Deine nächste Einheit oder Unterstützung kostet 3 AP weniger (mind. 1).
+- Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 3 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
 - Effektcodes: COST_NEXT
 - *Ein ganzer Zug Material.*
 
 ### Splitterhagel
-`dc_np_vael_splitterhagel` · Soforteinsatz · Bronze · 2 AP
+`dc_np_vael_splitterhagel` · Soforteinsatz · Bronze · 1 AP
 
-- Kurztext: Füge einer gegnerischen Fronteinheit 2 Schaden zu.
+- Kurztext: Füge einer gegnerischen Fronteinheit 2 Schaden zu. Wähle eine gegnerische Fronteinheit: sie wird aufgedeckt und gilt als beobachtet.
 - Ziel: eine gegnerische Fronteinheit (Pflichtwahl, auch verdeckt). Sie erleidet 2 Schaden; Schadensminderungen gelten. Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
-- Effektcodes: DEAL_DAMAGE
+- Ziel: eine gegnerische Fronteinheit (Pflichtwahl). Ist sie verdeckt, wird sie aufgedeckt. Sie gilt als „beobachtet“ (für Aufklärungs-Doktrinen wie Lokalisierung relevant). Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
+- Effektcodes: DEAL_DAMAGE, MARK_OBSERVED
 - *Billig und wirksam.*
 
 ### Industrielle Walze
-`dc_np_vael_industrielle_walze` · Soforteinsatz · Gold · 4 AP
+`dc_np_vael_industrielle_walze` · Soforteinsatz · Gold · 5 AP
 
-- Kurztext: Füge einer gegnerischen Fronteinheit 4 Schaden zu. Ziehe 1 Karte.
-- Ziel: eine gegnerische Fronteinheit (Pflichtwahl, auch verdeckt). Sie erleidet 4 Schaden; Schadensminderungen gelten. Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
+- Kurztext: Füge einer gegnerischen Fronteinheit 5 Schaden zu. Ziehe 1 Karte.
+- Ziel: eine gegnerische Fronteinheit (Pflichtwahl, auch verdeckt). Sie erleidet 5 Schaden; Schadensminderungen gelten. Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
 - Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
 - Effektcodes: DEAL_DAMAGE, DRAW
 - *Die Fabrik schießt mit.*
@@ -1350,24 +1382,26 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 ### Werkspanzerung
 `dc_np_vael_werkspanzerung` · Ausrüstung · Bronze · 1 AP
 
-- Kurztext: Träger +2 DEF.
-- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Panzer). Solange sie angelegt ist, hat der Träger +2 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
-- Effektcodes: EQUIP_STAT
+- Kurztext: Träger +1 DEF. Angriffe des Trägers: +1 Schaden.
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Panzer). Solange sie angelegt ist, hat der Träger +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Jeder Angriff des Trägers verursacht 1 Schaden zusätzlich zu seinem ATK. Der Gegenschlag bleibt unverändert.
+- Effektcodes: EQUIP_STAT, EQUIP_ON_ATTACK_DAMAGE
 - *Ab Werk verstärkt.*
 
 ### Schwere Munition
-`dc_np_vael_schwere_munition` · Ausrüstung · Bronze · 1 AP
+`dc_np_vael_schwere_munition` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Angriffe des Trägers: +1 Schaden.
+- Kurztext: Angriffe des Trägers: +1 Schaden. Träger +2 DEF.
 - Jeder Angriff des Trägers verursacht 1 Schaden zusätzlich zu seinem ATK. Der Gegenschlag bleibt unverändert.
-- Effektcodes: EQUIP_ON_ATTACK_DAMAGE
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Infanterie). Solange sie angelegt ist, hat der Träger +2 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Effektcodes: EQUIP_ON_ATTACK_DAMAGE, EQUIP_STAT
 - *Mehr Sprengstoff pro Granate.*
 
 ### Ersatzrohr
-`dc_np_vael_ersatzrohr` · Ausrüstung · Bronze · 1 AP
+`dc_np_vael_ersatzrohr` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Wird der Träger zerstört, ziehst du 1 Karte. Träger +1 DEF.
-- Wird der Träger zerstört, ziehst du 1 Karte.
+- Kurztext: Wird der Träger zerstört, ziehst du 2 Karten. Träger +1 DEF.
+- Wird der Träger zerstört, ziehst du 2 Karten.
 - Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
 - Effektcodes: ON_DESTROY_DRAW, EQUIP_STAT
 - *Kaputt? Nachbestellen.*
@@ -1375,28 +1409,30 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 ### Feuerleitcomputer
 `dc_np_vael_feuerleitcomputer` · Ausrüstung · undefined · 1 AP
 
-- Kurztext: Erster Angriff des Trägers: +2 ATK.
-- Der erste Angriff, den der Träger nach dem Anlegen ausführt, erfolgt mit +2 ATK. Danach entfällt der Bonus.
-- Effektcodes: CARRIER_FIRST_ATTACK_ATK
+- Kurztext: Erster Angriff des Trägers: +1 ATK. Wird der Träger zerstört, ziehst du 1 Karte.
+- Der erste Angriff, den der Träger nach dem Anlegen ausführt, erfolgt mit +1 ATK. Danach entfällt der Bonus.
+- Wird der Träger zerstört, ziehst du 1 Karte.
+- Effektcodes: CARRIER_FIRST_ATTACK_ATK, ON_DESTROY_DRAW
 - *Ab Werk kalibriert.*
 
-### Reaktivpanzer
+### Reaktivpanzerung
 `dc_np_vael_reaktivpanzer` · Ausrüstung · undefined · 2 AP
 
 - **Erstschadenschutz** (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)
-- Kurztext: Träger +1 DEF.
-- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Kurztext: Erster Schaden am Träger wird ignoriert. Träger +1 ATK und +1 DEF.
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Infanterie). Solange sie angelegt ist, hat der Träger +1 ATK und +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
 - Einmalig: Der erste Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach hat diese Ausrüstung keine Schutzwirkung mehr.
 - Erstschadenschutz (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)
 - Effektcodes: EQUIP_STAT, EQUIP_IGNORE_FIRST_DAMAGE
 - *Explodiert nach außen.*
 
 ### Vertragsgewehr
-`dc_np_vael_vertragsgewehr` · Ausrüstung · Bronze · 1 AP
+`dc_np_vael_vertragsgewehr` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Träger +1 ATK.
-- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 ATK. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
-- Effektcodes: EQUIP_STAT
+- Kurztext: Träger +1 DEF. Erster Angriff des Trägers: +1 ATK.
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Der erste Angriff, den der Träger nach dem Anlegen ausführt, erfolgt mit +1 ATK. Danach entfällt der Bonus.
+- Effektcodes: EQUIP_STAT, CARRIER_FIRST_ATTACK_ATK
 - *Bezahlt wird nach Leistung.*
 
 ## Merovan (40 neue Karten)
@@ -1410,7 +1446,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Hält den Posten, auch ohne Ader.*
 
 ### Kolonnenschützen
-`dc_np_merovan_kolonnenschuetzen` · Einheit · Bronze · 1 AP
+`dc_np_merovan_kolonnenschuetzen` · Einheit · Bronze · 2 AP
 
 - **Heranführung** (Wenn diese Einheit ins Spiel kommt, kostet die nächste Einheit, die du in diesem Zug ausspielst, 1 AP weniger (mindestens 1).)
 
@@ -1418,7 +1454,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Unterwegs und bereit.*
 
 ### Wegposten
-`dc_np_merovan_wegposten` · Einheit · Bronze · 2 AP
+`dc_np_merovan_wegposten` · Einheit · Bronze · 3 AP
 
 - **Heranführung** (Wenn diese Einheit ins Spiel kommt, kostet die nächste Einheit, die du in diesem Zug ausspielst, 1 AP weniger (mindestens 1).)
 
@@ -1495,7 +1531,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Der Weg bleibt offen.*
 
 ### Wegbatterie
-`dc_np_merovan_wegbatterie` · Einheit · Bronze · 3 AP
+`dc_np_merovan_wegbatterie` · Einheit · Bronze · 4 AP
 
 - **Stellungswechsel** (Einmal in deinem Zug darfst du diese Einheit auf ein freies benachbartes Feld derselben Reihe versetzen. Danach greift sie in diesem Zug nicht an. Das Versetzen gilt nicht als neuer Einsatz.)
 - Kurztext: Steilfeuer II.
@@ -1508,10 +1544,9 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 `dc_np_merovan_postenmoerser` · Einheit · Bronze · 2 AP
 
 - **Stellungswechsel** (Einmal in deinem Zug darfst du diese Einheit auf ein freies benachbartes Feld derselben Reihe versetzen. Danach greift sie in diesem Zug nicht an. Das Versetzen gilt nicht als neuer Einsatz.)
-- Kurztext: Steilfeuer I.
-- Steilfeuer I.
-- Die Einheit zählt für alle Regeln als Artillerie.
-- Effektcodes: –
+- Kurztext: Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.
+- Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.
+- Effektcodes: NML_ABILITY
 - *Für jeden Posten ein Rohr.*
 
 ### Achsenfeuer
@@ -1554,7 +1589,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Kennt jeden Pfad.*
 
 ### Etappenmelder
-`dc_np_merovan_etappenmelder` · Einheit · Bronze · 2 AP
+`dc_np_merovan_etappenmelder` · Einheit · Bronze · 3 AP
 
 - Kurztext: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. Fähigkeit (1 AP): erneut.
 - Beim Ausspielen (kostenlos): Hat der Gegner verdeckte Fronteinheiten, wählst du genau eine davon; sie wird aufgedeckt. Ohne verdeckte Ziele passiert nichts.
@@ -1603,42 +1638,46 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Solange sie fließt, hält alles.*
 
 ### Wegdepot
-`dc_np_merovan_wegdepot` · Unterstützung · undefined · 3 AP
+`dc_np_merovan_wegdepot` · Unterstützung · undefined · 5 AP
 
-- Kurztext: Jeder Schaden an deinen Fronteinheiten −1.
+- Kurztext: Jeder Schaden an deinen Fronteinheiten −1. Zu Beginn deines Zuges: +1 AP.
 - Jeder einzelne Schaden, den eine deiner Fronteinheiten erleidet, wird um 1 verringert (mindestens 0). Mehrere solcher Karten addieren sich.
-- Effektcodes: REDUCE_DAMAGE
+- Zu Beginn jedes deiner Züge erhältst du 1 zusätzlichen AP, solange diese Unterstützung liegt.
+- Effektcodes: REDUCE_DAMAGE, TURN_AP
 - *Sandsäcke an jeder Station.*
 
 ### Postenkette
-`dc_np_merovan_postenkette` · Unterstützung · undefined · 3 AP
+`dc_np_merovan_postenkette` · Unterstützung · undefined · 4 AP
 
-- Kurztext: Gegnerische Fronteinheiten −1 ATK.
+- Kurztext: Gegnerische Fronteinheiten −1 ATK. Wähle beim Ausspielen einen Abschnitt: eigene Einheiten dort +1 ATK.
 - Solange diese Unterstützung liegt, haben alle gegnerischen Fronteinheiten −1 ATK (Angriff und Gegenschlag).
-- Effektcodes: AURA_ENEMY_ATK
+- Beim Ausspielen wählst du einen eigenen Frontabschnitt. Solange diese Unterstützung liegt, haben deine Einheiten in diesem Abschnitt +1 ATK.
+- Effektcodes: AURA_ENEMY_ATK, CM
 - *Ein Posten stützt den nächsten.*
 
 ### Umgruppieren
-`dc_np_merovan_umgruppieren` · Soforteinsatz · Bronze · 1 AP
+`dc_np_merovan_umgruppieren` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Eine eigene Fronteinheit: +1 ATK bis Zugende, +1 DEF dauerhaft.
+- Kurztext: Eine eigene Fronteinheit: +1 ATK bis Zugende, +1 DEF dauerhaft. Ziehe 1 Karte.
 - Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +1 ATK bis zum Ende dieses Zuges. Sie erhält +1 DEF; der Bonus ist dauerhaft und erhöht auch ihre maximale DEF.
-- Effektcodes: BUFF
+- Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
+- Effektcodes: BUFF, DRAW
 - *Angekommen und eingerichtet.*
 
-### Keilhalt
-`dc_np_merovan_keilhalt` · Soforteinsatz · undefined · 2 AP
+### Keil gestoppt
+`dc_np_merovan_keilhalt` · Soforteinsatz · undefined · 3 AP
 
-- Kurztext: Wähle einen eigenen Abschnitt: alle eigenen Einheiten dort +2 DEF dauerhaft.
+- Kurztext: Wähle einen eigenen Abschnitt: alle eigenen Einheiten dort +2 DEF dauerhaft. Ziehe 1 Karte.
 - Ziel: ein eigener Frontabschnitt (Pflichtwahl). Jede eigene Einheit, die jetzt dort steht, erhält +2 DEF; der Bonus bleibt dauerhaft und erhöht auch die maximale DEF. Später gelegte Einheiten erhalten nichts.
-- Effektcodes: BUFF_SECTION
+- Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
+- Effektcodes: BUFF_SECTION, DRAW
 - *Der Schub wird zum Halt.*
 
 ### Posten halten
-`dc_np_merovan_posten_halten` · Soforteinsatz · Bronze · 1 AP
+`dc_np_merovan_posten_halten` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Eine eigene Fronteinheit: +2 DEF dauerhaft.
-- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +2 DEF; der Bonus ist dauerhaft und erhöht auch ihre maximale DEF.
+- Kurztext: Eine eigene Fronteinheit: +3 DEF dauerhaft.
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +3 DEF; der Bonus ist dauerhaft und erhöht auch ihre maximale DEF.
 - Effektcodes: BUFF
 - *Bleiben ist Kämpfen.*
 
@@ -1653,98 +1692,107 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 ### Wegsperre
 `dc_np_merovan_wegsperre` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Füge einer gegnerischen Fronteinheit 2 Schaden zu.
-- Ziel: eine gegnerische Fronteinheit (Pflichtwahl, auch verdeckt). Sie erleidet 2 Schaden; Schadensminderungen gelten. Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
-- Effektcodes: DEAL_DAMAGE
+- Kurztext: Füge einer gegnerischen Fronteinheit 1 Schaden zu. Ziehe 1 Karte.
+- Ziel: eine gegnerische Fronteinheit (Pflichtwahl, auch verdeckt). Sie erleidet 1 Schaden; Schadensminderungen gelten. Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
+- Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
+- Effektcodes: DEAL_DAMAGE, DRAW
 - *Hier kommt niemand durch.*
 
 ### Garnison versorgen
-`dc_np_merovan_garnison_versorgen` · Soforteinsatz · Bronze · 1 AP
+`dc_np_merovan_garnison_versorgen` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Heile 2 DEF an einer eigenen Fronteinheit.
+- Kurztext: Heile 2 DEF an einer eigenen Fronteinheit. Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1).
 - Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie heilt bis zu 2 DEF, höchstens bis zu ihrer maximalen DEF. Unbeschädigte Ziele erhalten nichts.
-- Effektcodes: HEAL
+- Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 1 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
+- Effektcodes: HEAL, COST_NEXT
 - *Auch ferne Posten werden versorgt.*
 
-### Schieben
-`dc_np_merovan_schieben` · Soforteinsatz · undefined · 2 AP
+### Nachdrücken
+`dc_np_merovan_schieben` · Soforteinsatz · undefined · 3 AP
 
-- Kurztext: Wähle einen eigenen Abschnitt: alle eigenen Einheiten dort +1 ATK bis Zugende.
-- Ziel: ein eigener Frontabschnitt (links, Mitte oder rechts; Pflichtwahl). Jede eigene Einheit dort hat bis zum Ende dieses Zuges +1 ATK. Auch leere Abschnitte dürfen gewählt werden (dann ohne Wirkung).
+- Kurztext: Wähle einen eigenen Abschnitt: alle eigenen Einheiten dort +2 ATK bis Zugende.
+- Ziel: ein eigener Frontabschnitt (links, Mitte oder rechts; Pflichtwahl). Jede eigene Einheit dort hat bis zum Ende dieses Zuges +2 ATK. Auch leere Abschnitte dürfen gewählt werden (dann ohne Wirkung).
 - Effektcodes: BUFF_SECTION
 - *Der ganze Abschnitt drückt.*
 
 ### Wegpunkt melden
-`dc_np_merovan_wegpunkt_melden` · Soforteinsatz · Bronze · 1 AP
+`dc_np_merovan_wegpunkt_melden` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Ziehe 1 Karte.
+- Kurztext: Ziehe 1 Karte. Füge einer gegnerischen Fronteinheit 1 Schaden zu.
 - Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
-- Effektcodes: DRAW
+- Ziel: eine gegnerische Fronteinheit (Pflichtwahl, auch verdeckt). Sie erleidet 1 Schaden; Schadensminderungen gelten. Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
+- Effektcodes: DRAW, DEAL_DAMAGE
 - *Position bestätigt.*
 
 ### Kolonne nachziehen
-`dc_np_merovan_kolonne_nachziehen` · Soforteinsatz · Bronze · 1 AP
+`dc_np_merovan_kolonne_nachziehen` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1).
+- Kurztext: Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1). Heile 1 DEF an einer eigenen Fronteinheit.
 - Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 1 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
-- Effektcodes: COST_NEXT
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie heilt bis zu 1 DEF, höchstens bis zu ihrer maximalen DEF. Unbeschädigte Ziele erhalten nichts.
+- Effektcodes: COST_NEXT, HEAL
 - *Die nächste Kolonne ist unterwegs.*
 
 ### Halt um jeden Preis
-`dc_np_merovan_halt_um_jeden_preis` · Soforteinsatz · Gold · 3 AP
+`dc_np_merovan_halt_um_jeden_preis` · Soforteinsatz · Gold · 4 AP
 
-- Kurztext: Wähle einen eigenen Abschnitt: alle eigenen Einheiten dort +3 DEF dauerhaft.
-- Ziel: ein eigener Frontabschnitt (Pflichtwahl). Jede eigene Einheit, die jetzt dort steht, erhält +3 DEF; der Bonus bleibt dauerhaft und erhöht auch die maximale DEF. Später gelegte Einheiten erhalten nichts.
+- Kurztext: Wähle einen eigenen Abschnitt: alle eigenen Einheiten dort +4 DEF dauerhaft.
+- Ziel: ein eigener Frontabschnitt (Pflichtwahl). Jede eigene Einheit, die jetzt dort steht, erhält +4 DEF; der Bonus bleibt dauerhaft und erhöht auch die maximale DEF. Später gelegte Einheiten erhalten nichts.
 - Effektcodes: BUFF_SECTION
 - *Hier endet der Weg des Feindes.*
 
 ### Postenhelm
-`dc_np_merovan_postenhelm` · Ausrüstung · Bronze · 1 AP
+`dc_np_merovan_postenhelm` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Träger +2 DEF.
+- Kurztext: Träger +2 DEF. Solange der Träger beschädigt ist: +1 ATK.
 - Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +2 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
-- Effektcodes: EQUIP_STAT
+- Solange der Träger unter seiner maximalen DEF steht (beschädigt), hat er +1 ATK.
+- Effektcodes: EQUIP_STAT, EQUIP_COND_ATK
 - *Für lange Wachen.*
 
 ### Marschgepäck
-`dc_np_merovan_marschgepaeck` · Ausrüstung · Bronze · 1 AP
+`dc_np_merovan_marschgepaeck` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Träger +1 DEF. Wird der Träger zerstört, ziehst du 1 Karte.
-- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Kurztext: Träger +2 DEF. Wird der Träger zerstört, ziehst du 1 Karte.
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +2 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
 - Wird der Träger zerstört, ziehst du 1 Karte.
 - Effektcodes: EQUIP_STAT, ON_DESTROY_DRAW
 - *Alles dabei, was man braucht.*
 
 ### Haltespaten
-`dc_np_merovan_haltespaten` · Ausrüstung · Bronze · 1 AP
+`dc_np_merovan_haltespaten` · Ausrüstung · Bronze · 2 AP
 
 - **Erstschadenschutz** (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)
+- Kurztext: Erster Schaden am Träger wird ignoriert. Angriffe des Trägers: +1 Schaden.
 - Einmalig: Der erste Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach hat diese Ausrüstung keine Schutzwirkung mehr.
+- Jeder Angriff des Trägers verursacht 1 Schaden zusätzlich zu seinem ATK. Der Gegenschlag bleibt unverändert.
 - Erstschadenschutz (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)
-- Effektcodes: EQUIP_IGNORE_FIRST_DAMAGE
+- Effektcodes: EQUIP_IGNORE_FIRST_DAMAGE, EQUIP_ON_ATTACK_DAMAGE
 - *Eingegraben vor dem ersten Schuss.*
 
 ### Wegkarte
-`dc_np_merovan_wegkarte` · Ausrüstung · undefined · 1 AP
+`dc_np_merovan_wegkarte` · Ausrüstung · undefined · 2 AP
 
-- Kurztext: Erster Angriff des Trägers: +2 ATK.
+- Kurztext: Erster Angriff des Trägers: +2 ATK. Wird der Träger zerstört, ziehst du 1 Karte.
 - Der erste Angriff, den der Träger nach dem Anlegen ausführt, erfolgt mit +2 ATK. Danach entfällt der Bonus.
-- Effektcodes: CARRIER_FIRST_ATTACK_ATK
+- Wird der Träger zerstört, ziehst du 1 Karte.
+- Effektcodes: CARRIER_FIRST_ATTACK_ATK, ON_DESTROY_DRAW
 - *Der erste Schlag aus bekanntem Gelände.*
 
 ### Garnisonsgewehr
-`dc_np_merovan_garnisonsgewehr` · Ausrüstung · Bronze · 1 AP
+`dc_np_merovan_garnisonsgewehr` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Träger +1 ATK.
+- Kurztext: Träger +1 ATK. Wird der Träger zerstört, ziehst du 1 Karte.
 - Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Infanterie). Solange sie angelegt ist, hat der Träger +1 ATK. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
-- Effektcodes: EQUIP_STAT
+- Wird der Träger zerstört, ziehst du 1 Karte.
+- Effektcodes: EQUIP_STAT, ON_DESTROY_DRAW
 - *Gepflegt in langen Wachen.*
 
 ### Kolonnenpanzerung
 `dc_np_merovan_kolonnenpanzerung` · Ausrüstung · undefined · 2 AP
 
-- Kurztext: Träger +2 DEF. Einmalig: Erleidet der Träger erstmals noch positiven, verhinderbaren Schaden, wird dieser Treffer um bis zu 1 verringert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.
-- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Panzer). Solange sie angelegt ist, hat der Träger +2 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Kurztext: Träger +1 ATK und +1 DEF. Einmalig: Erleidet der Träger erstmals noch positiven, verhinderbaren Schaden, wird dieser Treffer um bis zu 1 verringert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Panzer). Solange sie angelegt ist, hat der Träger +1 ATK und +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
 - Einmalig: Erleidet der Träger erstmals noch positiven, verhinderbaren Schaden, wird dieser Treffer um bis zu 1 verringert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.
 - Effektcodes: EQUIP_STAT, EQUIP_NEGATE_DAMAGE
 - *Für die lange Achse.*
@@ -1762,7 +1810,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Der Pass gehört dem Tal.*
 
 ### Passhüter
-`dc_np_lyr_passhueter` · Einheit · Bronze · 2 AP
+`dc_np_lyr_passhueter` · Einheit · Bronze · 1 AP
 
 - **Gefechtsbereit** (Kann im Zug des Einsatzes angreifen. Sie erhält keinen Eingraben-Schutz und keinen Eingraben-Bonus.)
 
@@ -1789,7 +1837,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Warten, bis der Feind die Enge betritt.*
 
 ### Steinwerfer
-`dc_np_lyr_steinwerfer` · Einheit · Bronze · 1 AP
+`dc_np_lyr_steinwerfer` · Einheit · Bronze · 2 AP
 
 - **Nachsetzen** (Hat +2 ATK gegen Ziele, die in diesem Zug bereits Schaden erlitten haben.)
 
@@ -1855,7 +1903,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Hier endet jeder Vormarsch.*
 
 ### Warnfeuerstellung
-`dc_np_lyr_warnfeuerstellung` · Einheit · Bronze · 3 AP
+`dc_np_lyr_warnfeuerstellung` · Einheit · Bronze · 4 AP
 
 - Kurztext: Steilfeuer II.
 - Steilfeuer II.
@@ -1864,17 +1912,13 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Ein Schuss als Warnung.*
 
 ### Bergmörser
-`dc_np_lyr_bergmoerser` · Einheit · Bronze · 2 AP
+`dc_np_lyr_bergmoerser` · Einheit · Bronze · 1 AP
 
 - **Hinterhalt** (Hat +2 ATK bei ihrem ersten Angriff nach dem Aufdecken.)
 - **Absetzen** (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)
-- Kurztext: Steilfeuer I.
-- Steilfeuer I.
-- Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.
-- Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.
-- Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)
-- Die Einheit zählt für alle Regeln als Artillerie.
-- Effektcodes: RELOCATE_HIDE
+- Kurztext: Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt. Absetzen.
+- Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt. Absetzen.
+- Effektcodes: RELOCATE_HIDE, NML_ABILITY
 - *Schießt und verschwindet im Fels.*
 
 ### Talbatterie
@@ -1888,7 +1932,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Feuer aus dem Tal.*
 
 ### Passfeuer
-`dc_np_lyr_passfeuer` · Einheit · undefined · 4 AP
+`dc_np_lyr_passfeuer` · Einheit · undefined · 5 AP
 
 - **Hinterhalt** (Hat +2 ATK bei ihrem ersten Angriff nach dem Aufdecken.)
 - **Absetzen** (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)
@@ -1913,7 +1957,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Alle Täler antworten.*
 
 ### Gamsjäger
-`dc_np_lyr_gamsjaeger` · Einheit · Bronze · 1 AP
+`dc_np_lyr_gamsjaeger` · Einheit · Bronze · 2 AP
 
 - Kurztext: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. Fähigkeit (1 AP): erneut.
 - Beim Ausspielen (kostenlos): Hat der Gegner verdeckte Fronteinheiten, wählst du genau eine davon; sie wird aufgedeckt. Ohne verdeckte Ziele passiert nichts.
@@ -1922,7 +1966,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Kennt jeden Grat.*
 
 ### Zugangswächter
-`dc_np_lyr_zugangswaechter` · Einheit · Bronze · 2 AP
+`dc_np_lyr_zugangswaechter` · Einheit · Bronze · 4 AP
 
 - Kurztext: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. Fähigkeit (1 AP): erneut.
 - Beim Ausspielen (kostenlos): Hat der Gegner verdeckte Fronteinheiten, wählst du genau eine davon; sie wird aufgedeckt. Ohne verdeckte Ziele passiert nichts.
@@ -1931,7 +1975,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Sensorik an jedem Zugang.*
 
 ### Talrufer
-`dc_np_lyr_talrufer` · Einheit · undefined · 2 AP
+`dc_np_lyr_talrufer` · Einheit · undefined · 3 AP
 
 - **Hinterhalt** (Hat +2 ATK bei ihrem ersten Angriff nach dem Aufdecken.)
 - **Absetzen** (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)
@@ -1967,19 +2011,21 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Der Eid ist sein Versteck.*
 
 ### Talbund
-`dc_np_lyr_talbund` · Unterstützung · undefined · 3 AP
+`dc_np_lyr_talbund` · Unterstützung · undefined · 4 AP
 
-- Kurztext: Gegnerische Fronteinheiten −1 ATK.
+- Kurztext: Gegnerische Fronteinheiten −1 ATK. Wähle beim Ausspielen einen Abschnitt: eigene Einheiten dort +1 DEF.
 - Solange diese Unterstützung liegt, haben alle gegnerischen Fronteinheiten −1 ATK (Angriff und Gegenschlag).
-- Effektcodes: AURA_ENEMY_ATK
+- Beim Ausspielen wählst du einen eigenen Frontabschnitt. Solange diese Unterstützung liegt, haben deine Einheiten in diesem Abschnitt +1 DEF.
+- Effektcodes: AURA_ENEMY_ATK, CM
 - *Jedes Tal schwächt den Feind.*
 
 ### Engen und Pässe
-`dc_np_lyr_engen_und_paesse` · Unterstützung · undefined · 3 AP
+`dc_np_lyr_engen_und_paesse` · Unterstützung · undefined · 4 AP
 
-- Kurztext: Jeder Schaden an deinen Fronteinheiten −1.
+- Kurztext: Jeder Schaden an deinen Fronteinheiten −1. Wähle beim Ausspielen einen Abschnitt: eigene Einheiten dort +1 ATK.
 - Jeder einzelne Schaden, den eine deiner Fronteinheiten erleidet, wird um 1 verringert (mindestens 0). Mehrere solcher Karten addieren sich.
-- Effektcodes: REDUCE_DAMAGE
+- Beim Ausspielen wählst du einen eigenen Frontabschnitt. Solange diese Unterstützung liegt, haben deine Einheiten in diesem Abschnitt +1 ATK.
+- Effektcodes: REDUCE_DAMAGE, CM
 - *Das Gelände schützt.*
 
 ### Der Eid der Täler
@@ -1992,22 +2038,23 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Kein Sitz, aber ein Eid.*
 
 ### Aus der Deckung
-`dc_np_lyr_aus_der_deckung` · Soforteinsatz · Bronze · 1 AP
+`dc_np_lyr_aus_der_deckung` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Eine eigene Fronteinheit: +2 ATK bis Zugende.
+- Kurztext: Eine eigene Fronteinheit: +2 ATK bis Zugende. Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1).
 - Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +2 ATK bis zum Ende dieses Zuges.
-- Effektcodes: BUFF
+- Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 1 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
+- Effektcodes: BUFF, COST_NEXT
 - *Jetzt!*
 
 ### Nadelöhr
-`dc_np_lyr_nadeloehr` · Soforteinsatz · undefined · 2 AP
+`dc_np_lyr_nadeloehr` · Soforteinsatz · undefined · 1 AP
 
-- Kurztext: Wähle einen eigenen Abschnitt: alle eigenen Einheiten dort +2 DEF dauerhaft.
-- Ziel: ein eigener Frontabschnitt (Pflichtwahl). Jede eigene Einheit, die jetzt dort steht, erhält +2 DEF; der Bonus bleibt dauerhaft und erhöht auch die maximale DEF. Später gelegte Einheiten erhalten nichts.
+- Kurztext: Wähle einen eigenen Abschnitt: alle eigenen Einheiten dort +1 DEF dauerhaft.
+- Ziel: ein eigener Frontabschnitt (Pflichtwahl). Jede eigene Einheit, die jetzt dort steht, erhält +1 DEF; der Bonus bleibt dauerhaft und erhöht auch die maximale DEF. Später gelegte Einheiten erhalten nichts.
 - Effektcodes: BUFF_SECTION
 - *Nur einer kommt durch.*
 
-### Schuss vor den Bug
+### Warnschuss
 `dc_np_lyr_schuss_vor_den_bug` · Soforteinsatz · Bronze · 1 AP
 
 - Kurztext: Füge einer gegnerischen Fronteinheit 1 Schaden zu. Ziehe 1 Karte.
@@ -2017,51 +2064,57 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Das war die Warnung.*
 
 ### Geröllhagel
-`dc_np_lyr_geroellhagel` · Soforteinsatz · Bronze · 2 AP
+`dc_np_lyr_geroellhagel` · Soforteinsatz · Bronze · 3 AP
 
-- Kurztext: Füge einer gegnerischen Fronteinheit 2 Schaden zu.
-- Ziel: eine gegnerische Fronteinheit (Pflichtwahl, auch verdeckt). Sie erleidet 2 Schaden; Schadensminderungen gelten. Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
-- Effektcodes: DEAL_DAMAGE
+- Kurztext: Füge einer gegnerischen Fronteinheit 3 Schaden zu. Wähle eine gegnerische Fronteinheit: sie wird aufgedeckt und gilt als beobachtet.
+- Ziel: eine gegnerische Fronteinheit (Pflichtwahl, auch verdeckt). Sie erleidet 3 Schaden; Schadensminderungen gelten. Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
+- Ziel: eine gegnerische Fronteinheit (Pflichtwahl). Ist sie verdeckt, wird sie aufgedeckt. Sie gilt als „beobachtet“ (für Aufklärungs-Doktrinen wie Lokalisierung relevant). Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
+- Effektcodes: DEAL_DAMAGE, MARK_OBSERVED
 - *Der Berg wirft zurück.*
 
 ### Talruf hören
-`dc_np_lyr_talruf_hoeren` · Soforteinsatz · Bronze · 1 AP
+`dc_np_lyr_talruf_hoeren` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Ziehe 1 Karte.
+- Kurztext: Ziehe 1 Karte. Eine eigene Fronteinheit: +1 DEF dauerhaft.
 - Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
-- Effektcodes: DRAW
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +1 DEF; der Bonus ist dauerhaft und erhöht auch ihre maximale DEF.
+- Effektcodes: DRAW, BUFF
 - *Das Tal antwortet.*
 
 ### Zerstreute Posten
-`dc_np_lyr_zerstreute_posten` · Soforteinsatz · Bronze · 2 AP
+`dc_np_lyr_zerstreute_posten` · Soforteinsatz · Bronze · 3 AP
 
-- Kurztext: Wähle einen eigenen Abschnitt: alle eigenen Einheiten dort +1 DEF dauerhaft.
+- Kurztext: Wähle einen eigenen Abschnitt: alle eigenen Einheiten dort +1 DEF dauerhaft. Ziehe 1 Karte.
 - Ziel: ein eigener Frontabschnitt (Pflichtwahl). Jede eigene Einheit, die jetzt dort steht, erhält +1 DEF; der Bonus bleibt dauerhaft und erhöht auch die maximale DEF. Später gelegte Einheiten erhalten nichts.
-- Effektcodes: BUFF_SECTION
+- Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
+- Effektcodes: BUFF_SECTION, DRAW
 - *Kein Ziel für den Schwerpunkt.*
 
 ### Aus dem Hinterhalt
-`dc_np_lyr_aus_dem_hinterhalt` · Soforteinsatz · undefined · 2 AP
+`dc_np_lyr_aus_dem_hinterhalt` · Soforteinsatz · undefined · 3 AP
 
-- Kurztext: Eine eigene Fronteinheit darf in diesem Zug erneut angreifen.
+- Kurztext: Eine eigene Fronteinheit darf in diesem Zug erneut angreifen. Eine eigene Fronteinheit: +1 ATK bis Zugende.
 - Die gewählte eigene Einheit wird bereit gemacht: Sie darf in diesem Zug noch einmal angreifen (normale AP-Kosten des Angriffs gelten).
-- Effektcodes: EXTRA_ATTACK
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +1 ATK bis zum Ende dieses Zuges.
+- Effektcodes: EXTRA_ATTACK, BUFF
 - *Noch ein Schlag aus der Deckung.*
 
 ### Bergquelle
-`dc_np_lyr_bergquelle` · Soforteinsatz · Bronze · 1 AP
+`dc_np_lyr_bergquelle` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Heile 2 DEF an einer eigenen Fronteinheit.
+- Kurztext: Heile 2 DEF an einer eigenen Fronteinheit. Ziehe 1 Karte.
 - Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie heilt bis zu 2 DEF, höchstens bis zu ihrer maximalen DEF. Unbeschädigte Ziele erhalten nichts.
-- Effektcodes: HEAL
+- Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
+- Effektcodes: HEAL, DRAW
 - *Das Tal versorgt.*
 
 ### Pass entdeckt
-`dc_np_lyr_pass_entdeckt` · Soforteinsatz · Bronze · 1 AP
+`dc_np_lyr_pass_entdeckt` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Wähle eine gegnerische Fronteinheit: sie wird aufgedeckt und gilt als beobachtet.
+- Kurztext: Wähle eine gegnerische Fronteinheit: sie wird aufgedeckt und gilt als beobachtet. Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1).
 - Ziel: eine gegnerische Fronteinheit (Pflichtwahl). Ist sie verdeckt, wird sie aufgedeckt. Sie gilt als „beobachtet“ (für Aufklärungs-Doktrinen wie Lokalisierung relevant). Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
-- Effektcodes: MARK_OBSERVED
+- Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 1 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
+- Effektcodes: MARK_OBSERVED, COST_NEXT
 - *Wer den Pass nicht sieht, kämpft blind.*
 
 ### Lawine
@@ -2073,44 +2126,48 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Das Tal schlägt zurück.*
 
 ### Bergmantel
-`dc_np_lyr_bergmantel` · Ausrüstung · Bronze · 1 AP
+`dc_np_lyr_bergmantel` · Ausrüstung · Bronze · 2 AP
 
 - **Erstschadenschutz** (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)
+- Kurztext: Erster Schaden am Träger wird ignoriert. Erster Angriff des Trägers: +1 ATK.
 - Einmalig: Der erste Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach hat diese Ausrüstung keine Schutzwirkung mehr.
+- Der erste Angriff, den der Träger nach dem Anlegen ausführt, erfolgt mit +1 ATK. Danach entfällt der Bonus.
 - Erstschadenschutz (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)
-- Effektcodes: EQUIP_IGNORE_FIRST_DAMAGE
+- Effektcodes: EQUIP_IGNORE_FIRST_DAMAGE, CARRIER_FIRST_ATTACK_ATK
 - *Grau wie der Fels.*
 
 ### Steinschleuder
-`dc_np_lyr_steinschleuder` · Ausrüstung · Bronze · 1 AP
+`dc_np_lyr_steinschleuder` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Angriffe des Trägers: +1 Schaden.
+- Kurztext: Angriffe des Trägers: +1 Schaden. Erster Angriff des Trägers: +1 ATK.
 - Jeder Angriff des Trägers verursacht 1 Schaden zusätzlich zu seinem ATK. Der Gegenschlag bleibt unverändert.
-- Effektcodes: EQUIP_ON_ATTACK_DAMAGE
+- Der erste Angriff, den der Träger nach dem Anlegen ausführt, erfolgt mit +1 ATK. Danach entfällt der Bonus.
+- Effektcodes: EQUIP_ON_ATTACK_DAMAGE, CARRIER_FIRST_ATTACK_ATK
 - *Alt, aber wirksam.*
 
 ### Talabzeichen
-`dc_np_lyr_talabzeichen` · Ausrüstung · Bronze · 1 AP
+`dc_np_lyr_talabzeichen` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Wird der Träger zerstört, ziehst du 1 Karte.
-- Wird der Träger zerstört, ziehst du 1 Karte.
+- Kurztext: Wird der Träger zerstört, ziehst du 2 Karten.
+- Wird der Träger zerstört, ziehst du 2 Karten.
 - Effektcodes: ON_DESTROY_DRAW
 - *Das Tal vergisst niemanden.*
 
 ### Kletterausrüstung
-`dc_np_lyr_kletterausruestung` · Ausrüstung · undefined · 1 AP
+`dc_np_lyr_kletterausruestung` · Ausrüstung · undefined · 2 AP
 
-- Kurztext: Erster Angriff des Trägers: +2 ATK.
-- Der erste Angriff, den der Träger nach dem Anlegen ausführt, erfolgt mit +2 ATK. Danach entfällt der Bonus.
+- Kurztext: Erster Angriff des Trägers: +3 ATK.
+- Der erste Angriff, den der Träger nach dem Anlegen ausführt, erfolgt mit +3 ATK. Danach entfällt der Bonus.
 - Effektcodes: CARRIER_FIRST_ATTACK_ATK
 - *Von oben kommt der erste Schlag.*
 
 ### Eidring
-`dc_np_lyr_eidring` · Ausrüstung · Bronze · 1 AP
+`dc_np_lyr_eidring` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Träger +2 DEF.
+- Kurztext: Träger +2 DEF. Angriffe des Trägers: +1 Schaden.
 - Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +2 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
-- Effektcodes: EQUIP_STAT
+- Jeder Angriff des Trägers verursacht 1 Schaden zusätzlich zu seinem ATK. Der Gegenschlag bleibt unverändert.
+- Effektcodes: EQUIP_STAT, EQUIP_ON_ATTACK_DAMAGE
 - *Ein Eid ist stärker als Stahl.*
 
 ### Passbüchse
@@ -2199,7 +2256,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Die letzte Platte hält immer.*
 
 ### Abnutzungskette
-`dc_np_ossaria_abnutzungskette` · Einheit · Bronze · 3 AP
+`dc_np_ossaria_abnutzungskette` · Einheit · Bronze · 4 AP
 
 - Kurztext: Keine Sonderfähigkeit.
 - Keine Zusatzregel – kämpft ausschließlich mit ATK und DEF nach den Grundregeln.
@@ -2215,7 +2272,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Geschmiedet aus alten Rüstungen.*
 
 ### Abnutzungsbatterie
-`dc_np_ossaria_abnutzungsbatterie` · Einheit · Bronze · 3 AP
+`dc_np_ossaria_abnutzungsbatterie` · Einheit · Bronze · 2 AP
 
 - **Zuteilung** (Ziehe 1 Karte, wenn sie ins Spiel kommt.)
 - Kurztext: Steilfeuer II.
@@ -2224,18 +2281,17 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - Effektcodes: –
 - *Jeder Meter kostet.*
 
-### Nahdruckmörser
+### Nahbereichsmörser
 `dc_np_ossaria_nahdruckmoerser` · Einheit · Bronze · 2 AP
 
 - **Durchschlag** (Ignoriert 1 DEF des Ziels. Eingegrabene Ziele bleiben tabu (Eingraben schützt weiter vor gezielten Angriffen).)
-- Kurztext: Steilfeuer I.
-- Steilfeuer I.
-- Die Einheit zählt für alle Regeln als Artillerie.
-- Effektcodes: –
+- Kurztext: Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.
+- Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.
+- Effektcodes: NML_ABILITY
 - *Feuer dient dem Aushalten.*
 
 ### Totenglocke
-`dc_np_ossaria_totenglocke` · Einheit · Bronze · 3 AP
+`dc_np_ossaria_totenglocke` · Einheit · Bronze · 2 AP
 
 - Kurztext: Steilfeuer II.
 - Steilfeuer II.
@@ -2273,7 +2329,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Untersucht unnötige Tode.*
 
 ### Stellungsbeobachter
-`dc_np_ossaria_stellungsbeobachter` · Einheit · Bronze · 2 AP
+`dc_np_ossaria_stellungsbeobachter` · Einheit · Bronze · 4 AP
 
 - Kurztext: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. Fähigkeit (1 AP): erneut.
 - Beim Ausspielen (kostenlos): Hat der Gegner verdeckte Fronteinheiten, wählst du genau eine davon; sie wird aufgedeckt. Ohne verdeckte Ziele passiert nichts.
@@ -2282,7 +2338,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Taktisch eher Stellung als Tiefe.*
 
 ### Zeichendeuter
-`dc_np_ossaria_zeichendeuter` · Einheit · undefined · 2 AP
+`dc_np_ossaria_zeichendeuter` · Einheit · undefined · 3 AP
 
 - **Gefechtsbereit** (Kann im Zug des Einsatzes angreifen. Sie erhält keinen Eingraben-Schutz und keinen Eingraben-Bonus.)
 - Kurztext: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. Fähigkeit (1 AP): erneut.
@@ -2312,14 +2368,15 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 ### Wall der Gefallenen
 `dc_np_ossaria_wall_der_gefallenen` · Unterstützung · Gold · 5 AP
 
-- Kurztext: Jeder Schaden an deinen Fronteinheiten −1. Gegnerische Fronteinheiten −1 ATK.
+- Kurztext: Jeder Schaden an deinen Fronteinheiten −1. Gegnerische Fronteinheiten −1 ATK. Zu Beginn deines Zuges: heile 1 DEF an einer beschädigten eigenen Einheit.
 - Jeder einzelne Schaden, den eine deiner Fronteinheiten erleidet, wird um 1 verringert (mindestens 0). Mehrere solcher Karten addieren sich.
 - Solange diese Unterstützung liegt, haben alle gegnerischen Fronteinheiten −1 ATK (Angriff und Gegenschlag).
-- Effektcodes: REDUCE_DAMAGE, AURA_ENEMY_ATK
+- Zu Beginn jedes deiner Züge heilt eine beschädigte eigene Fronteinheit bis zu 1 DEF (höchstens bis zur maximalen DEF), solange diese Unterstützung liegt.
+- Effektcodes: REDUCE_DAMAGE, AURA_ENEMY_ATK, CM
 - *Die Toten schützen die Lebenden.*
 
 ### Ahnenhalle
-`dc_np_ossaria_ahnenhalle` · Unterstützung · undefined · 3 AP
+`dc_np_ossaria_ahnenhalle` · Unterstützung · undefined · 4 AP
 
 - Kurztext: Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert.
 - Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert.
@@ -2327,7 +2384,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Jeder Name hat eine Geschichte.*
 
 ### Rüstkammer der Toten
-`dc_np_ossaria_ruestkammer_der_toten` · Unterstützung · undefined · 3 AP
+`dc_np_ossaria_ruestkammer_der_toten` · Unterstützung · undefined · 2 AP
 
 - Kurztext: Jeder Schaden an deinen Fronteinheiten −1.
 - Jeder einzelne Schaden, den eine deiner Fronteinheiten erleidet, wird um 1 verringert (mindestens 0). Mehrere solcher Karten addieren sich.
@@ -2343,31 +2400,32 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Für die, die vor uns fielen.*
 
 ### Verlust wird Deckung
-`dc_np_ossaria_verlust_wird_deckung` · Soforteinsatz · Bronze · 1 AP
+`dc_np_ossaria_verlust_wird_deckung` · Soforteinsatz · Bronze · 0 AP
 
-- Kurztext: Eine eigene Fronteinheit: +2 DEF dauerhaft.
-- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +2 DEF; der Bonus ist dauerhaft und erhöht auch ihre maximale DEF.
+- Kurztext: Eine eigene Fronteinheit: +1 DEF dauerhaft.
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +1 DEF; der Bonus ist dauerhaft und erhöht auch ihre maximale DEF.
 - Effektcodes: BUFF
 - *Hinter den Gefallenen in Deckung.*
 
 ### Totenehre
-`dc_np_ossaria_totenehre` · Soforteinsatz · Bronze · 1 AP
+`dc_np_ossaria_totenehre` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Ziehe 1 Karte.
+- Kurztext: Ziehe 1 Karte. Wähle einen eigenen Abschnitt: alle eigenen Einheiten dort +1 ATK bis Zugende.
 - Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
-- Effektcodes: DRAW
+- Ziel: ein eigener Frontabschnitt (links, Mitte oder rechts; Pflichtwahl). Jede eigene Einheit dort hat bis zum Ende dieses Zuges +1 ATK. Auch leere Abschnitte dürfen gewählt werden (dann ohne Wirkung).
+- Effektcodes: DRAW, BUFF_SECTION
 - *Wir erinnern uns.*
 
-### Teurer Meter
+### Jeder Meter zählt
 `dc_np_ossaria_teurer_meter` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Füge einer gegnerischen Fronteinheit 2 Schaden zu.
-- Ziel: eine gegnerische Fronteinheit (Pflichtwahl, auch verdeckt). Sie erleidet 2 Schaden; Schadensminderungen gelten. Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
+- Kurztext: Füge einer gegnerischen Fronteinheit 1 Schaden zu.
+- Ziel: eine gegnerische Fronteinheit (Pflichtwahl, auch verdeckt). Sie erleidet 1 Schaden; Schadensminderungen gelten. Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
 - Effektcodes: DEAL_DAMAGE
 - *Teurer Preis für jeden Meter.*
 
 ### Rüstung flicken
-`dc_np_ossaria_ruestung_flicken` · Soforteinsatz · Bronze · 1 AP
+`dc_np_ossaria_ruestung_flicken` · Soforteinsatz · Bronze · 2 AP
 
 - Kurztext: Heile 2 DEF an einer eigenen Fronteinheit.
 - Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie heilt bis zu 2 DEF, höchstens bis zu ihrer maximalen DEF. Unbeschädigte Ziele erhalten nichts.
@@ -2375,36 +2433,39 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Neue Niete, alter Name.*
 
 ### Wall verstärken
-`dc_np_ossaria_wall_verstaerken` · Soforteinsatz · undefined · 2 AP
+`dc_np_ossaria_wall_verstaerken` · Soforteinsatz · undefined · 3 AP
 
-- Kurztext: Wähle einen eigenen Abschnitt: alle eigenen Einheiten dort +2 DEF dauerhaft.
+- Kurztext: Wähle einen eigenen Abschnitt: alle eigenen Einheiten dort +2 DEF dauerhaft. Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1).
 - Ziel: ein eigener Frontabschnitt (Pflichtwahl). Jede eigene Einheit, die jetzt dort steht, erhält +2 DEF; der Bonus bleibt dauerhaft und erhöht auch die maximale DEF. Später gelegte Einheiten erhalten nichts.
-- Effektcodes: BUFF_SECTION
+- Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 1 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
+- Effektcodes: BUFF_SECTION, COST_NEXT
 - *Noch eine Lage.*
 
 ### Ahnen rufen
-`dc_np_ossaria_ahnen_rufen` · Soforteinsatz · Bronze · 1 AP
+`dc_np_ossaria_ahnen_rufen` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1). Ziehe 1 Karte.
+- Kurztext: Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1). Ziehe 2 Karten.
 - Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 1 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
-- Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
+- Ziehe 2 Karten von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
 - Effektcodes: COST_NEXT, DRAW
 - *Die alten Rüstungen kommen zurück.*
 
 ### Prozession der Namen
 `dc_np_ossaria_prozession_der_namen` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Ziehe 3, dann wirf deine älteste Handkarte ab.
+- Kurztext: Ziehe 3, dann wirf deine älteste Handkarte ab. Wähle eine gegnerische Fronteinheit: sie wird aufgedeckt und gilt als beobachtet.
 - Ziehe 3 Karten. Danach wird automatisch die am längsten gehaltene Handkarte (ganz links) abgeworfen – keine freie Wahl. Handlimit 7: Überzählige gezogene Karten gehen auf den Friedhof.
-- Effektcodes: DRAW_DISCARD
+- Ziel: eine gegnerische Fronteinheit (Pflichtwahl). Ist sie verdeckt, wird sie aufgedeckt. Sie gilt als „beobachtet“ (für Aufklärungs-Doktrinen wie Lokalisierung relevant). Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
+- Effektcodes: DRAW_DISCARD, MARK_OBSERVED
 - *Wir tragen sie mit.*
 
 ### Gepanzerter Vorstoß
-`dc_np_ossaria_gepanzerter_vorstoss` · Soforteinsatz · Bronze · 2 AP
+`dc_np_ossaria_gepanzerter_vorstoss` · Soforteinsatz · Bronze · 3 AP
 
-- Kurztext: Wähle einen eigenen Abschnitt: alle eigenen Einheiten dort +1 ATK bis Zugende.
+- Kurztext: Wähle einen eigenen Abschnitt: alle eigenen Einheiten dort +1 ATK bis Zugende. Ziehe 1 Karte.
 - Ziel: ein eigener Frontabschnitt (links, Mitte oder rechts; Pflichtwahl). Jede eigene Einheit dort hat bis zum Ende dieses Zuges +1 ATK. Auch leere Abschnitte dürfen gewählt werden (dann ohne Wirkung).
-- Effektcodes: BUFF_SECTION
+- Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
+- Effektcodes: BUFF_SECTION, DRAW
 - *Der Fuß drückt nach.*
 
 ### Die Toten auf der Rüstung
@@ -2417,20 +2478,23 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Jeder Name ein Schild.*
 
 ### Namensplatte
-`dc_np_ossaria_namensplatte` · Ausrüstung · Bronze · 1 AP
+`dc_np_ossaria_namensplatte` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Träger +2 DEF.
-- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +2 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
-- Effektcodes: EQUIP_STAT
+- Kurztext: Träger +1 ATK und +1 DEF. Angriffe des Trägers: +1 Schaden.
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 ATK und +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Jeder Angriff des Trägers verursacht 1 Schaden zusätzlich zu seinem ATK. Der Gegenschlag bleibt unverändert.
+- Effektcodes: EQUIP_STAT, EQUIP_ON_ATTACK_DAMAGE
 - *Ein Name schützt.*
 
 ### Totenschild
-`dc_np_ossaria_totenschild` · Ausrüstung · Bronze · 1 AP
+`dc_np_ossaria_totenschild` · Ausrüstung · Bronze · 2 AP
 
 - **Erstschadenschutz** (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)
+- Kurztext: Erster Schaden am Träger wird ignoriert. Solange der Träger beschädigt ist: +1 ATK.
 - Einmalig: Der erste Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach hat diese Ausrüstung keine Schutzwirkung mehr.
+- Solange der Träger unter seiner maximalen DEF steht (beschädigt), hat er +1 ATK.
 - Erstschadenschutz (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)
-- Effektcodes: EQUIP_IGNORE_FIRST_DAMAGE
+- Effektcodes: EQUIP_IGNORE_FIRST_DAMAGE, EQUIP_COND_ATK
 - *Der erste Treffer gilt den Toten.*
 
 ### Ahnenrüstung
@@ -2444,26 +2508,28 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 ### Gedenkmarke
 `dc_np_ossaria_gedenkmarke` · Ausrüstung · Bronze · 1 AP
 
-- Kurztext: Wird der Träger zerstört, ziehst du 1 Karte. Träger +1 DEF.
+- Kurztext: Wird der Träger zerstört, ziehst du 1 Karte. Träger +1 ATK und +1 DEF.
 - Wird der Träger zerstört, ziehst du 1 Karte.
-- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Infanterie). Solange sie angelegt ist, hat der Träger +1 ATK und +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
 - Effektcodes: ON_DESTROY_DRAW, EQUIP_STAT
 - *Wer fällt, wird erinnert.*
 
 ### Plattenschutz
-`dc_np_ossaria_plattenschutz` · Ausrüstung · undefined · 1 AP
+`dc_np_ossaria_plattenschutz` · Ausrüstung · undefined · 2 AP
 
-- Kurztext: Einmalig: Erleidet der Träger erstmals noch positiven, verhinderbaren Schaden, wird dieser Treffer um bis zu 2 verringert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.
+- Kurztext: Einmalig: Erleidet der Träger erstmals noch positiven, verhinderbaren Schaden, wird dieser Treffer um bis zu 2 verringert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar. Wird der Träger zerstört, ziehst du 1 Karte.
 - Einmalig: Erleidet der Träger erstmals noch positiven, verhinderbaren Schaden, wird dieser Treffer um bis zu 2 verringert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.
-- Effektcodes: EQUIP_NEGATE_DAMAGE
+- Wird der Träger zerstört, ziehst du 1 Karte.
+- Effektcodes: EQUIP_NEGATE_DAMAGE, ON_DESTROY_DRAW
 - *Hält den Schlag ab.*
 
 ### Grabklinge
-`dc_np_ossaria_grabklinge` · Ausrüstung · Bronze · 1 AP
+`dc_np_ossaria_grabklinge` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Solange der Träger beschädigt ist: +2 ATK.
+- Kurztext: Solange der Träger beschädigt ist: +2 ATK. Erster Angriff des Trägers: +1 ATK.
 - Solange der Träger unter seiner maximalen DEF steht (beschädigt), hat er +2 ATK.
-- Effektcodes: EQUIP_COND_ATK
+- Der erste Angriff, den der Träger nach dem Anlegen ausführt, erfolgt mit +1 ATK. Danach entfällt der Bonus.
+- Effektcodes: EQUIP_COND_ATK, CARRIER_FIRST_ATTACK_ATK
 - *Verwundet, aber nicht besiegt.*
 
 ## Caldris (40 neue Karten)
@@ -2477,7 +2543,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Hinter dem Schild steht die Etappe.*
 
 ### Sanitätstrupp
-`dc_np_caldris_sanitaetstrupp` · Einheit · Bronze · 1 AP
+`dc_np_caldris_sanitaetstrupp` · Einheit · Bronze · 2 AP
 
 - Kurztext: Keine Sonderfähigkeit.
 - Keine Zusatzregel – kämpft ausschließlich mit ATK und DEF nach den Grundregeln.
@@ -2485,7 +2551,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Fürsorge an der Front.*
 
 ### Ruhezug
-`dc_np_caldris_ruhezug` · Einheit · Bronze · 2 AP
+`dc_np_caldris_ruhezug` · Einheit · Bronze · 3 AP
 
 - **Zähigkeit** (Hat +1 DEF für jede eigene Einheit, die in dieser Partie zerstört wurde, höchstens +3.)
 
@@ -2538,13 +2604,13 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 `dc_np_caldris_panzerschild_caldris` · Einheit · Gold · 5 AP
 
 - **Abschirmung** (Einmal pro Zug darfst du 1 Schaden, den eine benachbarte eigene Einheit erleiden würde, auf diese Einheit umleiten.)
-- Kurztext: Jeder Schaden an dieser Einheit −2.
-- Schwere Panzerung: Jeder einzelne Schaden, den diese Einheit erleidet (Kampf, Soforteinsatz, Effekt), wird um 2 verringert, mindestens auf 0.
+- Kurztext: Jeder Schaden an dieser Einheit −1.
+- Schwere Panzerung: Jeder einzelne Schaden, den diese Einheit erleidet (Kampf, Soforteinsatz, Effekt), wird um 1 verringert, mindestens auf 0.
 - Effektcodes: SCHADEN_MINUS
 - *Nichts kommt durch.*
 
 ### Etappenpanzer
-`dc_np_caldris_etappenpanzer` · Einheit · Bronze · 3 AP
+`dc_np_caldris_etappenpanzer` · Einheit · Bronze · 4 AP
 
 - **Zähigkeit** (Hat +1 DEF für jede eigene Einheit, die in dieser Partie zerstört wurde, höchstens +3.)
 
@@ -2570,12 +2636,11 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Feuer schützt die Etappe.*
 
 ### Abschnittsmörser
-`dc_np_caldris_abschnittsmoerser` · Einheit · Bronze · 2 AP
+`dc_np_caldris_abschnittsmoerser` · Einheit · Bronze · 3 AP
 
-- Kurztext: Steilfeuer I.
-- Steilfeuer I.
-- Die Einheit zählt für alle Regeln als Artillerie.
-- Effektcodes: –
+- Kurztext: Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.
+- Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.
+- Effektcodes: NML_ABILITY
 - *Deckt den eigenen Abschnitt.*
 
 ### Defensivbatterie
@@ -2588,7 +2653,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Schießt nur, wenn der Schild bedroht ist.*
 
 ### Sperrfeuer Fürsorge
-`dc_np_caldris_sperrfeuer_fuersorge` · Einheit · Bronze · 3 AP
+`dc_np_caldris_sperrfeuer_fuersorge` · Einheit · Bronze · 5 AP
 
 - **Nachsetzen** (Hat +2 ATK gegen Ziele, die in diesem Zug bereits Schaden erlitten haben.)
 - Kurztext: Steilfeuer II.
@@ -2598,7 +2663,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Hält den Gegner von den Verwundeten fern.*
 
 ### Schlag nach der Genesung
-`dc_np_caldris_schlag_nach_der_genesung` · Einheit · Gold · 5 AP
+`dc_np_caldris_schlag_nach_der_genesung` · Einheit · Gold · 4 AP
 
 - **Zuteilung** (Ziehe 1 Karte, wenn sie ins Spiel kommt.)
 - **Fernschuss** (Hat +1 Reichweite (bei Steilfeuer nur Stufen I–III; IV/V bereits ganze Front).)
@@ -2655,7 +2720,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Der Schild der Schilde.*
 
 ### Feldklinik
-`dc_np_caldris_feldklinik` · Unterstützung · undefined · 3 AP
+`dc_np_caldris_feldklinik` · Unterstützung · undefined · 4 AP
 
 - Kurztext: Jeder Schaden an deinen Fronteinheiten −1.
 - Jeder einzelne Schaden, den eine deiner Fronteinheiten erleidet, wird um 1 verringert (mindestens 0). Mehrere solcher Karten addieren sich.
@@ -2663,11 +2728,12 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Hier wird jeder versorgt.*
 
 ### Ruhezone
-`dc_np_caldris_ruhezone` · Unterstützung · undefined · 3 AP
+`dc_np_caldris_ruhezone` · Unterstützung · undefined · 4 AP
 
-- Kurztext: Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert.
+- Kurztext: Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert. Zu Beginn deines Zuges: heile 1 DEF an einer beschädigten eigenen Einheit.
 - Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert.
-- Effektcodes: TURN_DRAW
+- Zu Beginn jedes deiner Züge heilt eine beschädigte eigene Fronteinheit bis zu 1 DEF (höchstens bis zur maximalen DEF), solange diese Unterstützung liegt.
+- Effektcodes: TURN_DRAW, CM
 - *Wer ruht, hält länger.*
 
 ### Unantastbare Etappe
@@ -2688,10 +2754,10 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Eine Nacht Schlaf wirkt Wunder.*
 
 ### Verbandswechsel
-`dc_np_caldris_verbandswechsel` · Soforteinsatz · Bronze · 1 AP
+`dc_np_caldris_verbandswechsel` · Soforteinsatz · Bronze · 0 AP
 
-- Kurztext: Heile 2 DEF an einer eigenen Fronteinheit. Ziehe 1 Karte.
-- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie heilt bis zu 2 DEF, höchstens bis zu ihrer maximalen DEF. Unbeschädigte Ziele erhalten nichts.
+- Kurztext: Heile 1 DEF an einer eigenen Fronteinheit. Ziehe 1 Karte.
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie heilt bis zu 1 DEF, höchstens bis zu ihrer maximalen DEF. Unbeschädigte Ziele erhalten nichts.
 - Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
 - Effektcodes: HEAL, DRAW
 - *Versorgt und weiter.*
@@ -2699,8 +2765,8 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 ### Schild heben
 `dc_np_caldris_schild_heben` · Soforteinsatz · Bronze · 1 AP
 
-- Kurztext: Eine eigene Fronteinheit: +2 DEF dauerhaft.
-- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +2 DEF; der Bonus ist dauerhaft und erhöht auch ihre maximale DEF.
+- Kurztext: Eine eigene Fronteinheit: +1 DEF dauerhaft.
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +1 DEF; der Bonus ist dauerhaft und erhöht auch ihre maximale DEF.
 - Effektcodes: BUFF
 - *Alle hinter den Schild.*
 
@@ -2715,9 +2781,10 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 ### Fürsorgemeldung
 `dc_np_caldris_fuersorgemeldung` · Soforteinsatz · Bronze · 1 AP
 
-- Kurztext: Ziehe 1 Karte.
+- Kurztext: Ziehe 1 Karte. Wähle eine gegnerische Fronteinheit: sie wird aufgedeckt und gilt als beobachtet.
 - Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
-- Effektcodes: DRAW
+- Ziel: eine gegnerische Fronteinheit (Pflichtwahl). Ist sie verdeckt, wird sie aufgedeckt. Sie gilt als „beobachtet“ (für Aufklärungs-Doktrinen wie Lokalisierung relevant). Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
+- Effektcodes: DRAW, MARK_OBSERVED
 - *Alle sind versorgt.*
 
 ### Genesung
@@ -2731,21 +2798,22 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 ### Schutzfeuer
 `dc_np_caldris_schutzfeuer` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Füge einer gegnerischen Fronteinheit 2 Schaden zu.
+- Kurztext: Füge einer gegnerischen Fronteinheit 2 Schaden zu. Wähle eine gegnerische Fronteinheit: sie wird aufgedeckt und gilt als beobachtet.
 - Ziel: eine gegnerische Fronteinheit (Pflichtwahl, auch verdeckt). Sie erleidet 2 Schaden; Schadensminderungen gelten. Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
-- Effektcodes: DEAL_DAMAGE
+- Ziel: eine gegnerische Fronteinheit (Pflichtwahl). Ist sie verdeckt, wird sie aufgedeckt. Sie gilt als „beobachtet“ (für Aufklärungs-Doktrinen wie Lokalisierung relevant). Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
+- Effektcodes: DEAL_DAMAGE, MARK_OBSERVED
 - *Weg von unseren Verwundeten.*
 
 ### Ruhe vor dem Schlag
 `dc_np_caldris_ruhe_vor_dem_schlag` · Soforteinsatz · undefined · 2 AP
 
-- Kurztext: Eine eigene Fronteinheit: +2 ATK bis Zugende, +1 DEF dauerhaft.
-- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +2 ATK bis zum Ende dieses Zuges. Sie erhält +1 DEF; der Bonus ist dauerhaft und erhöht auch ihre maximale DEF.
+- Kurztext: Eine eigene Fronteinheit: +2 ATK bis Zugende.
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +2 ATK bis zum Ende dieses Zuges.
 - Effektcodes: BUFF
 - *Ausgeruht zuschlagen.*
 
 ### Genesene zurück an die Front
-`dc_np_caldris_genesene_zurueck_an_die_front` · Soforteinsatz · Bronze · 1 AP
+`dc_np_caldris_genesene_zurueck_an_die_front` · Soforteinsatz · Bronze · 2 AP
 
 - Kurztext: Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1). Ziehe 1 Karte.
 - Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 1 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
@@ -2764,23 +2832,24 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 ### Schutzschild leicht
 `dc_np_caldris_schutzschild_leicht` · Ausrüstung · Bronze · 1 AP
 
-- Kurztext: Träger +2 DEF.
-- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +2 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Kurztext: Träger +1 DEF.
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
 - Effektcodes: EQUIP_STAT
 - *Leicht, aber schützend.*
 
 ### Verbandspäckchen
-`dc_np_caldris_verbandspaeckchen` · Ausrüstung · Bronze · 1 AP
+`dc_np_caldris_verbandspaeckchen` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Einmalig: Erleidet der Träger erstmals noch positiven, verhinderbaren Schaden, wird dieser Treffer um bis zu 2 verringert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.
-- Einmalig: Erleidet der Träger erstmals noch positiven, verhinderbaren Schaden, wird dieser Treffer um bis zu 2 verringert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.
+- Kurztext: Einmalig: Erleidet der Träger erstmals noch positiven, verhinderbaren Schaden, wird dieser Treffer um bis zu 3 verringert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.
+- Einmalig: Erleidet der Träger erstmals noch positiven, verhinderbaren Schaden, wird dieser Treffer um bis zu 3 verringert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.
 - Effektcodes: EQUIP_NEGATE_DAMAGE
 - *Erste Hilfe beim ersten Treffer.*
 
 ### Schildplatte
-`dc_np_caldris_schildplatte` · Ausrüstung · Bronze · 1 AP
+`dc_np_caldris_schildplatte` · Ausrüstung · Bronze · 2 AP
 
 - **Erstschadenschutz** (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)
+- Kurztext: Erster Schaden am Träger wird ignoriert.
 - Einmalig: Der erste Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach hat diese Ausrüstung keine Schutzwirkung mehr.
 - Erstschadenschutz (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)
 - Effektcodes: EQUIP_IGNORE_FIRST_DAMAGE
@@ -2789,8 +2858,8 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 ### Ruheabzeichen
 `dc_np_caldris_ruheabzeichen` · Ausrüstung · Bronze · 1 AP
 
-- Kurztext: Träger +1 DEF. Wird der Träger zerstört, ziehst du 1 Karte.
-- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Kurztext: Träger +1 ATK und +1 DEF. Wird der Träger zerstört, ziehst du 1 Karte.
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Infanterie). Solange sie angelegt ist, hat der Träger +1 ATK und +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
 - Wird der Träger zerstört, ziehst du 1 Karte.
 - Effektcodes: EQUIP_STAT, ON_DESTROY_DRAW
 - *Wer fällt, wird betrauert und ersetzt.*
@@ -2798,12 +2867,12 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 ### Vollschutzweste
 `dc_np_caldris_vollschutzweste` · Ausrüstung · undefined · 2 AP
 
-- Kurztext: Träger +3 DEF.
-- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Infanterie). Solange sie angelegt ist, hat der Träger +3 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Kurztext: Träger +2 DEF.
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Infanterie). Solange sie angelegt ist, hat der Träger +2 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
 - Effektcodes: EQUIP_STAT
 - *Das Beste für die Infanterie.*
 
-### Genesungsbajonett
+### Bajonett der Genesenen
 `dc_np_caldris_genesungsbajonett` · Ausrüstung · undefined · 1 AP
 
 - Kurztext: Solange der Träger beschädigt ist: +2 ATK.
@@ -2854,7 +2923,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Prüft das gegnerische Modell.*
 
 ### Klinikwache
-`dc_np_orthea_klinikwache` · Einheit · Bronze · 2 AP
+`dc_np_orthea_klinikwache` · Einheit · Bronze · 3 AP
 
 - **Staffelangriff** (Hat +1 ATK, wenn in diesem Zug bereits eine andere eigene Einheit angegriffen hat.)
 
@@ -2878,7 +2947,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Berechnet die Schwachstelle jeder Platte.*
 
 ### Leichter Probenwagen
-`dc_np_orthea_leichter_probenwagen` · Einheit · Bronze · 3 AP
+`dc_np_orthea_leichter_probenwagen` · Einheit · Bronze · 2 AP
 
 - **Gefechtsbereit** (Kann im Zug des Einsatzes angreifen. Sie erhält keinen Eingraben-Schutz und keinen Eingraben-Bonus.)
 
@@ -2904,7 +2973,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Ein Schuss, ein Ergebnis.*
 
 ### Punktfeuerbatterie
-`dc_np_orthea_punktfeuerbatterie` · Einheit · Bronze · 3 AP
+`dc_np_orthea_punktfeuerbatterie` · Einheit · Bronze · 2 AP
 
 - **Nachsetzen** (Hat +2 ATK gegen Ziele, die in diesem Zug bereits Schaden erlitten haben.)
 - Kurztext: Steilfeuer II.
@@ -2925,13 +2994,12 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Die Rechnung vor dem Schuss.*
 
 ### Präzisionsmörser
-`dc_np_orthea_praezisionsmoerser` · Einheit · Bronze · 2 AP
+`dc_np_orthea_praezisionsmoerser` · Einheit · Bronze · 3 AP
 
 - **Fernschuss** (Hat +1 Reichweite (bei Steilfeuer nur Stufen I–III; IV/V bereits ganze Front).)
-- Kurztext: Steilfeuer I.
-- Steilfeuer I.
-- Die Einheit zählt für alle Regeln als Artillerie.
-- Effektcodes: –
+- Kurztext: Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.
+- Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.
+- Effektcodes: NML_ABILITY
 - *Trifft das gemessene Planquadrat.*
 
 ### Zielrechnungsrohr
@@ -2945,7 +3013,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Abweichung kleiner als ein Meter.*
 
 ### Nachmessbatterie
-`dc_np_orthea_nachmessbatterie` · Einheit · Bronze · 3 AP
+`dc_np_orthea_nachmessbatterie` · Einheit · Bronze · 2 AP
 
 - Kurztext: Steilfeuer II.
 - Steilfeuer II.
@@ -2954,7 +3022,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Schießt, misst, schießt nach.*
 
 ### Peilstation mobil
-`dc_np_orthea_peilstation_mobil` · Einheit · Bronze · 1 AP
+`dc_np_orthea_peilstation_mobil` · Einheit · Bronze · 3 AP
 
 - **Fernschuss** (Hat +1 Reichweite (bei Steilfeuer nur Stufen I–III; IV/V bereits ganze Front).)
 - Kurztext: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. Fähigkeit (1 AP): erneut.
@@ -2992,7 +3060,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - Effektcodes: AUFKLAERUNG
 - *Die besten Köpfe an der Front.*
 
-### Chefmesser
+### Leitender Vermesser
 `dc_np_orthea_chefmesser` · Einheit · undefined · 4 AP
 
 - Kurztext: Angriffe gegen ungepanzerte Ziele: +1 Schaden.
@@ -3001,19 +3069,21 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Misst zuerst, dann misst niemand mehr.*
 
 ### Messnetz
-`dc_np_orthea_messnetz` · Unterstützung · undefined · 3 AP
+`dc_np_orthea_messnetz` · Unterstützung · undefined · 5 AP
 
-- Kurztext: Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert.
+- Kurztext: Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert. Deine Fronteinheiten +1 ATK.
 - Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert.
-- Effektcodes: TURN_DRAW
+- Solange diese Unterstützung liegt, haben alle deine Fronteinheiten +1 ATK.
+- Effektcodes: TURN_DRAW, AURA_FRONT_ATK
 - *Jede Stunde neue Werte.*
 
 ### Klinikverfahren
-`dc_np_orthea_klinikverfahren` · Unterstützung · undefined · 3 AP
+`dc_np_orthea_klinikverfahren` · Unterstützung · undefined · 5 AP
 
-- Kurztext: Jeder Schaden an deinen Fronteinheiten −1.
+- Kurztext: Jeder Schaden an deinen Fronteinheiten −1. Deine Fronteinheiten +1 ATK.
 - Jeder einzelne Schaden, den eine deiner Fronteinheiten erleidet, wird um 1 verringert (mindestens 0). Mehrere solcher Karten addieren sich.
-- Effektcodes: REDUCE_DAMAGE
+- Solange diese Unterstützung liegt, haben alle deine Fronteinheiten +1 ATK.
+- Effektcodes: REDUCE_DAMAGE, AURA_FRONT_ATK
 - *Behandlung nach Protokoll.*
 
 ### Rechenzentrum Orthea
@@ -3026,7 +3096,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Das Modell rechnet schneller als der Gegner.*
 
 ### Messung
-`dc_np_orthea_messung` · Soforteinsatz · Bronze · 1 AP
+`dc_np_orthea_messung` · Soforteinsatz · Bronze · 2 AP
 
 - Kurztext: Wähle eine gegnerische Fronteinheit: sie wird aufgedeckt und gilt als beobachtet.
 - Ziel: eine gegnerische Fronteinheit (Pflichtwahl). Ist sie verdeckt, wird sie aufgedeckt. Sie gilt als „beobachtet“ (für Aufklärungs-Doktrinen wie Lokalisierung relevant). Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
@@ -3036,13 +3106,14 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 ### Einzelziel-Salve
 `dc_np_orthea_einzelziel_salve` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Füge einer gegnerischen Fronteinheit 2 Schaden zu.
-- Ziel: eine gegnerische Fronteinheit (Pflichtwahl, auch verdeckt). Sie erleidet 2 Schaden; Schadensminderungen gelten. Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
-- Effektcodes: DEAL_DAMAGE
+- Kurztext: Füge einer gegnerischen Fronteinheit 1 Schaden zu. Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1).
+- Ziel: eine gegnerische Fronteinheit (Pflichtwahl, auch verdeckt). Sie erleidet 1 Schaden; Schadensminderungen gelten. Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
+- Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 1 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
+- Effektcodes: DEAL_DAMAGE, COST_NEXT
 - *Ein Ziel, ein Einschlag.*
 
 ### Gemessener Schlag
-`dc_np_orthea_gemessener_schlag` · Soforteinsatz · undefined · 3 AP
+`dc_np_orthea_gemessener_schlag` · Soforteinsatz · undefined · 2 AP
 
 - Kurztext: Wähle eine gegnerische Fronteinheit: sie wird aufgedeckt und gilt als beobachtet. Füge einer gegnerischen Fronteinheit 3 Schaden zu.
 - Ziel: eine gegnerische Fronteinheit (Pflichtwahl). Ist sie verdeckt, wird sie aufgedeckt. Sie gilt als „beobachtet“ (für Aufklärungs-Doktrinen wie Lokalisierung relevant). Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
@@ -3051,47 +3122,51 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Erst messen, dann vernichten.*
 
 ### Klarstellung
-`dc_np_orthea_klarstellung` · Soforteinsatz · Bronze · 1 AP
+`dc_np_orthea_klarstellung` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Ziehe 1 Karte.
+- Kurztext: Ziehe 1 Karte. Wähle einen eigenen Abschnitt: alle eigenen Einheiten dort +1 DEF dauerhaft.
 - Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
-- Effektcodes: DRAW
+- Ziel: ein eigener Frontabschnitt (Pflichtwahl). Jede eigene Einheit, die jetzt dort steht, erhält +1 DEF; der Bonus bleibt dauerhaft und erhöht auch die maximale DEF. Später gelegte Einheiten erhalten nichts.
+- Effektcodes: DRAW, BUFF_SECTION
 - *Das Modell wird korrigiert.*
 
 ### Nachmessen
-`dc_np_orthea_nachmessen` · Soforteinsatz · Bronze · 1 AP
+`dc_np_orthea_nachmessen` · Soforteinsatz · Bronze · 0 AP
 
-- Kurztext: Ziehe 2, dann wirf deine älteste Handkarte ab.
-- Ziehe 2 Karten. Danach wird automatisch die am längsten gehaltene Handkarte (ganz links) abgeworfen – keine freie Wahl. Handlimit 7: Überzählige gezogene Karten gehen auf den Friedhof.
+- Kurztext: Ziehe 1, dann wirf deine älteste Handkarte ab.
+- Ziehe 1 Karten. Danach wird automatisch die am längsten gehaltene Handkarte (ganz links) abgeworfen – keine freie Wahl. Handlimit 7: Überzählige gezogene Karten gehen auf den Friedhof.
 - Effektcodes: DRAW_DISCARD
 - *Falsche Daten werden verworfen.*
 
 ### Zielkorrektur
-`dc_np_orthea_zielkorrektur` · Soforteinsatz · Bronze · 1 AP
+`dc_np_orthea_zielkorrektur` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Eine eigene Fronteinheit: +2 ATK bis Zugende.
+- Kurztext: Eine eigene Fronteinheit: +2 ATK bis Zugende. Heile 1 DEF an einer eigenen Fronteinheit.
 - Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +2 ATK bis zum Ende dieses Zuges.
-- Effektcodes: BUFF
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie heilt bis zu 1 DEF, höchstens bis zu ihrer maximalen DEF. Unbeschädigte Ziele erhalten nichts.
+- Effektcodes: BUFF, HEAL
 - *Plus zwei Strich, Feuer.*
 
 ### Erkenntnisvorsprung
 `dc_np_orthea_erkenntnisvorsprung` · Soforteinsatz · undefined · 2 AP
 
-- Kurztext: Ziehe 2 Karten.
+- Kurztext: Ziehe 2 Karten. Wähle eine gegnerische Fronteinheit: sie wird aufgedeckt und gilt als beobachtet.
 - Ziehe 2 Karten von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
-- Effektcodes: DRAW
+- Ziel: eine gegnerische Fronteinheit (Pflichtwahl). Ist sie verdeckt, wird sie aufgedeckt. Sie gilt als „beobachtet“ (für Aufklärungs-Doktrinen wie Lokalisierung relevant). Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
+- Effektcodes: DRAW, MARK_OBSERVED
 - *Wer mehr weiß, entscheidet.*
 
 ### Laborversorgung
-`dc_np_orthea_laborversorgung` · Soforteinsatz · Bronze · 1 AP
+`dc_np_orthea_laborversorgung` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Heile 2 DEF an einer eigenen Fronteinheit.
+- Kurztext: Heile 2 DEF an einer eigenen Fronteinheit. Eine eigene Fronteinheit: +1 DEF dauerhaft.
 - Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie heilt bis zu 2 DEF, höchstens bis zu ihrer maximalen DEF. Unbeschädigte Ziele erhalten nichts.
-- Effektcodes: HEAL
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +1 DEF; der Bonus ist dauerhaft und erhöht auch ihre maximale DEF.
+- Effektcodes: HEAL, BUFF
 - *Wundversorgung nach neuester Studie.*
 
 ### Volltreffer berechnet
-`dc_np_orthea_volltreffer_berechnet` · Soforteinsatz · Gold · 4 AP
+`dc_np_orthea_volltreffer_berechnet` · Soforteinsatz · Gold · 3 AP
 
 - Kurztext: Füge einer gegnerischen Fronteinheit 5 Schaden zu.
 - Ziel: eine gegnerische Fronteinheit (Pflichtwahl, auch verdeckt). Sie erleidet 5 Schaden; Schadensminderungen gelten. Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
@@ -3099,62 +3174,66 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Die Rechnung geht auf.*
 
 ### Nachbesetzung nach Maß
-`dc_np_orthea_nachbesetzung_nach_mass` · Soforteinsatz · Bronze · 1 AP
+`dc_np_orthea_nachbesetzung_nach_mass` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1). Ziehe 1 Karte.
-- Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 1 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
+- Kurztext: Deine nächste Einheit oder Unterstützung kostet 2 AP weniger (mind. 1). Ziehe 1 Karte.
+- Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 2 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
 - Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
 - Effektcodes: COST_NEXT, DRAW
 - *Angepasst auf jeden Träger.*
 
 ### Optik Feinmessung
-`dc_np_orthea_optik_feinmessung` · Ausrüstung · Bronze · 1 AP
+`dc_np_orthea_optik_feinmessung` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Angriffe des Trägers: +1 Schaden.
+- Kurztext: Angriffe des Trägers: +1 Schaden. Träger +1 DEF.
 - Jeder Angriff des Trägers verursacht 1 Schaden zusätzlich zu seinem ATK. Der Gegenschlag bleibt unverändert.
-- Effektcodes: EQUIP_ON_ATTACK_DAMAGE
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Effektcodes: EQUIP_ON_ATTACK_DAMAGE, EQUIP_STAT
 - *Ein Strich Abweichung, mehr nicht.*
 
 ### Peilantenne
-`dc_np_orthea_peilantenne` · Ausrüstung · Bronze · 1 AP
+`dc_np_orthea_peilantenne` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Träger +1 DEF. Wird der Träger zerstört, ziehst du 1 Karte.
+- Kurztext: Träger +1 DEF. Wird der Träger zerstört, ziehst du 2 Karten.
 - Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
-- Wird der Träger zerstört, ziehst du 1 Karte.
+- Wird der Träger zerstört, ziehst du 2 Karten.
 - Effektcodes: EQUIP_STAT, ON_DESTROY_DRAW
 - *Die letzte Peilung geht nicht verloren.*
 
 ### Zielrechner tragbar
-`dc_np_orthea_zielrechner_tragbar` · Ausrüstung · undefined · 1 AP
+`dc_np_orthea_zielrechner_tragbar` · Ausrüstung · undefined · 2 AP
 
-- Kurztext: Erster Angriff des Trägers: +2 ATK.
+- Kurztext: Erster Angriff des Trägers: +2 ATK. Träger +1 DEF.
 - Der erste Angriff, den der Träger nach dem Anlegen ausführt, erfolgt mit +2 ATK. Danach entfällt der Bonus.
-- Effektcodes: CARRIER_FIRST_ATTACK_ATK
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Effektcodes: CARRIER_FIRST_ATTACK_ATK, EQUIP_STAT
 - *Der erste Schuss ist berechnet.*
 
 ### Laborpanzerung
 `dc_np_orthea_laborpanzerung` · Ausrüstung · undefined · 2 AP
 
-- Kurztext: Träger +2 DEF. Einmalig: Erleidet der Träger erstmals noch positiven, verhinderbaren Schaden, wird dieser Treffer um bis zu 1 verringert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.
-- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +2 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Kurztext: Träger +1 ATK und +2 DEF. Einmalig: Erleidet der Träger erstmals noch positiven, verhinderbaren Schaden, wird dieser Treffer um bis zu 1 verringert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Infanterie). Solange sie angelegt ist, hat der Träger +1 ATK und +2 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
 - Einmalig: Erleidet der Träger erstmals noch positiven, verhinderbaren Schaden, wird dieser Treffer um bis zu 1 verringert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.
 - Effektcodes: EQUIP_STAT, EQUIP_NEGATE_DAMAGE
 - *Getestet bis zur Bruchgrenze.*
 
 ### Messgewehr
-`dc_np_orthea_messgewehr` · Ausrüstung · Bronze · 1 AP
+`dc_np_orthea_messgewehr` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Träger +1 ATK.
+- Kurztext: Träger +1 ATK. Erster Angriff des Trägers: +1 ATK.
 - Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Infanterie). Solange sie angelegt ist, hat der Träger +1 ATK. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
-- Effektcodes: EQUIP_STAT
+- Der erste Angriff, den der Träger nach dem Anlegen ausführt, erfolgt mit +1 ATK. Danach entfällt der Bonus.
+- Effektcodes: EQUIP_STAT, CARRIER_FIRST_ATTACK_ATK
 - *Kalibriert im Institut.*
 
 ### Feldlaborkoffer
-`dc_np_orthea_feldlaborkoffer` · Ausrüstung · Bronze · 1 AP
+`dc_np_orthea_feldlaborkoffer` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Träger +2 DEF.
-- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +2 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
-- Effektcodes: EQUIP_STAT
+- Kurztext: Träger +1 ATK und +1 DEF. Erster Angriff des Trägers: +1 ATK.
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 ATK und +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Der erste Angriff, den der Träger nach dem Anlegen ausführt, erfolgt mit +1 ATK. Danach entfällt der Bonus.
+- Effektcodes: EQUIP_STAT, CARRIER_FIRST_ATTACK_ATK
 - *Schwer, aber schützend.*
 
 ## Namar (40 neue Karten)
@@ -3193,7 +3272,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Begleitet die Lieferung.*
 
 ### Schmugglerzug
-`dc_np_namar_schmugglerzug` · Einheit · Bronze · 2 AP
+`dc_np_namar_schmugglerzug` · Einheit · Bronze · 3 AP
 
 - **Platztausch** (Wird die Einheit aufgedeckt, darfst du sie mit einer anderen eigenen verdeckten Einheit tauschen. Der Tausch gilt nicht als neuer Einsatz (kein neues Eingraben). Der Gegner erfährt nicht den Namen der anderen Karte, nur dass getauscht wurde bzw. die Wahl existiert.)
 - **Absetzen** (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)
@@ -3204,7 +3283,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Ein Teil verschwindet, der Rest kommt an.*
 
 ### Hafenregiment
-`dc_np_namar_hafenregiment` · Einheit · undefined · 3 AP
+`dc_np_namar_hafenregiment` · Einheit · undefined · 4 AP
 
 - **Zuteilung** (Ziehe 1 Karte, wenn sie ins Spiel kommt.)
 
@@ -3219,7 +3298,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - Effektcodes: –
 - *Vom Schiff an die Front.*
 
-### Lieferkette
+### Lieferketten-Panzer
 `dc_np_namar_lieferkette` · Einheit · Bronze · 3 AP
 
 - Kurztext: Keine Sonderfähigkeit.
@@ -3243,7 +3322,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - Effektcodes: –
 - *Improvisiert, aber stabil.*
 
-### Herr der Kais
+### Kaiherr-Panzer
 `dc_np_namar_herr_der_kais` · Einheit · Gold · 5 AP
 
 - Kurztext: Benachbarte eigene Fronteinheiten +2 DEF.
@@ -3252,7 +3331,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Kontrolliert jeden Kai.*
 
 ### Kaibatterie
-`dc_np_namar_kaibatterie` · Einheit · Bronze · 3 AP
+`dc_np_namar_kaibatterie` · Einheit · Bronze · 1 AP
 
 - **Stellungswechsel** (Einmal in deinem Zug darfst du diese Einheit auf ein freies benachbartes Feld derselben Reihe versetzen. Danach greift sie in diesem Zug nicht an. Das Versetzen gilt nicht als neuer Einsatz.)
 - Kurztext: Steilfeuer II.
@@ -3265,10 +3344,9 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 `dc_np_namar_schiffsmoerser` · Einheit · Bronze · 2 AP
 
 - **Zuteilung** (Ziehe 1 Karte, wenn sie ins Spiel kommt.)
-- Kurztext: Steilfeuer I.
-- Steilfeuer I.
-- Die Einheit zählt für alle Regeln als Artillerie.
-- Effektcodes: –
+- Kurztext: Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.
+- Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.
+- Effektcodes: NML_ABILITY
 - *Ausgeladen und aufgestellt.*
 
 ### Konvoifeuer
@@ -3282,7 +3360,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Schützt die Lieferung.*
 
 ### Hafengeschütz
-`dc_np_namar_hafengeschuetz` · Einheit · undefined · 4 AP
+`dc_np_namar_hafengeschuetz` · Einheit · undefined · 5 AP
 
 - **Zuteilung** (Ziehe 1 Karte, wenn sie ins Spiel kommt.)
 - Kurztext: Steilfeuer II.
@@ -3323,7 +3401,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Wer mitverdient, wird beobachtet.*
 
 ### Kaispitzel
-`dc_np_namar_kaispitzel` · Einheit · undefined · 2 AP
+`dc_np_namar_kaispitzel` · Einheit · undefined · 3 AP
 
 - **Stellungswechsel** (Einmal in deinem Zug darfst du diese Einheit auf ein freies benachbartes Feld derselben Reihe versetzen. Danach greift sie in diesem Zug nicht an. Das Versetzen gilt nicht als neuer Einsatz.)
 - Kurztext: Beim Ausspielen: sieh dir 2 gegnerische Handkarten an.
@@ -3351,7 +3429,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - Effektcodes: FLANK_DEF
 - *Schützt den Bund der Häfen.*
 
-### Kai ohne Schloss
+### Unverschlossener Kai
 `dc_np_namar_kai_ohne_schloss` · Unterstützung · Gold · 4 AP
 
 - Kurztext: Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert. Zu Beginn deines Zuges: +1 AP.
@@ -3361,27 +3439,30 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Alles kommt an.*
 
 ### Speicher am Hafen
-`dc_np_namar_speicher_am_hafen` · Unterstützung · undefined · 3 AP
+`dc_np_namar_speicher_am_hafen` · Unterstützung · undefined · 4 AP
 
-- Kurztext: Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert.
+- Kurztext: Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert. Wähle beim Ausspielen einen Abschnitt: eigene Einheiten dort +1 ATK.
 - Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert.
-- Effektcodes: TURN_DRAW
+- Beim Ausspielen wählst du einen eigenen Frontabschnitt. Solange diese Unterstützung liegt, haben deine Einheiten in diesem Abschnitt +1 ATK.
+- Effektcodes: TURN_DRAW, CM
 - *Immer etwas auf Lager.*
 
 ### Hafenkontor
-`dc_np_namar_hafenkontor` · Unterstützung · undefined · 3 AP
+`dc_np_namar_hafenkontor` · Unterstützung · undefined · 4 AP
 
-- Kurztext: Zu Beginn deines Zuges: +1 AP.
+- Kurztext: Zu Beginn deines Zuges: +1 AP. Wähle beim Ausspielen einen Abschnitt: eigene Einheiten dort +1 DEF.
 - Zu Beginn jedes deiner Züge erhältst du 1 zusätzlichen AP, solange diese Unterstützung liegt.
-- Effektcodes: TURN_AP
+- Beim Ausspielen wählst du einen eigenen Frontabschnitt. Solange diese Unterstützung liegt, haben deine Einheiten in diesem Abschnitt +1 DEF.
+- Effektcodes: TURN_AP, CM
 - *Wer zahlt, bekommt.*
 
 ### Aus vollen Lagern
-`dc_np_namar_aus_vollen_lagern` · Soforteinsatz · Bronze · 1 AP
+`dc_np_namar_aus_vollen_lagern` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1).
+- Kurztext: Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1). Eine eigene Fronteinheit: +1 ATK bis Zugende.
 - Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 1 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
-- Effektcodes: COST_NEXT
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +1 ATK bis zum Ende dieses Zuges.
+- Effektcodes: COST_NEXT, BUFF
 - *Der Vorrat geht in den Abschnitt.*
 
 ### Hilfe vom Kai
@@ -3394,14 +3475,14 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Hilfe ist da.*
 
 ### Lieferung eingetroffen
-`dc_np_namar_lieferung_eingetroffen` · Soforteinsatz · Bronze · 2 AP
+`dc_np_namar_lieferung_eingetroffen` · Soforteinsatz · Bronze · 3 AP
 
-- Kurztext: Ziehe 2 Karten.
-- Ziehe 2 Karten von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
+- Kurztext: Ziehe 3 Karten.
+- Ziehe 3 Karten von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
 - Effektcodes: DRAW
 - *Kisten voller Munition.*
 
-### Chaoslogistik
+### Logistikchaos
 `dc_np_namar_chaoslogistik` · Soforteinsatz · Bronze · 1 AP
 
 - Kurztext: Ziehe 3, dann wirf deine älteste Handkarte ab.
@@ -3410,27 +3491,30 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Ein Teil fehlt immer.*
 
 ### Kai verteidigen
-`dc_np_namar_kai_verteidigen` · Soforteinsatz · Bronze · 2 AP
+`dc_np_namar_kai_verteidigen` · Soforteinsatz · Bronze · 3 AP
 
-- Kurztext: Wähle einen eigenen Abschnitt: alle eigenen Einheiten dort +1 DEF dauerhaft.
+- Kurztext: Wähle einen eigenen Abschnitt: alle eigenen Einheiten dort +1 DEF dauerhaft. Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1).
 - Ziel: ein eigener Frontabschnitt (Pflichtwahl). Jede eigene Einheit, die jetzt dort steht, erhält +1 DEF; der Bonus bleibt dauerhaft und erhöht auch die maximale DEF. Später gelegte Einheiten erhalten nichts.
-- Effektcodes: BUFF_SECTION
+- Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 1 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
+- Effektcodes: BUFF_SECTION, COST_NEXT
 - *Der Hafen hält.*
 
 ### Nachschub
-`dc_np_namar_nachschub` · Soforteinsatz · Bronze · 1 AP
+`dc_np_namar_nachschub` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Heile 2 DEF an einer eigenen Fronteinheit.
+- Kurztext: Heile 2 DEF an einer eigenen Fronteinheit. Eine eigene Fronteinheit: +1 ATK bis Zugende.
 - Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie heilt bis zu 2 DEF, höchstens bis zu ihrer maximalen DEF. Unbeschädigte Ziele erhalten nichts.
-- Effektcodes: HEAL
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +1 ATK bis zum Ende dieses Zuges.
+- Effektcodes: HEAL, BUFF
 - *Frische Verbände.*
 
 ### Hafenfeuer
-`dc_np_namar_hafenfeuer` · Soforteinsatz · Bronze · 2 AP
+`dc_np_namar_hafenfeuer` · Soforteinsatz · Bronze · 1 AP
 
-- Kurztext: Füge einer gegnerischen Fronteinheit 2 Schaden zu.
-- Ziel: eine gegnerische Fronteinheit (Pflichtwahl, auch verdeckt). Sie erleidet 2 Schaden; Schadensminderungen gelten. Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
-- Effektcodes: DEAL_DAMAGE
+- Kurztext: Füge einer gegnerischen Fronteinheit 1 Schaden zu. Wähle eine gegnerische Fronteinheit: sie wird aufgedeckt und gilt als beobachtet.
+- Ziel: eine gegnerische Fronteinheit (Pflichtwahl, auch verdeckt). Sie erleidet 1 Schaden; Schadensminderungen gelten. Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
+- Ziel: eine gegnerische Fronteinheit (Pflichtwahl). Ist sie verdeckt, wird sie aufgedeckt. Sie gilt als „beobachtet“ (für Aufklärungs-Doktrinen wie Lokalisierung relevant). Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
+- Effektcodes: DEAL_DAMAGE, MARK_OBSERVED
 - *Vom Kai aus getroffen.*
 
 ### Ganze Schiffsladung
@@ -3450,7 +3534,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - Effektcodes: COST_NEXT, DRAW
 - *Die Ladung ist sicher.*
 
-### Die große Flotte
+### Großer Konvoi
 `dc_np_namar_die_grosse_flotte` · Soforteinsatz · Gold · 4 AP
 
 - Kurztext: Ziehe 3 Karten. Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1).
@@ -3460,46 +3544,49 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Ein ganzer Konvoi auf einmal.*
 
 ### Hafenhelm
-`dc_np_namar_hafenhelm` · Ausrüstung · Bronze · 1 AP
+`dc_np_namar_hafenhelm` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Träger +2 DEF.
-- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +2 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
-- Effektcodes: EQUIP_STAT
+- Kurztext: Träger +1 ATK und +1 DEF. Wird der Träger zerstört, ziehst du 1 Karte.
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 ATK und +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Wird der Träger zerstört, ziehst du 1 Karte.
+- Effektcodes: EQUIP_STAT, ON_DESTROY_DRAW
 - *Gegen Kisten und Kugeln.*
 
 ### Schmuggelware
-`dc_np_namar_schmuggelware` · Ausrüstung · Bronze · 1 AP
+`dc_np_namar_schmuggelware` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Wird der Träger zerstört, ziehst du 1 Karte.
+- Kurztext: Wird der Träger zerstört, ziehst du 1 Karte. Erster Angriff des Trägers: +1 ATK.
 - Wird der Träger zerstört, ziehst du 1 Karte.
-- Effektcodes: ON_DESTROY_DRAW
+- Der erste Angriff, den der Träger nach dem Anlegen ausführt, erfolgt mit +1 ATK. Danach entfällt der Bonus.
+- Effektcodes: ON_DESTROY_DRAW, CARRIER_FIRST_ATTACK_ATK
 - *Irgendwas fällt immer ab.*
 
 ### Kaipanzerung
-`dc_np_namar_kaipanzerung` · Ausrüstung · Bronze · 1 AP
+`dc_np_namar_kaipanzerung` · Ausrüstung · Bronze · 2 AP
 
 - **Erstschadenschutz** (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)
-- Kurztext: Träger +1 DEF.
+- Kurztext: Erster Schaden am Träger wird ignoriert. Träger +1 DEF.
 - Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
 - Einmalig: Der erste Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach hat diese Ausrüstung keine Schutzwirkung mehr.
 - Erstschadenschutz (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)
 - Effektcodes: EQUIP_STAT, EQUIP_IGNORE_FIRST_DAMAGE
 - *Aus Containerstahl.*
 
-### Lieferwaffe
+### Gelieferte Waffe
 `dc_np_namar_lieferwaffe` · Ausrüstung · undefined · 1 AP
 
-- Kurztext: Träger +1 ATK und +1 DEF.
-- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 ATK und +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Kurztext: Träger +2 ATK und +1 DEF.
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Infanterie). Solange sie angelegt ist, hat der Träger +2 ATK und +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
 - Effektcodes: EQUIP_STAT
 - *Frisch aus der Kiste.*
 
 ### Signalpistole
-`dc_np_namar_signalpistole` · Ausrüstung · Bronze · 1 AP
+`dc_np_namar_signalpistole` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Erster Angriff des Trägers: +2 ATK.
+- Kurztext: Erster Angriff des Trägers: +2 ATK. Angriffe des Trägers: +1 Schaden.
 - Der erste Angriff, den der Träger nach dem Anlegen ausführt, erfolgt mit +2 ATK. Danach entfällt der Bonus.
-- Effektcodes: CARRIER_FIRST_ATTACK_ATK
+- Jeder Angriff des Trägers verursacht 1 Schaden zusätzlich zu seinem ATK. Der Gegenschlag bleibt unverändert.
+- Effektcodes: CARRIER_FIRST_ATTACK_ATK, EQUIP_ON_ATTACK_DAMAGE
 - *Signal für den Entsatz.*
 
 ### Hafenkran-Haken
@@ -3561,7 +3648,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Hält die alte Straße, wie immer.*
 
 ### Erbpanzer Kronlinie
-`dc_np_rothain_erbpanzer_kronlinie` · Einheit · Bronze · 3 AP
+`dc_np_rothain_erbpanzer_kronlinie` · Einheit · Bronze · 1 AP
 
 - **Stellungswechsel** (Einmal in deinem Zug darfst du diese Einheit auf ein freies benachbartes Feld derselben Reihe versetzen. Danach greift sie in diesem Zug nicht an. Das Versetzen gilt nicht als neuer Einsatz.)
 
@@ -3623,12 +3710,11 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Nach alten Feuerplänen eingerichtet.*
 
 ### Erbmörser
-`dc_np_rothain_erbmoerser` · Einheit · Bronze · 2 AP
+`dc_np_rothain_erbmoerser` · Einheit · Bronze · 3 AP
 
-- Kurztext: Steilfeuer I.
-- Steilfeuer I.
-- Die Einheit zählt für alle Regeln als Artillerie.
-- Effektcodes: –
+- Kurztext: Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.
+- Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.
+- Effektcodes: NML_ABILITY
 - *Der Großvater schoss schon damit.*
 
 ### Ballungsfeuer
@@ -3653,7 +3739,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Sie schoss im letzten Krieg und schießt in diesem.*
 
 ### Stabsmelder
-`dc_np_rothain_stabsmelder` · Einheit · Bronze · 1 AP
+`dc_np_rothain_stabsmelder` · Einheit · Bronze · 2 AP
 
 - Kurztext: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. Fähigkeit (1 AP): erneut.
 - Beim Ausspielen (kostenlos): Hat der Gegner verdeckte Fronteinheiten, wählst du genau eine davon; sie wird aufgedeckt. Ohne verdeckte Ziele passiert nichts.
@@ -3671,7 +3757,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - Effektcodes: AUFKLAERUNG
 - *Kennt jede Straße seit Generationen.*
 
-### Erbkarte Späher
+### Erbkarten-Späher
 `dc_np_rothain_erbkarte_spaeher` · Einheit · undefined · 2 AP
 
 - Kurztext: Beim Ausspielen: sieh dir 2 gegnerische Handkarten an.
@@ -3700,45 +3786,50 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 ### Ablösungsdepot
 `dc_np_rothain_abloesungsdepot` · Unterstützung · undefined · 3 AP
 
-- Kurztext: Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert.
+- Kurztext: Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert. Zu Beginn deines Zuges: heile 1 DEF an einer beschädigten eigenen Einheit.
 - Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert.
-- Effektcodes: TURN_DRAW
+- Zu Beginn jedes deiner Züge heilt eine beschädigte eigene Fronteinheit bis zu 1 DEF (höchstens bis zur maximalen DEF), solange diese Unterstützung liegt.
+- Effektcodes: TURN_DRAW, CM
 - *Ersatz steht immer bereit.*
 
 ### Stabszentrale Erbe
-`dc_np_rothain_stabszentrale_erbe` · Unterstützung · undefined · 3 AP
+`dc_np_rothain_stabszentrale_erbe` · Unterstützung · undefined · 4 AP
 
-- Kurztext: Zu Beginn deines Zuges: +1 AP.
+- Kurztext: Zu Beginn deines Zuges: +1 AP. Wähle beim Ausspielen einen Abschnitt: eigene Einheiten dort +1 ATK.
 - Zu Beginn jedes deiner Züge erhältst du 1 zusätzlichen AP, solange diese Unterstützung liegt.
-- Effektcodes: TURN_AP
+- Beim Ausspielen wählst du einen eigenen Frontabschnitt. Solange diese Unterstützung liegt, haben deine Einheiten in diesem Abschnitt +1 ATK.
+- Effektcodes: TURN_AP, CM
 - *Die alte Zentrale funktioniert noch.*
 
 ### Gebündelte Front
-`dc_np_rothain_gebuendelte_front` · Unterstützung · Gold · 4 AP
+`dc_np_rothain_gebuendelte_front` · Unterstützung · Gold · 5 AP
 
-- Kurztext: Deine Fronteinheiten +1 ATK.
+- Kurztext: Deine Fronteinheiten +1 ATK. Zu Beginn deines Zuges: heile 1 DEF an einer beschädigten eigenen Einheit.
 - Solange diese Unterstützung liegt, haben alle deine Fronteinheiten +1 ATK.
-- Effektcodes: AURA_FRONT_ATK
+- Zu Beginn jedes deiner Züge heilt eine beschädigte eigene Fronteinheit bis zu 1 DEF (höchstens bis zur maximalen DEF), solange diese Unterstützung liegt.
+- Effektcodes: AURA_FRONT_ATK, CM
 - *Alle Kraft an einem Punkt.*
 
 ### Schwerpunkt setzen
-`dc_np_rothain_schwerpunkt_setzen` · Soforteinsatz · Bronze · 2 AP
+`dc_np_rothain_schwerpunkt_setzen` · Soforteinsatz · Bronze · 3 AP
 
-- Kurztext: Wähle einen eigenen Abschnitt: alle eigenen Einheiten dort +1 ATK bis Zugende.
+- Kurztext: Wähle einen eigenen Abschnitt: alle eigenen Einheiten dort +1 ATK bis Zugende. Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1).
 - Ziel: ein eigener Frontabschnitt (links, Mitte oder rechts; Pflichtwahl). Jede eigene Einheit dort hat bis zum Ende dieses Zuges +1 ATK. Auch leere Abschnitte dürfen gewählt werden (dann ohne Wirkung).
-- Effektcodes: BUFF_SECTION
+- Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 1 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
+- Effektcodes: BUFF_SECTION, COST_NEXT
 - *Hier und nicht anderswo.*
 
 ### Ablösung vorziehen
-`dc_np_rothain_abloesung_vorziehen` · Soforteinsatz · Bronze · 1 AP
+`dc_np_rothain_abloesung_vorziehen` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1).
+- Kurztext: Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1). Eine eigene Fronteinheit: +1 DEF dauerhaft.
 - Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 1 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
-- Effektcodes: COST_NEXT
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +1 DEF; der Bonus ist dauerhaft und erhöht auch ihre maximale DEF.
+- Effektcodes: COST_NEXT, BUFF
 - *Die nächste Welle steht bereit.*
 
 ### Frische Kräfte
-`dc_np_rothain_frische_kraefte` · Soforteinsatz · Bronze · 1 AP
+`dc_np_rothain_frische_kraefte` · Soforteinsatz · Bronze · 0 AP
 
 - Kurztext: Heile 2 DEF an einer eigenen Fronteinheit.
 - Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie heilt bis zu 2 DEF, höchstens bis zu ihrer maximalen DEF. Unbeschädigte Ziele erhalten nichts.
@@ -3746,43 +3837,47 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Die Abgelösten erholen sich.*
 
 ### Konzentrierter Stoß
-`dc_np_rothain_konzentrierter_stoss` · Soforteinsatz · undefined · 2 AP
+`dc_np_rothain_konzentrierter_stoss` · Soforteinsatz · undefined · 3 AP
 
-- Kurztext: Eine eigene Fronteinheit: +2 ATK bis Zugende, +1 DEF dauerhaft.
-- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +2 ATK bis zum Ende dieses Zuges. Sie erhält +1 DEF; der Bonus ist dauerhaft und erhöht auch ihre maximale DEF.
+- Kurztext: Eine eigene Fronteinheit: +3 ATK bis Zugende, +1 DEF dauerhaft.
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +3 ATK bis zum Ende dieses Zuges. Sie erhält +1 DEF; der Bonus ist dauerhaft und erhöht auch ihre maximale DEF.
 - Effektcodes: BUFF
 - *Gebündelte Kraft am Punkt.*
 
 ### Nachstoß
-`dc_np_rothain_nachstoss` · Soforteinsatz · undefined · 2 AP
+`dc_np_rothain_nachstoss` · Soforteinsatz · undefined · 3 AP
 
-- Kurztext: Eine eigene Fronteinheit darf in diesem Zug erneut angreifen.
+- Kurztext: Eine eigene Fronteinheit darf in diesem Zug erneut angreifen. Eine eigene Fronteinheit: +1 DEF dauerhaft.
 - Die gewählte eigene Einheit wird bereit gemacht: Sie darf in diesem Zug noch einmal angreifen (normale AP-Kosten des Angriffs gelten).
-- Effektcodes: EXTRA_ATTACK
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +1 DEF; der Bonus ist dauerhaft und erhöht auch ihre maximale DEF.
+- Effektcodes: EXTRA_ATTACK, BUFF
 - *Der Schwerpunkt hält den Druck.*
 
-### Umschlag Flussrot
-`dc_np_rothain_umschlag_flussrot` · Soforteinsatz · Bronze · 2 AP
+### Umschlagplatz Flussrot
+`dc_np_rothain_umschlag_flussrot` · Soforteinsatz · Bronze · 3 AP
 
-- Kurztext: Ziehe 2 Karten.
+- Kurztext: Ziehe 2 Karten. Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1).
 - Ziehe 2 Karten von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
-- Effektcodes: DRAW
+- Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 1 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
+- Effektcodes: DRAW, COST_NEXT
 - *Nachschub über die alte Straße.*
 
 ### Stabsbesprechung
-`dc_np_rothain_stabsbesprechung` · Soforteinsatz · Bronze · 1 AP
+`dc_np_rothain_stabsbesprechung` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Ziehe 2, dann wirf deine älteste Handkarte ab.
+- Kurztext: Ziehe 2, dann wirf deine älteste Handkarte ab. Ziehe 1 Karte.
 - Ziehe 2 Karten. Danach wird automatisch die am längsten gehaltene Handkarte (ganz links) abgeworfen – keine freie Wahl. Handlimit 7: Überzählige gezogene Karten gehen auf den Friedhof.
-- Effektcodes: DRAW_DISCARD
+- Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
+- Effektcodes: DRAW_DISCARD, DRAW
 - *Neue Lage, alte Karten.*
 
 ### Gezieltes Feuer
-`dc_np_rothain_gezieltes_feuer` · Soforteinsatz · Bronze · 2 AP
+`dc_np_rothain_gezieltes_feuer` · Soforteinsatz · Bronze · 3 AP
 
-- Kurztext: Füge einer gegnerischen Fronteinheit 2 Schaden zu.
+- Kurztext: Füge einer gegnerischen Fronteinheit 2 Schaden zu. Wähle eine gegnerische Fronteinheit: sie wird aufgedeckt und gilt als beobachtet.
 - Ziel: eine gegnerische Fronteinheit (Pflichtwahl, auch verdeckt). Sie erleidet 2 Schaden; Schadensminderungen gelten. Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
-- Effektcodes: DEAL_DAMAGE
+- Ziel: eine gegnerische Fronteinheit (Pflichtwahl). Ist sie verdeckt, wird sie aufgedeckt. Sie gilt als „beobachtet“ (für Aufklärungs-Doktrinen wie Lokalisierung relevant). Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
+- Effektcodes: DEAL_DAMAGE, MARK_OBSERVED
 - *Ein Schuss für den Schwerpunkt.*
 
 ### Ewige Ablösung
@@ -3805,49 +3900,52 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 ### Erbsäbel
 `dc_np_rothain_erbsaebel` · Ausrüstung · Bronze · 1 AP
 
-- Kurztext: Träger +1 ATK.
-- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 ATK. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Kurztext: Träger +2 ATK.
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Infanterie). Solange sie angelegt ist, hat der Träger +2 ATK. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
 - Effektcodes: EQUIP_STAT
 - *Mehr Tradition als Waffe – und trotzdem scharf.*
 
 ### Regimentsabzeichen
 `dc_np_rothain_regimentsabzeichen` · Ausrüstung · Bronze · 1 AP
 
-- Kurztext: Wird der Träger zerstört, ziehst du 1 Karte. Träger +1 DEF.
+- Kurztext: Wird der Träger zerstört, ziehst du 1 Karte. Träger +2 DEF.
 - Wird der Träger zerstört, ziehst du 1 Karte.
-- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Infanterie). Solange sie angelegt ist, hat der Träger +2 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
 - Effektcodes: ON_DESTROY_DRAW, EQUIP_STAT
 - *Wer fällt, wird ersetzt.*
 
 ### Stabskarte Erbe
-`dc_np_rothain_stabskarte_erbe` · Ausrüstung · Bronze · 1 AP
+`dc_np_rothain_stabskarte_erbe` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Erster Angriff des Trägers: +2 ATK.
+- Kurztext: Erster Angriff des Trägers: +2 ATK. Träger +1 ATK.
 - Der erste Angriff, den der Träger nach dem Anlegen ausführt, erfolgt mit +2 ATK. Danach entfällt der Bonus.
-- Effektcodes: CARRIER_FIRST_ATTACK_ATK
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 ATK. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Effektcodes: CARRIER_FIRST_ATTACK_ATK, EQUIP_STAT
 - *Der alte Plan wirkt beim ersten Schlag.*
 
 ### Ablösungsgurt
-`dc_np_rothain_abloesungsgurt` · Ausrüstung · Bronze · 1 AP
+`dc_np_rothain_abloesungsgurt` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Träger +2 DEF.
-- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +2 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
-- Effektcodes: EQUIP_STAT
+- Kurztext: Träger +1 ATK und +1 DEF. Solange der Träger beschädigt ist: +1 ATK.
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 ATK und +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Solange der Träger unter seiner maximalen DEF steht (beschädigt), hat er +1 ATK.
+- Effektcodes: EQUIP_STAT, EQUIP_COND_ATK
 - *Hält bis zur Ablösung.*
 
 ### Schwerpunktoptik
-`dc_np_rothain_schwerpunktoptik` · Ausrüstung · undefined · 1 AP
+`dc_np_rothain_schwerpunktoptik` · Ausrüstung · undefined · 2 AP
 
-- Kurztext: Angriffe des Trägers: +1 Schaden.
+- Kurztext: Angriffe des Trägers: +1 Schaden. Träger +1 ATK.
 - Jeder Angriff des Trägers verursacht 1 Schaden zusätzlich zu seinem ATK. Der Gegenschlag bleibt unverändert.
-- Effektcodes: EQUIP_ON_ATTACK_DAMAGE
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 ATK. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Effektcodes: EQUIP_ON_ATTACK_DAMAGE, EQUIP_STAT
 - *Sieht nur den Punkt.*
 
 ### Kronstraßenpanzerung
 `dc_np_rothain_kronstrassenpanzerung` · Ausrüstung · undefined · 2 AP
 
 - **Erstschadenschutz** (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)
-- Kurztext: Träger +2 DEF.
+- Kurztext: Erster Schaden am Träger wird ignoriert. Träger +2 DEF.
 - Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Panzer). Solange sie angelegt ist, hat der Träger +2 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
 - Einmalig: Der erste Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach hat diese Ausrüstung keine Schutzwirkung mehr.
 - Erstschadenschutz (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)
@@ -3857,7 +3955,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 ## Sahr (40 neue Karten)
 
 ### Flussläufer
-`dc_np_sahr_flusslaeufer` · Einheit · Bronze · 1 AP
+`dc_np_sahr_flusslaeufer` · Einheit · Bronze · 2 AP
 
 - Kurztext: Keine Sonderfähigkeit.
 - Keine Zusatzregel – kämpft ausschließlich mit ATK und DEF nach den Grundregeln.
@@ -3873,7 +3971,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Bindet den Feind an der Linie.*
 
 ### Umgehungstrupp
-`dc_np_sahr_umgehungstrupp` · Einheit · undefined · 2 AP
+`dc_np_sahr_umgehungstrupp` · Einheit · undefined · 3 AP
 
 - **Platztausch** (Wird die Einheit aufgedeckt, darfst du sie mit einer anderen eigenen verdeckten Einheit tauschen. Der Tausch gilt nicht als neuer Einsatz (kein neues Eingraben). Der Gegner erfährt nicht den Namen der anderen Karte, nur dass getauscht wurde bzw. die Wahl existiert.)
 - **Absetzen** (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)
@@ -3902,7 +4000,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Trifft die offene Flanke.*
 
 ### Routenwache
-`dc_np_sahr_routenwache` · Einheit · Bronze · 2 AP
+`dc_np_sahr_routenwache` · Einheit · Bronze · 3 AP
 
 - **Heranführung** (Wenn diese Einheit ins Spiel kommt, kostet die nächste Einheit, die du in diesem Zug ausspielst, 1 AP weniger (mindestens 1).)
 
@@ -3910,7 +4008,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Hält die Route offen.*
 
 ### Flusskette
-`dc_np_sahr_flusskette` · Einheit · Bronze · 3 AP
+`dc_np_sahr_flusskette` · Einheit · Bronze · 2 AP
 
 - **Staffelangriff** (Hat +1 ATK, wenn in diesem Zug bereits eine andere eigene Einheit angegriffen hat.)
 
@@ -3918,7 +4016,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Fährt am Ufer entlang.*
 
 ### Umgehungspanzer
-`dc_np_sahr_umgehungspanzer` · Einheit · undefined · 4 AP
+`dc_np_sahr_umgehungspanzer` · Einheit · undefined · 5 AP
 
 - **Hinterhalt** (Hat +2 ATK bei ihrem ersten Angriff nach dem Aufdecken.)
 - **Absetzen** (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)
@@ -3947,7 +4045,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Gepanzert für die Route.*
 
 ### Uferkeil
-`dc_np_sahr_uferkeil` · Einheit · Bronze · 4 AP
+`dc_np_sahr_uferkeil` · Einheit · Bronze · 5 AP
 
 - **Stellungswechsel** (Einmal in deinem Zug darfst du diese Einheit auf ein freies benachbartes Feld derselben Reihe versetzen. Danach greift sie in diesem Zug nicht an. Das Versetzen gilt nicht als neuer Einsatz.)
 
@@ -3955,7 +4053,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Schneidet den Fluss.*
 
 ### Linienfeuer
-`dc_np_sahr_linienfeuer` · Einheit · Bronze · 3 AP
+`dc_np_sahr_linienfeuer` · Einheit · Bronze · 2 AP
 
 - **Stellungswechsel** (Einmal in deinem Zug darfst du diese Einheit auf ein freies benachbartes Feld derselben Reihe versetzen. Danach greift sie in diesem Zug nicht an. Das Versetzen gilt nicht als neuer Einsatz.)
 - Kurztext: Steilfeuer II.
@@ -3969,13 +4067,9 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 
 - **Hinterhalt** (Hat +2 ATK bei ihrem ersten Angriff nach dem Aufdecken.)
 - **Absetzen** (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)
-- Kurztext: Steilfeuer I.
-- Steilfeuer I.
-- Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.
-- Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.
-- Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)
-- Die Einheit zählt für alle Regeln als Artillerie.
-- Effektcodes: RELOCATE_HIDE
+- Kurztext: Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt. Absetzen.
+- Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt. Absetzen.
+- Effektcodes: RELOCATE_HIDE, NML_ABILITY
 - *Vom Boot aus.*
 
 ### Routenbatterie
@@ -3997,8 +4091,8 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - Effektcodes: ATTACK_ANY_FRONT
 - *Trifft das Depot hinter der Linie.*
 
-### Wegschließer
-`dc_np_sahr_wegschliesser` · Einheit · undefined · 4 AP
+### Wegsperrenbatterie
+`dc_np_sahr_wegschliesser` · Einheit · undefined · 5 AP
 
 - **Stellungswechsel** (Einmal in deinem Zug darfst du diese Einheit auf ein freies benachbartes Feld derselben Reihe versetzen. Danach greift sie in diesem Zug nicht an. Das Versetzen gilt nicht als neuer Einsatz.)
 - Kurztext: Steilfeuer II.
@@ -4028,7 +4122,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Liest den Fluss.*
 
 ### Routenspäher
-`dc_np_sahr_routenspaeher` · Einheit · undefined · 2 AP
+`dc_np_sahr_routenspaeher` · Einheit · undefined · 3 AP
 
 - **Hinterhalt** (Hat +2 ATK bei ihrem ersten Angriff nach dem Aufdecken.)
 - **Absetzen** (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)
@@ -4052,7 +4146,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Wer die Bewegung kontrolliert, kontrolliert das Land.*
 
 ### Flankenmeister
-`dc_np_sahr_flankenmeister` · Einheit · undefined · 4 AP
+`dc_np_sahr_flankenmeister` · Einheit · undefined · 5 AP
 
 - **Hinterhalt** (Hat +2 ATK bei ihrem ersten Angriff nach dem Aufdecken.)
 - **Sicherung** (Andere eigene Einheiten im selben Abschnitt haben +1 DEF, solange diese Einheit offen liegt.)
@@ -4064,31 +4158,34 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Erscheint immer an der Flanke.*
 
 ### Gilde der Routen
-`dc_np_sahr_gilde_der_routen` · Unterstützung · Gold · 4 AP
+`dc_np_sahr_gilde_der_routen` · Unterstützung · Gold · 5 AP
 
-- Kurztext: Zu Beginn deines Zuges: +1 AP.
+- Kurztext: Zu Beginn deines Zuges: +1 AP. Zu Beginn deines Zuges: heile 1 DEF an einer beschädigten eigenen Einheit.
 - Zu Beginn jedes deiner Züge erhältst du 1 zusätzlichen AP, solange diese Unterstützung liegt.
-- Effektcodes: TURN_AP
+- Zu Beginn jedes deiner Züge heilt eine beschädigte eigene Fronteinheit bis zu 1 DEF (höchstens bis zur maximalen DEF), solange diese Unterstützung liegt.
+- Effektcodes: TURN_AP, CM
 - *Der Handel finanziert den Fluss.*
 
 ### Routennetz
 `dc_np_sahr_routennetz` · Unterstützung · undefined · 3 AP
 
-- Kurztext: Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert.
+- Kurztext: Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert. Wähle beim Ausspielen einen Abschnitt: eigene Einheiten dort +1 DEF.
 - Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert.
-- Effektcodes: TURN_DRAW
+- Beim Ausspielen wählst du einen eigenen Frontabschnitt. Solange diese Unterstützung liegt, haben deine Einheiten in diesem Abschnitt +1 DEF.
+- Effektcodes: TURN_DRAW, CM
 - *Fällt eine Route, kommt die nächste.*
 
 ### Flusssperre
-`dc_np_sahr_flusssperre` · Unterstützung · undefined · 3 AP
+`dc_np_sahr_flusssperre` · Unterstützung · undefined · 5 AP
 
-- Kurztext: Gegnerische Fronteinheiten −1 ATK.
+- Kurztext: Gegnerische Fronteinheiten −1 ATK. Zu Beginn deines Zuges: +1 AP.
 - Solange diese Unterstützung liegt, haben alle gegnerischen Fronteinheiten −1 ATK (Angriff und Gegenschlag).
-- Effektcodes: AURA_ENEMY_ATK
+- Zu Beginn jedes deiner Züge erhältst du 1 zusätzlichen AP, solange diese Unterstützung liegt.
+- Effektcodes: AURA_ENEMY_ATK, TURN_AP
 - *Der Feind kämpft gegen den Strom.*
 
 ### Seitenweg
-`dc_np_sahr_seitenweg` · Soforteinsatz · undefined · 2 AP
+`dc_np_sahr_seitenweg` · Soforteinsatz · undefined · 3 AP
 
 - Kurztext: Eine eigene Fronteinheit darf in diesem Zug erneut angreifen.
 - Die gewählte eigene Einheit wird bereit gemacht: Sie darf in diesem Zug noch einmal angreifen (normale AP-Kosten des Angriffs gelten).
@@ -4096,15 +4193,16 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Noch ein Weg.*
 
 ### Linie binden
-`dc_np_sahr_linie_binden` · Soforteinsatz · Bronze · 2 AP
+`dc_np_sahr_linie_binden` · Soforteinsatz · Bronze · 3 AP
 
-- Kurztext: Wähle einen eigenen Abschnitt: alle eigenen Einheiten dort +1 DEF dauerhaft.
+- Kurztext: Wähle einen eigenen Abschnitt: alle eigenen Einheiten dort +1 DEF dauerhaft. Wähle einen eigenen Abschnitt: alle eigenen Einheiten dort +1 ATK bis Zugende.
 - Ziel: ein eigener Frontabschnitt (Pflichtwahl). Jede eigene Einheit, die jetzt dort steht, erhält +1 DEF; der Bonus bleibt dauerhaft und erhöht auch die maximale DEF. Später gelegte Einheiten erhalten nichts.
-- Effektcodes: BUFF_SECTION
+- Ziel: ein eigener Frontabschnitt (links, Mitte oder rechts; Pflichtwahl). Jede eigene Einheit dort hat bis zum Ende dieses Zuges +1 ATK. Auch leere Abschnitte dürfen gewählt werden (dann ohne Wirkung).
+- Effektcodes: BUFF_SECTION, BUFF_SECTION
 - *Die Linie hält den Fluss.*
 
 ### Stoß von der Seite
-`dc_np_sahr_stoss_von_der_seite` · Soforteinsatz · Bronze · 1 AP
+`dc_np_sahr_stoss_von_der_seite` · Soforteinsatz · Bronze · 0 AP
 
 - Kurztext: Eine eigene Fronteinheit: +2 ATK bis Zugende.
 - Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +2 ATK bis zum Ende dieses Zuges.
@@ -4112,23 +4210,25 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Von der Seite.*
 
 ### Neue Route
-`dc_np_sahr_neue_route` · Soforteinsatz · Bronze · 1 AP
+`dc_np_sahr_neue_route` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Ziehe 1 Karte.
+- Kurztext: Ziehe 1 Karte. Wähle eine gegnerische Fronteinheit: sie wird aufgedeckt und gilt als beobachtet.
 - Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
-- Effektcodes: DRAW
+- Ziel: eine gegnerische Fronteinheit (Pflichtwahl). Ist sie verdeckt, wird sie aufgedeckt. Sie gilt als „beobachtet“ (für Aufklärungs-Doktrinen wie Lokalisierung relevant). Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
+- Effektcodes: DRAW, MARK_OBSERVED
 - *Es gibt immer einen Weg.*
 
 ### Strömung nutzen
 `dc_np_sahr_stroemung_nutzen` · Soforteinsatz · Bronze · 1 AP
 
-- Kurztext: Ziehe 2, dann wirf deine älteste Handkarte ab.
+- Kurztext: Ziehe 2, dann wirf deine älteste Handkarte ab. Wähle eine gegnerische Fronteinheit: sie wird aufgedeckt und gilt als beobachtet.
 - Ziehe 2 Karten. Danach wird automatisch die am längsten gehaltene Handkarte (ganz links) abgeworfen – keine freie Wahl. Handlimit 7: Überzählige gezogene Karten gehen auf den Friedhof.
-- Effektcodes: DRAW_DISCARD
+- Ziel: eine gegnerische Fronteinheit (Pflichtwahl). Ist sie verdeckt, wird sie aufgedeckt. Sie gilt als „beobachtet“ (für Aufklärungs-Doktrinen wie Lokalisierung relevant). Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
+- Effektcodes: DRAW_DISCARD, MARK_OBSERVED
 - *Mit dem Fluss, nicht gegen ihn.*
 
-### Wegschnitt
-`dc_np_sahr_wegschnitt` · Soforteinsatz · undefined · 2 AP
+### Weg abschneiden
+`dc_np_sahr_wegschnitt` · Soforteinsatz · undefined · 1 AP
 
 - Kurztext: Füge einer gegnerischen Fronteinheit 2 Schaden zu.
 - Ziel: eine gegnerische Fronteinheit (Pflichtwahl, auch verdeckt). Sie erleidet 2 Schaden; Schadensminderungen gelten. Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
@@ -4136,28 +4236,31 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Der Weg des Feindes endet hier.*
 
 ### Fluss überqueren
-`dc_np_sahr_fluss_ueberqueren` · Soforteinsatz · Bronze · 2 AP
+`dc_np_sahr_fluss_ueberqueren` · Soforteinsatz · Bronze · 3 AP
 
-- Kurztext: Wähle einen eigenen Abschnitt: alle eigenen Einheiten dort +1 ATK bis Zugende.
+- Kurztext: Wähle einen eigenen Abschnitt: alle eigenen Einheiten dort +1 ATK bis Zugende. Wähle einen eigenen Abschnitt: alle eigenen Einheiten dort +1 DEF dauerhaft.
 - Ziel: ein eigener Frontabschnitt (links, Mitte oder rechts; Pflichtwahl). Jede eigene Einheit dort hat bis zum Ende dieses Zuges +1 ATK. Auch leere Abschnitte dürfen gewählt werden (dann ohne Wirkung).
-- Effektcodes: BUFF_SECTION
+- Ziel: ein eigener Frontabschnitt (Pflichtwahl). Jede eigene Einheit, die jetzt dort steht, erhält +1 DEF; der Bonus bleibt dauerhaft und erhöht auch die maximale DEF. Später gelegte Einheiten erhalten nichts.
+- Effektcodes: BUFF_SECTION, BUFF_SECTION
 - *Alle zugleich über den Fluss.*
 
 ### Uferversorgung
 `dc_np_sahr_uferversorgung` · Soforteinsatz · Bronze · 1 AP
 
-- Kurztext: Heile 2 DEF an einer eigenen Fronteinheit.
-- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie heilt bis zu 2 DEF, höchstens bis zu ihrer maximalen DEF. Unbeschädigte Ziele erhalten nichts.
-- Effektcodes: HEAL
+- Kurztext: Heile 1 DEF an einer eigenen Fronteinheit. Ziehe 1 Karte.
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie heilt bis zu 1 DEF, höchstens bis zu ihrer maximalen DEF. Unbeschädigte Ziele erhalten nichts.
+- Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
+- Effektcodes: HEAL, DRAW
 - *Wasser heilt.*
 
 ### Handelsrabatt
 `dc_np_sahr_handelsrabatt` · Soforteinsatz · Bronze · 1 AP
 
-- Kurztext: Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1). Ziehe 1 Karte.
+- Kurztext: Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1). Ziehe 1 Karte. Wähle eine gegnerische Fronteinheit: sie wird aufgedeckt und gilt als beobachtet.
 - Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 1 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
 - Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
-- Effektcodes: COST_NEXT, DRAW
+- Ziel: eine gegnerische Fronteinheit (Pflichtwahl). Ist sie verdeckt, wird sie aufgedeckt. Sie gilt als „beobachtet“ (für Aufklärungs-Doktrinen wie Lokalisierung relevant). Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
+- Effektcodes: COST_NEXT, DRAW, MARK_OBSERVED
 - *Gute Geschäfte.*
 
 ### Die große Umgehung
@@ -4170,28 +4273,32 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Hinter der Linie, mitten ins Herz.*
 
 ### Flussmantel
-`dc_np_sahr_flussmantel` · Ausrüstung · Bronze · 1 AP
+`dc_np_sahr_flussmantel` · Ausrüstung · Bronze · 2 AP
 
 - **Erstschadenschutz** (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)
+- Kurztext: Erster Schaden am Träger wird ignoriert. Träger +2 ATK.
 - Einmalig: Der erste Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach hat diese Ausrüstung keine Schutzwirkung mehr.
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Infanterie). Solange sie angelegt ist, hat der Träger +2 ATK. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
 - Erstschadenschutz (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)
-- Effektcodes: EQUIP_IGNORE_FIRST_DAMAGE
+- Effektcodes: EQUIP_IGNORE_FIRST_DAMAGE, EQUIP_STAT
 - *Nass, aber unsichtbar.*
 
 ### Routenkarte
-`dc_np_sahr_routenkarte` · Ausrüstung · Bronze · 1 AP
+`dc_np_sahr_routenkarte` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Erster Angriff des Trägers: +2 ATK.
+- Kurztext: Erster Angriff des Trägers: +2 ATK. Solange der Träger beschädigt ist: +1 ATK.
 - Der erste Angriff, den der Träger nach dem Anlegen ausführt, erfolgt mit +2 ATK. Danach entfällt der Bonus.
-- Effektcodes: CARRIER_FIRST_ATTACK_ATK
+- Solange der Träger unter seiner maximalen DEF steht (beschädigt), hat er +1 ATK.
+- Effektcodes: CARRIER_FIRST_ATTACK_ATK, EQUIP_COND_ATK
 - *Der erste Schlag über unbekannte Wege.*
 
 ### Leichtes Gepäck
-`dc_np_sahr_leichtes_gepaeck` · Ausrüstung · Bronze · 1 AP
+`dc_np_sahr_leichtes_gepaeck` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Träger +1 ATK.
+- Kurztext: Träger +1 ATK. Angriffe des Trägers: +1 Schaden.
 - Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 ATK. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
-- Effektcodes: EQUIP_STAT
+- Jeder Angriff des Trägers verursacht 1 Schaden zusätzlich zu seinem ATK. Der Gegenschlag bleibt unverändert.
+- Effektcodes: EQUIP_STAT, EQUIP_ON_ATTACK_DAMAGE
 - *Schnell ist sicher.*
 
 ### Handelsschild
@@ -4204,19 +4311,21 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Bezahlt von der Gilde.*
 
 ### Flankenklinge
-`dc_np_sahr_flankenklinge` · Ausrüstung · Bronze · 1 AP
+`dc_np_sahr_flankenklinge` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Angriffe des Trägers: +1 Schaden.
+- Kurztext: Angriffe des Trägers: +1 Schaden. Solange der Träger beschädigt ist: +1 ATK.
 - Jeder Angriff des Trägers verursacht 1 Schaden zusätzlich zu seinem ATK. Der Gegenschlag bleibt unverändert.
-- Effektcodes: EQUIP_ON_ATTACK_DAMAGE
+- Solange der Träger unter seiner maximalen DEF steht (beschädigt), hat er +1 ATK.
+- Effektcodes: EQUIP_ON_ATTACK_DAMAGE, EQUIP_COND_ATK
 - *Für die offene Seite.*
 
-### Ruderpanzer
-`dc_np_sahr_ruderpanzer` · Ausrüstung · undefined · 2 AP
+### Schwimmpanzerung
+`dc_np_sahr_ruderpanzer` · Ausrüstung · undefined · 3 AP
 
-- Kurztext: Träger +2 DEF.
+- Kurztext: Träger +2 DEF. Wird der Träger zerstört, ziehst du 1 Karte.
 - Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Panzer). Solange sie angelegt ist, hat der Träger +2 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
-- Effektcodes: EQUIP_STAT
+- Wird der Träger zerstört, ziehst du 1 Karte.
+- Effektcodes: EQUIP_STAT, ON_DESTROY_DRAW
 - *Schwimmfähig und gepanzert.*
 
 ## Averon (40 neue Karten)
@@ -4254,7 +4363,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Hält die Linie zum Netz.*
 
 ### Schnelle Hand
-`dc_np_averon_schnelle_hand` · Einheit · undefined · 2 AP
+`dc_np_averon_schnelle_hand` · Einheit · undefined · 3 AP
 
 - **Platztausch** (Wird die Einheit aufgedeckt, darfst du sie mit einer anderen eigenen verdeckten Einheit tauschen. Der Tausch gilt nicht als neuer Einsatz (kein neues Eingraben). Der Gegner erfährt nicht den Namen der anderen Karte, nur dass getauscht wurde bzw. die Wahl existiert.)
 - **Absetzen** (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)
@@ -4345,13 +4454,12 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 `dc_np_averon_netzmoerser` · Einheit · Bronze · 2 AP
 
 - **Durchschlag** (Ignoriert 1 DEF des Ziels. Eingegrabene Ziele bleiben tabu (Eingraben schützt weiter vor gezielten Angriffen).)
-- Kurztext: Steilfeuer I.
-- Steilfeuer I.
-- Die Einheit zählt für alle Regeln als Artillerie.
-- Effektcodes: –
+- Kurztext: Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.
+- Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.
+- Effektcodes: NML_ABILITY
 - *Feuer auf Koordinaten aus dem Netz.*
 
-### Präzisionsrakete Zeit
+### Zeitgesteuerte Präzisionsrakete
 `dc_np_averon_praezisionsrakete_zeit` · Einheit · undefined · 4 AP
 
 - **Stellungswechsel** (Einmal in deinem Zug darfst du diese Einheit auf ein freies benachbartes Feld derselben Reihe versetzen. Danach greift sie in diesem Zug nicht an. Das Versetzen gilt nicht als neuer Einsatz.)
@@ -4415,7 +4523,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Wer zuerst weiß, schlägt zuerst.*
 
 ### Netzkommando
-`dc_np_averon_netzkommando` · Einheit · undefined · 4 AP
+`dc_np_averon_netzkommando` · Einheit · undefined · 5 AP
 
 - **Erbitterung** (Hat +1 ATK für jede eigene Einheit, die in dieser Partie zerstört wurde, höchstens +3.)
 - **Absetzen** (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)
@@ -4426,7 +4534,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Operiert ohne Signatur.*
 
 ### Gebundene Verbindung
-`dc_np_averon_gebundene_verbindung` · Unterstützung · Gold · 4 AP
+`dc_np_averon_gebundene_verbindung` · Unterstützung · Gold · 3 AP
 
 - Kurztext: Zu Beginn deines Zuges: +1 AP.
 - Zu Beginn jedes deiner Züge erhältst du 1 zusätzlichen AP, solange diese Unterstützung liegt.
@@ -4459,11 +4567,12 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Erst sehen, dann schlagen.*
 
 ### Kurzer Schlag
-`dc_np_averon_kurzer_schlag` · Soforteinsatz · Bronze · 2 AP
+`dc_np_averon_kurzer_schlag` · Soforteinsatz · Bronze · 3 AP
 
-- Kurztext: Füge einer gegnerischen Fronteinheit 2 Schaden zu.
+- Kurztext: Füge einer gegnerischen Fronteinheit 2 Schaden zu. Ziehe 1 Karte.
 - Ziel: eine gegnerische Fronteinheit (Pflichtwahl, auch verdeckt). Sie erleidet 2 Schaden; Schadensminderungen gelten. Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
-- Effektcodes: DEAL_DAMAGE
+- Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
+- Effektcodes: DEAL_DAMAGE, DRAW
 - *Rein, treffen, raus.*
 
 ### Lagebild aktualisieren
@@ -4475,20 +4584,21 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Die Lage ist nie alt, wenn man schnell ist.*
 
 ### Zeitgewinn
-`dc_np_averon_zeitgewinn` · Soforteinsatz · undefined · 2 AP
+`dc_np_averon_zeitgewinn` · Soforteinsatz · undefined · 3 AP
 
-- Kurztext: Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1). Ziehe 1 Karte.
+- Kurztext: Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1). Ziehe 2 Karten.
 - Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 1 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
-- Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
+- Ziehe 2 Karten von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
 - Effektcodes: COST_NEXT, DRAW
 - *Jede gesparte Minute ist ein Zug.*
 
 ### Initiative ergreifen
-`dc_np_averon_initiative_ergreifen` · Soforteinsatz · undefined · 2 AP
+`dc_np_averon_initiative_ergreifen` · Soforteinsatz · undefined · 3 AP
 
-- Kurztext: Eine eigene Fronteinheit darf in diesem Zug erneut angreifen.
+- Kurztext: Eine eigene Fronteinheit darf in diesem Zug erneut angreifen. Ziehe 1 Karte.
 - Die gewählte eigene Einheit wird bereit gemacht: Sie darf in diesem Zug noch einmal angreifen (normale AP-Kosten des Angriffs gelten).
-- Effektcodes: EXTRA_ATTACK
+- Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
+- Effektcodes: EXTRA_ATTACK, DRAW
 - *Wer zögert, verliert das Fenster.*
 
 ### Ortung
@@ -4508,10 +4618,10 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Alle wissen gleichzeitig, was zu tun ist.*
 
 ### Schnelle Verlegung
-`dc_np_averon_schnelle_verlegung` · Soforteinsatz · Bronze · 1 AP
+`dc_np_averon_schnelle_verlegung` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Eine eigene Fronteinheit: +1 ATK bis Zugende, +1 DEF dauerhaft.
-- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +1 ATK bis zum Ende dieses Zuges. Sie erhält +1 DEF; der Bonus ist dauerhaft und erhöht auch ihre maximale DEF.
+- Kurztext: Eine eigene Fronteinheit: +1 ATK bis Zugende, +2 DEF dauerhaft.
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +1 ATK bis zum Ende dieses Zuges. Sie erhält +2 DEF; der Bonus ist dauerhaft und erhöht auch ihre maximale DEF.
 - Effektcodes: BUFF
 - *Ankommen, bevor der Gegner zielt.*
 
@@ -4524,7 +4634,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Zu viel Lage ist besser als zu wenig.*
 
 ### Lokalisierter Großschlag
-`dc_np_averon_lokalisierter_grossschlag` · Soforteinsatz · Gold · 4 AP
+`dc_np_averon_lokalisierter_grossschlag` · Soforteinsatz · Gold · 3 AP
 
 - Kurztext: Wähle eine gegnerische Fronteinheit: sie wird aufgedeckt und gilt als beobachtet. Füge einer gegnerischen Fronteinheit 3 Schaden zu.
 - Ziel: eine gegnerische Fronteinheit (Pflichtwahl). Ist sie verdeckt, wird sie aufgedeckt. Sie gilt als „beobachtet“ (für Aufklärungs-Doktrinen wie Lokalisierung relevant). Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
@@ -4559,10 +4669,10 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Leicht, damit man schnell bleibt.*
 
 ### Zielmarker
-`dc_np_averon_zielmarker` · Ausrüstung · undefined · 1 AP
+`dc_np_averon_zielmarker` · Ausrüstung · undefined · 2 AP
 
-- Kurztext: Angriffe des Trägers: +1 Schaden.
-- Jeder Angriff des Trägers verursacht 1 Schaden zusätzlich zu seinem ATK. Der Gegenschlag bleibt unverändert.
+- Kurztext: Angriffe des Trägers: +2 Schaden.
+- Jeder Angriff des Trägers verursacht 2 Schaden zusätzlich zu seinem ATK. Der Gegenschlag bleibt unverändert.
 - Effektcodes: EQUIP_ON_ATTACK_DAMAGE
 - *Markiert für das Netz.*
 
@@ -4570,6 +4680,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 `dc_np_averon_tarnnetz_averon` · Ausrüstung · Bronze · 1 AP
 
 - **Erstschadenschutz** (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)
+- Kurztext: Erster Schaden am Träger wird ignoriert.
 - Einmalig: Der erste Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach hat diese Ausrüstung keine Schutzwirkung mehr.
 - Erstschadenschutz (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)
 - Effektcodes: EQUIP_IGNORE_FIRST_DAMAGE
@@ -4598,7 +4709,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Sie ist da – oder auch nicht.*
 
 ### Systemtreue Linie
-`dc_np_vesper_systemtreue_linie` · Einheit · Bronze · 2 AP
+`dc_np_vesper_systemtreue_linie` · Einheit · Bronze · 3 AP
 
 - Kurztext: Keine Sonderfähigkeit.
 - Keine Zusatzregel – kämpft ausschließlich mit ATK und DEF nach den Grundregeln.
@@ -4693,7 +4804,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Kommt aus dem toten Winkel.*
 
 ### Abriegelungsbatterie
-`dc_np_vesper_abriegelungsbatterie` · Einheit · Bronze · 3 AP
+`dc_np_vesper_abriegelungsbatterie` · Einheit · Bronze · 4 AP
 
 - **Stellungswechsel** (Einmal in deinem Zug darfst du diese Einheit auf ein freies benachbartes Feld derselben Reihe versetzen. Danach greift sie in diesem Zug nicht an. Das Versetzen gilt nicht als neuer Einsatz.)
 - Kurztext: Steilfeuer II.
@@ -4703,7 +4814,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Feuer, das Räume schließt.*
 
 ### Scheinfeuerstellung
-`dc_np_vesper_scheinfeuerstellung` · Einheit · Bronze · 3 AP
+`dc_np_vesper_scheinfeuerstellung` · Einheit · Bronze · 2 AP
 
 - **Hinterhalt** (Hat +2 ATK bei ihrem ersten Angriff nach dem Aufdecken.)
 - **Absetzen** (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)
@@ -4720,10 +4831,9 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 `dc_np_vesper_systemmoerser` · Einheit · Bronze · 2 AP
 
 - **Durchschlag** (Ignoriert 1 DEF des Ziels. Eingegrabene Ziele bleiben tabu (Eingraben schützt weiter vor gezielten Angriffen).)
-- Kurztext: Steilfeuer I.
-- Steilfeuer I.
-- Die Einheit zählt für alle Regeln als Artillerie.
-- Effektcodes: –
+- Kurztext: Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.
+- Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.
+- Effektcodes: NML_ABILITY
 - *Teil eines größeren Plans.*
 
 ### Riegelfeuer
@@ -4760,7 +4870,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Beobachtet nach innen und außen.*
 
 ### Doppelagent
-`dc_np_vesper_doppelagent` · Einheit · undefined · 2 AP
+`dc_np_vesper_doppelagent` · Einheit · undefined · 3 AP
 
 - **Stellungswechsel** (Einmal in deinem Zug darfst du diese Einheit auf ein freies benachbartes Feld derselben Reihe versetzen. Danach greift sie in diesem Zug nicht an. Das Versetzen gilt nicht als neuer Einsatz.)
 - Kurztext: Beim Ausspielen: sieh dir 2 gegnerische Handkarten an.
@@ -4769,7 +4879,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Arbeitet für beide – sagt er.*
 
 ### Schattenmelder
-`dc_np_vesper_schattenmelder` · Einheit · Bronze · 2 AP
+`dc_np_vesper_schattenmelder` · Einheit · Bronze · 3 AP
 
 - **Platztausch** (Wird die Einheit aufgedeckt, darfst du sie mit einer anderen eigenen verdeckten Einheit tauschen. Der Tausch gilt nicht als neuer Einsatz (kein neues Eingraben). Der Gegner erfährt nicht den Namen der anderen Karte, nur dass getauscht wurde bzw. die Wahl existiert.)
 - **Absetzen** (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)
@@ -4801,19 +4911,21 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Plant den Hinterhalt im Hinterhalt.*
 
 ### Desinformationsnetz
-`dc_np_vesper_desinformationsnetz` · Unterstützung · undefined · 3 AP
+`dc_np_vesper_desinformationsnetz` · Unterstützung · undefined · 5 AP
 
-- Kurztext: Gegnerische Fronteinheiten −1 ATK.
+- Kurztext: Gegnerische Fronteinheiten −1 ATK. Deine Fronteinheiten +1 ATK.
 - Solange diese Unterstützung liegt, haben alle gegnerischen Fronteinheiten −1 ATK (Angriff und Gegenschlag).
-- Effektcodes: AURA_ENEMY_ATK
+- Solange diese Unterstützung liegt, haben alle deine Fronteinheiten +1 ATK.
+- Effektcodes: AURA_ENEMY_ATK, AURA_FRONT_ATK
 - *Der Gegner kämpft gegen Schatten.*
 
 ### Systemarchiv
-`dc_np_vesper_systemarchiv` · Unterstützung · undefined · 3 AP
+`dc_np_vesper_systemarchiv` · Unterstützung · undefined · 4 AP
 
-- Kurztext: Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert.
+- Kurztext: Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert. Gegnerische Fronteinheiten −1 ATK.
 - Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert.
-- Effektcodes: TURN_DRAW
+- Solange diese Unterstützung liegt, haben alle gegnerischen Fronteinheiten −1 ATK (Angriff und Gegenschlag).
+- Effektcodes: TURN_DRAW, AURA_ENEMY_ATK
 - *Alles wird gespeichert, alles wird genutzt.*
 
 ### Das Spiel des Systems
@@ -4825,8 +4937,8 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - Effektcodes: AURA_ENEMY_ATK, TURN_DRAW
 - *Niemand führt, alle spielen.*
 
-### Gefütterter Köder
-`dc_np_vesper_gefuetterter_koeder` · Soforteinsatz · Bronze · 2 AP
+### Ausgelegter Köder
+`dc_np_vesper_gefuetterter_koeder` · Soforteinsatz · Bronze · 3 AP
 
 - Kurztext: Wähle einen eigenen Abschnitt: alle eigenen Einheiten dort +1 DEF dauerhaft.
 - Ziel: ein eigener Frontabschnitt (Pflichtwahl). Jede eigene Einheit, die jetzt dort steht, erhält +1 DEF; der Bonus bleibt dauerhaft und erhöht auch die maximale DEF. Später gelegte Einheiten erhalten nichts.
@@ -4834,31 +4946,33 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Hier sieht es stark aus.*
 
 ### Falsche Meldung
-`dc_np_vesper_falsche_meldung` · Soforteinsatz · Bronze · 1 AP
+`dc_np_vesper_falsche_meldung` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Ziehe 2, dann wirf deine älteste Handkarte ab.
+- Kurztext: Ziehe 2, dann wirf deine älteste Handkarte ab. Eine eigene Fronteinheit: +1 ATK bis Zugende.
 - Ziehe 2 Karten. Danach wird automatisch die am längsten gehaltene Handkarte (ganz links) abgeworfen – keine freie Wahl. Handlimit 7: Überzählige gezogene Karten gehen auf den Friedhof.
-- Effektcodes: DRAW_DISCARD
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +1 ATK bis zum Ende dieses Zuges.
+- Effektcodes: DRAW_DISCARD, BUFF
 - *Eine Wahrheit, eine Lüge.*
 
-### Raum schließen
+### Kessel schließen
 `dc_np_vesper_raum_schliessen` · Soforteinsatz · undefined · 2 AP
 
-- Kurztext: Füge einer gegnerischen Fronteinheit 2 Schaden zu.
+- Kurztext: Füge einer gegnerischen Fronteinheit 2 Schaden zu. Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1).
 - Ziel: eine gegnerische Fronteinheit (Pflichtwahl, auch verdeckt). Sie erleidet 2 Schaden; Schadensminderungen gelten. Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
-- Effektcodes: DEAL_DAMAGE
+- Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 1 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
+- Effektcodes: DEAL_DAMAGE, COST_NEXT
 - *Der Raum wird geschlossen.*
 
 ### Enttarnung
-`dc_np_vesper_enttarnung` · Soforteinsatz · Bronze · 1 AP
+`dc_np_vesper_enttarnung` · Soforteinsatz · Bronze · 0 AP
 
 - Kurztext: Wähle eine gegnerische Fronteinheit: sie wird aufgedeckt und gilt als beobachtet.
 - Ziel: eine gegnerische Fronteinheit (Pflichtwahl). Ist sie verdeckt, wird sie aufgedeckt. Sie gilt als „beobachtet“ (für Aufklärungs-Doktrinen wie Lokalisierung relevant). Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
 - Effektcodes: MARK_OBSERVED
 - *Das System sieht dich.*
 
-### Zug im Spiel
-`dc_np_vesper_zug_im_spiel` · Soforteinsatz · undefined · 2 AP
+### Verborgener Zug
+`dc_np_vesper_zug_im_spiel` · Soforteinsatz · undefined · 1 AP
 
 - Kurztext: Eine eigene Fronteinheit darf in diesem Zug erneut angreifen.
 - Die gewählte eigene Einheit wird bereit gemacht: Sie darf in diesem Zug noch einmal angreifen (normale AP-Kosten des Angriffs gelten).
@@ -4866,28 +4980,30 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Noch ein Zug, den niemand sah.*
 
 ### Schattenoperation
-`dc_np_vesper_schattenoperation` · Soforteinsatz · Bronze · 2 AP
+`dc_np_vesper_schattenoperation` · Soforteinsatz · Bronze · 1 AP
 
-- Kurztext: Eine eigene Fronteinheit: +2 ATK bis Zugende.
-- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +2 ATK bis zum Ende dieses Zuges.
+- Kurztext: Eine eigene Fronteinheit: +1 ATK bis Zugende.
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +1 ATK bis zum Ende dieses Zuges.
 - Effektcodes: BUFF
 - *Aus dem Nichts.*
 
 ### Systemzugriff
-`dc_np_vesper_systemzugriff` · Soforteinsatz · Bronze · 2 AP
+`dc_np_vesper_systemzugriff` · Soforteinsatz · Bronze · 3 AP
 
-- Kurztext: Ziehe 2 Karten.
+- Kurztext: Ziehe 2 Karten. Eine eigene Fronteinheit: +1 DEF dauerhaft.
 - Ziehe 2 Karten von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
-- Effektcodes: DRAW
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +1 DEF; der Bonus ist dauerhaft und erhöht auch ihre maximale DEF.
+- Effektcodes: DRAW, BUFF
 - *Das Archiv öffnet sich.*
 
-### Verdeckter Rabatt
-`dc_np_vesper_verdeckter_rabatt` · Soforteinsatz · Bronze · 1 AP
+### Verdeckte Vergünstigung
+`dc_np_vesper_verdeckter_rabatt` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1). Ziehe 1 Karte.
+- Kurztext: Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1). Ziehe 1 Karte. Heile 1 DEF an einer eigenen Fronteinheit.
 - Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 1 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
 - Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
-- Effektcodes: COST_NEXT, DRAW
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie heilt bis zu 1 DEF, höchstens bis zu ihrer maximalen DEF. Unbeschädigte Ziele erhalten nichts.
+- Effektcodes: COST_NEXT, DRAW, HEAL
 - *Die Rechnung zahlt jemand anders.*
 
 ### Doppeltes Spiel
@@ -4908,52 +5024,59 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Alle Karten auf dem Tisch – fast.*
 
 ### Tarnanzug Velis
-`dc_np_vesper_tarnanzug_velis` · Ausrüstung · Bronze · 1 AP
+`dc_np_vesper_tarnanzug_velis` · Ausrüstung · Bronze · 3 AP
 
 - **Erstschadenschutz** (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)
+- Kurztext: Erster Schaden am Träger wird ignoriert. Erster Angriff des Trägers: +2 ATK.
 - Einmalig: Der erste Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach hat diese Ausrüstung keine Schutzwirkung mehr.
+- Der erste Angriff, den der Träger nach dem Anlegen ausführt, erfolgt mit +2 ATK. Danach entfällt der Bonus.
 - Erstschadenschutz (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)
-- Effektcodes: EQUIP_IGNORE_FIRST_DAMAGE
+- Effektcodes: EQUIP_IGNORE_FIRST_DAMAGE, CARRIER_FIRST_ATTACK_ATK
 - *Der erste Schuss trifft den Schatten.*
 
 ### Falsche Papiere
-`dc_np_vesper_falsche_papiere` · Ausrüstung · Bronze · 1 AP
+`dc_np_vesper_falsche_papiere` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Wird der Träger zerstört, ziehst du 1 Karte.
+- Kurztext: Wird der Träger zerstört, ziehst du 1 Karte. Träger +1 DEF.
 - Wird der Träger zerstört, ziehst du 1 Karte.
-- Effektcodes: ON_DESTROY_DRAW
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Effektcodes: ON_DESTROY_DRAW, EQUIP_STAT
 - *Wer fällt, nimmt das Geheimnis nicht mit.*
 
 ### Störsender
-`dc_np_vesper_stoersender` · Ausrüstung · undefined · 1 AP
+`dc_np_vesper_stoersender` · Ausrüstung · undefined · 2 AP
 
-- Kurztext: Einmalig: Erleidet der Träger erstmals noch positiven, verhinderbaren Schaden, wird dieser Treffer um bis zu 2 verringert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.
+- Kurztext: Einmalig: Erleidet der Träger erstmals noch positiven, verhinderbaren Schaden, wird dieser Treffer um bis zu 2 verringert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar. Erster Angriff des Trägers: +1 ATK.
 - Einmalig: Erleidet der Träger erstmals noch positiven, verhinderbaren Schaden, wird dieser Treffer um bis zu 2 verringert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.
-- Effektcodes: EQUIP_NEGATE_DAMAGE
+- Der erste Angriff, den der Träger nach dem Anlegen ausführt, erfolgt mit +1 ATK. Danach entfällt der Bonus.
+- Effektcodes: EQUIP_NEGATE_DAMAGE, CARRIER_FIRST_ATTACK_ATK
 - *Zielerfassung gestört.*
 
 ### Schalldämpfer
 `dc_np_vesper_schalldaempfer` · Ausrüstung · Bronze · 1 AP
 
-- Kurztext: Erster Angriff des Trägers: +2 ATK.
-- Der erste Angriff, den der Träger nach dem Anlegen ausführt, erfolgt mit +2 ATK. Danach entfällt der Bonus.
-- Effektcodes: CARRIER_FIRST_ATTACK_ATK
+- Kurztext: Erster Angriff des Trägers: +1 ATK. Angriffe des Trägers: +1 Schaden.
+- Der erste Angriff, den der Träger nach dem Anlegen ausführt, erfolgt mit +1 ATK. Danach entfällt der Bonus.
+- Jeder Angriff des Trägers verursacht 1 Schaden zusätzlich zu seinem ATK. Der Gegenschlag bleibt unverändert.
+- Effektcodes: CARRIER_FIRST_ATTACK_ATK, EQUIP_ON_ATTACK_DAMAGE
 - *Der erste Schuss bleibt ungehört.*
 
 ### Systemausweis
-`dc_np_vesper_systemausweis` · Ausrüstung · Bronze · 1 AP
+`dc_np_vesper_systemausweis` · Ausrüstung · Bronze · 2 AP
 
-- Kurztext: Träger +2 DEF.
-- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +2 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
-- Effektcodes: EQUIP_STAT
+- Kurztext: Träger +1 ATK und +2 DEF. Erster Angriff des Trägers: +1 ATK.
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Infanterie). Solange sie angelegt ist, hat der Träger +1 ATK und +2 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Der erste Angriff, den der Träger nach dem Anlegen ausführt, erfolgt mit +1 ATK. Danach entfällt der Bonus.
+- Effektcodes: EQUIP_STAT, CARRIER_FIRST_ATTACK_ATK
 - *Zugang zu allen Ebenen.*
 
 ### Hinterhaltsmesser
-`dc_np_vesper_hinterhaltsmesser` · Ausrüstung · undefined · 1 AP
+`dc_np_vesper_hinterhaltsmesser` · Ausrüstung · undefined · 2 AP
 
-- Kurztext: Angriffe des Trägers: +1 Schaden.
+- Kurztext: Angriffe des Trägers: +1 Schaden. Träger +2 ATK.
 - Jeder Angriff des Trägers verursacht 1 Schaden zusätzlich zu seinem ATK. Der Gegenschlag bleibt unverändert.
-- Effektcodes: EQUIP_ON_ATTACK_DAMAGE
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Infanterie). Solange sie angelegt ist, hat der Träger +2 ATK. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Effektcodes: EQUIP_ON_ATTACK_DAMAGE, EQUIP_STAT
 - *Leise und endgültig.*
 
 ## Dargan (40 neue Karten)
@@ -4974,7 +5097,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - Effektcodes: –
 - *Tilgt mit Blut.*
 
-### Haftende Häuser
+### Haftungsgemeinschaft
 `dc_np_dargan_haftende_haeuser` · Einheit · undefined · 3 AP
 
 - Kurztext: Benachbarte eigene Fronteinheiten +2 DEF.
@@ -4991,7 +5114,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Trägt die Zeile ans Ziel.*
 
 ### Registerwache
-`dc_np_dargan_registerwache` · Einheit · Bronze · 2 AP
+`dc_np_dargan_registerwache` · Einheit · Bronze · 3 AP
 
 - **Staffelangriff** (Hat +1 ATK, wenn in diesem Zug bereits eine andere eigene Einheit angegriffen hat.)
 
@@ -5040,7 +5163,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - Effektcodes: –
 - *Für den Kader.*
 
-### Buchkrieg
+### Buchhalterpanzer
 `dc_np_dargan_buchkrieg` · Einheit · Gold · 5 AP
 
 - **Gefechtsbereit** (Kann im Zug des Einsatzes angreifen. Sie erhält keinen Eingraben-Schutz und keinen Eingraben-Bonus.)
@@ -5060,13 +5183,12 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Feuer ist Tilgung.*
 
 ### Registermörser
-`dc_np_dargan_registermoerser` · Einheit · Bronze · 2 AP
+`dc_np_dargan_registermoerser` · Einheit · Bronze · 3 AP
 
 - **Staffelangriff** (Hat +1 ATK, wenn in diesem Zug bereits eine andere eigene Einheit angegriffen hat.)
-- Kurztext: Steilfeuer I.
-- Steilfeuer I.
-- Die Einheit zählt für alle Regeln als Artillerie.
-- Effektcodes: –
+- Kurztext: Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.
+- Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.
+- Effektcodes: NML_ABILITY
 - *Jeder Schuss verbucht.*
 
 ### Abschlussfeuer
@@ -5079,7 +5201,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - Effektcodes: FEUERUEBERLEGENHEIT
 - *Schließt die Zeile.*
 
-### Zinsbatterie
+### Eintreibungsbatterie
 `dc_np_dargan_zinsbatterie` · Einheit · Bronze · 3 AP
 
 - **Nachsetzen** (Hat +2 ATK gegen Ziele, die in diesem Zug bereits Schaden erlitten haben.)
@@ -5089,7 +5211,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - Effektcodes: –
 - *Feuert regelmäßig.*
 
-### Gebundene Häuser
+### Batterie der gebundenen Häuser
 `dc_np_dargan_gebundene_haeuser` · Einheit · Gold · 5 AP
 
 - **Fernschuss** (Hat +1 Reichweite (bei Steilfeuer nur Stufen I–III; IV/V bereits ganze Front).)
@@ -5144,11 +5266,12 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Rechnet jeden Verlust nach.*
 
 ### Schuldregister
-`dc_np_dargan_schuldregister` · Unterstützung · undefined · 3 AP
+`dc_np_dargan_schuldregister` · Unterstützung · undefined · 4 AP
 
-- Kurztext: Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert.
+- Kurztext: Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert. Wähle beim Ausspielen einen Abschnitt: eigene Einheiten dort +1 DEF.
 - Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert.
-- Effektcodes: TURN_DRAW
+- Beim Ausspielen wählst du einen eigenen Frontabschnitt. Solange diese Unterstützung liegt, haben deine Einheiten in diesem Abschnitt +1 DEF.
+- Effektcodes: TURN_DRAW, CM
 - *Jeder Name steht im Buch.*
 
 ### Haftungskasse
@@ -5169,11 +5292,12 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Was im Buch steht, wird getilgt.*
 
 ### Zeile setzen
-`dc_np_dargan_zeile_setzen` · Soforteinsatz · Bronze · 1 AP
+`dc_np_dargan_zeile_setzen` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Wähle eine gegnerische Fronteinheit: sie wird aufgedeckt und gilt als beobachtet.
+- Kurztext: Wähle eine gegnerische Fronteinheit: sie wird aufgedeckt und gilt als beobachtet. Ziehe 1 Karte.
 - Ziel: eine gegnerische Fronteinheit (Pflichtwahl). Ist sie verdeckt, wird sie aufgedeckt. Sie gilt als „beobachtet“ (für Aufklärungs-Doktrinen wie Lokalisierung relevant). Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
-- Effektcodes: MARK_OBSERVED
+- Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
+- Effektcodes: MARK_OBSERVED, DRAW
 - *Der Name steht im Buch.*
 
 ### Markierter Schlag
@@ -5186,35 +5310,38 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Markiert und getroffen.*
 
 ### Zeile schließen
-`dc_np_dargan_zeile_schliessen` · Soforteinsatz · undefined · 2 AP
+`dc_np_dargan_zeile_schliessen` · Soforteinsatz · undefined · 3 AP
 
-- Kurztext: Eine eigene Fronteinheit darf in diesem Zug erneut angreifen.
+- Kurztext: Eine eigene Fronteinheit darf in diesem Zug erneut angreifen. Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1).
 - Die gewählte eigene Einheit wird bereit gemacht: Sie darf in diesem Zug noch einmal angreifen (normale AP-Kosten des Angriffs gelten).
-- Effektcodes: EXTRA_ATTACK
+- Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 1 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
+- Effektcodes: EXTRA_ATTACK, COST_NEXT
 - *Zu Ende bringen.*
 
 ### Tilgung
-`dc_np_dargan_tilgung` · Soforteinsatz · Bronze · 2 AP
+`dc_np_dargan_tilgung` · Soforteinsatz · Bronze · 3 AP
 
-- Kurztext: Füge einer gegnerischen Fronteinheit 2 Schaden zu.
+- Kurztext: Füge einer gegnerischen Fronteinheit 2 Schaden zu. Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1).
 - Ziel: eine gegnerische Fronteinheit (Pflichtwahl, auch verdeckt). Sie erleidet 2 Schaden; Schadensminderungen gelten. Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
-- Effektcodes: DEAL_DAMAGE
+- Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 1 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
+- Effektcodes: DEAL_DAMAGE, COST_NEXT
 - *Die Schuld wird beglichen.*
 
 ### Aufruf der Pflicht
-`dc_np_dargan_aufruf_der_pflicht` · Soforteinsatz · Bronze · 1 AP
+`dc_np_dargan_aufruf_der_pflicht` · Soforteinsatz · Bronze · 0 AP
 
-- Kurztext: Eine eigene Fronteinheit: +2 ATK bis Zugende.
-- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +2 ATK bis zum Ende dieses Zuges.
+- Kurztext: Eine eigene Fronteinheit: +1 ATK bis Zugende.
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +1 ATK bis zum Ende dieses Zuges.
 - Effektcodes: BUFF
 - *Der Name wird gerufen.*
 
 ### Registerprüfung
-`dc_np_dargan_registerpruefung` · Soforteinsatz · Bronze · 1 AP
+`dc_np_dargan_registerpruefung` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Ziehe 1 Karte.
+- Kurztext: Ziehe 1 Karte. Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1).
 - Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
-- Effektcodes: DRAW
+- Rabatt: Die nächste Einheit oder Unterstützung, die du ausspielst, kostet 1 AP weniger, mindestens aber 1 AP. Der Rabatt verfällt nicht am Zugende, sondern wird beim nächsten passenden Ausspielen verbraucht. Soforteinsätze und Ausrüstung sind ausgenommen.
+- Effektcodes: DRAW, COST_NEXT
 - *Alles verbucht.*
 
 ### Haftung übernehmen
@@ -5225,7 +5352,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - Effektcodes: HEAL
 - *Das Haus zahlt.*
 
-### Zinseszins
+### Aufgelaufene Schuld
 `dc_np_dargan_zinseszins` · Soforteinsatz · Bronze · 1 AP
 
 - Kurztext: Ziehe 2, dann wirf deine älteste Handkarte ab.
@@ -5267,18 +5394,19 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Für die aufgerufene Pflicht.*
 
 ### Vollstreckungsklinge
-`dc_np_dargan_vollstreckungsklinge` · Ausrüstung · undefined · 1 AP
+`dc_np_dargan_vollstreckungsklinge` · Ausrüstung · undefined · 2 AP
 
-- Kurztext: Angriffe des Trägers: +1 Schaden.
+- Kurztext: Angriffe des Trägers: +1 Schaden. Wird der Träger zerstört, ziehst du 1 Karte.
 - Jeder Angriff des Trägers verursacht 1 Schaden zusätzlich zu seinem ATK. Der Gegenschlag bleibt unverändert.
-- Effektcodes: EQUIP_ON_ATTACK_DAMAGE
+- Wird der Träger zerstört, ziehst du 1 Karte.
+- Effektcodes: EQUIP_ON_ATTACK_DAMAGE, ON_DESTROY_DRAW
 - *Tilgt sauber.*
 
-### Registerpanzer
+### Registerpanzerung
 `dc_np_dargan_registerpanzer` · Ausrüstung · Bronze · 1 AP
 
-- Kurztext: Träger +2 DEF.
-- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +2 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Kurztext: Träger +1 ATK und +2 DEF.
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Infanterie). Solange sie angelegt ist, hat der Träger +1 ATK und +2 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
 - Effektcodes: EQUIP_STAT
 - *Gebunden in Leder und Stahl.*
 
@@ -5291,12 +5419,14 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Der erste Treffer ist gebucht.*
 
 ### Haftungsschild
-`dc_np_dargan_haftungsschild` · Ausrüstung · Bronze · 1 AP
+`dc_np_dargan_haftungsschild` · Ausrüstung · Bronze · 2 AP
 
 - **Erstschadenschutz** (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)
+- Kurztext: Erster Schaden am Träger wird ignoriert. Wird der Träger zerstört, ziehst du 1 Karte.
 - Einmalig: Der erste Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach hat diese Ausrüstung keine Schutzwirkung mehr.
+- Wird der Träger zerstört, ziehst du 1 Karte.
 - Erstschadenschutz (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)
-- Effektcodes: EQUIP_IGNORE_FIRST_DAMAGE
+- Effektcodes: EQUIP_IGNORE_FIRST_DAMAGE, ON_DESTROY_DRAW
 - *Das Haus fängt den ersten Schlag.*
 
 ## Eldran (40 neue Karten)
@@ -5310,11 +5440,12 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Die Linie gehört dem König, nicht dem Gelände.*
 
 ### Pioniere der Grenzmark
-`dc_np_eldran_pioniere_der_grenzmark` · Einheit · Bronze · 2 AP
+`dc_np_eldran_pioniere_der_grenzmark` · Einheit · Bronze · 3 AP
 
-- Kurztext: Benachbarte eigene Infanterie +1 DEF.
+- Kurztext: Benachbarte Infanterie +1 DEF. 1 AP, statt Angriff: Stacheldraht legen oder Hindernis räumen.
 - Begleitschutz (solange diese Einheit steht): Jede benachbarte eigene Infanterie hat +1 DEF. Benachbart = gleiche Reihe im direkt angrenzenden Abschnitt (links ↔ Mitte ↔ rechts) oder direkt davor/dahinter im selben Abschnitt. Der Bonus wird jedes Mal neu berechnet, wenn du eine eigene Einheit auslegst (bis dahin bleibt der zuletzt berechnete Wert).
-- Effektcodes: MECH_AURA
+- Statt Angriff (1 AP): Stacheldraht verlegen oder Boden-Hindernis im Abschnitt räumen.
+- Effektcodes: MECH_AURA, NML_ABILITY
 - *Erst die Sperre, dann das Lager.*
 
 ### Sperrzug Weißdorn
@@ -5326,7 +5457,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - Effektcodes: FLANK_DEF
 - *Zwischen Dornen und Draht steht niemand allein.*
 
-### Haushaltstruppe
+### Haustruppe
 `dc_np_eldran_haushaltstruppe` · Einheit · undefined · 3 AP
 
 - **Sicherung** (Andere eigene Einheiten im selben Abschnitt haben +1 DEF, solange diese Einheit offen liegt.)
@@ -5353,7 +5484,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Bauern, Erben, Wächter.*
 
 ### Gegenstoßreserve
-`dc_np_eldran_gegenstossreserve` · Einheit · Bronze · 3 AP
+`dc_np_eldran_gegenstossreserve` · Einheit · Bronze · 2 AP
 
 - **Abschirmung** (Einmal pro Zug darfst du 1 Schaden, den eine benachbarte eigene Einheit erleiden würde, auf diese Einheit umleiten.)
 
@@ -5414,12 +5545,11 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Kennt jede Furt der Grenzmark.*
 
 ### Kronmörser
-`dc_np_eldran_kronmoerser` · Einheit · Bronze · 2 AP
+`dc_np_eldran_kronmoerser` · Einheit · Bronze · 3 AP
 
-- Kurztext: Steilfeuer I.
-- Steilfeuer I.
-- Die Einheit zählt für alle Regeln als Artillerie.
-- Effektcodes: –
+- Kurztext: Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.
+- Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.
+- Effektcodes: NML_ABILITY
 - *Kleine Granaten für große Tradition.*
 
 ### Burgfeuerstellung
@@ -5444,7 +5574,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Was die Krone hortete, kommt nun heraus.*
 
 ### Grenzreiter
-`dc_np_eldran_grenzreiter` · Einheit · Bronze · 1 AP
+`dc_np_eldran_grenzreiter` · Einheit · Bronze · 3 AP
 
 - **Zuteilung** (Ziehe 1 Karte, wenn sie ins Spiel kommt.)
 - Kurztext: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. Fähigkeit (1 AP): erneut.
@@ -5464,7 +5594,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Sieht weit, bewegt sich nicht.*
 
 ### Kundschafter der Krone
-`dc_np_eldran_kundschafter_der_krone` · Einheit · undefined · 2 AP
+`dc_np_eldran_kundschafter_der_krone` · Einheit · undefined · 3 AP
 
 - Kurztext: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. Fähigkeit (1 AP): erneut.
 - Beim Ausspielen (kostenlos): Hat der Gegner verdeckte Fronteinheiten, wählst du genau eine davon; sie wird aufgedeckt. Ohne verdeckte Ziele passiert nichts.
@@ -5491,19 +5621,21 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Führt von der Spitze der Reserve.*
 
 ### Sperrgürtel
-`dc_np_eldran_sperrguertel` · Unterstützung · undefined · 3 AP
+`dc_np_eldran_sperrguertel` · Unterstützung · undefined · 4 AP
 
-- Kurztext: Gegnerische Fronteinheiten −1 ATK.
+- Kurztext: Gegnerische Fronteinheiten −1 ATK. Zu Beginn deines Zuges: heile 1 DEF an einer beschädigten eigenen Einheit.
 - Solange diese Unterstützung liegt, haben alle gegnerischen Fronteinheiten −1 ATK (Angriff und Gegenschlag).
-- Effektcodes: AURA_ENEMY_ATK
+- Zu Beginn jedes deiner Züge heilt eine beschädigte eigene Fronteinheit bis zu 1 DEF (höchstens bis zur maximalen DEF), solange diese Unterstützung liegt.
+- Effektcodes: AURA_ENEMY_ATK, CM
 - *Wer durch die Sperre will, kommt geschwächt an.*
 
 ### Pionierdepot
-`dc_np_eldran_pionierdepot` · Unterstützung · undefined · 3 AP
+`dc_np_eldran_pionierdepot` · Unterstützung · undefined · 4 AP
 
-- Kurztext: Jeder Schaden an deinen Fronteinheiten −1.
+- Kurztext: Jeder Schaden an deinen Fronteinheiten −1. Zu Beginn deines Zuges: heile 1 DEF an einer beschädigten eigenen Einheit.
 - Jeder einzelne Schaden, den eine deiner Fronteinheiten erleidet, wird um 1 verringert (mindestens 0). Mehrere solcher Karten addieren sich.
-- Effektcodes: REDUCE_DAMAGE
+- Zu Beginn jedes deiner Züge heilt eine beschädigte eigene Fronteinheit bis zu 1 DEF (höchstens bis zur maximalen DEF), solange diese Unterstützung liegt.
+- Effektcodes: REDUCE_DAMAGE, CM
 - *Sandsäcke, Balken, Draht.*
 
 ### Gebundene Front
@@ -5524,18 +5656,19 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Der Stoß läuft ins Leere.*
 
 ### Königlicher Befehl
-`dc_np_eldran_koeniglicher_befehl` · Soforteinsatz · undefined · 2 AP
+`dc_np_eldran_koeniglicher_befehl` · Soforteinsatz · undefined · 3 AP
 
-- Kurztext: Eine eigene Fronteinheit darf in diesem Zug erneut angreifen.
+- Kurztext: Eine eigene Fronteinheit darf in diesem Zug erneut angreifen. Heile 1 DEF an einer eigenen Fronteinheit.
 - Die gewählte eigene Einheit wird bereit gemacht: Sie darf in diesem Zug noch einmal angreifen (normale AP-Kosten des Angriffs gelten).
-- Effektcodes: EXTRA_ATTACK
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie heilt bis zu 1 DEF, höchstens bis zu ihrer maximalen DEF. Unbeschädigte Ziele erhalten nichts.
+- Effektcodes: EXTRA_ATTACK, HEAL
 - *Die Antwort kommt sofort.*
 
 ### Feldlazarett der Krone
-`dc_np_eldran_feldlazarett_der_krone` · Soforteinsatz · Bronze · 1 AP
+`dc_np_eldran_feldlazarett_der_krone` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Heile 2 DEF an einer eigenen Fronteinheit.
-- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie heilt bis zu 2 DEF, höchstens bis zu ihrer maximalen DEF. Unbeschädigte Ziele erhalten nichts.
+- Kurztext: Heile 3 DEF an einer eigenen Fronteinheit.
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie heilt bis zu 3 DEF, höchstens bis zu ihrer maximalen DEF. Unbeschädigte Ziele erhalten nichts.
 - Effektcodes: HEAL
 - *Die Krone vergisst ihre Soldaten nicht.*
 
@@ -5548,15 +5681,15 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Geduld ist eine Waffe.*
 
 ### Gegenstoß aus der Reserve
-`dc_np_eldran_gegenstoss_aus_der_reserve` · Soforteinsatz · undefined · 2 AP
+`dc_np_eldran_gegenstoss_aus_der_reserve` · Soforteinsatz · undefined · 3 AP
 
-- Kurztext: Eine eigene Fronteinheit: +2 ATK bis Zugende.
-- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +2 ATK bis zum Ende dieses Zuges.
+- Kurztext: Eine eigene Fronteinheit: +3 ATK bis Zugende.
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie erhält +3 ATK bis zum Ende dieses Zuges.
 - Effektcodes: BUFF
 - *Jetzt.*
 
 ### Mine im Weg
-`dc_np_eldran_mine_im_weg` · Soforteinsatz · Bronze · 2 AP
+`dc_np_eldran_mine_im_weg` · Soforteinsatz · Bronze · 3 AP
 
 - Kurztext: Füge einer gegnerischen Fronteinheit 2 Schaden zu.
 - Ziel: eine gegnerische Fronteinheit (Pflichtwahl, auch verdeckt). Sie erleidet 2 Schaden; Schadensminderungen gelten. Eingegrabene oder anderweitig geschützte gegnerische Einheiten stehen nicht zur Wahl; gibt es kein gültiges Ziel, kann die Karte nicht gespielt werden.
@@ -5564,11 +5697,12 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Gelegt vor Jahren, gezündet heute.*
 
 ### Hofbericht
-`dc_np_eldran_hofbericht` · Soforteinsatz · Bronze · 1 AP
+`dc_np_eldran_hofbericht` · Soforteinsatz · Bronze · 2 AP
 
-- Kurztext: Ziehe 1 Karte.
+- Kurztext: Ziehe 1 Karte. Heile 1 DEF an einer eigenen Fronteinheit.
 - Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
-- Effektcodes: DRAW
+- Ziel: eine eigene Fronteinheit (Pflichtwahl). Sie heilt bis zu 1 DEF, höchstens bis zu ihrer maximalen DEF. Unbeschädigte Ziele erhalten nichts.
+- Effektcodes: DRAW, HEAL
 - *Was der Hof weiß, weiß die Front.*
 
 ### Sperre verstärken
@@ -5580,11 +5714,12 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Noch eine Reihe Draht.*
 
 ### Kronrat tagt
-`dc_np_eldran_kronrat_tagt` · Soforteinsatz · undefined · 2 AP
+`dc_np_eldran_kronrat_tagt` · Soforteinsatz · undefined · 3 AP
 
-- Kurztext: Ziehe 3, dann wirf deine älteste Handkarte ab.
+- Kurztext: Ziehe 3, dann wirf deine älteste Handkarte ab. Ziehe 1 Karte.
 - Ziehe 3 Karten. Danach wird automatisch die am längsten gehaltene Handkarte (ganz links) abgeworfen – keine freie Wahl. Handlimit 7: Überzählige gezogene Karten gehen auf den Friedhof.
-- Effektcodes: DRAW_DISCARD
+- Ziehe 1 Karte von deinem Deck. Ist das Deck leer, wird der Friedhof neu gemischt; bei voller Hand (7 Karten) wandert jede weitere gezogene Karte direkt auf den Friedhof.
+- Effektcodes: DRAW_DISCARD, DRAW
 - *Viele Stimmen, eine Entscheidung.*
 
 ### Antwort der Krone
@@ -5598,8 +5733,8 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 ### Kronhelm
 `dc_np_eldran_kronhelm` · Ausrüstung · Bronze · 1 AP
 
-- Kurztext: Träger +2 DEF.
-- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +2 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Kurztext: Träger +3 DEF.
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Infanterie). Solange sie angelegt ist, hat der Träger +3 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
 - Effektcodes: EQUIP_STAT
 - *Alt, schwer, verlässlich.*
 
@@ -5607,7 +5742,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 `dc_np_eldran_pionierschaufel` · Ausrüstung · Bronze · 1 AP
 
 - **Erstschadenschutz** (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)
-- Kurztext: Träger +1 DEF.
+- Kurztext: Erster Schaden am Träger wird ignoriert. Träger +1 DEF.
 - Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Infanterie). Solange sie angelegt ist, hat der Träger +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
 - Einmalig: Der erste Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach hat diese Ausrüstung keine Schutzwirkung mehr.
 - Erstschadenschutz (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)
@@ -5623,7 +5758,7 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - Effektcodes: ON_DESTROY_DRAW, EQUIP_STAT
 - *Wer fällt, hinterlässt ein Siegel.*
 
-### Sperrdraht-Kit
+### Sperrdraht-Satz
 `dc_np_eldran_sperrdraht_kit` · Ausrüstung · Bronze · 1 AP
 
 - Kurztext: Einmalig: Erleidet der Träger erstmals noch positiven, verhinderbaren Schaden, wird dieser Treffer um bis zu 2 verringert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.
@@ -5632,18 +5767,18 @@ Automatisch erzeugt aus `web/js/data/sets/types/nation_pools.js` (`node scripts/
 - *Der Draht fängt den ersten Schlag.*
 
 ### Bajonett der Garde
-`dc_np_eldran_bajonett_der_garde` · Ausrüstung · undefined · 1 AP
+`dc_np_eldran_bajonett_der_garde` · Ausrüstung · undefined · 2 AP
 
-- Kurztext: Solange der Träger beschädigt ist: +2 ATK.
-- Solange der Träger unter seiner maximalen DEF steht (beschädigt), hat er +2 ATK.
+- Kurztext: Solange der Träger beschädigt ist: +3 ATK.
+- Solange der Träger unter seiner maximalen DEF steht (beschädigt), hat er +3 ATK.
 - Effektcodes: EQUIP_COND_ATK
 - *Wer verwundet ist, kämpft verbissener.*
 
 ### Kronbanner
 `dc_np_eldran_kronbanner` · Ausrüstung · undefined · 2 AP
 
-- Kurztext: Träger +1 ATK und +1 DEF.
-- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 ATK und +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
+- Kurztext: Träger +2 ATK.
+- Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +2 ATK. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.
 - Effektcodes: EQUIP_STAT
 - *Unter dem Banner weicht niemand.*
 

@@ -4,6 +4,17 @@
 
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
+## 0.714 Alpha – 23.12.2026
+
+Karten-Fixes aus dem Audit und neue Wirkmittel im Niemandsland (t388). Regeln: Division_Command/docs/regeln/NIEMANDSLAND.md.
+
+- **Kartennamen:** 171 Titel- und Logik-Befunde behoben (klares Deutsch, keine Kunstwörter; Marker „[Aktenbefehl]“/„[Kein Streichen]“ entfernt). Karten-IDs bleiben, gespeicherte Decks funktionieren weiter.
+- **Motive:** 24 von 57 unpassenden Bildern ersetzt; 33 sind noch offen.
+- **Neue Karten (neutral, noch ohne Motiv):** Pionierzug, Fallschirmjägerzug, Gasschutztrupp, Gaswerfer, Leuchtspäher, Pionierpark, Leuchtbatterie, Gasschutzlager, Nebelteppich, Sprenggasse, Leuchtschirm-Abwurf, Versorgungsabwurf.
+- **Fähigkeiten:** Mörser Nebelgranate; Eldran-Grenzpioniere legen Draht oder räumen; Eingreiftruppe mit Luftlandung; Pioniereinsatz räumt Boden-Hindernisse.
+- **KI und Bedienung:** Auswahl von Wirkmittel und Feld bzw. Abschnitt; der Bot nutzt Fähigkeiten und Karten.
+- **Offline-Cache:** divcmd-alpha49m.
+
 ## 0.712 Alpha – 23.12.2026
 
 Niemandsland mit zwei Schichten (t387). Regeln: Division_Command/docs/regeln/NIEMANDSLAND.md.

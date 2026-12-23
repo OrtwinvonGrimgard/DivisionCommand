@@ -109,7 +109,7 @@
   var ABILITY_CODES = ['FIRE_MISSION', 'DRONE_STRIKE', 'FEINT', 'HOSPITAL', 'REATTACK', 'SCOUT_DECK',
     'FETCH_EQUIP', 'SAT_PEEK', 'FOG_TOKEN', 'VERSCHIEBEN', 'JAM_DRONE', 'HIJACK_DRONE', 'TACTIC_DISCOUNT',
     'NEST_BED', 'REVEAL_STRIKE', 'AUFKLAERUNG', 'EQUIP_ONCE_PAIN_ATK', 'EQUIP_ONCE_DRAW_PAIN',
-    'TACTICAL_INTERDICT', 'TACTICAL_COVER', 'TACTICAL_BIND'];
+    'TACTICAL_INTERDICT', 'TACTICAL_COVER', 'TACTICAL_BIND', 'NML_ABILITY'];
 
   /** t285: Grundset-Fähigkeiten, die eine Unterstützung mehrfach tragen kann (Auswahl über `ability`). */
   var MULTI_CODES = ['FIRE_MISSION', 'DRONE_STRIKE', 'FEINT', 'HOSPITAL', 'REATTACK', 'SCOUT_DECK', 'FETCH_EQUIP', 'SAT_PEEK'];
@@ -469,7 +469,7 @@
     if (tokenType === 'giftgas') {
       if (own) return -30;
       if (hidden) return 2;
-      var mask = (u.attachments || []).some(function (eq) { return anyTag(defOf(engine, eq), ['gasmaske']); });
+      var mask = engine._gasProtected(engine.player(ownerId), u);
       return isFootDef(d) && !mask ? 16 + st.atk + (st.def <= 1 ? 8 : 0) : -20;
     }
     if (tokenType === 'leuchtmunition') {
@@ -507,6 +507,50 @@
     if (type === 'krater') return ready ? 4 : 0;
     return ready ? 8 : 2;
   }
+  /** t388: Wert einer Wahl einer Niemandsland-Fähigkeit (verlegen, räumen, Gas vertreiben). */
+  function scoreNmlChoice(engine, pid, c) {
+    if (c.op === 'lay') return scoreNmlCell(engine, pid, c.section, c.row, nmlParamType(engine, { token: c.token }), c.owner);
+    var owner = engine.player(c.owner);
+    if (c.op === 'clear_air') {
+      var air = engine._nmlType(engine.nmlAir(owner, c.section, c.row));
+      if (air === 'giftgas') return c.owner === pid ? 18 : -10;
+      return c.owner === pid ? -4 : 9;
+    }
+    var tok = engine.nmlGround(owner, c.section, c.row);
+    return tok ? scoreNmlClear(engine, pid, { player: owner, section: c.section, row: c.row, tok: tok }) : -10;
+  }
+  /** t388: Wert eines Abschnitts für eine NML_SECTION-Karte (Summe über die betroffenen Felder). */
+  function scoreNmlSection(engine, pid, param, choice) {
+    var ownerId = choice.side === 'own' ? pid : 1 - pid;
+    var owner = engine.player(ownerId);
+    var p = engine.player(pid);
+    return engine._nmlSectionFields(p, param, ownerId, choice.section).reduce(function (sum, r) {
+      if (param.token) return sum + scoreNmlCell(engine, pid, choice.section, r, nmlParamType(engine, param), ownerId) / 2;
+      if (param.clear === 'ground') return sum + scoreNmlChoice(engine, pid, { op: 'clear', owner: ownerId, section: choice.section, row: r }) / 2 + 2;
+      var u = owner.front[choice.section][r];
+      var gas = engine._nmlType(engine.nmlAir(owner, choice.section, r)) === 'giftgas';
+      return sum + (gas ? 10 : 0) + (u.def < (u.defMax || u.def) ? 5 : 0);
+    }, 0);
+  }
+  /** t388: Beste Abschnittswahl einer NML_SECTION-Karte (-40, wenn es keine gibt). */
+  function bestNmlSection(engine, pid, param) {
+    return engine._nmlSectionChoices(engine.player(pid), param).reduce(function (best, c) {
+      return Math.max(best, scoreNmlSection(engine, pid, param, c));
+    }, -40);
+  }
+  /**
+   * t388: Aktive Niemandsland-Fähigkeit bewerten. Eine Einheit gibt dafür ihren Angriff auf,
+   * deshalb zählt ein möglicher Angriff als Verlust. Rückgabe: Kandidatenzeile oder null.
+   */
+  function nmlAbilityCandidate(engine, pid, src) {
+    var st;
+    try { st = engine._nmlAbilityState(pid, src.uid); } catch (e) { return null; }
+    var best = st.choices.reduce(function (m, c) { return Math.max(m, scoreNmlChoice(engine, pid, c)); }, -40);
+    if (st.loc.zone === 'front' && engine.legalAttackTargets(st.loc).length) best -= 12;
+    if (best < 8) return null;
+    return { act: src, score: best, tier: best >= 24 ? 3 : 1, probed: true };
+  }
+
   /**
    * Bewertet eine Antwort auf ein offenes `pending`.
    * @param {object} engine
@@ -533,6 +577,10 @@
         var type = pend.kind === 'fog-place' ? 'nebel' : pend.kind === 'lay-mine' ? 'minenfeld' : nmlParamType(engine, pend.param);
         return 40 + scoreNmlCell(engine, pid, at.section, at.row, type, at.player.id) + Math.random() * 0.5;
       }
+    }
+    if (pend && act.target && (pend.kind === 'nml-ability' || pend.kind === 'nml-section')) {
+      var pick = (pend.choices || []).find(function (c) { return c.target === act.target; });
+      if (pick) return 40 + (pend.kind === 'nml-ability' ? scoreNmlChoice(engine, pid, pick) : scoreNmlSection(engine, pid, pend.param, pick)) + Math.random() * 0.5;
     }
     if (pend && act.target && pend.kind === 'clear-mine') {
       var hit = engine._nmlClearTargets(engine.player(pid)).find(function (m) { return m.tok.uid === act.target; });
@@ -664,6 +712,10 @@
       if (hasCode(d, 'LAY_NML')) {
         var nmlScore = bestNmlScore(engine, pid, d.effects.find(function (x) { return x.code === 'LAY_NML'; }).param || {});
         s += nmlScore > 0 ? Math.min(24, nmlScore) : -60;
+      }
+      if (hasCode(d, 'NML_SECTION')) {
+        var secScore = bestNmlSection(engine, pid, d.effects.find(function (x) { return x.code === 'NML_SECTION'; }).param || {});
+        s += secScore > 0 ? Math.min(24, secScore) : -60;
       }
       if (hasCode(d, 'CLEAR_MINE')) {
         var clearScore = engine._nmlClearTargets(engine.player(pid)).reduce(function (best, m) { return Math.max(best, scoreNmlClear(engine, pid, m)); }, -60);
@@ -974,6 +1026,12 @@
       var act = { type: src.type, player: pid, uid: src.uid };
       if (src.ability) act.ability = src.ability;
       if (skip && skip[actKey(act)]) return;
+      var srcLoc = engine.findInst(src.uid);
+      if (srcLoc && engine._nmlAbilityParam(defOf(engine, srcLoc.inst))) {
+        var row = nmlAbilityCandidate(engine, pid, src);
+        if (row) out.push(row);
+        return;
+      }
       var la = lookahead(engine, pid, act);
       if (!la.ok) return;
       var sc = lookScore(la);

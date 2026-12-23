@@ -30,3 +30,28 @@ Ein Hindernis wirkt auf Angriffe, die durch sein Feld gehen: das Feld vor dem An
 
 - **Räumkommando** und die Pionier-Räumung entfernen nur die Boden-Schicht.
 - Karten: Minenfeld, Scheinmine, Drahtverhau, Höckersperre, Gasangriff, Leuchtkugeln, Kriegsnebel. Die Rauchgranate erzeugt Nebel nur für den laufenden Kampf.
+
+## Wirkmittel aus Einheiten, Unterstützung und Abwürfen (seit v0.714, t388)
+
+- **Einheitenfähigkeit:** AP werden erst nach der Wahl von Wirkmittel und Feld bezahlt, nur im eigenen Abschnitt; steht „statt Angriff“ dabei, verbraucht sie den Angriff.
+- **Unterstützung:** einmal je Zug, jedes Feld; die Karte ist danach erschöpft.
+- **Luftlandung:** ignoriert beim Angriff Boden-Hindernisse, auch Minenfelder.
+- **Gasschutz:** Einheiten oder Ausrüstung mit `gasmaske` sind gegen Giftgas immun; das Gasschutzlager schützt die gesamte eigene Infanterie.
+
+| Karte | AP | Wirkung |
+|---|---|---|
+| Pionierzug | 2 | 1 AP statt Angriff: Stacheldraht verlegen oder Boden-Hindernis im Abschnitt räumen. |
+| Fallschirmjägerzug | 3 | Luftlandung; beim Ausspielen Nebel. |
+| Gasschutztrupp | 2 | Gasmaske. 1 AP statt Angriff: Gas und feindlichen Nebel im Abschnitt räumen. |
+| Gaswerfer | 3 | Gasmaske. 2 AP statt Angriff: Giftgas auf den Gegner im Abschnitt. |
+| Leuchtspäher | 2 | 1 AP: Leuchtmunition auf den Gegner im Abschnitt. |
+| Pionierpark (Unterstützung) | 3 | 1 AP je Zug: Stacheldraht oder Panzersperre legen oder räumen. |
+| Leuchtbatterie (Unterstützung) | 2 | 1 AP je Zug: Leuchtmunition. |
+| Gasschutzlager (Unterstützung) | 2 | Eigene Infanterie ist gegen Gas immun. |
+| Nebelteppich (Soforteinsatz) | 2 | Nebel über einen Abschnitt. |
+| Sprenggasse (Soforteinsatz) | 1 | Boden im Abschnitt räumen, 1 Karte ziehen. |
+| Leuchtschirm-Abwurf (Soforteinsatz) | 1 | Leuchtmunition über einen gegnerischen Abschnitt. |
+| Versorgungsabwurf (Soforteinsatz) | 2 | Eigener Abschnitt: Gas entfernen, 1 heilen, 1 Karte ziehen. |
+
+Mörser erhalten die **Nebelgranate** (1 AP statt Angriff). Die Eldran-Grenzpioniere legen Stacheldraht oder räumen (1 AP statt Angriff).
+

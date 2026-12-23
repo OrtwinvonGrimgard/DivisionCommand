@@ -83,7 +83,7 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "status": "live",
     "typ": "Einheit",
     "klasse": "Fahrzeug",
-    "name": "Spähpanzer Glubscher",
+    "name": "Spähpanzer Luchs",
     "ap": 4,
     "atk": 4,
     "def": 5,
@@ -753,7 +753,7 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "status": "live",
     "typ": "Einheit",
     "klasse": "Aufklärung",
-    "name": "Lage-Offen",
+    "name": "Lageoffizier",
     "ap": 2,
     "atk": 2,
     "def": 3,
@@ -891,7 +891,7 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "status": "live",
     "typ": "Einheit",
     "klasse": "Aufklärung",
-    "name": "Doppelversion",
+    "name": "Falschmeldungsspäher",
     "ap": 2,
     "atk": 1,
     "def": 3,
@@ -1028,7 +1028,7 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "status": "live",
     "typ": "Einheit",
     "klasse": "Aufklärung",
-    "name": "Gegenrechnung",
+    "name": "Gegenaufklärer",
     "ap": 2,
     "atk": 2,
     "def": 4,
@@ -1157,7 +1157,7 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "status": "live",
     "typ": "Einheit",
     "klasse": "Aufklärung",
-    "name": "Grenzlese",
+    "name": "Grenzaufklärer",
     "ap": 2,
     "atk": 3,
     "def": 2,
@@ -2275,5 +2275,46 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "max_copies": 1,
     "collector": "B446",
     "rarity": "bronze"
+  },
+  {
+    "id": "dc_nml_leuchtspaeher",
+    "set": "set_alpha",
+    "status": "live",
+    "typ": "Einheit",
+    "klasse": "Aufklärung",
+    "name": "Leuchtspähtrupp",
+    "ap": 2,
+    "atk": 2,
+    "def": 2,
+    "verdeckt_ok": true,
+    "tags": [
+      "einheit",
+      "aufklaerung"
+    ],
+    "text": "1 AP, statt Angriff: Leuchtmunition vor einen Gegner im Abschnitt.",
+    "effects": [
+      {
+        "code": "NML_ABILITY",
+        "param": {
+          "ap": 1,
+          "reach": "section",
+          "ops": [
+            {
+              "op": "lay",
+              "token": "dc_tok_leuchtmunition",
+              "side": "enemy"
+            }
+          ]
+        }
+      }
+    ],
+    "flavor": "Ein Schuss, und die Nacht ist vorbei.",
+    "art_status": "platzhalter",
+    "max_copies": 4,
+    "collector": "A210",
+    "rarity": "bronze",
+    "rules": [
+      "1 AP, statt Angriff: Leuchtmunition vor einen Gegner im Abschnitt."
+    ]
   }
 ];

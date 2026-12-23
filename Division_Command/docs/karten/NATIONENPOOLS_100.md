@@ -11,14 +11,14 @@ Stand: gültig in `main` (Alpha 0.6b). Die Überschrift nannte früher den Arbei
 | Nation | vorher (einzigartige Starterkarten) | neu | nachher (Pool) | Doktrinen |
 |---|---|---|---|---|
 | Steinmark | 60 | 40 | 100 | 2 |
-| Karsk | 60 | 40 | 100 | 2 |
+| Karsk | 58 | 40 | 100 | 2 |
 | Theryn | 60 | 40 | 100 | 2 |
 | Vael | 60 | 40 | 100 | 2 |
 | Merovan | 60 | 40 | 100 | 2 |
 | Lyr | 60 | 40 | 100 | 2 |
 | Ossaria | 60 | 40 | 100 | 2 |
 | Caldris | 60 | 40 | 100 | 2 |
-| Orthea | 60 | 40 | 100 | 2 |
+| Orthea | 59 | 40 | 100 | 2 |
 | Namar | 60 | 40 | 100 | 2 |
 | Rothain | 60 | 40 | 100 | 2 |
 | Sahr | 60 | 40 | 100 | 2 |

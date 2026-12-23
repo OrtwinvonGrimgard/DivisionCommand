@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""alpha40-Prüfung aller 1757 IDs: Quelle, Flächentext (<=120), Motiv, WebP 1024x1428,
+"""alpha40-Prüfung aller 1769 IDs: Quelle, Flächentext (<=120), Motiv, WebP 1024x1428,
 Renderer-Hash (alpha40+KartenEditor), Laufzeitmanifest. Keine OCR-Behauptung."""
 import json, hashlib, subprocess, re
 from pathlib import Path
@@ -15,7 +15,7 @@ def renderer_digest():
     return sha(parts)
 D = json.loads(subprocess.check_output(['node', str(HERE / 'export_catalog.js')], cwd=ROOT)); C = {c['id']: c for c in D['cards']}
 M = json.loads((HERE / 'graphics-manifest.json').read_text()); K = json.loads((ROOT / 'scripts/cards-review/kurz.json').read_text())
-assert M['version'] == 'alpha40' and len(C) == M['catalog_ids'] == 1757 and {r['id'] for r in M['records']} == set(C)
+assert M['version'] == 'alpha40' and len(C) == M['catalog_ids'] == 1769 and {r['id'] for r in M['records']} == set(C)
 rd = renderer_digest(); ready = 0
 seeds = json.loads((HERE / 'tex-seeds.json').read_text())['seeds']  # t315: ein fester, eindeutiger Muster-Seed je Karte
 assert set(seeds) >= set(C) and len(set(seeds.values())) == len(seeds), 'tex-seeds.json unvollständig/nicht eindeutig'

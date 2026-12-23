@@ -635,7 +635,7 @@ window.DC_NATION_DECKS = {
   },
   "Namar": {
     "name": "Nachschub und Entsatz",
-    "theme": "Häfen und Rest — Marsch aus dem Vollen und Entsatz",
+    "theme": "Häfen und Rest — Vormarsch mit vollem Nachschub und Entsatz",
     "cards": [
       "dc_b_kaiwache_481",
       "dc_b_entsatztrupp_482",

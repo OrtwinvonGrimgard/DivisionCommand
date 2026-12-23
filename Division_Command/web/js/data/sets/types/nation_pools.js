@@ -8,7 +8,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Steinmark",
   "status": "live",
   "typ": "Einheit",
-  "name": "Paragraphenzug",
+  "name": "Vorschriftenzug",
   "ap": 3,
   "rarity": "bronze",
   "tags": [
@@ -423,12 +423,26 @@ window.DC_SET_TYPES["Nationenpool"] = [
    "steilfeuer-i",
    "artillerie"
   ],
-  "text": "Steilfeuer I.",
+  "text": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.",
   "rules": [
-   "Steilfeuer I.",
-   "Die Einheit zählt für alle Regeln als Artillerie."
+   "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt."
   ],
-  "effects": [],
+  "effects": [
+   {
+    "code": "NML_ABILITY",
+    "param": {
+     "ap": 1,
+     "reach": "section",
+     "ops": [
+      {
+       "op": "lay",
+       "token": "dc_tok_nebel",
+       "side": "any"
+      }
+     ]
+    }
+   }
+  ],
   "flavor": "Kleines Rohr, große Akte.",
   "collector": "NP-STM-14",
   "art_status": "platzhalter",
@@ -639,7 +653,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Steinmark",
   "status": "live",
   "typ": "Einheit",
-  "name": "Bundesrichter-Kompanie",
+  "name": "Feldgericht-Kompanie",
   "ap": 4,
   "rarity": "silver",
   "tags": [
@@ -1418,15 +1432,34 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "rarity": "bronze",
   "tags": [
    "einheit",
-   "infanterie"
+   "infanterie",
+   "pionier"
   ],
-  "text": "Benachbarte eigene Infanterie +1 DEF.",
+  "text": "Benachbarte Infanterie +1 DEF. 1 AP, statt Angriff: Stacheldraht legen oder Hindernis räumen.",
   "rules": [
-   "Begleitschutz (solange diese Einheit steht): Jede benachbarte eigene Infanterie hat +1 DEF. Benachbart = gleiche Reihe im direkt angrenzenden Abschnitt (links ↔ Mitte ↔ rechts) oder direkt davor/dahinter im selben Abschnitt. Der Bonus wird jedes Mal neu berechnet, wenn du eine eigene Einheit auslegst (bis dahin bleibt der zuletzt berechnete Wert)."
+   "Begleitschutz (solange diese Einheit steht): Jede benachbarte eigene Infanterie hat +1 DEF. Benachbart = gleiche Reihe im direkt angrenzenden Abschnitt (links ↔ Mitte ↔ rechts) oder direkt davor/dahinter im selben Abschnitt. Der Bonus wird jedes Mal neu berechnet, wenn du eine eigene Einheit auslegst (bis dahin bleibt der zuletzt berechnete Wert).",
+   "Statt Angriff (1 AP): Stacheldraht verlegen oder Boden-Hindernis im Abschnitt räumen."
   ],
   "effects": [
    {
     "code": "MECH_AURA"
+   },
+   {
+    "code": "NML_ABILITY",
+    "param": {
+     "ap": 1,
+     "reach": "section",
+     "ops": [
+      {
+       "op": "lay",
+       "token": "dc_tok_stacheldraht",
+       "side": "any"
+      },
+      {
+       "op": "clear"
+      }
+     ]
+    }
    }
   ],
   "flavor": "Erst die Sperre, dann das Lager.",
@@ -1476,7 +1509,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Eldran",
   "status": "live",
   "typ": "Einheit",
-  "name": "Haushaltstruppe",
+  "name": "Haustruppe",
   "ap": 3,
   "rarity": "silver",
   "tags": [
@@ -1787,12 +1820,26 @@ window.DC_SET_TYPES["Nationenpool"] = [
    "steilfeuer-i",
    "artillerie"
   ],
-  "text": "Steilfeuer I.",
+  "text": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.",
   "rules": [
-   "Steilfeuer I.",
-   "Die Einheit zählt für alle Regeln als Artillerie."
+   "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt."
   ],
-  "effects": [],
+  "effects": [
+   {
+    "code": "NML_ABILITY",
+    "param": {
+     "ap": 1,
+     "reach": "section",
+     "ops": [
+      {
+       "op": "lay",
+       "token": "dc_tok_nebel",
+       "side": "any"
+      }
+     ]
+    }
+   }
+  ],
   "flavor": "Kleine Granaten für große Tradition.",
   "collector": "NP-ELD-14",
   "art_status": "platzhalter",
@@ -2584,7 +2631,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Eldran",
   "status": "live",
   "typ": "Ausrüstung",
-  "name": "Sperrdraht-Kit",
+  "name": "Sperrdraht-Satz",
   "ap": 1,
   "rarity": "bronze",
   "tags": [
@@ -3068,12 +3115,26 @@ window.DC_SET_TYPES["Nationenpool"] = [
    "steilfeuer-i",
    "artillerie"
   ],
-  "text": "Steilfeuer I.",
+  "text": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.",
   "rules": [
-   "Steilfeuer I.",
-   "Die Einheit zählt für alle Regeln als Artillerie."
+   "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt."
   ],
-  "effects": [],
+  "effects": [
+   {
+    "code": "NML_ABILITY",
+    "param": {
+     "ap": 1,
+     "reach": "section",
+     "ops": [
+      {
+       "op": "lay",
+       "token": "dc_tok_nebel",
+       "side": "any"
+      }
+     ]
+    }
+   }
+  ],
   "flavor": "Der Großvater schoss schon damit.",
   "collector": "NP-ROT-14",
   "art_status": "platzhalter",
@@ -3229,7 +3290,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Rothain",
   "status": "live",
   "typ": "Einheit",
-  "name": "Erbkarte Späher",
+  "name": "Erbkarten-Späher",
   "ap": 2,
   "rarity": "silver",
   "tags": [
@@ -3609,7 +3670,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Rothain",
   "status": "live",
   "typ": "Soforteinsatz",
-  "name": "Umschlag Flussrot",
+  "name": "Umschlagplatz Flussrot",
   "ap": 3,
   "rarity": "bronze",
   "tags": [
@@ -4424,12 +4485,26 @@ window.DC_SET_TYPES["Nationenpool"] = [
    "steilfeuer-i",
    "artillerie"
   ],
-  "text": "Steilfeuer I.",
+  "text": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.",
   "rules": [
-   "Steilfeuer I.",
-   "Die Einheit zählt für alle Regeln als Artillerie."
+   "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt."
   ],
-  "effects": [],
+  "effects": [
+   {
+    "code": "NML_ABILITY",
+    "param": {
+     "ap": 1,
+     "reach": "section",
+     "ops": [
+      {
+       "op": "lay",
+       "token": "dc_tok_nebel",
+       "side": "any"
+      }
+     ]
+    }
+   }
+  ],
   "flavor": "Feuer auf Koordinaten aus dem Netz.",
   "collector": "NP-AVE-14",
   "art_status": "platzhalter",
@@ -4447,7 +4522,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Averon",
   "status": "live",
   "typ": "Einheit",
-  "name": "Präzisionsrakete Zeit",
+  "name": "Zeitgesteuerte Präzisionsrakete",
   "ap": 4,
   "rarity": "silver",
   "tags": [
@@ -5723,12 +5798,26 @@ window.DC_SET_TYPES["Nationenpool"] = [
    "steilfeuer-i",
    "artillerie"
   ],
-  "text": "Steilfeuer I.",
+  "text": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.",
   "rules": [
-   "Steilfeuer I.",
-   "Die Einheit zählt für alle Regeln als Artillerie."
+   "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt."
   ],
-  "effects": [],
+  "effects": [
+   {
+    "code": "NML_ABILITY",
+    "param": {
+     "ap": 1,
+     "reach": "section",
+     "ops": [
+      {
+       "op": "lay",
+       "token": "dc_tok_nebel",
+       "side": "any"
+      }
+     ]
+    }
+   }
+  ],
   "flavor": "Trifft das gemessene Planquadrat.",
   "collector": "NP-ORT-14",
   "art_status": "platzhalter",
@@ -5957,7 +6046,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Orthea",
   "status": "live",
   "typ": "Einheit",
-  "name": "Chefmesser",
+  "name": "Leitender Vermesser",
   "ap": 4,
   "rarity": "silver",
   "tags": [
@@ -7104,12 +7193,26 @@ window.DC_SET_TYPES["Nationenpool"] = [
    "steilfeuer-i",
    "artillerie"
   ],
-  "text": "Steilfeuer I.",
+  "text": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.",
   "rules": [
-   "Steilfeuer I.",
-   "Die Einheit zählt für alle Regeln als Artillerie."
+   "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt."
   ],
-  "effects": [],
+  "effects": [
+   {
+    "code": "NML_ABILITY",
+    "param": {
+     "ap": 1,
+     "reach": "section",
+     "ops": [
+      {
+       "op": "lay",
+       "token": "dc_tok_nebel",
+       "side": "any"
+      }
+     ]
+    }
+   }
+  ],
   "flavor": "Teil eines größeren Plans.",
   "collector": "NP-VES-14",
   "art_status": "platzhalter",
@@ -7490,7 +7593,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Vesper",
   "status": "live",
   "typ": "Soforteinsatz",
-  "name": "Gefütterter Köder",
+  "name": "Ausgelegter Köder",
   "ap": 3,
   "rarity": "bronze",
   "tags": [
@@ -7560,7 +7663,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Vesper",
   "status": "live",
   "typ": "Soforteinsatz",
-  "name": "Raum schließen",
+  "name": "Kessel schließen",
   "ap": 2,
   "rarity": "silver",
   "tags": [
@@ -7624,7 +7727,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Vesper",
   "status": "live",
   "typ": "Soforteinsatz",
-  "name": "Zug im Spiel",
+  "name": "Verborgener Zug",
   "ap": 1,
   "rarity": "silver",
   "tags": [
@@ -7717,7 +7820,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Vesper",
   "status": "live",
   "typ": "Soforteinsatz",
-  "name": "Verdeckter Rabatt",
+  "name": "Verdeckte Vergünstigung",
   "ap": 2,
   "rarity": "bronze",
   "tags": [
@@ -8897,7 +9000,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Karsk",
   "status": "live",
   "typ": "Soforteinsatz",
-  "name": "Maßschlag",
+  "name": "Dosierter Schlag",
   "ap": 2,
   "rarity": "silver",
   "tags": [
@@ -8925,7 +9028,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Karsk",
   "status": "live",
   "typ": "Soforteinsatz",
-  "name": "Nervenboost",
+  "name": "Nervenimpuls",
   "ap": 2,
   "rarity": "bronze",
   "tags": [
@@ -9070,7 +9173,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Karsk",
   "status": "live",
   "typ": "Soforteinsatz",
-  "name": "Nachlieferung Körperteile",
+  "name": "Prothesen-Nachlieferung",
   "ap": 1,
   "rarity": "bronze",
   "tags": [
@@ -9716,12 +9819,26 @@ window.DC_SET_TYPES["Nationenpool"] = [
    "steilfeuer-i",
    "artillerie"
   ],
-  "text": "Steilfeuer I.",
+  "text": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.",
   "rules": [
-   "Steilfeuer I.",
-   "Die Einheit zählt für alle Regeln als Artillerie."
+   "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt."
   ],
-  "effects": [],
+  "effects": [
+   {
+    "code": "NML_ABILITY",
+    "param": {
+     "ap": 1,
+     "reach": "section",
+     "ops": [
+      {
+       "op": "lay",
+       "token": "dc_tok_nebel",
+       "side": "any"
+      }
+     ]
+    }
+   }
+  ],
   "flavor": "Deckt den eigenen Abschnitt.",
   "collector": "NP-CAL-13",
   "art_status": "platzhalter",
@@ -10584,7 +10701,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Caldris",
   "status": "live",
   "typ": "Ausrüstung",
-  "name": "Genesungsbajonett",
+  "name": "Bajonett der Genesenen",
   "ap": 1,
   "rarity": "silver",
   "tags": [
@@ -10907,7 +11024,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Theryn",
   "status": "live",
   "typ": "Einheit",
-  "name": "Der Wagen des Rufes",
+  "name": "Panzer des Aufrufs",
   "ap": 5,
   "rarity": "gold",
   "tags": [
@@ -11013,12 +11130,26 @@ window.DC_SET_TYPES["Nationenpool"] = [
    "steilfeuer-i",
    "artillerie"
   ],
-  "text": "Steilfeuer I.",
+  "text": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.",
   "rules": [
-   "Steilfeuer I.",
-   "Die Einheit zählt für alle Regeln als Artillerie."
+   "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt."
   ],
-  "effects": [],
+  "effects": [
+   {
+    "code": "NML_ABILITY",
+    "param": {
+     "ap": 1,
+     "reach": "section",
+     "ops": [
+      {
+       "op": "lay",
+       "token": "dc_tok_nebel",
+       "side": "any"
+      }
+     ]
+    }
+   }
+  ],
   "flavor": "Einfach, massig, wirksam.",
   "collector": "NP-THE-14",
   "art_status": "platzhalter",
@@ -11978,7 +12109,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Vael",
   "status": "live",
   "typ": "Einheit",
-  "name": "Bodenhalter",
+  "name": "Stellungshalter",
   "ap": 2,
   "rarity": "bronze",
   "tags": [
@@ -12365,12 +12496,26 @@ window.DC_SET_TYPES["Nationenpool"] = [
    "steilfeuer-i",
    "artillerie"
   ],
-  "text": "Steilfeuer I.",
+  "text": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.",
   "rules": [
-   "Steilfeuer I.",
-   "Die Einheit zählt für alle Regeln als Artillerie."
+   "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt."
   ],
-  "effects": [],
+  "effects": [
+   {
+    "code": "NML_ABILITY",
+    "param": {
+     "ap": 1,
+     "reach": "section",
+     "ops": [
+      {
+       "op": "lay",
+       "token": "dc_tok_nebel",
+       "side": "any"
+      }
+     ]
+    }
+   }
+  ],
   "flavor": "Billig in der Herstellung.",
   "collector": "NP-VAE-15",
   "art_status": "platzhalter",
@@ -13183,7 +13328,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Vael",
   "status": "live",
   "typ": "Ausrüstung",
-  "name": "Reaktivpanzer",
+  "name": "Reaktivpanzerung",
   "ap": 2,
   "rarity": "silver",
   "tags": [
@@ -13630,12 +13775,26 @@ window.DC_SET_TYPES["Nationenpool"] = [
    "steilfeuer-i",
    "artillerie"
   ],
-  "text": "Steilfeuer I.",
+  "text": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.",
   "rules": [
-   "Steilfeuer I.",
-   "Die Einheit zählt für alle Regeln als Artillerie."
+   "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt."
   ],
-  "effects": [],
+  "effects": [
+   {
+    "code": "NML_ABILITY",
+    "param": {
+     "ap": 1,
+     "reach": "section",
+     "ops": [
+      {
+       "op": "lay",
+       "token": "dc_tok_nebel",
+       "side": "any"
+      }
+     ]
+    }
+   }
+  ],
   "flavor": "Für jeden Posten ein Rohr.",
   "collector": "NP-MER-13",
   "art_status": "platzhalter",
@@ -14069,7 +14228,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Merovan",
   "status": "live",
   "typ": "Soforteinsatz",
-  "name": "Keilhalt",
+  "name": "Keil gestoppt",
   "ap": 3,
   "rarity": "silver",
   "tags": [
@@ -14237,7 +14396,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Merovan",
   "status": "live",
   "typ": "Soforteinsatz",
-  "name": "Schieben",
+  "name": "Nachdrücken",
   "ap": 3,
   "rarity": "silver",
   "tags": [
@@ -14988,17 +15147,27 @@ window.DC_SET_TYPES["Nationenpool"] = [
    "steilfeuer-i",
    "artillerie"
   ],
-  "text": "Steilfeuer I.",
+  "text": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt. Absetzen.",
   "rules": [
-   "Steilfeuer I.",
-   "Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
-   "Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.",
-   "Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)",
-   "Die Einheit zählt für alle Regeln als Artillerie."
+   "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt. Absetzen."
   ],
   "effects": [
    {
     "code": "RELOCATE_HIDE"
+   },
+   {
+    "code": "NML_ABILITY",
+    "param": {
+     "ap": 1,
+     "reach": "section",
+     "ops": [
+      {
+       "op": "lay",
+       "token": "dc_tok_nebel",
+       "side": "any"
+      }
+     ]
+    }
    }
   ],
   "flavor": "Schießt und verschwindet im Fels.",
@@ -15491,7 +15660,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Lyr",
   "status": "live",
   "typ": "Soforteinsatz",
-  "name": "Schuss vor den Bug",
+  "name": "Warnschuss",
   "ap": 1,
   "rarity": "bronze",
   "tags": [
@@ -16322,7 +16491,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Ossaria",
   "status": "live",
   "typ": "Einheit",
-  "name": "Nahdruckmörser",
+  "name": "Nahbereichsmörser",
   "ap": 2,
   "rarity": "bronze",
   "tags": [
@@ -16330,12 +16499,26 @@ window.DC_SET_TYPES["Nationenpool"] = [
    "steilfeuer-i",
    "artillerie"
   ],
-  "text": "Steilfeuer I.",
+  "text": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.",
   "rules": [
-   "Steilfeuer I.",
-   "Die Einheit zählt für alle Regeln als Artillerie."
+   "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt."
   ],
-  "effects": [],
+  "effects": [
+   {
+    "code": "NML_ABILITY",
+    "param": {
+     "ap": 1,
+     "reach": "section",
+     "ops": [
+      {
+       "op": "lay",
+       "token": "dc_tok_nebel",
+       "side": "any"
+      }
+     ]
+    }
+   }
+  ],
   "flavor": "Feuer dient dem Aushalten.",
   "collector": "NP-OSS-13",
   "art_status": "platzhalter",
@@ -16817,7 +17000,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Ossaria",
   "status": "live",
   "typ": "Soforteinsatz",
-  "name": "Teurer Meter",
+  "name": "Jeder Meter zählt",
   "ap": 2,
   "rarity": "bronze",
   "tags": [
@@ -17481,7 +17664,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Namar",
   "status": "live",
   "typ": "Einheit",
-  "name": "Lieferkette",
+  "name": "Lieferketten-Panzer",
   "ap": 3,
   "rarity": "bronze",
   "tags": [
@@ -17570,7 +17753,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Namar",
   "status": "live",
   "typ": "Einheit",
-  "name": "Herr der Kais",
+  "name": "Kaiherr-Panzer",
   "ap": 5,
   "rarity": "gold",
   "tags": [
@@ -17641,12 +17824,26 @@ window.DC_SET_TYPES["Nationenpool"] = [
    "steilfeuer-i",
    "artillerie"
   ],
-  "text": "Steilfeuer I.",
+  "text": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.",
   "rules": [
-   "Steilfeuer I.",
-   "Die Einheit zählt für alle Regeln als Artillerie."
+   "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt."
   ],
-  "effects": [],
+  "effects": [
+   {
+    "code": "NML_ABILITY",
+    "param": {
+     "ap": 1,
+     "reach": "section",
+     "ops": [
+      {
+       "op": "lay",
+       "token": "dc_tok_nebel",
+       "side": "any"
+      }
+     ]
+    }
+   }
+  ],
   "flavor": "Ausgeladen und aufgestellt.",
   "collector": "NP-NAM-13",
   "art_status": "platzhalter",
@@ -17944,7 +18141,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Namar",
   "status": "live",
   "typ": "Unterstützung",
-  "name": "Kai ohne Schloss",
+  "name": "Unverschlossener Kai",
   "ap": 4,
   "rarity": "gold",
   "tags": [
@@ -18156,7 +18353,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Namar",
   "status": "live",
   "typ": "Soforteinsatz",
-  "name": "Chaoslogistik",
+  "name": "Logistikchaos",
   "ap": 1,
   "rarity": "bronze",
   "tags": [
@@ -18363,7 +18560,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Namar",
   "status": "live",
   "typ": "Soforteinsatz",
-  "name": "Die große Flotte",
+  "name": "Großer Konvoi",
   "ap": 4,
   "rarity": "gold",
   "tags": [
@@ -18510,7 +18707,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Namar",
   "status": "live",
   "typ": "Ausrüstung",
-  "name": "Lieferwaffe",
+  "name": "Gelieferte Waffe",
   "ap": 1,
   "rarity": "silver",
   "tags": [
@@ -18979,17 +19176,27 @@ window.DC_SET_TYPES["Nationenpool"] = [
    "steilfeuer-i",
    "artillerie"
   ],
-  "text": "Steilfeuer I.",
+  "text": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt. Absetzen.",
   "rules": [
-   "Steilfeuer I.",
-   "Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
-   "Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.",
-   "Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)",
-   "Die Einheit zählt für alle Regeln als Artillerie."
+   "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt. Absetzen."
   ],
   "effects": [
    {
     "code": "RELOCATE_HIDE"
+   },
+   {
+    "code": "NML_ABILITY",
+    "param": {
+     "ap": 1,
+     "reach": "section",
+     "ops": [
+      {
+       "op": "lay",
+       "token": "dc_tok_nebel",
+       "side": "any"
+      }
+     ]
+    }
    }
   ],
   "flavor": "Vom Boot aus.",
@@ -19073,7 +19280,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Sahr",
   "status": "live",
   "typ": "Einheit",
-  "name": "Wegschließer",
+  "name": "Wegsperrenbatterie",
   "ap": 5,
   "rarity": "silver",
   "tags": [
@@ -19577,7 +19784,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Sahr",
   "status": "live",
   "typ": "Soforteinsatz",
-  "name": "Wegschnitt",
+  "name": "Weg abschneiden",
   "ap": 1,
   "rarity": "silver",
   "tags": [
@@ -19946,7 +20153,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Sahr",
   "status": "live",
   "typ": "Ausrüstung",
-  "name": "Ruderpanzer",
+  "name": "Schwimmpanzerung",
   "ap": 3,
   "rarity": "silver",
   "tags": [
@@ -20036,7 +20243,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Dargan",
   "status": "live",
   "typ": "Einheit",
-  "name": "Haftende Häuser",
+  "name": "Haftungsgemeinschaft",
   "ap": 3,
   "rarity": "silver",
   "tags": [
@@ -20286,7 +20493,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Dargan",
   "status": "live",
   "typ": "Einheit",
-  "name": "Buchkrieg",
+  "name": "Buchhalterpanzer",
   "ap": 5,
   "rarity": "gold",
   "tags": [
@@ -20361,12 +20568,26 @@ window.DC_SET_TYPES["Nationenpool"] = [
    "steilfeuer-i",
    "artillerie"
   ],
-  "text": "Steilfeuer I.",
+  "text": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.",
   "rules": [
-   "Steilfeuer I.",
-   "Die Einheit zählt für alle Regeln als Artillerie."
+   "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt."
   ],
-  "effects": [],
+  "effects": [
+   {
+    "code": "NML_ABILITY",
+    "param": {
+     "ap": 1,
+     "reach": "section",
+     "ops": [
+      {
+       "op": "lay",
+       "token": "dc_tok_nebel",
+       "side": "any"
+      }
+     ]
+    }
+   }
+  ],
   "flavor": "Jeder Schuss verbucht.",
   "collector": "NP-DAR-13",
   "art_status": "platzhalter",
@@ -20417,7 +20638,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Dargan",
   "status": "live",
   "typ": "Einheit",
-  "name": "Zinsbatterie",
+  "name": "Eintreibungsbatterie",
   "ap": 3,
   "rarity": "bronze",
   "tags": [
@@ -20448,7 +20669,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Dargan",
   "status": "live",
   "typ": "Einheit",
-  "name": "Gebundene Häuser",
+  "name": "Batterie der gebundenen Häuser",
   "ap": 5,
   "rarity": "gold",
   "tags": [
@@ -20983,7 +21204,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Dargan",
   "status": "live",
   "typ": "Soforteinsatz",
-  "name": "Zinseszins",
+  "name": "Aufgelaufene Schuld",
   "ap": 1,
   "rarity": "bronze",
   "tags": [
@@ -21168,7 +21389,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "nation": "Dargan",
   "status": "live",
   "typ": "Ausrüstung",
-  "name": "Registerpanzer",
+  "name": "Registerpanzerung",
   "ap": 1,
   "rarity": "bronze",
   "tags": [

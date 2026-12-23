@@ -133,10 +133,10 @@ assert.equal(ids().length, all);
   lib._setNationFilter('');
   lib.render();
   const allN = ids();
-  assert.equal(allN.length, 1750, 'Alle sichtbar ' + allN.length);
+  assert.equal(allN.length, 1762, 'Alle sichtbar ' + allN.length);
   assert(allN.includes('dc_so_napalm'), 'Napalm unter Alle');
   assert(!allN.includes('dc_tok_minenfeld'), 'Token nicht in der Liste');
-  assert.equal(label[''], 'Alle Nationen (1750)', label['']);
+  assert.equal(label[''], 'Alle Nationen (1762)', label['']);
   assert(allN.some((id) => {
     const el = w.document.querySelector('[data-add="' + id + '"] .lib-origin');
     return el && el.textContent === 'Neutral';
@@ -167,9 +167,9 @@ assert.equal(ids().length, all);
   lib._setNationFilter('__neutral');
   lib.render();
   const neu = ids();
-  assert.equal(neu.length, 118, 'Neutral sichtbar ' + neu.length);
+  assert.equal(neu.length, 130, 'Neutral sichtbar ' + neu.length);
   assert(neu.includes('dc_so_napalm'));
-  assert.equal(label['__neutral'], 'Neutral (118)', label['__neutral']);
+  assert.equal(label['__neutral'], 'Neutral (130)', label['__neutral']);
   const unusedDok = ['dc_dok_blitzkrieg', 'dc_dok_bollwerk', 'dc_dok_sicherer_nachschub', 'dc_dok_tiefenverteidigung'];
   unusedDok.forEach((id) => assert(neu.includes(id), 'unzugeordnete Doktrin ' + id));
   nations.forEach((n) => {
@@ -193,7 +193,7 @@ assert.equal(ids().length, all);
   lib.render();
 }
 
-assert(fs.readFileSync(path.join(WEB, 'sw.js'), 'utf8').includes('divcmd-alpha49l'));
+assert(fs.readFileSync(path.join(WEB, 'sw.js'), 'utf8').includes('divcmd-alpha49m'));
 assert(html.includes('app.js?v=alpha49a'));
 assert(html.includes('id="lib-rarity"'));
 assert(html.includes('id="lib-tag-panel"'));

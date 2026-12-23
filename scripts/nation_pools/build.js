@@ -258,6 +258,29 @@ const SF_MAP = JSON.parse(fs.readFileSync(path.join(__dirname, 'steilfeuer-map.j
 const SF_TEXT = { I: 'Steilfeuer I.', II: 'Steilfeuer II.', III: 'Steilfeuer III.', IV: 'Steilfeuer IV: ganze Front.', V: 'Steilfeuer V: Front + Support (+2 AP).' };
 const SF_TAG = { I: 'steilfeuer-i', II: 'steilfeuer-ii', III: 'steilfeuer-iii', IV: 'steilfeuer-iv', V: 'steilfeuer-v' };
 /**
+ * t388: Umbenennungen aus der Kartenprüfung (IDs bleiben stabil) und Niemandsland-Fähigkeiten.
+ */
+function applyT388(cards) {
+  const names = require('../cards-review/renames_t388.json');
+  const nebel = 'Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.';
+  cards.forEach((c) => {
+    if (names[c.id]) c.name = names[c.id];
+    if (c.typ === 'Einheit' && c.klasse === 'Artillerie' && /_[a-z]*moerser$/.test(c.id)) {
+      c.effects = (c.effects || []).concat({ code: 'NML_ABILITY', param: { ap: 1, reach: 'section', ops: [{ op: 'lay', token: 'dc_tok_nebel', side: 'any' }] } });
+      c.text = nebel + ((c.effects || []).some((e) => e.code === 'RELOCATE_HIDE') ? ' Absetzen.' : '');
+      c.rules = [c.text];
+    }
+    if (c.id === 'dc_np_eldran_pioniere_der_grenzmark') {
+      const extra = 'Statt Angriff (1 AP): Stacheldraht verlegen oder Boden-Hindernis im Abschnitt räumen.';
+      c.effects = (c.effects || []).concat({ code: 'NML_ABILITY', param: { ap: 1, reach: 'section', ops: [{ op: 'lay', token: 'dc_tok_stacheldraht', side: 'any' }, { op: 'clear' }] } });
+      c.tags = (c.tags || []).concat('pionier');
+      c.text = 'Benachbarte Infanterie +1 DEF. 1 AP, statt Angriff: Stacheldraht legen oder Hindernis räumen.';
+      c.rules = (c.rules || []).concat(extra);
+    }
+  });
+}
+
+/**
  * Markiert bzw. ergänzt Steilfeuer an den betroffenen Poolkarten.
  */
 function applySteilfeuer(c) {
@@ -299,6 +322,7 @@ function main() {
     const mod = require(path.join(dir, f));
     for (const [nation, def] of Object.entries(mod)) def.cards.forEach((line, i) => all.push(build(nation, def.short, line, i)));
   }
+  applyT388(all);
   const ids = new Set(); all.forEach((c) => { if (ids.has(c.id)) throw new Error('Doppelte ID ' + c.id); ids.add(c.id); });
   const head = '/* GENERIERT von scripts/nation_pools/build.js – nicht von Hand ändern.\n   Nationenpool-Erweiterung (Entwurf, ohne fertiges Artwork: art_status "platzhalter"). */\n';
   fs.writeFileSync(OUT, head + 'window.DC_SET_TYPES = window.DC_SET_TYPES || {};\nwindow.DC_SET_TYPES["Nationenpool"] = ' + JSON.stringify(all, null, 1) + ';\n');

@@ -227,7 +227,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "status": "live",
     "typ": "Einheit",
     "klasse": "Infanterie",
-    "name": "Infanteriebataillon Himmelhund",
+    "name": "Infanteriebataillon Himmelsstürmer",
     "ap": 3,
     "atk": 4,
     "def": 4,
@@ -339,13 +339,17 @@ window.DC_SET_TYPES["Infanterie"] = [
       "leicht",
       "luftlande"
     ],
-    "text": "Verschieben (2 AP): leerer Frontslot, kein Feind gegenüber. Währenddessen Lufteinheit.",
+    "text": "Verschieben (2 AP): leerer Frontslot, kein Feind gegenüber. Währenddessen Lufteinheit. Ignoriert Boden-Hindernisse.",
     "effects": [
       {
         "code": "VERSCHIEBEN",
         "param": {
           "ap": 2
         }
+      },
+      {
+        "code": "LUFTLANDUNG",
+        "param": {}
       }
     ],
     "flavor": "Mobilität ist der Schlüssel zu operativer Freiheit.",
@@ -1123,7 +1127,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "status": "live",
     "typ": "Einheit",
     "klasse": "Infanterie",
-    "name": "Schnittstelle",
+    "name": "Verbindungstrupp",
     "ap": 2,
     "atk": 1,
     "def": 1,
@@ -1217,7 +1221,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "status": "live",
     "typ": "Einheit",
     "klasse": "Infanterie",
-    "name": "Maßeinheit",
+    "name": "Vermessungszug",
     "ap": 3,
     "atk": 1,
     "def": 3,
@@ -1492,7 +1496,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "status": "live",
     "typ": "Einheit",
     "klasse": "Infanterie",
-    "name": "Spielkorps-Zug",
+    "name": "Täuschungszug",
     "ap": 1,
     "atk": 2,
     "def": 3,
@@ -1558,7 +1562,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "status": "live",
     "typ": "Einheit",
     "klasse": "Infanterie",
-    "name": "Grenzspieler",
+    "name": "Grenzwächter",
     "ap": 2,
     "atk": 1,
     "def": 2,
@@ -1766,7 +1770,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "status": "live",
     "typ": "Einheit",
     "klasse": "Infanterie",
-    "name": "Auenheim-Hof",
+    "name": "Hofwache Auenheim",
     "ap": 2,
     "atk": 2,
     "def": 3,
@@ -1833,7 +1837,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "status": "live",
     "typ": "Einheit",
     "klasse": "Infanterie",
-    "name": "Stillschuld-Zug",
+    "name": "Schuldnerzug",
     "ap": 3,
     "atk": 4,
     "def": 3,
@@ -2186,7 +2190,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "status": "live",
     "typ": "Einheit",
     "klasse": "Infanterie",
-    "name": "Südmark-Fuß",
+    "name": "Südmark-Schützen",
     "ap": 2,
     "atk": 2,
     "def": 2,
@@ -2221,7 +2225,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "status": "live",
     "typ": "Einheit",
     "klasse": "Infanterie",
-    "name": "Paspelhell",
+    "name": "Paspelzug",
     "ap": 3,
     "atk": 3,
     "def": 3,
@@ -2962,7 +2966,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "status": "live",
     "typ": "Einheit",
     "klasse": "Infanterie",
-    "name": "Stilltal-Fuß",
+    "name": "Stilltal-Schützen",
     "ap": 2,
     "atk": 2,
     "def": 4,
@@ -3031,7 +3035,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "status": "live",
     "typ": "Einheit",
     "klasse": "Infanterie",
-    "name": "Schieferjacke",
+    "name": "Schieferjackenzug",
     "ap": 3,
     "atk": 3,
     "def": 3,
@@ -3139,7 +3143,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "status": "live",
     "typ": "Einheit",
     "klasse": "Infanterie",
-    "name": "Listenfuß",
+    "name": "Registrierter Schützenzug",
     "ap": 2,
     "atk": 2,
     "def": 3,
@@ -3412,7 +3416,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "status": "live",
     "typ": "Einheit",
     "klasse": "Infanterie",
-    "name": "Grenzhof-Fuß",
+    "name": "Grenzhof-Schützen",
     "ap": 3,
     "atk": 4,
     "def": 2,
@@ -3616,7 +3620,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "status": "live",
     "typ": "Einheit",
     "klasse": "Infanterie",
-    "name": "Fachlauf",
+    "name": "Fachtrupp",
     "ap": 2,
     "atk": 2,
     "def": 2,
@@ -3675,5 +3679,130 @@ window.DC_SET_TYPES["Infanterie"] = [
     "max_copies": 1,
     "collector": "B426",
     "rarity": "silver"
+  },
+  {
+    "id": "dc_nml_pionierzug",
+    "set": "set_alpha",
+    "status": "live",
+    "typ": "Einheit",
+    "klasse": "Infanterie",
+    "name": "Pionierzug",
+    "ap": 2,
+    "atk": 1,
+    "def": 3,
+    "verdeckt_ok": true,
+    "tags": [
+      "einheit",
+      "infanterie",
+      "pionier"
+    ],
+    "text": "1 AP, statt Angriff: im Abschnitt Stacheldraht verlegen oder ein Boden-Hindernis räumen.",
+    "effects": [
+      {
+        "code": "NML_ABILITY",
+        "param": {
+          "ap": 1,
+          "reach": "section",
+          "ops": [
+            {
+              "op": "lay",
+              "token": "dc_tok_stacheldraht",
+              "side": "any"
+            },
+            {
+              "op": "clear"
+            }
+          ]
+        }
+      }
+    ],
+    "flavor": "Erst der Draht, dann der Kaffee.",
+    "art_status": "platzhalter",
+    "max_copies": 4,
+    "collector": "A206",
+    "rarity": "silver",
+    "rules": [
+      "1 AP, statt Angriff: im Abschnitt Stacheldraht verlegen oder ein Boden-Hindernis räumen."
+    ]
+  },
+  {
+    "id": "dc_nml_fallschirmjaeger",
+    "set": "set_alpha",
+    "status": "live",
+    "typ": "Einheit",
+    "klasse": "Infanterie",
+    "name": "Fallschirmjägerzug",
+    "ap": 3,
+    "atk": 3,
+    "def": 2,
+    "verdeckt_ok": true,
+    "tags": [
+      "einheit",
+      "infanterie",
+      "luftlande",
+      "fallschirm"
+    ],
+    "text": "Ignoriert Boden-Hindernisse. Beim Ausspielen: wirf Nebel vor eine Einheit ab.",
+    "effects": [
+      {
+        "code": "LUFTLANDUNG",
+        "param": {}
+      },
+      {
+        "code": "NML_DROP",
+        "param": {
+          "token": "dc_tok_nebel",
+          "side": "any"
+        }
+      }
+    ],
+    "flavor": "Von oben sieht jeder Zaun klein aus.",
+    "art_status": "platzhalter",
+    "max_copies": 4,
+    "collector": "A207",
+    "rarity": "silver",
+    "rules": [
+      "Ignoriert Boden-Hindernisse. Beim Ausspielen: wirf Nebel vor eine Einheit ab."
+    ]
+  },
+  {
+    "id": "dc_nml_gasschutztrupp",
+    "set": "set_alpha",
+    "status": "live",
+    "typ": "Einheit",
+    "klasse": "Infanterie",
+    "name": "Gasschutztrupp",
+    "ap": 2,
+    "atk": 2,
+    "def": 3,
+    "verdeckt_ok": true,
+    "tags": [
+      "einheit",
+      "infanterie",
+      "gasmaske"
+    ],
+    "text": "Gegen Giftgas immun. 1 AP, statt Angriff: Gas oder Nebel im Abschnitt vertreiben.",
+    "effects": [
+      {
+        "code": "NML_ABILITY",
+        "param": {
+          "ap": 1,
+          "reach": "section",
+          "ops": [
+            {
+              "op": "clear_air"
+            }
+          ]
+        }
+      }
+    ],
+    "flavor": "Wer die Maske vergisst, vergisst nur einmal.",
+    "art_status": "platzhalter",
+    "max_copies": 4,
+    "collector": "A208",
+    "rarity": "bronze",
+    "rules": [
+      "Gegen Giftgas immun. 1 AP, statt Angriff: Gas oder Nebel im Abschnitt vertreiben."
+    ]
   }
 ];

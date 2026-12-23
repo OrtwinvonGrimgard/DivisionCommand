@@ -143,7 +143,7 @@ function main() {
   const jacke = findCard(win, (c) => c.name === 'Nüchterne Jacke' || /Nüchterne Jacke/.test(c.name));
   const kaliber = findCard(win, (c) => c.name === 'Kaliberkiste');
   const liefer = findCard(win, (c) => c.name === 'Liefermarke');
-  const druck = findCard(win, (c) => /Preisdruck|Druckpunkt/.test(c.name) && c.typ === 'Soforteinsatz');
+  const druck = findCard(win, (c) => /Lieferstopp|Druckpunkt/.test(c.name) && c.typ === 'Soforteinsatz');
   const heile = findCard(win, (c) => c.typ === 'Soforteinsatz' && c.set === 'set_nations' && (c.effects || []).some((e) => e.code === 'HEAL'));
   const mass = findCard(win, (c) => c.typ === 'Soforteinsatz' && (c.effects || []).some((e) => e.code === 'MASS_DAMAGE'));
   const drawCard = findCard(win, (c) => c.typ === 'Soforteinsatz' && c.set === 'set_nations' && (c.effects || []).some((e) => e.code === 'DRAW' && e.param && e.param.value >= 1));
@@ -939,7 +939,7 @@ function main() {
     const mole = findCard(win, (c) => c.name === 'Mole schließen');
     const pioniere = findCard(win, (c) => c.name === 'Pioniereinsatz');
     const kampfruf = findCard(win, (c) => c.name === 'Kampfruf');
-    const keinLoch = findCard(win, (c) => c.name === 'Kein Loch');
+    const keinLoch = findCard(win, (c) => c.name === 'Lücke schließen');
     assert(mole && pioniere && kampfruf && keinLoch, 'sector cards present');
     assert((mole.effects || []).every((e) => e.code !== 'BUFF_SECTION' || e.targetSide === 'own'), 'mole targetSide own');
     {

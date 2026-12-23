@@ -283,7 +283,7 @@
   ]
  },
  "dc_eh_eingreif": {
-  "kurz": "Verschieben (2 AP): leerer Frontslot, kein Feind gegenüber. Währenddessen Lufteinheit.",
+  "kurz": "Verschieben (2 AP): leerer Frontslot, kein Feind gegenüber. Währenddessen Lufteinheit. Ignoriert Boden-Hindernisse.",
   "gekuerzt": false,
   "keywords": [
    "Heranführung"
@@ -905,6 +905,21 @@
  },
  "dc_b_linieninfanterie_426": {
   "kurz": "Beim Ausspielen: markiere 1 Feind als beobachtet.",
+  "gekuerzt": false,
+  "keywords": []
+ },
+ "dc_nml_pionierzug": {
+  "kurz": "1 AP, statt Angriff: im Abschnitt Stacheldraht verlegen oder ein Boden-Hindernis räumen.",
+  "gekuerzt": false,
+  "keywords": []
+ },
+ "dc_nml_fallschirmjaeger": {
+  "kurz": "Ignoriert Boden-Hindernisse. Beim Ausspielen: wirf Nebel vor eine Einheit ab.",
+  "gekuerzt": false,
+  "keywords": []
+ },
+ "dc_nml_gasschutztrupp": {
+  "kurz": "Gegen Giftgas immun. 1 AP, statt Angriff: Gas oder Nebel im Abschnitt vertreiben.",
   "gekuerzt": false,
   "keywords": []
  },
@@ -1745,7 +1760,7 @@
   ]
  },
  "dc_eh_moerser": {
-  "kurz": "Steilfeuer I.",
+  "kurz": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.",
   "gekuerzt": false,
   "keywords": [
    "Fernschuss"
@@ -2580,6 +2595,11 @@
   "gekuerzt": false,
   "keywords": []
  },
+ "dc_nml_gaswerfer": {
+  "kurz": "Gegen Giftgas immun. 2 AP, statt Angriff: Giftgas vor einen Gegner im Abschnitt.",
+  "gekuerzt": false,
+  "keywords": []
+ },
  "dc_eh_aufklaerer": {
   "kurz": "Deckt verdecktes Feindfahrzeug auf: 3 Schaden. Aufklärung (1 AP): 2 verdeckte Feindfront aufdecken.",
   "gekuerzt": false,
@@ -3015,6 +3035,11 @@
  },
  "dc_b_trotzmelder_446": {
   "kurz": "Beim Ausspielen: markiere 1 Feind als beobachtet.",
+  "gekuerzt": false,
+  "keywords": []
+ },
+ "dc_nml_leuchtspaeher": {
+  "kurz": "1 AP, statt Angriff: Leuchtmunition vor einen Gegner im Abschnitt.",
   "gekuerzt": false,
   "keywords": []
  },
@@ -4234,6 +4259,21 @@
   "gekuerzt": false,
   "keywords": []
  },
+ "dc_nml_pionierpark": {
+  "kurz": "1×/Zug, 1 AP: Stacheldraht oder Panzersperre verlegen oder ein Boden-Hindernis räumen.",
+  "gekuerzt": false,
+  "keywords": []
+ },
+ "dc_nml_leuchtbatterie": {
+  "kurz": "1×/Zug, 1 AP: Leuchtmunition vor eine Einheit.",
+  "gekuerzt": false,
+  "keywords": []
+ },
+ "dc_nml_gasschutzlager": {
+  "kurz": "Deine Infanterie ist gegen Giftgas immun.",
+  "gekuerzt": false,
+  "keywords": []
+ },
  "dc_so_marschbefehl": {
   "kurz": "Ziehe eine Infanterie. Du darfst sie in diesem Zug spielen.",
   "gekuerzt": false,
@@ -4761,7 +4801,7 @@
  },
  "dc_b_aktenbefehl_887": {
   "kurz": "1 Einheit +2 DEF; sie darf diesen Zug nicht bewegt werden.",
-  "gekuerzt": true,
+  "gekuerzt": false,
   "keywords": []
  },
  "dc_b_kein_herr_888": {
@@ -4826,7 +4866,7 @@
  },
  "dc_b_kein_streichen_948": {
   "kurz": "Spiele eine Infanterie aus der Hand mit 1 weniger (min. 1).",
-  "gekuerzt": true,
+  "gekuerzt": false,
   "keywords": []
  },
  "dc_b_versorgungszeile_949": {
@@ -5045,7 +5085,7 @@
   "keywords": []
  },
  "dc_b_pioniereinsatz_584": {
-  "kurz": "Wähle einen eigenen Abschnitt: Einheiten dort +2 DEF bis Zugende. Ziehe 1 Karte.",
+  "kurz": "Eigener Abschnitt: +2 DEF bis Zugende, Boden-Hindernisse räumen. Ziehe 1 Karte.",
   "gekuerzt": false,
   "keywords": []
  },
@@ -5401,6 +5441,26 @@
  },
  "dc_so_scheinmine": {
   "kurz": "Lege verdeckt eine Attrappe vor eine eigene Einheit. Sie sieht aus wie ein Minenfeld und tut nichts.",
+  "gekuerzt": false,
+  "keywords": []
+ },
+ "dc_nml_nebelteppich": {
+  "kurz": "Wähle einen Abschnitt: Nebel vor jede Einheit dort.",
+  "gekuerzt": false,
+  "keywords": []
+ },
+ "dc_nml_sprenggasse": {
+  "kurz": "Wähle einen Abschnitt: räume dort Boden-Hindernisse (eigene nur feindlich gelegte). Ziehe 1 Karte.",
+  "gekuerzt": false,
+  "keywords": []
+ },
+ "dc_nml_leuchtschirm": {
+  "kurz": "Wähle einen gegnerischen Abschnitt: Leuchtmunition vor jede Einheit dort.",
+  "gekuerzt": false,
+  "keywords": []
+ },
+ "dc_nml_versorgungsabwurf": {
+  "kurz": "Eigener Abschnitt: Gas vertreiben, Einheiten heilen 1. Ziehe 1 Karte.",
   "gekuerzt": false,
   "keywords": []
  },
@@ -6332,7 +6392,7 @@
   "keywords": []
  },
  "dc_np_steinmark_normmoerser": {
-  "kurz": "Steilfeuer I.",
+  "kurz": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.",
   "gekuerzt": false,
   "keywords": [
    "Zuteilung"
@@ -6487,7 +6547,7 @@
   ]
  },
  "dc_np_eldran_pioniere_der_grenzmark": {
-  "kurz": "Benachbarte eigene Infanterie +1 DEF.",
+  "kurz": "Benachbarte Infanterie +1 DEF. 1 AP, statt Angriff: Stacheldraht legen oder Hindernis räumen.",
   "gekuerzt": false,
   "keywords": []
  },
@@ -6565,7 +6625,7 @@
   ]
  },
  "dc_np_eldran_kronmoerser": {
-  "kurz": "Steilfeuer I.",
+  "kurz": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.",
   "gekuerzt": false,
   "keywords": []
  },
@@ -6798,7 +6858,7 @@
   ]
  },
  "dc_np_rothain_erbmoerser": {
-  "kurz": "Steilfeuer I.",
+  "kurz": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.",
   "gekuerzt": false,
   "keywords": []
  },
@@ -7031,7 +7091,7 @@
   ]
  },
  "dc_np_averon_netzmoerser": {
-  "kurz": "Steilfeuer I.",
+  "kurz": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.",
   "gekuerzt": false,
   "keywords": [
    "Durchschlag"
@@ -7270,7 +7330,7 @@
   ]
  },
  "dc_np_orthea_praezisionsmoerser": {
-  "kurz": "Steilfeuer I.",
+  "kurz": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.",
   "gekuerzt": false,
   "keywords": [
    "Fernschuss"
@@ -7505,7 +7565,7 @@
   ]
  },
  "dc_np_vesper_systemmoerser": {
-  "kurz": "Steilfeuer I.",
+  "kurz": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.",
   "gekuerzt": false,
   "keywords": [
    "Durchschlag"
@@ -7958,7 +8018,7 @@
   ]
  },
  "dc_np_caldris_abschnittsmoerser": {
-  "kurz": "Steilfeuer I.",
+  "kurz": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.",
   "gekuerzt": false,
   "keywords": []
  },
@@ -8199,7 +8259,7 @@
   ]
  },
  "dc_np_theryn_wellenmoerser": {
-  "kurz": "Steilfeuer I.",
+  "kurz": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.",
   "gekuerzt": false,
   "keywords": []
  },
@@ -8438,7 +8498,7 @@
   ]
  },
  "dc_np_vael_munitionsmoerser": {
-  "kurz": "Steilfeuer I.",
+  "kurz": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.",
   "gekuerzt": false,
   "keywords": [
    "Fernschuss"
@@ -8665,7 +8725,7 @@
   ]
  },
  "dc_np_merovan_postenmoerser": {
-  "kurz": "Steilfeuer I.",
+  "kurz": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.",
   "gekuerzt": false,
   "keywords": [
    "Stellungswechsel"
@@ -8903,7 +8963,7 @@
   "keywords": []
  },
  "dc_np_lyr_bergmoerser": {
-  "kurz": "Steilfeuer I.",
+  "kurz": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt. Absetzen.",
   "gekuerzt": false,
   "keywords": [
    "Hinterhalt",
@@ -9135,7 +9195,7 @@
   ]
  },
  "dc_np_ossaria_nahdruckmoerser": {
-  "kurz": "Steilfeuer I.",
+  "kurz": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.",
   "gekuerzt": false,
   "keywords": [
    "Durchschlag"
@@ -9362,7 +9422,7 @@
   ]
  },
  "dc_np_namar_schiffsmoerser": {
-  "kurz": "Steilfeuer I.",
+  "kurz": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.",
   "gekuerzt": false,
   "keywords": [
    "Zuteilung"
@@ -9608,7 +9668,7 @@
   ]
  },
  "dc_np_sahr_flussmoerser": {
-  "kurz": "Steilfeuer I.",
+  "kurz": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt. Absetzen.",
   "gekuerzt": false,
   "keywords": [
    "Hinterhalt",
@@ -9843,7 +9903,7 @@
   "keywords": []
  },
  "dc_np_dargan_registermoerser": {
-  "kurz": "Steilfeuer I.",
+  "kurz": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt.",
   "gekuerzt": false,
   "keywords": [
    "Staffelangriff"

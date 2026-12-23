@@ -804,7 +804,7 @@
       const out = [];
       if (!aLoc || !aLoc.inst || (aLoc.zone && aLoc.zone !== 'front')) return out;
       const def = this.defOf(aLoc.inst);
-      if (!def || isAir(def)) return out;
+      if (!def || isAir(def) || this._defHas(def, 'LUFTLANDUNG')) return out;
       const locs = [aLoc];
       if (tLoc && (tLoc.zone || 'front') === 'front' && !steilfeuerLevel(def)) locs.push(tLoc);
       locs.forEach((l) => {
@@ -867,6 +867,146 @@
       }
       return tok;
     }
+    /** Gasschutz: Gasmaske (Einheit oder Ausrüstung) oder offene Unterstützung mit GAS_SHIELD. */
+    _gasProtected(player, u) {
+      if (hasExactTag(this.defOf(u), ['gasmaske'])) return true;
+      if ((u.attachments || []).some((eq) => hasExactTag(this.defOf(eq), ['gasmaske']))) return true;
+      return (player.support || []).some((x) => x && !x.facedown && this._defHas(this.defOf(x), 'GAS_SHIELD'));
+    }
+    /** Parameter der aktiven Niemandsland-Fähigkeit einer Karte oder null. */
+    _nmlAbilityParam(def) {
+      const fx = ((def && def.effects) || []).find((x) => x.code === 'NML_ABILITY');
+      return fx ? fx.param || {} : null;
+    }
+    /** Luft-Token (Gas, Nebel), die sich vertreiben lassen: alle Felder mit Gas; Nebel nur gegnerisch gelegt. */
+    _nmlAirTargets(p) {
+      const out = [];
+      this.state.players.forEach((pl) => {
+        SECTIONS.forEach((s) => {
+          ROWS.forEach((r) => {
+            const tok = this.nmlAir(pl, s, r);
+            const type = this._nmlType(tok);
+            if (!tok) return;
+            if ((type === 'giftgas' && (pl.id === p.id || tok.flags.by === p.id)) || (type === 'nebel' && tok.flags.by !== p.id)) out.push({ player: pl, section: s, row: r, tok });
+          });
+        });
+      });
+      return out;
+    }
+    /** Name des Feldes für Auswahllisten (verdeckte Gegner bleiben namenlos). */
+    _nmlFieldLabel(p, pl, section, row) {
+      const u = pl.front[section] && pl.front[section][row];
+      const where = ({ L: 'Links', C: 'Mitte', R: 'Rechts' })[section] + ' ' + (row + 1);
+      const name = !u ? 'leeres Feld' : u.facedown && pl.id !== p.id ? 'Verdeckt' : this.defOf(u).name;
+      return (pl.id === p.id ? '' : 'Gegner: ') + name + ' (' + where + ')';
+    }
+    /**
+     * Alle Wahlmöglichkeiten einer Niemandsland-Fähigkeit (ops: lay | clear | clear_air).
+     * reach 'section' beschränkt auf den Abschnitt der Einheit, 'all' auf das ganze Feld.
+     */
+    _nmlAbilityChoices(pid, loc, param) {
+      const p = this.player(pid);
+      const inReach = (s) => param.reach !== 'section' || s === loc.section;
+      const out = [];
+      (param.ops || []).forEach((op) => {
+        if (op.op === 'lay') {
+          const def = this.byId[op.token];
+          this._nmlCardTargets(p, { token: op.token, side: op.side || 'any' }).filter((c) => inReach(c.section)).forEach((c) => {
+            out.push({ op: 'lay', token: op.token, owner: c.owner, section: c.section, row: c.row,
+              label: def.name + ' vor ' + this._nmlFieldLabel(p, this.player(c.owner), c.section, c.row) });
+          });
+          return;
+        }
+        const list = op.op === 'clear_air' ? this._nmlAirTargets(p) : this._nmlClearTargets(p);
+        list.filter((m) => inReach(m.section)).forEach((m) => {
+          const what = m.tok.facedown && m.tok.flags.by !== p.id ? 'Verdecktes Hindernis' : (this.defOf(m.tok) || {}).name || 'Hindernis';
+          out.push({ op: op.op, owner: m.player.id, section: m.section, row: m.row, label: what + ' räumen vor ' + this._nmlFieldLabel(p, m.player, m.section, m.row) });
+        });
+      });
+      out.forEach((c) => { c.target = ['nml', c.op, c.token || '', c.owner, c.section, c.row].join(':'); });
+      return out;
+    }
+    /** Prüft, ob die Fähigkeit jetzt nutzbar ist; liefert { loc, param, cost, choices } oder wirft. */
+    _nmlAbilityState(pid, uid) {
+      const loc = this.findInst(uid);
+      if (!loc || loc.player.id !== pid) throw new Error('Keine eigene Karte');
+      const inst = loc.inst;
+      const param = this._nmlAbilityParam(this.defOf(inst));
+      if (!param) throw new Error('Keine aktivierbare Fähigkeit');
+      if (this.state.active !== pid) throw new Error('Nicht dein Zug');
+      if (inst.facedown) throw new Error('Verdeckte Karte');
+      if (inst.flags && inst.flags.exhausted) throw new Error('Erschöpft');
+      if (inst.summonedTurn === this.state.turn) throw new Error('Frisch gelegt');
+      if (loc.zone === 'front') {
+        if (inst.attackUsed) throw new Error('Hat in diesem Zug schon angegriffen');
+        if (!this._canAct(inst, pid)) throw new Error('Handelt erst im nächsten eigenen Zug');
+      } else if (loc.zone !== 'support') throw new Error('Nicht im Spiel');
+      else if (this._supportLocked(pid)) throw new Error('Blitzkrieg-Sperre: Unterstützung nicht aktivierbar');
+      const cost = Number(param.ap || 1);
+      if (loc.player.ap < cost) throw new Error('Zu wenig AP');
+      const choices = this._nmlAbilityChoices(pid, loc, param);
+      if (!choices.length) throw new Error('Kein Ziel im Niemandsland');
+      return { loc, param, cost, choices };
+    }
+    /** Führt die gewählte Niemandsland-Fähigkeit aus: AP zahlen, Angriff bzw. Unterstützung verbrauchen. */
+    _nmlAbilityResolve(pid, uid, target) {
+      const st = this._nmlAbilityState(pid, uid);
+      const c = st.choices.find((x) => x.target === target);
+      if (!c) throw new Error('Ungültige Wahl im Niemandsland');
+      const p = this.player(pid), owner = this.player(c.owner), inst = st.loc.inst;
+      const name = this.defOf(inst).name;
+      this._spend(p, st.cost);
+      if (st.loc.zone === 'front') inst.attackUsed = true; else inst.flags.exhausted = true;
+      this.state.pending = null;
+      if (c.op === 'lay') {
+        const unit = owner.front[c.section][c.row];
+        const over = c.token === 'dc_tok_nebel' ? { image: this.pickFogArt() } : undefined;
+        const tok = unit && this._deployNml(this.findInst(unit.uid), c.token, pid, over);
+        if (tok) this._evt('shout', this.defOf(tok), name + ': ' + this.defOf(tok).name + '!');
+      } else {
+        this.clearNml(owner, c.section, c.row, c.op === 'clear_air' ? 'air' : 'ground');
+        this._log(name + ' räumt das Niemandsland.');
+      }
+      return { ok: true };
+    }
+    /** Zulässige Abschnitte einer Abschnitts-Karte fürs Niemandsland (NML_SECTION). */
+    _nmlSectionChoices(p, param) {
+      const sides = param.side === 'own' ? [p.id] : param.side === 'enemy' ? [1 - p.id] : [p.id, 1 - p.id];
+      const out = [];
+      sides.forEach((id) => {
+        SECTIONS.forEach((s) => {
+          if (!this._nmlSectionFields(p, param, id, s).length && !(param.draw && ROWS.some((r) => this.player(id).front[s][r]))) return;
+          out.push({ target: 'sec:' + (id === p.id ? 'own' : 'enemy') + ':' + s, section: s, side: id === p.id ? 'own' : 'enemy',
+            label: (id === p.id ? 'Eigener ' : 'Gegnerischer ') + 'Abschnitt ' + ({ L: 'Links', C: 'Mitte', R: 'Rechts' })[s] });
+        });
+      });
+      return out;
+    }
+    /** Betroffene Reihen eines Abschnitts (param: token | clear 'ground' | clear 'gas'). */
+    _nmlSectionFields(p, param, ownerId, section) {
+      const pl = this.player(ownerId);
+      if (param.token) return ROWS.filter((r) => pl.front[section][r] && this._nmlAccepts(pl, section, r, param.token));
+      if (param.clear === 'ground') return this._nmlClearTargets(p).filter((m) => m.player.id === ownerId && m.section === section).map((m) => m.row);
+      return ROWS.filter((r) => pl.front[section][r]);
+    }
+    /** Wendet eine NML_SECTION-Karte auf den gewählten Abschnitt an. */
+    _nmlSectionApply(pid, param, choice) {
+      const p = this.player(pid);
+      const ownerId = choice.side === 'own' ? pid : 1 - pid;
+      const pl = this.player(ownerId), s = choice.section;
+      this._nmlSectionFields(p, param, ownerId, s).forEach((r) => {
+        if (param.token) {
+          const over = param.token === 'dc_tok_nebel' ? { image: this.pickFogArt() } : undefined;
+          this._deployNml(this.findInst(pl.front[s][r].uid), param.token, pid, over);
+          return;
+        }
+        if (param.clear === 'ground') { this.clearNml(pl, s, r, 'ground'); return; }
+        const u = pl.front[s][r];
+        if (param.clear === 'gas' && this._nmlType(this.nmlAir(pl, s, r)) === 'giftgas') this.clearNml(pl, s, r, 'air');
+        if (param.heal) this._heal(u, Number(param.heal));
+      });
+      if (param.draw) this._draw(p, Number(param.draw));
+    }
     /** Gültige Zielfelder einer Kampfmittel-Karte (param.side: own | enemy | any). */
     _nmlCardTargets(p, param) {
       const side = param.side || 'own';
@@ -919,7 +1059,7 @@
       const u = player.front[section][row];
       if (!u || u.facedown) return;
       if (!isFootInfantry(this.defOf(u))) return;
-      if ((u.attachments || []).some((eq) => hasExactTag(this.defOf(eq), ['gasmaske']))) return;
+      if (this._gasProtected(player, u)) return;
       u.flags = u.flags || {};
       u.flags.gasUntil = this.state.turn;
       this._damage(u, 1, { tag: 'gas', unpreventable: true });
@@ -1517,7 +1657,7 @@
         if (da) atkWhy.push(ed.name + ': ' + (da > 0 ? '+' : '') + da + ' Angriff');
         if (dd) defWhy.push(ed.name + ': ' + (dd > 0 ? '+' : '') + dd + ' Verteidigung');
       });
-      if (inst.flags && inst.flags.kavUntil === this.state.turn) atkWhy.push('Eingriff der Kavallerie: +2 Angriff');
+      if (inst.flags && inst.flags.kavUntil === this.state.turn) atkWhy.push('Eingriff der Panzertruppe: +2 Angriff');
       if (inst.flags && inst.flags.lageUntil === this.state.turn) atkWhy.push('Lagebesprechung: +1 Angriff');
       if (inst.flags && inst.flags.ehrenUntil === this.state.turn) atkWhy.push('Militärische Ehren: +2 Angriff');
       if (inst.flags && inst.flags.eiferUntil === this.state.turn) atkWhy.push('Religiöser Eifer: +' + this._codeParam('ZEAL', 'atk', 3) + ' Angriff');
@@ -1788,6 +1928,11 @@
             try { this._tacActivation(playerId,l.inst.uid); acts.push({type:'USE_ABILITY',uid:l.inst.uid}); } catch (e) { /* passive/illegal source */ }
           });
         }
+        this.frontList(p).concat((p.support || []).filter(Boolean).map((inst) => ({ inst, zone: 'support' }))).forEach((l) => {
+          if (!this._nmlAbilityParam(this.defOf(l.inst))) return;
+          try { this._nmlAbilityState(playerId, l.inst.uid); } catch (e) { return; }
+          acts.push({ type: l.zone === 'support' ? 'ACTIVATE_SUPPORT' : 'USE_ABILITY', uid: l.inst.uid, ability: 'NML', name: this.defOf(l.inst).name, label: 'Niemandsland-Fähigkeit' });
+        });
         const foe = this.opponent(playerId);
         (foe.support || []).forEach((s) => {
           if (!s || s.facedown) return;
@@ -2184,6 +2329,11 @@
           this.state.pending = this._sealPending({ kind: 'scout-rev', player: pid, uid: card.uid, left: 1, free: true, choices: hid.map((l) => ({ target: l.inst.uid, label: 'Verdeckt' })) });
         }
       }
+      if (!card.facedown && !this.state.pending && this._defHas(d2, 'NML_DROP')) {
+        const param = (d2.effects.find((x) => x.code === 'NML_DROP').param) || {};
+        const choices = this._nmlCardTargets(this.player(pid), param);
+        if (choices.length) this.state.pending = this._sealPending({ kind: 'nml-place', player: pid, param: param, prompt: d2.name + ': Abwurf', choices: choices });
+      }
       if (this._defHas(d2, 'HAND_PEEK')) {
         const opp = this.opponent(pid);
         if (opp.hand.length) {
@@ -2419,7 +2569,7 @@
           return { ok: true, need: 'sam' };
         }
         if (loc) {
-          this._evt('shout', { name: 'Dronenkommando', image: 'Dronenkommando.jpg' }, 'Drohnenangriff! (' + dmg + ')');
+          this._evt('shout', { name: 'Drohnenkommando', image: 'Dronenkommando.jpg' }, 'Drohnenangriff! (' + dmg + ')');
           this._applyAirDmg(loc, dmg);
         }
         return { ok: true };
@@ -2596,6 +2746,16 @@
         this.state.pending = this._sealPending({ kind: 'deploy', player: pid, uid: card.uid, facedown: false, free: true });
         card.flags.freePlayOnTurn = this.state.turn;
         return { ok: true, need: 'slot' };
+      }
+      if (pend.kind === 'nml-ability') return this._nmlAbilityResolve(pid, pend.uid, a.target);
+      if (pend.kind === 'nml-section') {
+        const choice = this._nmlSectionChoices(this.player(pid), pend.param).find((c) => c.target === a.target);
+        if (!choice) throw new Error('Ungültiger Abschnitt');
+        this.state.pending = null;
+        this._nmlSectionApply(pid, pend.param, choice);
+        if (pend.card) this.player(pid).grave.push(pend.card);
+        if (this.state.heldAttack) return this._resumeAfterReact(pid);
+        return { ok: true };
       }
       if (pend.kind === 'lay-mine' || pend.kind === 'nml-place') {
         const isMine = pend.kind === 'lay-mine';
@@ -3171,6 +3331,16 @@
         });
         return { ok: true, need: 'target' };
       }
+      if (this._defHas(def, 'NML_SECTION')) {
+        const param = (def.effects.find((x) => x.code === 'NML_SECTION').param) || {};
+        const choices = this._nmlSectionChoices(p, param);
+        if (!choices.length) {
+          p.hand.push(card);
+          return { ok: false, error: 'Kein passender Abschnitt im Niemandsland.', code: 'NO_NML_SLOT' };
+        }
+        this.state.pending = this._sealPending({ kind: 'nml-section', player: p.id, card: card, param: param, prompt: def.name, choices: choices });
+        return { ok: true, need: 'target' };
+      }
       if (this._defHas(def, 'LAY_NML')) {
         const param = (def.effects.find((x) => x.code === 'LAY_NML').param) || {};
         const choices = this._nmlCardTargets(p, param);
@@ -3695,7 +3865,7 @@
       if (pend.kind === 'angel-coin') {
         const loc = this.findInst(pend.unitUid);
         if (pend.card) p.grave.push(pend.card);
-        this._evt('coin', { name: 'Silberner Engel', image: 'Silberner Engel.jpg' }, face === 'kopf' ? 'Kopf — Silberner Engel.' : 'Zahl — kein Schutz.');
+        this._evt('coin', { name: 'Schutzengel', image: 'Silberner Engel.jpg' }, face === 'kopf' ? 'Kopf — Schutzengel.' : 'Zahl — kein Schutz.');
         if (face === 'kopf' && loc) loc.inst.flags.angelUntil = this.state.turn;
         if (this.state.heldAttack) return this._resumeAfterReact();
         return { ok: true, face };
@@ -4323,6 +4493,7 @@
             blocked.flags = blocked.flags || {};
             blocked.flags.sectionBlockSupport = { section, until: this.state.turn };
           }
+          if (par.clearNml) this._nmlClearTargets(p).filter((m) => m.player.id === host.id && m.section === section).forEach((m) => this.clearNml(m.player, m.section, m.row, 'ground'));
           this._log('Abschnitt ' + section + ': Bonus' + (par.atk ? ' +' + par.atk + ' ATK' : '') + (par.def ? ' +' + par.def + ' DEF' : '') + ' (' + applied + ' Einheiten, Aura aktiv).');
         }
       } else if (code === 'DRAW_DISCARD') {
@@ -4547,9 +4718,9 @@
             kind: 'kein_loch',
             bakedDef: false,
           });
-          this._log('Kein Loch schützt Abschnitt ' + sec + '.');
+          this._log('Lücke schließen schützt Abschnitt ' + sec + '.');
         } else {
-          this._log('Kein Loch ohne Abschnitt — kein Effekt.');
+          this._log('Lücke schließen ohne Abschnitt — kein Effekt.');
         }
       } else if (code === 'NEGATE_BONUS' || (code === 'CLEAR_ATK_MALUS' && par.negateBonus)) {
         const loc = this.findInst(targetUid);
@@ -5207,6 +5378,11 @@
           }
         }
       }
+      if (codes.indexOf('NML_ABILITY') >= 0) {
+        const st = this._nmlAbilityState(pid, inst.uid);
+        this.state.pending = this._sealPending({ kind: 'nml-ability', player: pid, uid: inst.uid, prompt: def.name + ' (' + st.cost + ' AP' + (st.loc.zone === 'front' ? ', statt Angriff' : '') + ')', choices: st.choices });
+        return { ok: true, need: 'target' };
+      }
       const hasEquipReveal = codes.indexOf('REVEAL_STRIKE') >= 0 || codes.indexOf('AUFKLAERUNG') >= 0 ||
         (inst.attachments || []).some((eq) => (this.defOf(eq).effects || []).some((x) => x.code === 'REVEAL_STRIKE' || x.code === 'AUFKLAERUNG')) ||
         (inst.flags && inst.flags.equipRevealStrike);
@@ -5489,7 +5665,7 @@
       this._nmlWearWire(A, nml.crossed);
       // mines in front of target
       const mine = tLoc.zone === 'front' ? this.nmlGround(tLoc.player, tLoc.section, tLoc.row) : null;
-      if (mine && this._nmlType(mine) === 'minenfeld' && !this.state._skipMines) {
+      if (mine && this._nmlType(mine) === 'minenfeld' && !this.state._skipMines && !this._defHas(this.defOf(A), 'LUFTLANDUNG')) {
         mine.facedown = false;
         if (mine.flags.decoy) {
           this.clearNml(tLoc.player, tLoc.section, tLoc.row, 'ground');
@@ -5838,7 +6014,7 @@
             const use = Math.min(kl.left, amount);
             amount -= use;
             kl.left -= use;
-            this._log('Kein Loch absorbiert ' + use + ' Schaden.');
+            this._log('Lücke schließen absorbiert ' + use + ' Schaden.');
           }
         }
       }
@@ -5864,7 +6040,7 @@
         amount = Math.max(0, amount - n);
       }
       if (inst && inst.flags && inst.flags.angelUntil === this.state.turn) {
-        this._log('Silberner Engel verhindert Schaden an ' + this.defOf(inst).name + '.');
+        this._log('Schutzengel verhindert Schaden an ' + this.defOf(inst).name + '.');
         return;
       }
       if (amount <= 0) return;
@@ -8155,20 +8331,22 @@
     deploy: { title: "Stellung wählen", pick: "slot", needs: true },
     "fog-place": { title: "Nebel legen", pick: "card", needs: true },
     "nml-place": { title: "Niemandsland", pick: "slot", needs: true },
+    "nml-ability": { title: "Niemandsland-Fähigkeit", pick: "card", needs: true },
+    "nml-section": { title: "Abschnitt wählen", pick: "section", needs: true },
     "attack-target": { title: "Angriffsziel", pick: "card", needs: true },
     equip: { title: "Ausrüstung anlegen", pick: "card", needs: true },
     "discard-hand": { title: "Auf 7 Karten abwerfen", pick: "card", needs: true, multi: true },
     "instant-target": { title: "Ziel wählen", pick: "card", needs: true },
     "react-window": { title: "Feindkontakt!", pick: "card", needs: false },
     sam: { title: "Luftabwehr", pick: "confirm", needs: false },
-    "geist-window": { title: "Geistiger Vorsprung", pick: "confirm", needs: false },
+    "geist-window": { title: "Vorausschauender Gegenstoß", pick: "confirm", needs: false },
     "geist-tgt": { title: "Geist: Ziel", pick: "card", needs: true },
     "geist-unit": { title: "Geist: Einheit", pick: "card", needs: true },
     coin: { title: "Münzwurf", pick: "coin", needs: false },
     "angel-coin": { title: "Münzwurf", pick: "coin", needs: false },
     "resist-coin": { title: "Münzwurf", pick: "coin", needs: false },
     "resist-unit": { title: "Widerstand", pick: "card", needs: true },
-    "angel-unit": { title: "Silberner Engel", pick: "card", needs: true },
+    "angel-unit": { title: "Schutzengel", pick: "card", needs: true },
     "hand-peek": { title: "Handkarten ansehen", pick: "card", needs: true, multi: true },
     "hand-show": { title: "Gezeigte Karten", pick: "confirm", needs: false },
     honors: { title: "Militärische Ehren", pick: "card", needs: true, multi: true },
@@ -8192,7 +8370,7 @@
     verschieben: { title: "Verschieben", pick: "slot", needs: true },
     "move-dest": { title: "Feld wählen", pick: "slot", needs: true },
     "brumm-pick": { title: "Brummbär", pick: "confirm", needs: false },
-    nest: { title: "Verwundetennest", pick: "card", needs: true },
+    nest: { title: "Verwundeten-Sammelstelle", pick: "card", needs: true },
     attrition: { title: "Abnutzung", pick: "card", needs: true },
     briefing: { title: "Lagebesprechung", pick: "card", needs: true },
     "clear-atk": { title: "Räumkommando", pick: "card", needs: true },

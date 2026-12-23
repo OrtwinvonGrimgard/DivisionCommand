@@ -10,14 +10,6 @@ Auf der Kartenfläche steht ein knapper Text (höchstens 120 Zeichen) plus Schl�
 
 > Zerstöre eine eigene Einheit. Spiele eine Einheit aus der Hand in denselben Abschnitt mit Kosten bis Kosten der Zerstörten +1. Heile sie um 1.
 
-## `dc_b_aktenbefehl_887` – Aktenbefehl (Soforteinsatz)
-
-**Fläche:** 1 Einheit +2 DEF; sie darf diesen Zug nicht bewegt werden.
-
-**Volltext:**
-
-> 1 Einheit +2 DEF; sie darf diesen Zug nicht bewegt werden. [Aktenbefehl]
-
 ## `dc_b_bergfuehrer_224` – Bergführer (Einheit)
 
 **Fläche:** Beim Ausspielen: decke einen verdeckten Feind auf. +1 ATK gegen Einheiten, die seit dem letzten Zug eingerückt sind.
@@ -138,14 +130,6 @@ Auf der Kartenfläche steht ein knapper Text (höchstens 120 Zeichen) plus Schl�
 
 > Steilfeuer II. +1 ATK gegen Ziele ohne benachbarte Einheit ihres Besitzers. Zerstört sie im Angriff eine Einheit: decke 1 verdeckte gegnerische Fronteinheit auf.
 
-## `dc_b_kein_streichen_948` – Kein Streichen (Soforteinsatz)
-
-**Fläche:** Spiele eine Infanterie aus der Hand mit 1 weniger (min. 1).
-
-**Volltext:**
-
-> Spiele eine Infanterie aus der Hand mit 1 weniger (min. 1). [Kein Streichen]
-
 ## `dc_b_lafettenwacht_738` – Lafettenwacht (Einheit)
 
 **Fläche:** Steilfeuer II. +1 ATK gegen isolierte Ziele. Zerstört sie im Angriff eine Einheit: decke einen verdeckten Feind auf.
@@ -154,7 +138,7 @@ Auf der Kartenfläche steht ein knapper Text (höchstens 120 Zeichen) plus Schl�
 
 > Steilfeuer II. +1 ATK gegen Ziele ohne benachbarte Einheit ihres Besitzers. Zerstört sie im Angriff eine Einheit: decke 1 verdeckte gegnerische Fronteinheit auf.
 
-## `dc_b_lage_offen_desk_814` – Lage Offen Desk (Unterstützung)
+## `dc_b_lage_offen_desk_814` – Offene Lagezentrale (Unterstützung)
 
 **Fläche:** Abschnitt wählen: eigene Einheiten dort +2 ATK, wenn die Einheit seit deinem letzten Zug nicht versetzt wurde.
 
@@ -218,7 +202,7 @@ Auf der Kartenfläche steht ein knapper Text (höchstens 120 Zeichen) plus Schl�
 
 > Wähle beim Ausspielen einen Abschnitt: eigene Einheiten dort +1 ATK und +1 DEF. Eigene Einheiten im gewählten Abschnitt: Der erste Schaden je Zug sinkt um 1.
 
-## `dc_b_marktvel_876` – Marktvel (Unterstützung)
+## `dc_b_marktvel_876` – Markt von Velis (Unterstützung)
 
 **Fläche:** Abschnitt wählen: eigene Einheiten dort +2 ATK. Dort sinkt der erste Schaden je Zug um 1.
 
@@ -298,7 +282,7 @@ Auf der Kartenfläche steht ein knapper Text (höchstens 120 Zeichen) plus Schl�
 
 > Wähle beim Ausspielen einen Abschnitt: eigene Einheiten dort +1 DEF. Zu Beginn deines Zuges: markiere 1 Feind als beobachtet.
 
-## `dc_b_oliv_halt_830` – Oliv Halt (Soforteinsatz)
+## `dc_b_oliv_halt_830` – Halt in Oliv (Soforteinsatz)
 
 **Fläche:** Wähle eine eigene Einheit: +1 DEF; +1 ATK (Zug), +1 DEF. Wähle einen eigenen Abschnitt: Einheiten dort +1 ATK (Zug).
 
@@ -546,7 +530,7 @@ Auf der Kartenfläche steht ein knapper Text (höchstens 120 Zeichen) plus Schl�
 
 > Eigene Einheiten in einem Abschnitt mit drei eigenen Einheiten haben +1 DEF. Der Fluss hält die Linie.
 
-## `dc_dok_marsch_aus_dem_vollen` – Marsch aus dem Vollen (Doktrin)
+## `dc_dok_marsch_aus_dem_vollen` – Vormarsch mit vollem Nachschub (Doktrin)
 
 **Fläche:** Einheiten kosten 1 AP weniger (min. 1), wenn Unterstützung liegt. Beim Einrücken +1 ATK (Zug) und dauerhaft +1 DEF.
 
@@ -618,7 +602,7 @@ Auf der Kartenfläche steht ein knapper Text (höchstens 120 Zeichen) plus Schl�
 
 > Eigene Angriffe gegen beschädigte Feinde haben +2 ATK. Beim Zerstören ziehst du 1 — der Abschluss bleibt, der Stoß wird knapper.
 
-## `dc_eh_himmel` – Infanteriebataillon Himmelhund (Einheit)
+## `dc_eh_himmel` – Infanteriebataillon Himmelsstürmer (Einheit)
 
 **Fläche:** Schulterschluss nur zu zweit: erst die gewählte, dann die zweite Einheit; 1 AP, beide erschöpft.
 
@@ -722,7 +706,7 @@ Auf der Kartenfläche steht ein knapper Text (höchstens 120 Zeichen) plus Schl�
 
 > Eine eigene Fronteinheit darf in diesem Zug erneut angreifen. Deine nächste Einheit oder Unterstützung kostet 1 AP weniger (mind. 1).
 
-## `dc_np_eldran_sperrdraht_kit` – Sperrdraht-Kit (Ausrüstung)
+## `dc_np_eldran_sperrdraht_kit` – Sperrdraht-Satz (Ausrüstung)
 
 **Fläche:** Einmalig: erster verhinderbarer Treffer am Träger −2.
 
@@ -738,7 +722,7 @@ Auf der Kartenfläche steht ein knapper Text (höchstens 120 Zeichen) plus Schl�
 
 > Träger +2 DEF. Einmalig: Erleidet der Träger erstmals noch positiven, verhinderbaren Schaden, wird dieser Treffer um bis zu 1 verringert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.
 
-## `dc_np_karsk_nachlieferung_koerperteile` – Nachlieferung Körperteile (Soforteinsatz)
+## `dc_np_karsk_nachlieferung_koerperteile` – Prothesen-Nachlieferung (Soforteinsatz)
 
 **Fläche:** Nächste Einheit/Unterstützung kostet 1 AP weniger (mind. 1). Wähle einen Feind: aufdecken, gilt als beobachtet.
 
@@ -778,7 +762,7 @@ Auf der Kartenfläche steht ein knapper Text (höchstens 120 Zeichen) plus Schl�
 
 > Füge einer gegnerischen Fronteinheit 1 Schaden zu. Wähle eine gegnerische Fronteinheit: sie wird aufgedeckt und gilt als beobachtet.
 
-## `dc_np_namar_kai_ohne_schloss` – Kai ohne Schloss (Unterstützung)
+## `dc_np_namar_kai_ohne_schloss` – Unverschlossener Kai (Unterstützung)
 
 **Fläche:** Zugbeginn: ziehe 1 zusätzlich. Zu Beginn deines Zuges: +1 AP.
 
@@ -1042,7 +1026,7 @@ Auf der Kartenfläche steht ein knapper Text (höchstens 120 Zeichen) plus Schl�
 
 > Wähle eine gegnerische Fronteinheit: sie wird aufgedeckt und gilt als beobachtet. Füge einer gegnerischen Fronteinheit 1 Schaden zu.
 
-## `dc_np_vesper_raum_schliessen` – Raum schließen (Soforteinsatz)
+## `dc_np_vesper_raum_schliessen` – Kessel schließen (Soforteinsatz)
 
 **Fläche:** Füge einer gegnerischen Fronteinheit 2 Schaden zu. Nächste Einheit/Unterstützung kostet 1 AP weniger (mind. 1).
 
@@ -1066,7 +1050,7 @@ Auf der Kartenfläche steht ein knapper Text (höchstens 120 Zeichen) plus Schl�
 
 > Zu Beginn jedes deiner Züge: Ziehe 1 zusätzliche Karte, solange diese Unterstützung liegt. Das Handlimit gilt unverändert. Gegnerische Fronteinheiten −1 ATK.
 
-## `dc_np_vesper_verdeckter_rabatt` – Verdeckter Rabatt (Soforteinsatz)
+## `dc_np_vesper_verdeckter_rabatt` – Verdeckte Vergünstigung (Soforteinsatz)
 
 **Fläche:** Nächste Einheit/Unterstützung kostet 1 AP weniger (mind. 1). Ziehe 1 Karte. Heile 1 DEF an einer eigenen Fronteinheit.
 

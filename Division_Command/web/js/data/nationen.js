@@ -653,12 +653,12 @@ window.DC_NATIONS = {
     "bindung": "Modell und Mandat"
   },
   "Namar": {
-    "lore": "Häfen und Rest — Marsch aus dem Vollen und Entsatz",
+    "lore": "Häfen und Rest — Vormarsch mit vollem Nachschub und Entsatz",
     "doktrinen": [
       "dc_dok_marsch_aus_dem_vollen",
       "dc_dok_entsatz"
     ],
-    "stil": "Häfen und Rest — Marsch aus dem Vollen und Entsatz",
+    "stil": "Häfen und Rest — Vormarsch mit vollem Nachschub und Entsatz",
     "deck_name": "Nachschub und Entsatz",
     "deck": [
       "dc_b_kaiwache_481",

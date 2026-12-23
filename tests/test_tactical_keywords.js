@@ -84,8 +84,8 @@ test('Produktions-HTML lädt Karten vor Katalog und Laufzeit nach Engine, vor UI
  assert(files.indexOf('js/engine/tactical_runtime.js')<files.indexOf('js/ui/app.js'));
  for(const f of files.filter(f=>f.includes('tactical')))assert(fs.existsSync(path.join(L.WEB,f)),f);
 });
-test('10 zusätzliche allgemeine Entwürfe, 1757 IDs, kein stiller Austausch',()=>{
- const C=w.DC_CATALOG.cards.filter(c=>c.set!=='test');assert.equal(C.length,1757);assert.equal(new Set(C.map(c=>c.id)).size,1757);
+test('10 zusätzliche allgemeine Entwürfe, 1769 IDs, kein stiller Austausch',()=>{
+ const C=w.DC_CATALOG.cards.filter(c=>c.set!=='test');assert.equal(C.length,1769);assert.equal(new Set(C.map(c=>c.id)).size,1769);
  const a=C.filter(c=>c.set==='set_tactical_review');assert.equal(a.length,10);assert.equal(a.filter(c=>c.typ==='Einheit').length,8);
  for(const c of a){assert.equal(c.nation,'neutral');assert.equal(c.art_status,'platzhalter');assert(!c.image);assert(c.text.length>500 && c.rules.length>=3);assert.equal(c.max_copies,c.rarity==='silver'?2:4);assert(w.DCKw.html(c).includes('kw-reminder'));assert(w.DC_validateDeck(Array(c.max_copies).fill(c.id),[]).ok);assert(!w.DC_validateDeck(Array(c.max_copies+1).fill(c.id),[]).ok);}
  assert.equal(C.filter(c=>c.typ==='Doktrin').length,36);assert.equal(C.filter(c=>c.typ==='Token').length,7);

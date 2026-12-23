@@ -228,7 +228,7 @@ window.DC_SET_TYPES["Unterstützung"] = [
     "status": "live",
     "typ": "Unterstützung",
     "klasse": "",
-    "name": "Dronenkommando",
+    "name": "Drohnenkommando",
     "ap": 2,
     "atk": null,
     "def": null,
@@ -748,7 +748,7 @@ window.DC_SET_TYPES["Unterstützung"] = [
     "status": "live",
     "typ": "Unterstützung",
     "klasse": "",
-    "name": "Verwundetennest",
+    "name": "Verwundeten-Sammelstelle",
     "ap": 1,
     "atk": null,
     "def": null,
@@ -1035,7 +1035,7 @@ window.DC_SET_TYPES["Unterstützung"] = [
     "status": "live",
     "typ": "Unterstützung",
     "klasse": "Unterstützung",
-    "name": "Dunkle Zeile",
+    "name": "Schwarze Liste",
     "ap": 3,
     "atk": 0,
     "def": 0,
@@ -1267,7 +1267,7 @@ window.DC_SET_TYPES["Unterstützung"] = [
     "status": "live",
     "typ": "Unterstützung",
     "klasse": "",
-    "name": "Leises Nein",
+    "name": "Stiller Widerstand",
     "ap": 4,
     "atk": null,
     "def": null,
@@ -1792,7 +1792,7 @@ window.DC_SET_TYPES["Unterstützung"] = [
     "status": "live",
     "typ": "Unterstützung",
     "klasse": "",
-    "name": "Leistungsboard",
+    "name": "Leistungstafel",
     "ap": 3,
     "atk": null,
     "def": null,
@@ -2144,7 +2144,7 @@ window.DC_SET_TYPES["Unterstützung"] = [
     "status": "live",
     "typ": "Unterstützung",
     "klasse": "Unterstützung",
-    "name": "Lage Offen Desk",
+    "name": "Offene Lagezentrale",
     "ap": 4,
     "atk": 0,
     "def": 0,
@@ -2541,7 +2541,7 @@ window.DC_SET_TYPES["Unterstützung"] = [
     "status": "live",
     "typ": "Unterstützung",
     "klasse": "Unterstützung",
-    "name": "Marktvel",
+    "name": "Markt von Velis",
     "ap": 2,
     "atk": 0,
     "def": 0,
@@ -4399,7 +4399,7 @@ window.DC_SET_TYPES["Unterstützung"] = [
     "status": "live",
     "typ": "Unterstützung",
     "klasse": "Unterstützung",
-    "name": "Volle Front-Lager",
+    "name": "Lager der Vollen Front",
     "ap": 4,
     "atk": 0,
     "def": 0,
@@ -5566,7 +5566,7 @@ window.DC_SET_TYPES["Unterstützung"] = [
     "status": "live",
     "typ": "Unterstützung",
     "klasse": "Unterstützung",
-    "name": "Kliniktief",
+    "name": "Tiefklinik",
     "ap": 3,
     "atk": 0,
     "def": 0,
@@ -5761,6 +5761,114 @@ window.DC_SET_TYPES["Unterstützung"] = [
     "image": "unterstuetzung/B458.jpg",
     "max_copies": 1,
     "collector": "B458",
+    "rarity": "bronze"
+  },
+  {
+    "id": "dc_nml_pionierpark",
+    "set": "set_alpha",
+    "status": "live",
+    "typ": "Unterstützung",
+    "klasse": "",
+    "name": "Pionierpark",
+    "ap": 3,
+    "atk": null,
+    "def": null,
+    "tags": [
+      "unterstuetzung",
+      "pionier"
+    ],
+    "text": "1×/Zug, 1 AP: Stacheldraht oder Panzersperre verlegen oder ein Boden-Hindernis räumen.",
+    "effects": [
+      {
+        "code": "NML_ABILITY",
+        "param": {
+          "ap": 1,
+          "reach": "all",
+          "ops": [
+            {
+              "op": "lay",
+              "token": "dc_tok_stacheldraht",
+              "side": "any"
+            },
+            {
+              "op": "lay",
+              "token": "dc_tok_panzersperre",
+              "side": "any"
+            },
+            {
+              "op": "clear"
+            }
+          ]
+        }
+      }
+    ],
+    "flavor": "Alles auf Lager, nichts davon leicht.",
+    "art_status": "platzhalter",
+    "max_copies": 4,
+    "collector": "A211",
+    "rarity": "silver"
+  },
+  {
+    "id": "dc_nml_leuchtbatterie",
+    "set": "set_alpha",
+    "status": "live",
+    "typ": "Unterstützung",
+    "klasse": "",
+    "name": "Leuchtbatterie",
+    "ap": 2,
+    "atk": null,
+    "def": null,
+    "tags": [
+      "unterstuetzung",
+      "aufklaerung"
+    ],
+    "text": "1×/Zug, 1 AP: Leuchtmunition vor eine Einheit.",
+    "effects": [
+      {
+        "code": "NML_ABILITY",
+        "param": {
+          "ap": 1,
+          "reach": "all",
+          "ops": [
+            {
+              "op": "lay",
+              "token": "dc_tok_leuchtmunition",
+              "side": "any"
+            }
+          ]
+        }
+      }
+    ],
+    "flavor": "Licht ist auch Munition.",
+    "art_status": "platzhalter",
+    "max_copies": 4,
+    "collector": "A212",
+    "rarity": "bronze"
+  },
+  {
+    "id": "dc_nml_gasschutzlager",
+    "set": "set_alpha",
+    "status": "live",
+    "typ": "Unterstützung",
+    "klasse": "",
+    "name": "Gasschutzlager",
+    "ap": 2,
+    "atk": null,
+    "def": null,
+    "tags": [
+      "unterstuetzung"
+    ],
+    "text": "Deine Infanterie ist gegen Giftgas immun.",
+    "effects": [
+      {
+        "code": "GAS_SHIELD",
+        "param": {}
+      }
+    ],
+    "flavor": "Größe S ist aus.",
+    "art_status": "platzhalter",
+    "max_copies": 4,
+    "collector": "A213",
     "rarity": "bronze"
   }
 ];

@@ -17,7 +17,9 @@ const C = w.DC_CATALOG.cards, NP = C.filter((c) => c.set === 'set_nation_pool');
 const WL = new Set(['ATTACK_ANY_FRONT', 'ATTACK_SUPPORT', 'AUFKLAERUNG', 'RELOCATE_HIDE', 'FLANK_DEF', 'MECH_AURA', 'FUEHRUNG_V', 'VS_INF', 'IGNORE_DEF', 'FEUERUEBERLEGENHEIT', 'AMBUSH', 'SCHADEN_MINUS', 'HAND_PEEK',
   'BUFF', 'HEAL', 'SELF_DAMAGE', 'EXTRA_ATTACK', 'DEAL_DAMAGE', 'MARK_OBSERVED', 'DRAW', 'DRAW_DISCARD', 'COST_NEXT', 'BUFF_SECTION',
   'EQUIP_STAT', 'EQUIP_IGNORE_FIRST_DAMAGE', 'EQUIP_NEGATE_DAMAGE', 'ON_DESTROY_DRAW', 'EQUIP_ON_ATTACK_DAMAGE', 'CARRIER_FIRST_ATTACK_ATK', 'EQUIP_COND_ATK',
-  'TURN_DRAW', 'TURN_AP', 'REDUCE_DAMAGE', 'AURA_ENEMY_ATK', 'AURA_FRONT_ATK', 'CM']);
+  'TURN_DRAW', 'TURN_AP', 'REDUCE_DAMAGE', 'AURA_ENEMY_ATK', 'AURA_FRONT_ATK', 'CM',
+  // t388: gegen die Engine geprüft in test_nml_cards_t388.js (Mörser, Pioniere).
+  'NML_ABILITY']);
 // t268: CM im Pool nur als Zugbeginn-Heilung (turnheal) und Abschnitts-Aura (aura/section) einer Unterstützung – unten geprüft
 const CM_OK = (c, e) => c.typ === 'Unterstützung' && e.param && (e.param.k === 'turnheal' || (e.param.k === 'aura' && e.param.scope === 'section'));
 
@@ -68,7 +70,7 @@ for (const n of nations) {
 // Freier Deckbau über Nationen (Entscheidung Nov 2026): Pools sind Identität, keine Sperre.
 {
   const deckable = C.filter((c) => !['Doktrin', 'Token', 'Asset'].includes(c.typ) && !c.id.startsWith('t_'));
-  assert.equal(deckable.length, 1714, 'alle Deckkarten');
+  assert.equal(deckable.length, 1726, 'alle Deckkarten');
   const four = nations.slice(0, 4), cross = [];
   for (const n of four) C.filter((c) => c.nation === n && c.typ !== 'Doktrin' && c.typ !== 'Token').slice(0, 15).forEach((c) => cross.push(c.id));
   assert.equal(cross.length, 60); assert.equal(new Set(cross.map((id) => C.find((c) => c.id === id).nation)).size, 4);

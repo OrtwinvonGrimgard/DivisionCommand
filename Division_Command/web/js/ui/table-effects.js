@@ -15,7 +15,7 @@
     var dig = false;
     try { dig = !!(engine._isDeployProtected && engine._isDeployProtected(inst)); } catch (e) { if (typeof console !== 'undefined' && console.debug) console.debug('[dc] table-effects.js: ignorierter Fehler', e); }
     if (dig) out.cls.push('fx-shield');
-    if (f.angelUntil === turn) { out.cls.push('fx-shield'); out.badges.push(badge('shield', 'Engel', 'Silberner Engel: kein Schaden in diesem Zug')); }
+    if (f.angelUntil === turn) { out.cls.push('fx-shield'); out.badges.push(badge('shield', 'Engel', 'Schutzengel: kein Schaden in diesem Zug')); }
     if (f.napalm) { out.cls.push('fx-burn'); out.badges.push(badge('burn', 'Brand', 'Napalm: 1 Schaden zu Beginn jedes eigenen Zugs des Besitzers')); }
     var ex = null;
     try { ex = engine.explainStats ? engine.explainStats(inst) : null; } catch (e) { if (typeof console !== 'undefined' && console.debug) console.debug('[dc] table-effects.js: ignorierter Fehler', e); }
@@ -59,7 +59,7 @@
       if (a.def) parts.push((a.def > 0 ? '+' : '') + a.def + ' DEF');
       add(a.section, (a.atk < 0 || a.def < 0) ? 'sec-debuff' : 'sec-buff', 'Abschnitt: ' + (parts.join(', ') || 'Effekt') + (a.filter ? ' (' + a.filter + ')' : '') + (a.untilTurn > turn ? ' bis nächster Zug' : ' in diesem Zug'));
     });
-    if (f.keinLoch && f.keinLoch.until === turn && f.keinLoch.left > 0) add(f.keinLoch.section, 'sec-shield', 'Kein Loch: absorbiert noch ' + f.keinLoch.left + ' Schaden');
+    if (f.keinLoch && f.keinLoch.until === turn && f.keinLoch.left > 0) add(f.keinLoch.section, 'sec-shield', 'Lücke schließen: absorbiert noch ' + f.keinLoch.left + ' Schaden');
     if (mine) (f.sectionEnterDamage || []).forEach(function (t) {
       if (t && t.until >= turn) add(t.section, 'sec-trap', 'Falle: Einrückende erleiden ' + t.value + ' Schaden');
     });

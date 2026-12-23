@@ -1,6 +1,6 @@
 {
- "remaining_count": 11,
- "done_generated": 640,
+ "remaining_count": 23,
+ "done_generated": 664,
  "cards": [
   {
    "id": "dc_tok_stacheldraht",
@@ -105,6 +105,146 @@
    "flavor": null
   },
   {
+   "id": "dc_nml_pionierzug",
+   "name": "Pionierzug",
+   "typ": "Einheit",
+   "nation": null,
+   "rarity": "silver",
+   "klasse": "Infanterie",
+   "tags": [
+    "einheit",
+    "infanterie",
+    "pionier"
+   ],
+   "ap": 2,
+   "atk": 1,
+   "def": 3,
+   "text": "1 AP, statt Angriff: im Abschnitt Stacheldraht verlegen oder ein Boden-Hindernis räumen.",
+   "flavor": "Erst der Draht, dann der Kaffee."
+  },
+  {
+   "id": "dc_nml_fallschirmjaeger",
+   "name": "Fallschirmjägerzug",
+   "typ": "Einheit",
+   "nation": null,
+   "rarity": "silver",
+   "klasse": "Infanterie",
+   "tags": [
+    "einheit",
+    "infanterie",
+    "luftlande",
+    "fallschirm"
+   ],
+   "ap": 3,
+   "atk": 3,
+   "def": 2,
+   "text": "Ignoriert Boden-Hindernisse. Beim Ausspielen: wirf Nebel vor eine Einheit ab.",
+   "flavor": "Von oben sieht jeder Zaun klein aus."
+  },
+  {
+   "id": "dc_nml_gasschutztrupp",
+   "name": "Gasschutztrupp",
+   "typ": "Einheit",
+   "nation": null,
+   "rarity": "bronze",
+   "klasse": "Infanterie",
+   "tags": [
+    "einheit",
+    "infanterie",
+    "gasmaske"
+   ],
+   "ap": 2,
+   "atk": 2,
+   "def": 3,
+   "text": "Gegen Giftgas immun. 1 AP, statt Angriff: Gas oder Nebel im Abschnitt vertreiben.",
+   "flavor": "Wer die Maske vergisst, vergisst nur einmal."
+  },
+  {
+   "id": "dc_nml_gaswerfer",
+   "name": "Gaswerfertrupp",
+   "typ": "Einheit",
+   "nation": null,
+   "rarity": "gold",
+   "klasse": "Artillerie",
+   "tags": [
+    "einheit",
+    "artillerie",
+    "gasmaske"
+   ],
+   "ap": 3,
+   "atk": 2,
+   "def": 2,
+   "text": "Gegen Giftgas immun. 2 AP, statt Angriff: Giftgas vor einen Gegner im Abschnitt.",
+   "flavor": "Der Wind hat das letzte Wort."
+  },
+  {
+   "id": "dc_nml_leuchtspaeher",
+   "name": "Leuchtspähtrupp",
+   "typ": "Einheit",
+   "nation": null,
+   "rarity": "bronze",
+   "klasse": "Aufklärung",
+   "tags": [
+    "einheit",
+    "aufklaerung"
+   ],
+   "ap": 2,
+   "atk": 2,
+   "def": 2,
+   "text": "1 AP, statt Angriff: Leuchtmunition vor einen Gegner im Abschnitt.",
+   "flavor": "Ein Schuss, und die Nacht ist vorbei."
+  },
+  {
+   "id": "dc_nml_pionierpark",
+   "name": "Pionierpark",
+   "typ": "Unterstützung",
+   "nation": null,
+   "rarity": "silver",
+   "klasse": "",
+   "tags": [
+    "unterstuetzung",
+    "pionier"
+   ],
+   "ap": 3,
+   "atk": null,
+   "def": null,
+   "text": "1×/Zug, 1 AP: Stacheldraht oder Panzersperre verlegen oder ein Boden-Hindernis räumen.",
+   "flavor": "Alles auf Lager, nichts davon leicht."
+  },
+  {
+   "id": "dc_nml_leuchtbatterie",
+   "name": "Leuchtbatterie",
+   "typ": "Unterstützung",
+   "nation": null,
+   "rarity": "bronze",
+   "klasse": "",
+   "tags": [
+    "unterstuetzung",
+    "aufklaerung"
+   ],
+   "ap": 2,
+   "atk": null,
+   "def": null,
+   "text": "1×/Zug, 1 AP: Leuchtmunition vor eine Einheit.",
+   "flavor": "Licht ist auch Munition."
+  },
+  {
+   "id": "dc_nml_gasschutzlager",
+   "name": "Gasschutzlager",
+   "typ": "Unterstützung",
+   "nation": null,
+   "rarity": "bronze",
+   "klasse": "",
+   "tags": [
+    "unterstuetzung"
+   ],
+   "ap": 2,
+   "atk": null,
+   "def": null,
+   "text": "Deine Infanterie ist gegen Giftgas immun.",
+   "flavor": "Größe S ist aus."
+  },
+  {
    "id": "dc_so_stacheldraht",
    "name": "Drahtverhau",
    "typ": "Soforteinsatz",
@@ -188,6 +328,74 @@
    "def": null,
    "text": "Lege verdeckt eine Attrappe vor eine eigene Einheit. Sie sieht aus wie ein Minenfeld und tut nichts.",
    "flavor": "Umgegrabene Erde und ein ernstes Gesicht."
+  },
+  {
+   "id": "dc_nml_nebelteppich",
+   "name": "Nebelteppich",
+   "typ": "Soforteinsatz",
+   "nation": null,
+   "rarity": "silver",
+   "klasse": "",
+   "tags": [
+    "soforteinsatz",
+    "nebel"
+   ],
+   "ap": 2,
+   "atk": null,
+   "def": null,
+   "text": "Wähle einen Abschnitt: Nebel vor jede Einheit dort.",
+   "flavor": "Irgendwo da drin ist der Feind. Oder wir."
+  },
+  {
+   "id": "dc_nml_sprenggasse",
+   "name": "Sprenggasse",
+   "typ": "Soforteinsatz",
+   "nation": null,
+   "rarity": "bronze",
+   "klasse": "",
+   "tags": [
+    "soforteinsatz",
+    "pionier"
+   ],
+   "ap": 1,
+   "atk": null,
+   "def": null,
+   "text": "Wähle einen Abschnitt: räume dort Boden-Hindernisse (eigene nur feindlich gelegte). Ziehe 1 Karte.",
+   "flavor": "Kurz die Ohren zu."
+  },
+  {
+   "id": "dc_nml_leuchtschirm",
+   "name": "Leuchtschirm-Abwurf",
+   "typ": "Soforteinsatz",
+   "nation": null,
+   "rarity": "silver",
+   "klasse": "",
+   "tags": [
+    "soforteinsatz",
+    "abwurf"
+   ],
+   "ap": 1,
+   "atk": null,
+   "def": null,
+   "text": "Wähle einen gegnerischen Abschnitt: Leuchtmunition vor jede Einheit dort.",
+   "flavor": "Von oben gibt es keine Verstecke."
+  },
+  {
+   "id": "dc_nml_versorgungsabwurf",
+   "name": "Versorgungsabwurf",
+   "typ": "Soforteinsatz",
+   "nation": null,
+   "rarity": "silver",
+   "klasse": "",
+   "tags": [
+    "soforteinsatz",
+    "abwurf"
+   ],
+   "ap": 2,
+   "atk": null,
+   "def": null,
+   "text": "Eigener Abschnitt: Gas vertreiben, Einheiten heilen 1. Ziehe 1 Karte.",
+   "flavor": "Filter, Verband, Schokolade."
   }
  ]
 }

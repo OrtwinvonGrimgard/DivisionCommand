@@ -716,7 +716,7 @@
       eventPlaying = false; eventFlying = false;
       var ov = $('#overlay');
       if (ov) ov.style.display = 'none';
-      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.712 Alpha');
+      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.714 Alpha');
       window.dcTimerHold = true;
       render();
       // t256: Münzwurf erst nach dem Einblend-Countdown zeigen. Vorher lag er unter dem
@@ -1631,7 +1631,7 @@
     }
     if (pend.kind === 'geist-window') {
       var ov = $('#overlay');
-      ov.innerHTML = '<div class="modal"><h2>Geistiger Vorsprung</h2><p>' + escapeHtml(pend.prompt || 'Angriff') +
+      ov.innerHTML = '<div class="modal"><h2>Vorausschauender Gegenstoß</h2><p>' + escapeHtml(pend.prompt || 'Angriff') +
         '</p><p>Eine eigene Einheit sofort angreifen lassen?</p>' +
         '<button type="button" class="primary" id="gv-yes">Vorsprung nutzen</button> ' +
         '<button type="button" id="gv-no">Angriff durchlassen</button></div>';
@@ -1692,7 +1692,7 @@
       if (c.section && String(c.target || '').indexOf('sec:') === 0) {
         return '<button type="button" class="pick-section' + (on ? ' on' : '') + '" data-i="' + i + '" data-section="' + c.section + '" data-side="' + (c.side || 'own') + '">' + escapeHtml(c.label || c.section) + '</button>';
       }
-      if (pend.kind === 'clear-mine') {
+      if (pend.kind === 'clear-mine' || pend.kind === 'nml-ability') {
         return '<button type="button" class="pick-nml" data-i="' + i + '">' + escapeHtml(c.label) + '</button>';
       }
       if (c.slot) {
@@ -1743,7 +1743,7 @@
     var extra = '';
     if (((pend.kind === 'instant-target' || pend.kind === 'honors' || pend.kind === 'mass-pick' || pend.kind === 'mob-pick' || pend.kind === 'rations' || pend.kind === 'discard-hand') && pend.upto) || pend.kind === 'mass-pick') extra = '<button type="button" class="primary" id="btn-confirm-tg">Auswahl bestätigen</button> ';
     var ov = $('#overlay');
-    ov.innerHTML = '<div class="modal"><h2>' + title + '</h2><p class="tiny">' + (pend.kind === 'instant-section' ? 'Abschnitt antippen (auch direkt auf der Front).' : pend.kind === 'tac-break' ? 'Nachbarfeld wählen oder die kostenlose Reaktion ablehnen. Schaden und Ausrüstung bleiben erhalten.' : /^tac-/.test(pend.kind) ? 'Karte oder Abschnitt antippen. Kosten erst nach der vollständigen gültigen Wahl.' : 'Karte antippen. Goldener Rand = Zeiger. Kleinere Karte = gewählt.') + '</p><div class="choices pick-row">' + buttons +
+    ov.innerHTML = '<div class="modal"><h2>' + title + '</h2><p class="tiny">' + (pend.kind === 'instant-section' || pend.kind === 'nml-section' ? 'Abschnitt antippen (auch direkt auf der Front).' : pend.kind === 'nml-ability' ? 'Wirkmittel und Feld wählen. Kosten erst nach der Wahl.' : pend.kind === 'tac-break' ? 'Nachbarfeld wählen oder die kostenlose Reaktion ablehnen. Schaden und Ausrüstung bleiben erhalten.' : /^tac-/.test(pend.kind) ? 'Karte oder Abschnitt antippen. Kosten erst nach der vollständigen gültigen Wahl.' : 'Karte antippen. Goldener Rand = Zeiger. Kleinere Karte = gewählt.') + '</p><div class="choices pick-row">' + buttons +
 
       '</div>' + extra + '<button type="button" id="btn-cancel-pend"' + (pend.kind === 'tac-discard' || pend.kind === 'tac-aura-section' ? ' disabled title="Diese Auswahl ist verpflichtend"' : '') + '>Abbrechen</button></div>';
     hideHover();
@@ -2150,9 +2150,9 @@
     clearTargetHighlights();
     var pend = engine && engine.state && engine.state.pending;
     if (!pend || !pend.choices) return;
-    var kinds = { 'attack-target': 1, 'instant-target': 1, napalm: 1, 'air-strike': 1, feint: 1, drone: 1, 'instant-section': 1, 'own-bonus': 1 };
+    var kinds = { 'attack-target': 1, 'instant-target': 1, napalm: 1, 'air-strike': 1, feint: 1, drone: 1, 'instant-section': 1, 'nml-section': 1, 'own-bonus': 1 };
     if (!kinds[pend.kind]) return;
-    if (pend.kind === 'instant-section') {
+    if (pend.kind === 'instant-section' || pend.kind === 'nml-section') {
       var secOwn = {};
       var secEnemy = {};
       (pend.choices || []).forEach(function (c) {
@@ -2722,7 +2722,7 @@
   function showActChooser(loc, d, viewer) {
     var canAtk = !loc.inst.facedown && !loc.inst.attackUsed && !(loc.inst.flags && loc.inst.flags.exhausted);
     var canAb = (d.effects || []).some(function (x) {
-      return x.code === 'REVEAL_STRIKE' || x.code === 'VERSCHIEBEN' || x.code === 'AUFKLAERUNG' || x.code === 'FOG_TOKEN';
+      return x.code === 'REVEAL_STRIKE' || x.code === 'VERSCHIEBEN' || x.code === 'AUFKLAERUNG' || x.code === 'FOG_TOKEN' || x.code === 'NML_ABILITY';
     });
     var canRev = !!loc.inst.facedown;
     if (!canAtk && !canAb && !canRev) {
@@ -3102,7 +3102,7 @@
         var exSec = engine.explainPlay ? engine.explainPlay(viewer, uid) : { ok: true };
         if (!exSec.ok) { rejectPlay(viewer, uid, exSec.reason, { code: exSec.code, raw: exSec.raw, via: 'drop' }); return; }
         dispatch({ type: 'PLAY', player: viewer, uid: uid });
-        if (engine.state.pending && engine.state.pending.kind === 'instant-section' && sec) {
+        if (engine.state.pending && (engine.state.pending.kind === 'instant-section' || engine.state.pending.kind === 'nml-section') && sec) {
           dispatch({ type: 'CHOOSE_TARGET', player: viewer, target: 'sec:' + side + ':' + sec });
         }
         return;
@@ -3270,7 +3270,7 @@
       var prevClick = slot.onclick;
       slot.addEventListener('click', function (ev) {
         var pend = engine.state.pending;
-        if (!pend || pend.kind !== 'instant-section' || pend.player !== viewer) return;
+        if (!pend || (pend.kind !== 'instant-section' && pend.kind !== 'nml-section') || pend.player !== viewer) return;
         var sec = slot.getAttribute('data-section');
         if (!sec) return;
         var side = slot.closest('#enemy-front') ? 'enemy' : 'own';
