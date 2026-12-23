@@ -61,7 +61,7 @@ Object.values(renames).forEach((n) => eq(names.filter((x) => x === n.toLowerCase
 C.forEach((c) => ok(!/\[[A-ZÄÖÜ][^\]]*\]/.test(c.text || ''), 'kein Klammer-Vermerk im Text: ' + c.id));
 const newArt = fs.readdirSync(path.join(L.WEB, 'assets/cards/art-v2'));
 ['dc_b_auenheim_hof_904', 'dc_b_lydon_traeger_791', 'dc_b_volle_kolonne_488'].forEach((id) => ok(newArt.includes(id + '.jpg'), 'neues Motiv ' + id));
-eq(C.length, 1769, 'Katalog');
+eq(C.length, 1772, 'Katalog');
 
 // ---- 2) Pioniere
 {

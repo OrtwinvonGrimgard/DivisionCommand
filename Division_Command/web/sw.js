@@ -1,8 +1,8 @@
 /**
- * Service Worker: legt das Offline-Cache (`divcmd-alpha49m`) für App-Shell
+ * Service Worker: legt das Offline-Cache (`divcmd-alpha49n`) für App-Shell
  * und Kern-Assets an. Bei geänderten Karten/Assets die Cache-Version erhöhen.
  */
-const CACHE = 'divcmd-alpha49m';
+const CACHE = 'divcmd-alpha49n';
 const ASSETS = [
   './',
   './index.html',
@@ -59,6 +59,16 @@ const ASSETS = [
   './js/data/keywords.js',
   './js/data/sets/types/doktrinen.js',
   './js/data/sets/types/tokens.js',
+  './assets/cards/tokens/MINE.png',
+  './assets/cards/tokens/SCHEINMINE.png',
+  './assets/cards/tokens/STACHELDRAHT.png',
+  './assets/cards/tokens/PANZERSPERRE.png',
+  './assets/cards/tokens/KRATER.png',
+  './assets/cards/tokens/NEBEL.png',
+  './assets/cards/tokens/GIFTGAS.png',
+  './assets/cards/tokens/LEUCHTMUNITION.png',
+  './assets/cards/tokens/GASSCHUTZ.png',
+  './assets/cards/tokens/LUFTLANDUNG.png',
   './js/data/sets/types/infanterie.js',
   './js/data/sets/types/panzer.js',
   './js/data/sets/types/artillerie.js',
@@ -1869,6 +1879,15 @@ const THUMBS = [
   './assets/cards/faces-v2-thumb/dc_tac_unterstutzungsgruppe_am_flugel.webp',
   './assets/cards/faces-v2-thumb/dc_tac_vorgeschobener_meldetrupp.webp',
   './assets/cards/faces-v2-thumb/dc_tok_minenfeld.webp',
+  './assets/cards/faces-v2-thumb/dc_tok_gasschutz.webp',
+  './assets/cards/faces-v2-thumb/dc_tok_giftgas.webp',
+  './assets/cards/faces-v2-thumb/dc_tok_krater.webp',
+  './assets/cards/faces-v2-thumb/dc_tok_leuchtmunition.webp',
+  './assets/cards/faces-v2-thumb/dc_tok_luftlandung.webp',
+  './assets/cards/faces-v2-thumb/dc_tok_nebel.webp',
+  './assets/cards/faces-v2-thumb/dc_tok_panzersperre.webp',
+  './assets/cards/faces-v2-thumb/dc_tok_scheinmine.webp',
+  './assets/cards/faces-v2-thumb/dc_tok_stacheldraht.webp',
 ];
 /* t373 (0.698): Kleinbilder und Kartenbilder liegen in versionsfesten Caches. Ein neuer Cache-Name (Update)
    lädt sie deshalb nicht erneut; geprüft wird über die genaue URL (inklusive ?v=), damit geänderte Bilder neu kommen. */

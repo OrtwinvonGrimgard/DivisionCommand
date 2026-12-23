@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Division Command 0.714 Alpha</title>
+  <title>Division Command 0.716 Alpha</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#12140f">
   <link rel="stylesheet" href="css/app.css?v=t265">
@@ -48,7 +48,7 @@
   <template id="match-tpl">
   <div id="app">
     <header class="topbar">
-      <h1>DIVISION COMMAND <span class="ver">0.714 α</span></h1>
+      <h1>DIVISION COMMAND <span class="ver">0.716 α</span></h1>
       <div class="hud-center">
         <div class="hud-scn"><span id="hud-scn">Gefecht</span><span class="nowplay" id="nowplay"></span></div>
         <div class="meta" id="turnmeta">Lobby</div>
@@ -188,7 +188,7 @@
   <audio id="bgm" autoplay preload="auto" src="assets/audio/menue/Division%20Command%20(Remastered).wav"></audio>
   <audio id="bgm-battle" preload="auto"></audio>
   <div id="kick-veil"><p id="kick-msg">Viel Glück</p></div>
-  <div id="dc-version">Alpha 0.714</div>
+  <div id="dc-version">Alpha 0.716</div>
 
   <div id="title-root" class="boot-intro">
       <div class="title-world" id="title-world" aria-hidden="true">
@@ -201,7 +201,7 @@
       </div>
       <div class="title-brand">
         <img class="title-logo" src="assets/title-logo.png?v=6" alt="Division Command" width="1381" height="507">
-        <p class="sub ver-big" hidden>Alpha 0.714</p>
+        <p class="sub ver-big" hidden>Alpha 0.716</p>
       </div>
     <div class="title-panel" id="menu-panel">
       <div id="scr-boot" class="screen on splash">
@@ -301,7 +301,7 @@
 
       <div id="scr-library" class="screen">
         <h1 class="page-title">BIBLIOTHEK</h1>
-        <p class="tiny" id="lib-build">Stand 0.714</p>
+        <p class="tiny" id="lib-build">Stand 0.716</p>
         <p class="tiny lib-hint">Klick = große Ansicht · Doppelklick = eine Kopie ins Deck · im Deck: Doppelklick legt zurück. Kopien: Gold 1× · Silber 2× · Bronze 4× · 2 verschiedene Doktrinen.</p>
         <div class="lib-wrap">
           <div class="lib-main">
@@ -557,7 +557,7 @@
             </div>
 <button type="button" data-hilfe="stand">Entwicklungsstand</button>
             <div class="hilfe-sub" data-for="stand">
-              <button type="button" data-jump="version">Version 0.714</button>
+              <button type="button" data-jump="version">Version 0.716</button>
               <button type="button" data-jump="stand-engine">Regeln & Engine</button>
               <button type="button" data-jump="karten">Karten & Grafik</button>
               <button type="button" data-jump="stand-bot">Bot & Balance</button>
@@ -805,7 +805,8 @@
 
             <article class="hilfe-page dossier" id="hilfe-stand">
               <p class="tiny">Stand 12.&nbsp;November&nbsp;2026, nachgezählt im Code auf <code>main</code> nach t270 (Analyse t265, Kartenreparatur t267, Balance und Eindeutigkeit t268, einheitliche Schrift t270, Analyse t271). Alle Zahlen stammen aus Katalog, Tests und Messdateien im Repo.</p>
-              <h2 id="version">Version 0.714 Alpha</h2>
+              <h2 id="version">Version 0.716 Alpha</h2>
+              <p>Gesetzte Version 0.716 (Tag v0.716 vom 23.&nbsp;12.&nbsp;2026). Gegenüber 0.714: <b>Marken für alle Wirkmittel.</b> Neue Bildmarken für Stacheldraht, Panzersperre, Granattrichter, Nebel, Giftgas, Leuchtmunition und Scheinmine sowie Statusmarken Gasschutz und Luftlandung: im Niemandsland, an der Einheit und in der Kartenbibliothek. Offline-Cache: <code>divcmd-alpha49n</code>.</p>
               <p>Gesetzte Version 0.714 (Tag v0.714 vom 23.&nbsp;12.&nbsp;2026). Gegenüber 0.712: <b>Karten-Fixes und neue Wirkmittel im Niemandsland.</b> 171 Kartennamen auf klares Deutsch umgestellt, 24 unpassende Motive ersetzt. Zwölf neue Karten (Pioniere, Fallschirmjäger, Gasschutz, Gaswerfer, Leuchtspäher, drei Unterstützungen, vier Soforteinsätze). Mörser verschießen Nebelgranaten. Offline-Cache: <code>divcmd-alpha49m</code>.</p>
               <p>Gesetzte Version 0.712 (Tag v0.712 vom 23.&nbsp;12.&nbsp;2026). Gegenüber 0.710: <b>Niemandsland mit zwei Schichten.</b> Boden (Minenfeld, Stacheldraht, Panzersperre, Granattrichter) und Luft (Nebel, Giftgas, Leuchtmunition) liegen getrennt. Neue Karten: Drahtverhau, Höckersperre, Gasangriff, Leuchtkugeln, Scheinmine. Schweres Steilfeuer reißt Trichter. Behoben: Geister-Minen, ewiger Nebel, Räumung von Nebel durch Räumkommando, wirkungslose Pionier-Räumung, Deckung durch beliebige Token. Offline-Cache: <code>divcmd-alpha49l</code>.</p>
               <p>Gesetzte Version 0.710 (Tag v0.710 vom 20.&nbsp;12.&nbsp;2026). Gegenüber 0.708: <b>Gefechtsregeln angepasst.</b> Das Gefecht wird mit 7 Handkarten gespielt (Starthand 5 → 7, Handlimit 7 unverändert; Mulligan zieht 7) und geht um 10 Siegpunkte statt 5 (<code>trophy_vp_to_win</code> / <code>vp_to_win</code> 5 → 10). Die Siegpunkt-Frontskala zeigt bei mehr als 5 SP zwei kompakte Fünferreihen. Kampagne/Roguelite (Starthand 5, 5 SP, Boss 6 SP) und Tutorial (5 SP) bleiben unverändert. Offline-Cache: <code>divcmd-alpha49k</code>.</p>
@@ -940,6 +941,7 @@
                   <tr><td>20.&nbsp;11.</td><td>t318 / Version 0.636: Neue Kartengrafik (Stil der kleinen Karten, eigenes festes Muster je Karte), Ausrüstung mit Winkeln je Stufe, Vorschaubilder für Laufband, Muster im Editor neu würfeln.</td></tr>
                   <tr><td>20.&nbsp;12.</td><td>t386 / Version 0.710: Gefecht auf 7 Handkarten (Starthand 5→7, Handlimit 7) und 10 Siegpunkte (5→10) umgestellt; zweireihige SP-Frontskala bei &gt;5 SP; Kampagne/Roguelite (5 Starthand, 5 SP / Boss 6 SP) und Tutorial (5 SP) unverändert; Cache divcmd-alpha49k.</td></tr>
                   <tr><td>23.&nbsp;12.</td><td>t388 / Version 0.714: Karten-Fixes (171 Namen, 24 Motive), zwölf neue Niemandsland-Karten, Fähigkeiten für Pioniere und Mörser.</td></tr>
+                  <tr><td>23.&nbsp;12.</td><td>t389 / Version 0.716: Bildmarken für alle Niemandsland-Wirkmittel und Statusmarken Gasschutz und Luftlandung.</td></tr>
                   <tr><td>23.&nbsp;12.</td><td>t387 / Version 0.712: Niemandsland mit zwei Schichten (Boden und Luft), sieben Kampfmittel, fünf neue Karten, fünf Fehler behoben.</td></tr>
                   <tr><td>18.&nbsp;12.</td><td>t381 / Version 0.708: Offiziersakte (Charakterwahl) neu geordnet – Auswahl links, Porträt rechts, freie Bildmitte, mehr vom Hintergrundbild sichtbar.</td></tr>
                   <tr><td>18.&nbsp;12.</td><td>t380 / Version 0.706: Mützen-Layer (Schirmmütze + Feldmütze bzw. Barett) für die übrigen 11 Nationen – alle 16 Nationen in der Offiziersakte vollständig.</td></tr>
@@ -1121,7 +1123,7 @@
       });
     }
     (function () {
-      document.title = window.DC_BUILD_LABEL || 'Division Command 0.714 Alpha';
+      document.title = window.DC_BUILD_LABEL || 'Division Command 0.716 Alpha';
       var dcVer = document.getElementById('dc-version');
       if (dcVer) dcVer.textContent = 'Alpha ' + (window.DC_VERSION || '0.624');
       var bgm = document.getElementById('bgm');

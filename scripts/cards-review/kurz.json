@@ -214,6 +214,21 @@
   "gekuerzt": false,
   "keywords": []
  },
+ "dc_tok_scheinmine": {
+  "kurz": "Attrappe im Niemandsland: liegt verdeckt wie ein Minenfeld und löst nichts aus.",
+  "gekuerzt": false,
+  "keywords": []
+ },
+ "dc_tok_gasschutz": {
+  "kurz": "Statusmarke: Diese Einheit ist gegen Giftgas geschützt (Gasmaske oder Gasschutzlager).",
+  "gekuerzt": false,
+  "keywords": []
+ },
+ "dc_tok_luftlandung": {
+  "kurz": "Statusmarke: Angriffe dieser Einheit ignorieren Boden-Hindernisse im Niemandsland, auch Minenfelder.",
+  "gekuerzt": false,
+  "keywords": []
+ },
  "dc_eh_freiwilligenzug": {
   "kurz": "Kostet 1 weniger, wenn in diesem Zug schon Infanterie gespielt wurde.",
   "gekuerzt": false,

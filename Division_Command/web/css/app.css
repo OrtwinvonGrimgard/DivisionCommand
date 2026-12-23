@@ -632,6 +632,17 @@ button:disabled { opacity: .4; cursor: not-allowed; }
 .nml-cell .nml-ground + .nml-air > .nml-glyph { height: 38%; align-self: flex-start; margin: 2px 0 0 2px; margin-right: auto; }
 #app .slot.nml-cell .unit-name, .nml-cell .unit-name { display: none !important; } /* Name steht im Tooltip; das flache Feld zeigt Zeichen und Zähler */
 .token-tri .nml-glyph { height: 100%; max-width: 100%; }
+/* t389: Bildmarken der Wirkmittel (Dreieck = Boden, Kreis = Luft). */
+.nml-token { display: block; position: relative; filter: drop-shadow(0 1px 2px #000); }
+.nml-cell .nml-tile > img.nml-token, .nml-cell .nml-air > img.nml-token { width: auto; height: 92%; max-width: 92%; object-fit: contain; }
+.nml-cell .nml-air > img.nml-token { height: 78%; opacity: .92; }
+.nml-cell .nml-ground + .nml-air > img.nml-token { height: 48%; align-self: flex-start; margin: 2px auto 0 2px; }
+/* Marke an der Einheit: kleines Eckzeichen, damit Motiv, Name und Werte sichtbar bleiben. */
+#app .slot > .token-tri { position: absolute; z-index: 3; right: 2px; bottom: 20px; width: 30%; max-width: 40px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.token-tri > img.nml-token { width: 100%; height: 100%; object-fit: contain; }
+#app .slot > .token-tri > .table-hidden { position: absolute; inset: 0; min-height: 0; background: #14110d; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+#app .slot > .token-tri > .table-hidden span { display: none; }
+#app .slot > .token-tri > .table-hidden::after { content: "?"; position: absolute; left: 0; right: 0; top: 6%; text-align: center; font: 700 13px/1.2 system-ui, sans-serif; color: #e8dcb8; }
 /* Desktop-Tisch: belegte Felder bleiben in ihrer Reihe (sonst schneiden 56px Mindesthöhe Zeichen und Zähler ab). */
 @media (min-width: 900px) { body:not(.dc-cam) #app .nml-band .nml-row:has(.slot.filled) .slot { min-height: 0 !important; height: 100% !important; } }
 

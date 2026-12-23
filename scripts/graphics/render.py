@@ -90,7 +90,8 @@ def main():
         if c['typ'] == 'Token' and c.get('art_status') != 'platzhalter':
             # Token: try special render; use existing image path as art hint
             tok = WEB / 'assets/cards' / (c.get('image') or 'tokens/MINE.png')
-            art = tok if tok.is_file() else None
+            raw = WEB / 'assets/cards/art-v2' / (i + '.jpg')  # t389: Rohmotiv; den Rahmen setzt render_token
+            art = raw if raw.is_file() else (tok if tok.is_file() else None)
             prov = 'special_token'
         r = {'id': i, 'name': c['name'], 'type': c['typ'], 'nation': c.get('nation') or 'neutral', 'rarity': c.get('rarity'),
              'source_record_sha256': src_sha(c), 'kurz': K.get(i, {}).get('kurz', ''), 'keywords': c.get('keywords') or [],
@@ -135,12 +136,14 @@ def main():
     m = {'version': VERSION, 'catalog_ids': len(recs), 'new_faces': sum(1 for r in recs if r['ready']), 'missing_illustrations': missing,
          'complete': not missing, 'failed': failed, 'records': recs}
     mp.write_text(json.dumps(m, ensure_ascii=False, indent=1) + '\n')
+    TOKEN_MARKS = {c['id']: 'assets/cards/' + c['image'] for c in data['cards'] if c['typ'] == 'Token' and c.get('image')}
     def face_art(r):
         """Lädt oder beschneidet die Kunst für eine Kartenfront."""
         if not r.get('art'): return None
         # Token behält table-art-Semantik (kind rendered); übrige Motivquellen sind artwork
         kind = 'rendered' if r['provenance'] == 'special_token' else 'artwork'
-        return {'kind': kind, 'src': r['art']}
+        # t389: Tokens zeigen am Tisch die gerahmte Marke, nicht das Rohmotiv art-v2/<id>.jpg
+        return {'kind': kind, 'src': TOKEN_MARKS.get(r['id']) or r['art']}
     # t315: Kleinbilder (Laufband, Rundenübersicht, Flugkarten) aus den neuen Faces
     THUMB = 'faces-v2-thumb'; (WEB / 'assets/cards' / THUMB).mkdir(exist_ok=True)
     jobs_t = []

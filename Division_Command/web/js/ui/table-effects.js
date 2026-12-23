@@ -5,7 +5,12 @@
 (function (global) {
   'use strict';
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function badge(k, txt, title) { return { k: k, txt: txt, title: title }; }
+  function badge(k, txt, title, img) { return { k: k, txt: txt, title: title, img: img }; }
+  /* Statusmarke mit Bild aus dem Token-Katalog; ohne Katalogeintrag keine Marke. */
+  function tokenBadge(engine, id) {
+    var d = engine.byId && engine.byId[id];
+    return d && d.image ? badge('token', d.name, d.name + ': ' + d.text.replace(/^Statusmarke: /, ''), 'assets/cards/' + d.image) : null;
+  }
 
   /* Einheitenstatus (Kartenrand + Labels). */
   function unitFx(engine, inst, hidden) {
@@ -34,6 +39,15 @@
     var at = engine.nmlAir && engine.findInst ? engine.findInst(inst.uid) : null;
     var air = at && at.zone === 'front' ? engine.nmlAir(at.player, at.section, at.row) : null;
     if (air && air.flags && air.flags.type === 'nebel') { out.cls.push('fx-fog'); out.badges.push(badge('fog', 'Nebel ' + air.flags.turns, 'Im Nebel, noch ' + air.flags.turns + ' Zug/Züge')); }
+    if (at && at.zone === 'front' && engine._gasProtected && engine._defHas) {
+      var def = engine.defOf(inst), pl = engine.player(at.player);
+      var mask = (def.tags || []).indexOf('gasmaske') >= 0 || (inst.attachments || []).some(function (eq) { return (engine.defOf(eq).tags || []).indexOf('gasmaske') >= 0; });
+      var gasAhead = !!(air && air.flags && air.flags.type === 'giftgas');
+      var gas = (mask || (gasAhead && engine._gasProtected(pl, inst))) && tokenBadge(engine, 'dc_tok_gasschutz');
+      if (gas) out.badges.push(gas);
+      var drop = engine._defHas(def, 'LUFTLANDUNG') && tokenBadge(engine, 'dc_tok_luftlandung');
+      if (drop) out.badges.push(drop);
+    }
     if (f.gasUntil === turn) out.badges.push(badge('debuff', 'Gas −1 ATK', 'Giftgas: −1 ATK bis Zugende'));
     if (f.revealedTurn === turn) { out.cls.push('fx-recon'); out.badges.push(badge('recon', 'Aufgedeckt', 'In diesem Zug aufgedeckt')); }
     out.cls = out.cls.filter(function (c, i, a) { return a.indexOf(c) === i; });
@@ -104,6 +118,7 @@
   function badgesHtml(list) {
     if (!list.length) return '';
     return '<div class="fx-badges">' + list.map(function (b) {
+      if (b.img) return '<img class="fx-token" src="' + esc(b.img) + '" alt="' + esc(b.txt) + '" title="' + esc(b.title) + '">';
       return '<span class="fx-badge fx-b-' + b.k + '" title="' + esc(b.title) + '">' + esc(b.txt) + '</span>';
     }).join('') + '</div>';
   }

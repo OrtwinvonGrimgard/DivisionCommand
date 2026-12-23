@@ -199,17 +199,23 @@
   function nmlGlyph(type) {
     return '<svg class="nml-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (NML_ICONS[type] || NML_ICONS.minenfeld) + '"/></svg>';
   }
+  /** Bildmarke eines Niemandsland-Tokens (Definition mit image); ohne Bild die Strichzeichnung. */
+  function nmlIcon(def, type) {
+    if (!def || !def.image) return nmlGlyph(type);
+    return '<img class="nml-token" draggable="false" alt="' + escapeHtml(def.name || '') + '" src="assets/cards/' + escapeHtml(def.image) + '">';
+  }
   /** Anzeige eines Niemandsland-Tokens: Name, Zähler (2× Ladungen, 2Z Züge) und Tooltip. */
   function nmlTokenView(tok, meId) {
     var f = tok.flags || {};
     var hidden = !!(tok.facedown && f.by !== meId);
     var d = {};
     try { d = engine.defOf(tok) || {}; } catch (e) { d = { name: f.type || 'Token' }; }
+    var art = f.decoy && !hidden && engine.byId.dc_tok_scheinmine || d; // Attrappe: eigene Marke nur für den, der sie sehen darf
     var name = hidden ? 'Verdeckter Token' : (f.decoy ? 'Scheinmine' : d.name);
     var badge = hidden ? '' : (f.turns != null ? f.turns + 'Z' : (f.charges != null && !f.decoy ? f.charges + '×' : ''));
     var text = hidden ? '' : (f.decoy ? 'Attrappe: Sie löst nichts aus.' : (d.text || ''));
     if (tok.facedown && !hidden) name += ' (verdeckt)';
-    return { type: hidden ? '' : String(f.type || ''), def: d, hidden: hidden, name: name, badge: badge, title: name + (badge ? ' · ' + badge : '') + (text ? ' – ' + text : '') };
+    return { type: hidden ? '' : String(f.type || ''), def: d, art: art, hidden: hidden, name: name, badge: badge, title: name + (badge ? ' · ' + badge : '') + (text ? ' – ' + text : '') };
   }
   function nmlBadge(v) { return v.badge ? '<span class="nml-badge">' + escapeHtml(v.badge) + '</span>' : ''; }
   /** Ein Niemandsland-Feld: Boden-Token als Basis, Luft-Token halbtransparent darüber. */
@@ -221,10 +227,10 @@
     var base = '';
     if (gv) {
       if (gv.hidden) base = tableArt(gv.def, true);
-      else base = '<div class="nml-tile">' + nmlGlyph(gv.type) + '</div>';
+      else base = '<div class="nml-tile">' + nmlIcon(gv.art, gv.type) + '</div>';
       base = '<div class="nml-ground nml-' + (gv.type || 'hidden') + '">' + base + nmlBadge(gv) + '</div>';
     }
-    var over = av ? '<div class="nml-air nml-' + av.type + '">' + (av.type === 'nebel' && a.image ? tableArt({ name: av.name, image: a.image }, false) : '') + nmlGlyph(av.type) + nmlBadge(av) + '</div>' : '';
+    var over = av ? '<div class="nml-air nml-' + av.type + '">' + nmlIcon(av.art, av.type) + nmlBadge(av) + '</div>' : '';
     var names = [gv, av].filter(Boolean);
     return '<div class="slot filled nml-cell' + (gv && gv.hidden && !av ? ' facedown' : '') + '" data-uid="' + (g || a).uid + '" title="' +
       escapeHtml(names.map(function (v) { return v.title; }).join(' | ')) + '">' + base + over +
@@ -716,7 +722,7 @@
       eventPlaying = false; eventFlying = false;
       var ov = $('#overlay');
       if (ov) ov.style.display = 'none';
-      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.714 Alpha');
+      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.716 Alpha');
       window.dcTimerHold = true;
       render();
       // t256: Münzwurf erst nach dem Einblend-Countdown zeigen. Vorher lag er unter dem
@@ -2219,8 +2225,8 @@
       if (tok) {
         var cls = mine ? 'for-enemy' : 'for-me';
         var hiddenTok = !!(tok.facedown && !mine);
-        var mineTok = !tok.flags || tok.flags.type === 'minenfeld';
-        tokHtml = '<div class="token-tri ' + cls + '">' + (hiddenTok || mineTok ? tableArt(engine.defOf(tok), tok.facedown) : nmlGlyph(tok.flags.type)) + '</div>';
+        var tv = nmlTokenView(tok, mine ? locu.player : 1 - locu.player);
+        tokHtml = '<div class="token-tri ' + cls + '">' + (hiddenTok ? tableArt(tv.def, true) : nmlIcon(tv.art, tv.type)) + '</div>';
       }
     }
     var dig = isDigInProtected(inst);

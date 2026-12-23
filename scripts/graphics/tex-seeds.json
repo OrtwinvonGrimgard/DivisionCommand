@@ -1763,12 +1763,15 @@
   "dc_tac_taktische_verkehrsleitstelle": 1919537645,
   "dc_tac_unterstutzungsgruppe_am_flugel": 2091491571,
   "dc_tac_vorgeschobener_meldetrupp": 973196381,
+  "dc_tok_gasschutz": 1169839869,
   "dc_tok_giftgas": 1854715037,
   "dc_tok_krater": 1175632986,
   "dc_tok_leuchtmunition": 1954715976,
+  "dc_tok_luftlandung": 917451079,
   "dc_tok_minenfeld": 747269782,
   "dc_tok_nebel": 1013079509,
   "dc_tok_panzersperre": 1522392042,
+  "dc_tok_scheinmine": 140086768,
   "dc_tok_stacheldraht": 1413828751
  }
 }

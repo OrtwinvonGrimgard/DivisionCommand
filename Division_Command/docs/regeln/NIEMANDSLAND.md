@@ -55,3 +55,17 @@ Ein Hindernis wirkt auf Angriffe, die durch sein Feld gehen: das Feld vor dem An
 
 Mörser erhalten die **Nebelgranate** (1 AP statt Angriff). Die Eldran-Grenzpioniere legen Stacheldraht oder räumen (1 AP statt Angriff).
 
+## Marken (seit v0.716, t389)
+
+Jedes Wirkmittel hat eine Bildmarke unter `web/assets/cards/tokens/`: Dreieck = Boden, Kreis = Luft oder Status. Rohmotive liegen in `web/assets/cards/art-v2/dc_tok_*.jpg`; `python3 scripts/graphics/build_tokens.py` setzt den Rahmen, `npm run build:graphics` erzeugt die Vorderseiten. Die Minenfeld-Marke `MINE.png` ist unverändert.
+
+| Marke | Datei | Wo sichtbar |
+|---|---|---|
+| Minenfeld | `MINE.png` | Niemandsland, Eckzeichen an der Einheit |
+| Scheinmine | `SCHEINMINE.png` | nur für den Leger; der Gegner sieht ein verdecktes Token |
+| Stacheldraht, Panzersperre, Granattrichter | `STACHELDRAHT.png`, `PANZERSPERRE.png`, `KRATER.png` | Niemandsland, Eckzeichen an der Einheit |
+| Nebel, Giftgas, Leuchtmunition | `NEBEL.png`, `GIFTGAS.png`, `LEUCHTMUNITION.png` | Niemandsland (Luft-Schicht) |
+| Gasschutz | `GASSCHUTZ.png` | Einheit mit Gasmaske, oder durch das Gasschutzlager geschützt bei Gas im Feld davor |
+| Luftlandung | `LUFTLANDUNG.png` | Einheit mit Luftlandung |
+
+Gasschutz und Luftlandung sind reine Anzeige und ändern keine Regel.

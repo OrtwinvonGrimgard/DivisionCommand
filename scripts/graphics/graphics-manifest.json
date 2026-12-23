@@ -1,14 +1,8 @@
 {
  "version": "alpha40",
- "catalog_ids": 1769,
- "new_faces": 1746,
+ "catalog_ids": 1772,
+ "new_faces": 1755,
  "missing_illustrations": [
-  "dc_tok_stacheldraht",
-  "dc_tok_panzersperre",
-  "dc_tok_krater",
-  "dc_tok_nebel",
-  "dc_tok_giftgas",
-  "dc_tok_leuchtmunition",
   "dc_nml_pionierzug",
   "dc_nml_fallschirmjaeger",
   "dc_nml_gasschutztrupp",
@@ -1222,7 +1216,7 @@
    "type": "Token",
    "nation": "neutral",
    "rarity": null,
-   "source_record_sha256": "42bddcc30033e2d9f6b021cebef1deff460f2cbfe3c2209d1177632d7e0d5aae",
+   "source_record_sha256": "cc5d1ac9bd7d08c1ecc51d75f23e7e3b89a212c2b62b4dc7eba3b320796411cd",
    "kurz": "Infanterie im Angriff hindurch: +1 AP, kein Gefechtsbereit/Hinterhalt/Stellungswechsel. 3 Ladungen.",
    "keywords": [],
    "printed_stats": {
@@ -1234,12 +1228,20 @@
      "token"
     ]
    },
-   "art": null,
-   "art_sha256": null,
-   "provenance": "missing_illustration",
-   "ready": false,
-   "output": null,
-   "tex_seed": 1413828751
+   "art": "assets/cards/art-v2/dc_tok_stacheldraht.jpg",
+   "art_sha256": "682771404b77a8b05945900645ac739003d9fde56b0986f4c1eec1257ba77026",
+   "provenance": "special_token",
+   "ready": true,
+   "output": "faces-v2/dc_tok_stacheldraht.webp",
+   "tex_seed": 1413828751,
+   "layout": {
+    "art_h": 854,
+    "art_pct": 40.0,
+    "tex_seed": 1413828751
+   },
+   "renderer": "0f4cbe6e73eb7f5b987e4e184f650b17d5525257eb5e873ea015d1ea5eaf9ef3",
+   "output_sha256": "fdced66df6c7198eac9f226b1e17efcac2e5a5dfb385b5b07870cafe3d73f185",
+   "thumb": "faces-v2-thumb/dc_tok_stacheldraht.webp"
   },
   {
    "id": "dc_tok_panzersperre",
@@ -1247,7 +1249,7 @@
    "type": "Token",
    "nation": "neutral",
    "rarity": null,
-   "source_record_sha256": "a3fb55884cd5573e12eadb6cead9a792cb4f99718ce66e3de0e42f0096e79cf6",
+   "source_record_sha256": "342f564079d754b45ef25caf125de1e99dc5fe89d61dde0493097e4996ec3e3e",
    "kurz": "Deckung. Fahrzeuge im Angriff hindurch: +1 AP und −2 ATK. Infanterie ignoriert sie.",
    "keywords": [],
    "printed_stats": {
@@ -1259,12 +1261,20 @@
      "token"
     ]
    },
-   "art": null,
-   "art_sha256": null,
-   "provenance": "missing_illustration",
-   "ready": false,
-   "output": null,
-   "tex_seed": 1522392042
+   "art": "assets/cards/art-v2/dc_tok_panzersperre.jpg",
+   "art_sha256": "3844412295033a66f8954b5198b3809dafe69c1516327c1de7e441d62a15e96c",
+   "provenance": "special_token",
+   "ready": true,
+   "output": "faces-v2/dc_tok_panzersperre.webp",
+   "tex_seed": 1522392042,
+   "layout": {
+    "art_h": 854,
+    "art_pct": 40.0,
+    "tex_seed": 1522392042
+   },
+   "renderer": "0f4cbe6e73eb7f5b987e4e184f650b17d5525257eb5e873ea015d1ea5eaf9ef3",
+   "output_sha256": "af225283b9bdd9ed85679e53cf4b55c096f7399ab1af9d94a0f6dd1c173d38e7",
+   "thumb": "faces-v2-thumb/dc_tok_panzersperre.webp"
   },
   {
    "id": "dc_tok_krater",
@@ -1272,7 +1282,7 @@
    "type": "Token",
    "nation": "neutral",
    "rarity": null,
-   "source_record_sha256": "06504c267bd98b0e3b7bfee0e0e9e42674765c9c866e042791014160b061d601",
+   "source_record_sha256": "cc1cdc8729e44765cea53cf228fa0049342dbcf02ed7bfbd2867e06ca0c4aec2",
    "kurz": "Deckung 3 Züge. Fahrzeuge +1 AP, kein Stellungswechsel, Infanterie +1 DEF gegen Steilfeuer.",
    "keywords": [],
    "printed_stats": {
@@ -1284,12 +1294,20 @@
      "token"
     ]
    },
-   "art": null,
-   "art_sha256": null,
-   "provenance": "missing_illustration",
-   "ready": false,
-   "output": null,
-   "tex_seed": 1175632986
+   "art": "assets/cards/art-v2/dc_tok_krater.jpg",
+   "art_sha256": "c15a399089d48d33c7c6164cef749fe66e9cdb06efc61e0f4fe45288b84bb505",
+   "provenance": "special_token",
+   "ready": true,
+   "output": "faces-v2/dc_tok_krater.webp",
+   "tex_seed": 1175632986,
+   "layout": {
+    "art_h": 854,
+    "art_pct": 40.0,
+    "tex_seed": 1175632986
+   },
+   "renderer": "0f4cbe6e73eb7f5b987e4e184f650b17d5525257eb5e873ea015d1ea5eaf9ef3",
+   "output_sha256": "aef6a0004308478dd19a3508212a72efc60963d9e7185777c68087106a587286",
+   "thumb": "faces-v2-thumb/dc_tok_krater.webp"
   },
   {
    "id": "dc_tok_nebel",
@@ -1297,7 +1315,7 @@
    "type": "Token",
    "nation": "neutral",
    "rarity": null,
-   "source_record_sha256": "aec9f7f17e5ac1a4663105a9fdc353bb485f5d2002c9e04498d85bd8d0b15921",
+   "source_record_sha256": "35a9c57187507232fcf6ad004ba092eb00cb7157d17064a05f53b031f6b47037",
    "kurz": "Verteidiger schlägt zuerst. Blockiert Aufklärungs-Trigger. 2 Züge.",
    "keywords": [],
    "printed_stats": {
@@ -1309,12 +1327,20 @@
      "token"
     ]
    },
-   "art": null,
-   "art_sha256": null,
-   "provenance": "missing_illustration",
-   "ready": false,
-   "output": null,
-   "tex_seed": 1013079509
+   "art": "assets/cards/art-v2/dc_tok_nebel.jpg",
+   "art_sha256": "dea415e2439c74c0632a1d8370beb671e84f7b32b4883e6bbefbc47479f2c462",
+   "provenance": "special_token",
+   "ready": true,
+   "output": "faces-v2/dc_tok_nebel.webp",
+   "tex_seed": 1013079509,
+   "layout": {
+    "art_h": 854,
+    "art_pct": 40.0,
+    "tex_seed": 1013079509
+   },
+   "renderer": "0f4cbe6e73eb7f5b987e4e184f650b17d5525257eb5e873ea015d1ea5eaf9ef3",
+   "output_sha256": "f4f3920c5db828ea41ba12cd23c6a540104ad17068029e76c9c82dbb8298e5da",
+   "thumb": "faces-v2-thumb/dc_tok_nebel.webp"
   },
   {
    "id": "dc_tok_giftgas",
@@ -1322,7 +1348,7 @@
    "type": "Token",
    "nation": "neutral",
    "rarity": null,
-   "source_record_sha256": "a66d8867b9f8c7984af18b527767167a1695c81ddea3443556b0e507757059af",
+   "source_record_sha256": "81ada9159b9ac77787c69299fe8c5f5e4da620174dd2fc97b81d7e23c7e3f885",
    "kurz": "Zugbeginn: offene, ungepanzerte Infanterie 1 Schaden (nicht verhinderbar) und −1 ATK. 2 Züge.",
    "keywords": [],
    "printed_stats": {
@@ -1334,12 +1360,20 @@
      "token"
     ]
    },
-   "art": null,
-   "art_sha256": null,
-   "provenance": "missing_illustration",
-   "ready": false,
-   "output": null,
-   "tex_seed": 1854715037
+   "art": "assets/cards/art-v2/dc_tok_giftgas.jpg",
+   "art_sha256": "e0f268d2f94acef85c3c34a4d53549c52ee80de770d6476094a5b487d2d1884e",
+   "provenance": "special_token",
+   "ready": true,
+   "output": "faces-v2/dc_tok_giftgas.webp",
+   "tex_seed": 1854715037,
+   "layout": {
+    "art_h": 854,
+    "art_pct": 40.0,
+    "tex_seed": 1854715037
+   },
+   "renderer": "0f4cbe6e73eb7f5b987e4e184f650b17d5525257eb5e873ea015d1ea5eaf9ef3",
+   "output_sha256": "70be626dd91b2a0b7c6374f46a780b7ba4d8da4366c5628358739c7395489007",
+   "thumb": "faces-v2-thumb/dc_tok_giftgas.webp"
   },
   {
    "id": "dc_tok_leuchtmunition",
@@ -1347,7 +1381,7 @@
    "type": "Token",
    "nation": "neutral",
    "rarity": null,
-   "source_record_sha256": "d3d846c210812dba97f4ebbd06519aebdd7aff04f5fc940a58527633908f4c3d",
+   "source_record_sha256": "4385f400e218ce999847de8e09107413c497fa1c14480f53afc214bd38744df7",
    "kurz": "Kein Nebel, Absetzen oder Hinterhalt; deckt auf. Steilfeuer des Schützen +1 ATK. 1 Zug.",
    "keywords": [],
    "printed_stats": {
@@ -1359,12 +1393,119 @@
      "token"
     ]
    },
-   "art": null,
-   "art_sha256": null,
-   "provenance": "missing_illustration",
-   "ready": false,
-   "output": null,
-   "tex_seed": 1954715976
+   "art": "assets/cards/art-v2/dc_tok_leuchtmunition.jpg",
+   "art_sha256": "3e6f6c32c733adde3267543d772886c0487980dab433dda00da10798e13336dc",
+   "provenance": "special_token",
+   "ready": true,
+   "output": "faces-v2/dc_tok_leuchtmunition.webp",
+   "tex_seed": 1954715976,
+   "layout": {
+    "art_h": 854,
+    "art_pct": 40.0,
+    "tex_seed": 1954715976
+   },
+   "renderer": "0f4cbe6e73eb7f5b987e4e184f650b17d5525257eb5e873ea015d1ea5eaf9ef3",
+   "output_sha256": "30352c6ead25325acaed21d9f6af7520eb0b5d74992fe106fd1d64665c0aad08",
+   "thumb": "faces-v2-thumb/dc_tok_leuchtmunition.webp"
+  },
+  {
+   "id": "dc_tok_scheinmine",
+   "name": "Scheinmine",
+   "type": "Token",
+   "nation": "neutral",
+   "rarity": null,
+   "source_record_sha256": "2f370f8f1b36136b66be07f1f2db2681420165723c6578bc819b5147813d3f3d",
+   "kurz": "Attrappe im Niemandsland: liegt verdeckt wie ein Minenfeld und löst nichts aus.",
+   "keywords": [],
+   "printed_stats": {
+    "ap": 0,
+    "atk": null,
+    "def": null,
+    "tags": [
+     "scheinmine",
+     "token"
+    ]
+   },
+   "art": "assets/cards/art-v2/dc_tok_scheinmine.jpg",
+   "art_sha256": "9d7f0fd2eddcc0dea8caf929ae3f964a199324732b99c7e0a8ee93bcb04df789",
+   "provenance": "special_token",
+   "ready": true,
+   "output": "faces-v2/dc_tok_scheinmine.webp",
+   "tex_seed": 140086768,
+   "layout": {
+    "art_h": 854,
+    "art_pct": 40.0,
+    "tex_seed": 140086768
+   },
+   "renderer": "0f4cbe6e73eb7f5b987e4e184f650b17d5525257eb5e873ea015d1ea5eaf9ef3",
+   "output_sha256": "1fe67959d9fae89c850e44f564107f75cee7af569118a7ea25aaaf8a1ec61c04",
+   "thumb": "faces-v2-thumb/dc_tok_scheinmine.webp"
+  },
+  {
+   "id": "dc_tok_gasschutz",
+   "name": "Gasschutz",
+   "type": "Token",
+   "nation": "neutral",
+   "rarity": null,
+   "source_record_sha256": "fc0b411ce058e261e43e5c3dcd4e6bd60c7bac5d41a0a4a785b21f22f406edbd",
+   "kurz": "Statusmarke: Diese Einheit ist gegen Giftgas geschützt (Gasmaske oder Gasschutzlager).",
+   "keywords": [],
+   "printed_stats": {
+    "ap": 0,
+    "atk": null,
+    "def": null,
+    "tags": [
+     "gasschutz",
+     "token"
+    ]
+   },
+   "art": "assets/cards/art-v2/dc_tok_gasschutz.jpg",
+   "art_sha256": "26008726dbcdfc2213141f65f369d4dca32e9610ea10b990e1271be98e5bffd3",
+   "provenance": "special_token",
+   "ready": true,
+   "output": "faces-v2/dc_tok_gasschutz.webp",
+   "tex_seed": 1169839869,
+   "layout": {
+    "art_h": 854,
+    "art_pct": 40.0,
+    "tex_seed": 1169839869
+   },
+   "renderer": "0f4cbe6e73eb7f5b987e4e184f650b17d5525257eb5e873ea015d1ea5eaf9ef3",
+   "output_sha256": "456b1bb196ca1a9c89ac48ef1c4dfaab19f8130880458f613314dc6049d7af1d",
+   "thumb": "faces-v2-thumb/dc_tok_gasschutz.webp"
+  },
+  {
+   "id": "dc_tok_luftlandung",
+   "name": "Luftlandung",
+   "type": "Token",
+   "nation": "neutral",
+   "rarity": null,
+   "source_record_sha256": "28a3580e461687ade6c20d79cb5e6422d8f72f10e20f0d4b5bf863191aaf5da1",
+   "kurz": "Statusmarke: Angriffe dieser Einheit ignorieren Boden-Hindernisse im Niemandsland, auch Minenfelder.",
+   "keywords": [],
+   "printed_stats": {
+    "ap": 0,
+    "atk": null,
+    "def": null,
+    "tags": [
+     "luftlandung",
+     "token"
+    ]
+   },
+   "art": "assets/cards/art-v2/dc_tok_luftlandung.jpg",
+   "art_sha256": "2bd1b7410f7dc17ac6d280a58b4c3195c2415c025262e41706afcad368995cd0",
+   "provenance": "special_token",
+   "ready": true,
+   "output": "faces-v2/dc_tok_luftlandung.webp",
+   "tex_seed": 917451079,
+   "layout": {
+    "art_h": 854,
+    "art_pct": 40.0,
+    "tex_seed": 917451079
+   },
+   "renderer": "0f4cbe6e73eb7f5b987e4e184f650b17d5525257eb5e873ea015d1ea5eaf9ef3",
+   "output_sha256": "55eba8e7edc44de2ab6d84ff0f03967acf802dbadf338d2b52637aff66a040ee",
+   "thumb": "faces-v2-thumb/dc_tok_luftlandung.webp"
   },
   {
    "id": "dc_eh_freiwilligenzug",
