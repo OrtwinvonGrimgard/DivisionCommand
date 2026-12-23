@@ -64,6 +64,8 @@ Supportkarten können zerstört, entfernt oder vorübergehend deaktiviert werden
 
 ## 2.3 Niemandsland / Schlachtfeld
 
+> Seit v0.712 hat jedes Feld eine Boden- und eine Luft-Schicht. Verbindliche Regeln: [NIEMANDSLAND.md](NIEMANDSLAND.md).
+
 Zwischen Front und Support liegt ein gemeinsamer Bereich für bestimmte Kampfmittel und Tokens, beispielsweise:
 
 - Minenfelder

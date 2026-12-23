@@ -119,7 +119,7 @@ function richSetup(eng, L, w) {
   }
   // mines in NML of enemy
   if (p1.nml && p1.nml.C) {
-    p1.nml.C[0] = { uid: 'mine-t250', cardId: 'dc_tok_mine', typ: 'Token', flags: { mine: true } };
+    eng.placeNml(p1, 'C', 0, 'ground', eng._makeNmlToken('dc_tok_minenfeld', 1));
   }
   // decks with mixed units / infantry / instants
   const deckFill = units.slice(0, 12).map((c) => eng.instFromId(c.id, 0));

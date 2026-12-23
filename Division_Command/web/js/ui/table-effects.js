@@ -31,7 +31,10 @@
     if (f.paused) { out.cls.push('fx-debuff'); out.badges.push(badge('debuff', 'Pausiert', 'Einheit ist pausiert')); }
     if (f.healLess) out.badges.push(badge('debuff', 'Heilung −' + f.healLess, 'Erhält ' + f.healLess + ' weniger Heilung'));
     if (f.doubleDmgUntil === turn) out.badges.push(badge('debuff', 'Doppelschaden', 'Kampfschaden in diesem Zug verdoppelt'));
-    if (f.fogTurns > 0) { out.cls.push('fx-fog'); out.badges.push(badge('fog', 'Nebel ' + f.fogTurns, 'Im Nebel, noch ' + f.fogTurns + ' Zug/Züge')); }
+    var at = engine.nmlAir && engine.findInst ? engine.findInst(inst.uid) : null;
+    var air = at && at.zone === 'front' ? engine.nmlAir(at.player, at.section, at.row) : null;
+    if (air && air.flags && air.flags.type === 'nebel') { out.cls.push('fx-fog'); out.badges.push(badge('fog', 'Nebel ' + air.flags.turns, 'Im Nebel, noch ' + air.flags.turns + ' Zug/Züge')); }
+    if (f.gasUntil === turn) out.badges.push(badge('debuff', 'Gas −1 ATK', 'Giftgas: −1 ATK bis Zugende'));
     if (f.revealedTurn === turn) { out.cls.push('fx-recon'); out.badges.push(badge('recon', 'Aufgedeckt', 'In diesem Zug aufgedeckt')); }
     out.cls = out.cls.filter(function (c, i, a) { return a.indexOf(c) === i; });
     return out;

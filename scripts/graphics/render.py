@@ -87,7 +87,7 @@ def main():
     for n, c in enumerate(data['cards'], 1):
         i = c['id']; art, prov = art_for(i, data)
         if c['typ'] == 'Doktrin': art, prov = None, 'doctrine_design'
-        if c['typ'] == 'Token':
+        if c['typ'] == 'Token' and c.get('art_status') != 'platzhalter':
             # Token: try special render; use existing image path as art hint
             tok = WEB / 'assets/cards' / (c.get('image') or 'tokens/MINE.png')
             art = tok if tok.is_file() else None

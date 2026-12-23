@@ -558,7 +558,7 @@ window.DC_SET_TYPES["Soforteinsatz"] = [
       "befestigung",
       "minenfeld"
     ],
-    "text": "Minenfeld-Token vor eine eigene Einheit. Angreifer erleidet 3 Schaden vor dem Kampf. Token hält 2 Auslösungen.",
+    "text": "Verdecktes Minenfeld vor eine eigene Einheit. Angreifer erleidet 3 Schaden vor dem Kampf. Hält 2 Auslösungen.",
     "effects": [
       {
         "code": "LAY_MINE",
@@ -749,7 +749,7 @@ window.DC_SET_TYPES["Soforteinsatz"] = [
     "tags": [
       "soforteinsatz"
     ],
-    "text": "Entferne ein Minenfeld-Token vor einer feindlichen Einheit.",
+    "text": "Räume ein Boden-Hindernis vor einer feindlichen Einheit oder ein feindlich gelegtes vor deiner.",
     "effects": [
       {
         "code": "CLEAR_MINE"
@@ -8418,5 +8418,157 @@ window.DC_SET_TYPES["Soforteinsatz"] = [
     "target": {
       "needs": false
     }
+  },
+  {
+    "id": "dc_so_stacheldraht",
+    "set": "set_alpha",
+    "status": "live",
+    "typ": "Soforteinsatz",
+    "klasse": "",
+    "name": "Drahtverhau",
+    "ap": 1,
+    "atk": null,
+    "def": null,
+    "tags": [
+      "soforteinsatz",
+      "stacheldraht"
+    ],
+    "text": "Stacheldraht (3 Ladungen) vor eine Einheit: Infanterie +1 AP, kein Gefechtsbereit, Hinterhalt, Stellungswechsel.",
+    "effects": [
+      {
+        "code": "LAY_NML",
+        "param": {
+          "token": "dc_tok_stacheldraht",
+          "side": "any"
+        }
+      }
+    ],
+    "flavor": "Drei Rollen Draht und ein sehr langer Nachmittag.",
+    "art_status": "platzhalter",
+    "max_copies": 4,
+    "collector": "A201",
+    "rarity": "bronze"
+  },
+  {
+    "id": "dc_so_panzersperre",
+    "set": "set_alpha",
+    "status": "live",
+    "typ": "Soforteinsatz",
+    "klasse": "",
+    "name": "Höckersperre",
+    "ap": 1,
+    "atk": null,
+    "def": null,
+    "tags": [
+      "soforteinsatz",
+      "panzersperre"
+    ],
+    "text": "Panzersperre vor eine Einheit: Deckung. Fahrzeuge im Angriff hindurch +1 AP und −2 ATK.",
+    "effects": [
+      {
+        "code": "LAY_NML",
+        "param": {
+          "token": "dc_tok_panzersperre",
+          "side": "any"
+        }
+      }
+    ],
+    "flavor": "Beton hat keine Angst vor Ketten.",
+    "art_status": "platzhalter",
+    "max_copies": 4,
+    "collector": "A202",
+    "rarity": "bronze"
+  },
+  {
+    "id": "dc_so_giftgas",
+    "set": "set_alpha",
+    "status": "live",
+    "typ": "Soforteinsatz",
+    "klasse": "",
+    "name": "Gasangriff",
+    "ap": 2,
+    "atk": null,
+    "def": null,
+    "tags": [
+      "soforteinsatz",
+      "giftgas"
+    ],
+    "text": "Giftgas vor eine feindliche Einheit (2 Züge): offene Infanterie 1 Schaden je Zugbeginn und −1 ATK.",
+    "effects": [
+      {
+        "code": "LAY_NML",
+        "param": {
+          "token": "dc_tok_giftgas",
+          "side": "enemy"
+        }
+      }
+    ],
+    "flavor": "Der Wind entscheidet, wer es bereut.",
+    "art_status": "platzhalter",
+    "max_copies": 2,
+    "collector": "A203",
+    "rarity": "silver"
+  },
+  {
+    "id": "dc_so_leuchtmunition",
+    "set": "set_alpha",
+    "status": "live",
+    "typ": "Soforteinsatz",
+    "klasse": "",
+    "name": "Leuchtkugeln",
+    "ap": 1,
+    "atk": null,
+    "def": null,
+    "tags": [
+      "soforteinsatz",
+      "leuchtmunition"
+    ],
+    "text": "Vor eine Einheit (1 Zug): deckt auf, löscht Nebel, kein Absetzen/Hinterhalt, dein Steilfeuer +1 ATK.",
+    "effects": [
+      {
+        "code": "LAY_NML",
+        "param": {
+          "token": "dc_tok_leuchtmunition",
+          "side": "any"
+        }
+      }
+    ],
+    "flavor": "Für einen Moment ist die Nacht ehrlich.",
+    "art_status": "platzhalter",
+    "max_copies": 4,
+    "collector": "A204",
+    "rarity": "bronze"
+  },
+  {
+    "id": "dc_so_scheinmine",
+    "set": "set_alpha",
+    "status": "live",
+    "typ": "Soforteinsatz",
+    "klasse": "",
+    "name": "Scheinmine",
+    "ap": 0,
+    "atk": null,
+    "def": null,
+    "tags": [
+      "soforteinsatz",
+      "scheinmine"
+    ],
+    "text": "Lege verdeckt eine Attrappe vor eine eigene Einheit. Sie sieht aus wie ein Minenfeld und tut nichts.",
+    "effects": [
+      {
+        "code": "LAY_NML",
+        "param": {
+          "token": "dc_tok_minenfeld",
+          "side": "own",
+          "facedown": true,
+          "decoy": true
+        }
+      }
+    ],
+    "flavor": "Umgegrabene Erde und ein ernstes Gesicht.",
+    "art_status": "platzhalter",
+    "max_copies": 4,
+    "collector": "A205",
+    "rarity": "bronze"
   }
 ];

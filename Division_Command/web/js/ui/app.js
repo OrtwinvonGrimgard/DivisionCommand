@@ -186,6 +186,50 @@
   function tableArt(def, hidden) {
     return window.DCTableArt ? DCTableArt.html(def, hidden) : '<div class="table-motif art-unavailable">Motiv nicht verfügbar</div>';
   }
+  /* Zeichen der Niemandsland-Token ohne Motiv (24×24, Strichzeichnung). */
+  var NML_ICONS = {
+    stacheldraht: 'M2 12h20M5 9l4 6M9 9l-4 6M15 9l4 6M19 9l-4 6',
+    panzersperre: 'M5 20L12 4l7 16M3 20h18M8 13l8 7M16 13l-8 7',
+    krater: 'M2 15c3 0 3-5 6-5 2 0 2 6 4 6s2-6 4-6c3 0 3 5 6 5M9 6l1 2M15 6l-1 2M12 4v3',
+    nebel: 'M4 8h13M7 12h13M3 16h12',
+    giftgas: 'M12 3a9 9 0 1 0 .01 0M12 9a3 3 0 1 0 .01 0M12 3v6M4.5 16.5l5-3M19.5 16.5l-5-3',
+    leuchtmunition: 'M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.5 3.5M15.500 15.500L19 19M19 5l-3.500 3.500M8.500 15.500L5 19M12 10a2 2 0 1 0 .01 0',
+    minenfeld: 'M12 7a6 6 0 1 0 .01 0M12 2v5M12 19v3M2 13h4M18 13h4'
+  };
+  function nmlGlyph(type) {
+    return '<svg class="nml-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (NML_ICONS[type] || NML_ICONS.minenfeld) + '"/></svg>';
+  }
+  /** Anzeige eines Niemandsland-Tokens: Name, Zähler (2× Ladungen, 2Z Züge) und Tooltip. */
+  function nmlTokenView(tok, meId) {
+    var f = tok.flags || {};
+    var hidden = !!(tok.facedown && f.by !== meId);
+    var d = {};
+    try { d = engine.defOf(tok) || {}; } catch (e) { d = { name: f.type || 'Token' }; }
+    var name = hidden ? 'Verdeckter Token' : (f.decoy ? 'Scheinmine' : d.name);
+    var badge = hidden ? '' : (f.turns != null ? f.turns + 'Z' : (f.charges != null && !f.decoy ? f.charges + '×' : ''));
+    var text = hidden ? '' : (f.decoy ? 'Attrappe: Sie löst nichts aus.' : (d.text || ''));
+    if (tok.facedown && !hidden) name += ' (verdeckt)';
+    return { type: hidden ? '' : String(f.type || ''), def: d, hidden: hidden, name: name, badge: badge, title: name + (badge ? ' · ' + badge : '') + (text ? ' – ' + text : '') };
+  }
+  function nmlBadge(v) { return v.badge ? '<span class="nml-badge">' + escapeHtml(v.badge) + '</span>' : ''; }
+  /** Ein Niemandsland-Feld: Boden-Token als Basis, Luft-Token halbtransparent darüber. */
+  function nmlSlotHtml(cell, meId) {
+    var g = cell && cell.ground, a = cell && cell.air;
+    if (!g && !a) return '<div class="slot empty"></div>';
+    var gv = g ? nmlTokenView(g, meId) : null;
+    var av = a ? nmlTokenView(a, meId) : null;
+    var base = '';
+    if (gv) {
+      if (gv.hidden) base = tableArt(gv.def, true);
+      else base = '<div class="nml-tile">' + nmlGlyph(gv.type) + '</div>';
+      base = '<div class="nml-ground nml-' + (gv.type || 'hidden') + '">' + base + nmlBadge(gv) + '</div>';
+    }
+    var over = av ? '<div class="nml-air nml-' + av.type + '">' + (av.type === 'nebel' && a.image ? tableArt({ name: av.name, image: a.image }, false) : '') + nmlGlyph(av.type) + nmlBadge(av) + '</div>' : '';
+    var names = [gv, av].filter(Boolean);
+    return '<div class="slot filled nml-cell' + (gv && gv.hidden && !av ? ' facedown' : '') + '" data-uid="' + (g || a).uid + '" title="' +
+      escapeHtml(names.map(function (v) { return v.title; }).join(' | ')) + '">' + base + over +
+      '<div class="unit-name">' + escapeHtml(names.map(function (v) { return v.name; }).join(' · ')) + '</div></div>';
+  }
   /**
    * HTML der Ausrüstung am Träger; leer, wenn der Feind verdeckt liegt.
    * @param {object} inst
@@ -672,7 +716,7 @@
       eventPlaying = false; eventFlying = false;
       var ov = $('#overlay');
       if (ov) ov.style.display = 'none';
-      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.710 Alpha');
+      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.712 Alpha');
       window.dcTimerHold = true;
       render();
       // t256: Münzwurf erst nach dem Einblend-Countdown zeigen. Vorher lag er unter dem
@@ -1648,6 +1692,9 @@
       if (c.section && String(c.target || '').indexOf('sec:') === 0) {
         return '<button type="button" class="pick-section' + (on ? ' on' : '') + '" data-i="' + i + '" data-section="' + c.section + '" data-side="' + (c.side || 'own') + '">' + escapeHtml(c.label || c.section) + '</button>';
       }
+      if (pend.kind === 'clear-mine') {
+        return '<button type="button" class="pick-nml" data-i="' + i + '">' + escapeHtml(c.label) + '</button>';
+      }
       if (c.slot) {
         var lab = (c.label || (c.slot.section + (c.slot.row + 1)));
         return '<button type="button" class="' + (on ? 'picked' : '') + '" data-i="' + i + '">' + escapeHtml(lab) + '</button>';
@@ -2168,12 +2215,12 @@
     var deadact = inst.flags && inst.flags.exhausted || inst.attackUsed;
     var tokHtml = '';
     if (locu && locu.zone === 'front') {
-      var tok = engine.nmlAt(locu.player, locu.section, locu.row);
+      var tok = engine.nmlGround(locu.player, locu.section, locu.row);
       if (tok) {
-        var td = engine.defOf(tok);
-        var face = tok.facedown;
         var cls = mine ? 'for-enemy' : 'for-me';
-        tokHtml = '<div class="token-tri ' + cls + '">' + tableArt(td, face) + '</div>';
+        var hiddenTok = !!(tok.facedown && !mine);
+        var mineTok = !tok.flags || tok.flags.type === 'minenfeld';
+        tokHtml = '<div class="token-tri ' + cls + '">' + (hiddenTok || mineTok ? tableArt(engine.defOf(tok), tok.facedown) : nmlGlyph(tok.flags.type)) + '</div>';
       }
     }
     var dig = isDigInProtected(inst);
@@ -3665,21 +3712,7 @@ document.querySelectorAll('#my-front .slot.empty, #my-support .slot.empty').forE
     function nmlHtml(p) {
       var order = [['L',0],['L',1],['L',2],['C',0],['C',1],['C',2],['R',0],['R',1],['R',2]];
       return order.map(function (pr) {
-        var tok = p.nml && p.nml[pr[0]] ? p.nml[pr[0]][pr[1]] : null;
-        if (!tok) return '<div class="slot empty"></div>';
-        var hidden = !!tok.facedown;
-        var kind = (tok.flags && tok.flags.type) || '';
-        var d;
-        try { d = engine.defOf(tok); } catch (e) { d = { name: kind || 'Token', image: tok.image }; }
-        if (kind === 'fog' || kind === 'nebelfeld' || kind === 'rauch') {
-          d = { name: 'Nebel', image: tok.image || 'token-nebel-1.jpg' };
-          hidden = false;
-        }
-        if (kind === 'minenfeld') {
-          d = { name: 'Minenfeld', image: tok.image || 'MINE.png' };
-        }
-        return '<div class="slot filled' + (hidden ? ' facedown' : '') + '" data-uid="' + tok.uid + '">' +
-          tableArt(d, hidden) + '<div class="unit-name">' + escapeHtml(hidden ? 'Verdeckter Token' : d.name) + '</div></div>';
+        return nmlSlotHtml(p.nml && p.nml[pr[0]] ? p.nml[pr[0]][pr[1]] : null, me.id);
       }).join('');
     }
     var en = document.getElementById('enemy-nml');

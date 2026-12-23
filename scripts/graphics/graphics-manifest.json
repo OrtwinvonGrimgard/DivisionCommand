@@ -1,9 +1,21 @@
 {
  "version": "alpha40",
- "catalog_ids": 1746,
+ "catalog_ids": 1757,
  "new_faces": 1746,
- "missing_illustrations": [],
- "complete": true,
+ "missing_illustrations": [
+  "dc_tok_stacheldraht",
+  "dc_tok_panzersperre",
+  "dc_tok_krater",
+  "dc_tok_nebel",
+  "dc_tok_giftgas",
+  "dc_tok_leuchtmunition",
+  "dc_so_stacheldraht",
+  "dc_so_panzersperre",
+  "dc_so_giftgas",
+  "dc_so_leuchtmunition",
+  "dc_so_scheinmine"
+ ],
+ "complete": false,
  "failed": [],
  "records": [
   {
@@ -1164,8 +1176,8 @@
    "type": "Token",
    "nation": "neutral",
    "rarity": null,
-   "source_record_sha256": "e222950fe9ea3c91460e6df2643c5826c2a969dd4b96efa9b437560ea11c964d",
-   "kurz": "Token vor einer Einheit. Deckung auch verdeckt. Löst vor dem Kampf aus.",
+   "source_record_sha256": "2d3acdce069ea7c8508aab66bf8b57ffe6aaa19ca8c103d7001b670b405762f5",
+   "kurz": "Verdecktes Boden-Token vor einer Einheit. Angreifer: 3 Schaden vor dem Kampf. 2 Ladungen. Keine Deckung.",
    "keywords": [],
    "printed_stats": {
     "ap": 0,
@@ -1191,6 +1203,156 @@
    "renderer": "0f4cbe6e73eb7f5b987e4e184f650b17d5525257eb5e873ea015d1ea5eaf9ef3",
    "output_sha256": "d75334b8d16b9b528f45d79b041da2e93376519f0d884d792b24e8d18d23033f",
    "thumb": "faces-v2-thumb/dc_tok_minenfeld.webp"
+  },
+  {
+   "id": "dc_tok_stacheldraht",
+   "name": "Stacheldraht",
+   "type": "Token",
+   "nation": "neutral",
+   "rarity": null,
+   "source_record_sha256": "42bddcc30033e2d9f6b021cebef1deff460f2cbfe3c2209d1177632d7e0d5aae",
+   "kurz": "Infanterie im Angriff hindurch: +1 AP, kein Gefechtsbereit/Hinterhalt/Stellungswechsel. 3 Ladungen.",
+   "keywords": [],
+   "printed_stats": {
+    "ap": 0,
+    "atk": null,
+    "def": null,
+    "tags": [
+     "stacheldraht",
+     "token"
+    ]
+   },
+   "art": null,
+   "art_sha256": null,
+   "provenance": "missing_illustration",
+   "ready": false,
+   "output": null,
+   "tex_seed": 1413828751
+  },
+  {
+   "id": "dc_tok_panzersperre",
+   "name": "Panzersperre",
+   "type": "Token",
+   "nation": "neutral",
+   "rarity": null,
+   "source_record_sha256": "a3fb55884cd5573e12eadb6cead9a792cb4f99718ce66e3de0e42f0096e79cf6",
+   "kurz": "Deckung. Fahrzeuge im Angriff hindurch: +1 AP und −2 ATK. Infanterie ignoriert sie.",
+   "keywords": [],
+   "printed_stats": {
+    "ap": 0,
+    "atk": null,
+    "def": null,
+    "tags": [
+     "panzersperre",
+     "token"
+    ]
+   },
+   "art": null,
+   "art_sha256": null,
+   "provenance": "missing_illustration",
+   "ready": false,
+   "output": null,
+   "tex_seed": 1522392042
+  },
+  {
+   "id": "dc_tok_krater",
+   "name": "Granattrichter",
+   "type": "Token",
+   "nation": "neutral",
+   "rarity": null,
+   "source_record_sha256": "06504c267bd98b0e3b7bfee0e0e9e42674765c9c866e042791014160b061d601",
+   "kurz": "Deckung 3 Züge. Fahrzeuge +1 AP, kein Stellungswechsel, Infanterie +1 DEF gegen Steilfeuer.",
+   "keywords": [],
+   "printed_stats": {
+    "ap": 0,
+    "atk": null,
+    "def": null,
+    "tags": [
+     "krater",
+     "token"
+    ]
+   },
+   "art": null,
+   "art_sha256": null,
+   "provenance": "missing_illustration",
+   "ready": false,
+   "output": null,
+   "tex_seed": 1175632986
+  },
+  {
+   "id": "dc_tok_nebel",
+   "name": "Nebel",
+   "type": "Token",
+   "nation": "neutral",
+   "rarity": null,
+   "source_record_sha256": "aec9f7f17e5ac1a4663105a9fdc353bb485f5d2002c9e04498d85bd8d0b15921",
+   "kurz": "Verteidiger schlägt zuerst. Blockiert Aufklärungs-Trigger. 2 Züge.",
+   "keywords": [],
+   "printed_stats": {
+    "ap": 0,
+    "atk": null,
+    "def": null,
+    "tags": [
+     "nebel",
+     "token"
+    ]
+   },
+   "art": null,
+   "art_sha256": null,
+   "provenance": "missing_illustration",
+   "ready": false,
+   "output": null,
+   "tex_seed": 1013079509
+  },
+  {
+   "id": "dc_tok_giftgas",
+   "name": "Giftgas",
+   "type": "Token",
+   "nation": "neutral",
+   "rarity": null,
+   "source_record_sha256": "a66d8867b9f8c7984af18b527767167a1695c81ddea3443556b0e507757059af",
+   "kurz": "Zugbeginn: offene, ungepanzerte Infanterie 1 Schaden (nicht verhinderbar) und −1 ATK. 2 Züge.",
+   "keywords": [],
+   "printed_stats": {
+    "ap": 0,
+    "atk": null,
+    "def": null,
+    "tags": [
+     "giftgas",
+     "token"
+    ]
+   },
+   "art": null,
+   "art_sha256": null,
+   "provenance": "missing_illustration",
+   "ready": false,
+   "output": null,
+   "tex_seed": 1854715037
+  },
+  {
+   "id": "dc_tok_leuchtmunition",
+   "name": "Leuchtmunition",
+   "type": "Token",
+   "nation": "neutral",
+   "rarity": null,
+   "source_record_sha256": "d3d846c210812dba97f4ebbd06519aebdd7aff04f5fc940a58527633908f4c3d",
+   "kurz": "Kein Nebel, Absetzen oder Hinterhalt; deckt auf. Steilfeuer des Schützen +1 ATK. 1 Zug.",
+   "keywords": [],
+   "printed_stats": {
+    "ap": 0,
+    "atk": null,
+    "def": null,
+    "tags": [
+     "leuchtmunition",
+     "token"
+    ]
+   },
+   "art": null,
+   "art_sha256": null,
+   "provenance": "missing_illustration",
+   "ready": false,
+   "output": null,
+   "tex_seed": 1954715976
   },
   {
    "id": "dc_eh_freiwilligenzug",
@@ -24044,8 +24206,8 @@
    "type": "Soforteinsatz",
    "nation": "neutral",
    "rarity": "bronze",
-   "source_record_sha256": "9eddbcd1cc5c3edaae239d1ccfe1f774232e473a97cb1f22f3b6d161de3edba8",
-   "kurz": "Minenfeld-Token vor eine eigene Einheit. Angreifer erleidet 3 Schaden vor dem Kampf. Token hält 2 Auslösungen.",
+   "source_record_sha256": "5497fc7222599eed0bc42dd1900457ac2c5618b1a7b0cd92d6c0ac59e005fc6d",
+   "kurz": "Verdecktes Minenfeld vor eine eigene Einheit. Angreifer erleidet 3 Schaden vor dem Kampf. Hält 2 Auslösungen.",
    "keywords": [],
    "printed_stats": {
     "ap": 0,
@@ -24069,7 +24231,7 @@
     "tex_seed": 231479822
    },
    "renderer": "0f4cbe6e73eb7f5b987e4e184f650b17d5525257eb5e873ea015d1ea5eaf9ef3",
-   "output_sha256": "ce3271411a7a0ae34ef6f64c53b7006b3a1717f20a9ceb68db8430f8e002121c",
+   "output_sha256": "5dbce692407aa959e7e6937c558595066fcf8dec513b23c7defa7483c4e7607f",
    "thumb": "faces-v2-thumb/dc_so_minenfeld.webp"
   },
   {
@@ -24272,8 +24434,8 @@
    "type": "Soforteinsatz",
    "nation": "neutral",
    "rarity": "bronze",
-   "source_record_sha256": "56a684e794508a9e45d6f360655446ba919d2ae8dab5402fbd3c056e7a55a5f9",
-   "kurz": "Entferne ein Minenfeld-Token vor einer feindlichen Einheit.",
+   "source_record_sha256": "5c32a562155e20d5ab52cf52b315d30168c10e3fb6d29d5dddbe521358680ead",
+   "kurz": "Räume ein Boden-Hindernis vor einer feindlichen Einheit oder ein feindlich gelegtes vor deiner.",
    "keywords": [],
    "printed_stats": {
     "ap": 0,
@@ -24295,7 +24457,7 @@
     "tex_seed": 295161739
    },
    "renderer": "0f4cbe6e73eb7f5b987e4e184f650b17d5525257eb5e873ea015d1ea5eaf9ef3",
-   "output_sha256": "b53c2b17d1770d81e7f1f82e31441a40c09145859f1ad74944f85af19c73fc8b",
+   "output_sha256": "51d207ced70af78317ac2ed543385f5a2e20b57e7042dbd515b2b67422f06c7a",
    "thumb": "faces-v2-thumb/dc_so_raeum.webp"
   },
   {
@@ -30731,6 +30893,131 @@
    "thumb": "faces-v2-thumb/dc_b_fachpruefung_470.webp"
   },
   {
+   "id": "dc_so_stacheldraht",
+   "name": "Drahtverhau",
+   "type": "Soforteinsatz",
+   "nation": "neutral",
+   "rarity": "bronze",
+   "source_record_sha256": "31ad3d0caf8968165470d92ed8fa49aded50daa26b97886cd80e54c24e6326df",
+   "kurz": "Stacheldraht (3 Ladungen) vor eine Einheit: Infanterie +1 AP, kein Gefechtsbereit, Hinterhalt, Stellungswechsel.",
+   "keywords": [],
+   "printed_stats": {
+    "ap": 1,
+    "atk": null,
+    "def": null,
+    "tags": [
+     "soforteinsatz",
+     "stacheldraht"
+    ]
+   },
+   "art": null,
+   "art_sha256": null,
+   "provenance": "missing_illustration",
+   "ready": false,
+   "output": null,
+   "tex_seed": 1940513201
+  },
+  {
+   "id": "dc_so_panzersperre",
+   "name": "Höckersperre",
+   "type": "Soforteinsatz",
+   "nation": "neutral",
+   "rarity": "bronze",
+   "source_record_sha256": "0d26621d81e54d3d508ee7f1b2957e07f2d84cbcc13efaccf594cb3a9293bc82",
+   "kurz": "Panzersperre vor eine Einheit: Deckung. Fahrzeuge im Angriff hindurch +1 AP und −2 ATK.",
+   "keywords": [],
+   "printed_stats": {
+    "ap": 1,
+    "atk": null,
+    "def": null,
+    "tags": [
+     "soforteinsatz",
+     "panzersperre"
+    ]
+   },
+   "art": null,
+   "art_sha256": null,
+   "provenance": "missing_illustration",
+   "ready": false,
+   "output": null,
+   "tex_seed": 2102487764
+  },
+  {
+   "id": "dc_so_giftgas",
+   "name": "Gasangriff",
+   "type": "Soforteinsatz",
+   "nation": "neutral",
+   "rarity": "silver",
+   "source_record_sha256": "2866bc0bf151c60b88687a9026ad33d14536465bb7dc6f857ed41b1d613f3fd2",
+   "kurz": "Giftgas vor eine feindliche Einheit (2 Züge): offene Infanterie 1 Schaden je Zugbeginn und −1 ATK.",
+   "keywords": [],
+   "printed_stats": {
+    "ap": 2,
+    "atk": null,
+    "def": null,
+    "tags": [
+     "soforteinsatz",
+     "giftgas"
+    ]
+   },
+   "art": null,
+   "art_sha256": null,
+   "provenance": "missing_illustration",
+   "ready": false,
+   "output": null,
+   "tex_seed": 211930830
+  },
+  {
+   "id": "dc_so_leuchtmunition",
+   "name": "Leuchtkugeln",
+   "type": "Soforteinsatz",
+   "nation": "neutral",
+   "rarity": "bronze",
+   "source_record_sha256": "2c94e037159d1c0e31c484fc0db517ecf87cc77991a9695e84de38ae35cb402a",
+   "kurz": "Vor eine Einheit (1 Zug): deckt auf, löscht Nebel, kein Absetzen/Hinterhalt, dein Steilfeuer +1 ATK.",
+   "keywords": [],
+   "printed_stats": {
+    "ap": 1,
+    "atk": null,
+    "def": null,
+    "tags": [
+     "soforteinsatz",
+     "leuchtmunition"
+    ]
+   },
+   "art": null,
+   "art_sha256": null,
+   "provenance": "missing_illustration",
+   "ready": false,
+   "output": null,
+   "tex_seed": 153167555
+  },
+  {
+   "id": "dc_so_scheinmine",
+   "name": "Scheinmine",
+   "type": "Soforteinsatz",
+   "nation": "neutral",
+   "rarity": "bronze",
+   "source_record_sha256": "ebadb73a32d933b48332cfb118b8acc70ef186876e9d77ab9e9cc2d6f70bd337",
+   "kurz": "Lege verdeckt eine Attrappe vor eine eigene Einheit. Sie sieht aus wie ein Minenfeld und tut nichts.",
+   "keywords": [],
+   "printed_stats": {
+    "ap": 0,
+    "atk": null,
+    "def": null,
+    "tags": [
+     "soforteinsatz",
+     "scheinmine"
+    ]
+   },
+   "art": null,
+   "art_sha256": null,
+   "provenance": "missing_illustration",
+   "ready": false,
+   "output": null,
+   "tex_seed": 1991037170
+  },
+  {
    "id": "dc_eq_standarte",
    "name": "Standarte",
    "type": "Ausrüstung",
@@ -35800,7 +36087,7 @@
    "type": "Ausrüstung",
    "nation": "Ossaria",
    "rarity": "bronze",
-   "source_record_sha256": "97102275b3367aa35b591507ea99ca1f28e9ba7c91f6da9a5a7d401ccf293439",
+   "source_record_sha256": "c063c4216c86a6184111c15b2925869db68a5635284bf9ee90539dcf9e411e3e",
    "kurz": "Träger +1 DEF; Einmalig: erster verhinderbarer Treffer am Träger −1.",
    "keywords": [],
    "printed_stats": {
@@ -35808,7 +36095,8 @@
     "atk": 0,
     "def": 0,
     "tags": [
-     "ausruestung"
+     "ausruestung",
+     "gasmaske"
     ]
    },
    "art": "assets/cards/art/B300.jpg",
@@ -35823,7 +36111,7 @@
     "tex_seed": 4877184
    },
    "renderer": "0f4cbe6e73eb7f5b987e4e184f650b17d5525257eb5e873ea015d1ea5eaf9ef3",
-   "output_sha256": "99f0e4e9d9603913c47c0512c9c52cd99cee9379e996a61a7ddc11840fee1873",
+   "output_sha256": "69ddccaee84256bf0ce09e9f8a6185649c047a5564d620a89d11403909f74b7b",
    "thumb": "faces-v2-thumb/dc_b_maskenplatte_300.webp"
   },
   {

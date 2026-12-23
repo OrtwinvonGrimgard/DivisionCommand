@@ -68,7 +68,7 @@ for (const n of nations) {
 // Freier Deckbau über Nationen (Entscheidung Nov 2026): Pools sind Identität, keine Sperre.
 {
   const deckable = C.filter((c) => !['Doktrin', 'Token', 'Asset'].includes(c.typ) && !c.id.startsWith('t_'));
-  assert.equal(deckable.length, 1709, 'alle Deckkarten');
+  assert.equal(deckable.length, 1714, 'alle Deckkarten');
   const four = nations.slice(0, 4), cross = [];
   for (const n of four) C.filter((c) => c.nation === n && c.typ !== 'Doktrin' && c.typ !== 'Token').slice(0, 15).forEach((c) => cross.push(c.id));
   assert.equal(cross.length, 60); assert.equal(new Set(cross.map((id) => C.find((c) => c.id === id).nation)).size, 4);

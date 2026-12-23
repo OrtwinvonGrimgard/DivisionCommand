@@ -180,7 +180,37 @@
   "keywords": []
  },
  "dc_tok_minenfeld": {
-  "kurz": "Token vor einer Einheit. Deckung auch verdeckt. Löst vor dem Kampf aus.",
+  "kurz": "Verdecktes Boden-Token vor einer Einheit. Angreifer: 3 Schaden vor dem Kampf. 2 Ladungen. Keine Deckung.",
+  "gekuerzt": false,
+  "keywords": []
+ },
+ "dc_tok_stacheldraht": {
+  "kurz": "Infanterie im Angriff hindurch: +1 AP, kein Gefechtsbereit/Hinterhalt/Stellungswechsel. 3 Ladungen.",
+  "gekuerzt": false,
+  "keywords": []
+ },
+ "dc_tok_panzersperre": {
+  "kurz": "Deckung. Fahrzeuge im Angriff hindurch: +1 AP und −2 ATK. Infanterie ignoriert sie.",
+  "gekuerzt": false,
+  "keywords": []
+ },
+ "dc_tok_krater": {
+  "kurz": "Deckung 3 Züge. Fahrzeuge +1 AP, kein Stellungswechsel, Infanterie +1 DEF gegen Steilfeuer.",
+  "gekuerzt": false,
+  "keywords": []
+ },
+ "dc_tok_nebel": {
+  "kurz": "Verteidiger schlägt zuerst. Blockiert Aufklärungs-Trigger. 2 Züge.",
+  "gekuerzt": false,
+  "keywords": []
+ },
+ "dc_tok_giftgas": {
+  "kurz": "Zugbeginn: offene, ungepanzerte Infanterie 1 Schaden (nicht verhinderbar) und −1 ATK. 2 Züge.",
+  "gekuerzt": false,
+  "keywords": []
+ },
+ "dc_tok_leuchtmunition": {
+  "kurz": "Kein Nebel, Absetzen oder Hinterhalt; deckt auf. Steilfeuer des Schützen +1 ATK. 1 Zug.",
   "gekuerzt": false,
   "keywords": []
  },
@@ -4305,7 +4335,7 @@
   "keywords": []
  },
  "dc_so_minenfeld": {
-  "kurz": "Minenfeld-Token vor eine eigene Einheit. Angreifer erleidet 3 Schaden vor dem Kampf. Token hält 2 Auslösungen.",
+  "kurz": "Verdecktes Minenfeld vor eine eigene Einheit. Angreifer erleidet 3 Schaden vor dem Kampf. Hält 2 Auslösungen.",
   "gekuerzt": false,
   "keywords": []
  },
@@ -4340,7 +4370,7 @@
   "keywords": []
  },
  "dc_so_raeum": {
-  "kurz": "Entferne ein Minenfeld-Token vor einer feindlichen Einheit.",
+  "kurz": "Räume ein Boden-Hindernis vor einer feindlichen Einheit oder ein feindlich gelegtes vor deiner.",
   "gekuerzt": false,
   "keywords": []
  },
@@ -5346,6 +5376,31 @@
  },
  "dc_b_fachpruefung_470": {
   "kurz": "Dein nächster Soforteinsatz kostet 1 AP weniger (mind. 0).",
+  "gekuerzt": false,
+  "keywords": []
+ },
+ "dc_so_stacheldraht": {
+  "kurz": "Stacheldraht (3 Ladungen) vor eine Einheit: Infanterie +1 AP, kein Gefechtsbereit, Hinterhalt, Stellungswechsel.",
+  "gekuerzt": false,
+  "keywords": []
+ },
+ "dc_so_panzersperre": {
+  "kurz": "Panzersperre vor eine Einheit: Deckung. Fahrzeuge im Angriff hindurch +1 AP und −2 ATK.",
+  "gekuerzt": false,
+  "keywords": []
+ },
+ "dc_so_giftgas": {
+  "kurz": "Giftgas vor eine feindliche Einheit (2 Züge): offene Infanterie 1 Schaden je Zugbeginn und −1 ATK.",
+  "gekuerzt": false,
+  "keywords": []
+ },
+ "dc_so_leuchtmunition": {
+  "kurz": "Vor eine Einheit (1 Zug): deckt auf, löscht Nebel, kein Absetzen/Hinterhalt, dein Steilfeuer +1 ATK.",
+  "gekuerzt": false,
+  "keywords": []
+ },
+ "dc_so_scheinmine": {
+  "kurz": "Lege verdeckt eine Attrappe vor eine eigene Einheit. Sie sieht aus wie ein Minenfeld und tut nichts.",
   "gekuerzt": false,
   "keywords": []
  },

@@ -109,6 +109,15 @@ function collectUids(engine) {
     (p.support || []).forEach((c, i) => { if (!c) { /* hole */ } else add(c.uid, `sup${pi}:${i}`); });
     (p.doctrines || []).forEach((c, i) => { if (c) add(c.uid, `dok${pi}:${i}`); });
     ['L','C','R'].forEach((sec) => {
+      ((p.nml && p.nml[sec]) || []).forEach((cell, row) => {
+        if (!cell || !('ground' in cell) || !('air' in cell)) { add('nml-shape', `badcell${pi}:${sec}${row}`); add('nml-shape', 'x'); return; }
+        ['ground', 'air'].forEach((layer) => {
+          const tok = cell[layer];
+          if (!tok) return;
+          add(tok.uid, `nml${pi}:${sec}${row}:${layer}`);
+          if (tok.flags && tok.flags.srcCard) add(tok.flags.srcCard.uid, `nmlsrc${pi}:${sec}${row}`);
+        });
+      });
       (p.front[sec] || []).forEach((u, row) => {
         if (!u) return;
         add(u.uid, `front${pi}:${sec}${row}`);

@@ -125,11 +125,7 @@ function setupBoard(eng) {
   if (ANY) putUnit(eng, 1, ANY.id, 'C', 1);
   // also place a mine for CLEAR_MINE cards
   const p1 = eng.player(1);
-  if (!p1.nml) p1.nml = { L: [null, null, null], C: [null, null, null], R: [null, null, null] };
-  const tok = eng.instFromId('dc_tok_minenfeld', 1);
-  tok.flags = { type: 'minenfeld', charges: 2 };
-  tok.charges = 2;
-  p1.nml.L[1] = tok;
+  eng.placeNml(p1, 'L', 1, 'ground', eng._makeNmlToken('dc_tok_minenfeld', 1));
 }
 
 /**

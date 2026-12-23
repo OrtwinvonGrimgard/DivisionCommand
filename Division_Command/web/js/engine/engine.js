@@ -173,6 +173,28 @@
     return f;
   }
   /**
+   * Leeres Niemandsland: je Feld zwei Schichten (Boden und Luft).
+   * @returns {object}
+   */
+  function emptyNml() {
+    const f = {};
+    SECTIONS.forEach((s) => { f[s] = ROWS.map(() => ({ ground: null, air: null })); });
+    return f;
+  }
+  const NML_LAYERS = ['ground', 'air'];
+  /** Exakter Tag- bzw. Klassenvergleich (ohne Teiltreffer wie „panzerabwehr“). */
+  function hasExactTag(card, names) {
+    const bag = [].concat(card.klasse_tags || [], card.tags || [], String(card.klasse || '').split(','), card.typ || '')
+      .map((x) => String(x).trim().toLowerCase());
+    return names.some((n) => bag.indexOf(n) >= 0);
+  }
+  /** Gepanzert/Kette/Panzer: walzt Stacheldraht, immun gegen Giftgas. */
+  function isArmorUnit(card) { return hasExactTag(card, ['gepanzert', 'kette', 'panzer']); }
+  /** Fahrzeug im Sinn von Panzersperre und Krater. */
+  function isVehicle(card) { return isArmorUnit(card) || hasExactTag(card, ['rad', 'fahrzeug']); }
+  /** Ungepanzerte Infanterie: Ziel von Stacheldraht und Giftgas. */
+  function isFootInfantry(card) { return isInfantry(card) && !isArmorUnit(card); }
+  /**
    * Gegenüberliegender Abschnitt. In diesem Regelstand liegt L/C/R jeweils sich selbst gegenüber.
    * @param {string} section `L`|`C`|`R`
    * @returns {string}
@@ -387,7 +409,7 @@
         grave: [], // Friedhof
         support: new Array(this.rules.support_slots || 18).fill(null), // Unterstützungszone
         front: emptyFront(),
-        nml: emptyFront(),
+        nml: emptyNml(),
         operations: [],
         delayed: [],
       };
@@ -449,13 +471,17 @@
       ['front', 'nml'].forEach((zone) => {
         const z = opp[zone];
         if (!z) return;
-        Object.keys(z).forEach((sec) => { z[sec] = (z[sec] || []).map((c) => (c && c.facedown ? mask(c) : c)); });
+        const m = (c) => (c && c.facedown ? mask(c) : c);
+        Object.keys(z).forEach((sec) => {
+          z[sec] = (z[sec] || []).map((c) => (zone === 'nml' ? (c && { ground: m(c.ground), air: m(c.air) }) : m(c)));
+        });
       });
       // Offen sichtbare UIDs merken: wandern sie später in eine verdeckte Zone, bekommen sie einen neuen Decknamen.
       const markPub = (c) => { if (c && c.uid && !c.hidden) A.pub[c.uid] = 1; };
       st.players.forEach((p) => {
         (p.grave || []).forEach(markPub); (p.support || []).forEach(markPub);
-        ['front', 'nml'].forEach((zone) => { const z = p[zone]; if (z) Object.keys(z).forEach((sec) => (z[sec] || []).forEach(markPub)); });
+        if (p.front) Object.keys(p.front).forEach((sec) => (p.front[sec] || []).forEach(markPub));
+        if (p.nml) Object.keys(p.nml).forEach((sec) => (p.nml[sec] || []).forEach((c) => { if (c) { markPub(c.ground); markPub(c.air); } }));
       });
       (st.players[viewer].hand || []).forEach(markPub);
       const pend = st.pending;
@@ -610,8 +636,12 @@
           for (let r = 0; r < 3; r++) {
             const u = p.front[s][r];
             if (u && u.uid === uid) return { inst: u, player: p, zone: 'front', section: s, row: r };
-            const tok = p.nml && p.nml[s] && p.nml[s][r];
-            if (tok && tok.uid === uid) return { inst: tok, player: p, zone: 'nml', section: s, row: r };
+            const cell = p.nml && p.nml[s] && p.nml[s][r];
+            if (cell) {
+              for (const layer of NML_LAYERS) {
+                if (cell[layer] && cell[layer].uid === uid) return { inst: cell[layer], player: p, zone: 'nml', layer, section: s, row: r };
+              }
+            }
             if (u) {
               for (const a of u.attachments) {
                 if (a.uid === uid) return { inst: a, player: p, zone: 'equip', host: u, section: s, row: r };
@@ -658,6 +688,10 @@
       if (inst.attackUsed) return false;
       if (inst.summonedTurn != null && inst.summonedTurn >= this.state.turn && !(inst.summonedTurn === this.state.turn && this._kw(inst, 'Gefechtsbereit'))) return false;
       if (inst.flags && inst.flags.kwNoAtkTurn === this.state.turn) return false;
+      if (inst.summonedTurn === this.state.turn && isFootInfantry(def)) { // Stacheldraht: kein Gefechtsbereit
+        const w = this.findInst(inst.uid);
+        if (w && w.zone === 'front' && this._nmlType(this.nmlGround(w.player, w.section, w.row)) === 'stacheldraht') return false;
+      }
       if (inst.summonedTurn === this.state.turn - 1 && this.state.active !== inst.owner) return false;
       return pid == null || inst.owner === pid;
     }
@@ -695,16 +729,201 @@
     _hostileTargetBlocked(inst) {
       return this._isDeployProtected(inst);
     }
+    // --- Niemandsland (zwei Schichten: ground/air) ---
     /**
-     * Niemandsland-Inhalt an Abschnitt/Reihe, oder null.
+     * Niemandsland-Feld { ground, air } an Abschnitt/Reihe (wird bei Bedarf angelegt).
      * @param {object} p
      * @param {string} section
      * @param {number} row
-     * @returns {object|null}
+     * @returns {{ground: object|null, air: object|null}}
      */
-    nmlAt(p, section, row) {
-      if (!p.nml || !p.nml[section]) return null;
-      return p.nml[section][row] || null;
+    nmlCell(p, section, row) {
+      if (!p.nml) p.nml = emptyNml();
+      if (!p.nml[section]) p.nml[section] = emptyNml()[section];
+      let cell = p.nml[section][row];
+      if (!cell) cell = p.nml[section][row] = { ground: null, air: null };
+      return cell;
+    }
+    /** Boden-Token (Mine, Draht, Sperre, Krater) oder null. */
+    nmlGround(p, section, row) { const c = p.nml && p.nml[section] && p.nml[section][row]; return (c && c.ground) || null; }
+    /** Luft-Token (Nebel, Giftgas, Leuchtmunition) oder null. */
+    nmlAir(p, section, row) { const c = p.nml && p.nml[section] && p.nml[section][row]; return (c && c.air) || null; }
+    /**
+     * Legt ein Token in eine Schicht; ein dort liegendes wird ersetzt.
+     * @returns {object} das Token
+     */
+    placeNml(p, section, row, layer, token) {
+      if (NML_LAYERS.indexOf(layer) < 0) throw new Error('Unbekannte Niemandsland-Schicht: ' + layer);
+      this.clearNml(p, section, row, layer);
+      this.nmlCell(p, section, row)[layer] = token;
+      return token;
+    }
+    /**
+     * Entfernt das Token einer Schicht. Eine verdeckt darin liegende Spielkarte geht erst jetzt auf den Ablagestapel.
+     * @returns {object|null} entferntes Token
+     */
+    clearNml(p, section, row, layer) {
+      const cell = p.nml && p.nml[section] && p.nml[section][row];
+      const tok = cell && cell[layer];
+      if (!tok) return null;
+      cell[layer] = null;
+      const src = tok.flags && tok.flags.srcCard;
+      if (src) { delete tok.flags.srcCard; this.player(src.owner).grave.push(src); }
+      return tok;
+    }
+    /** Art eines Niemandsland-Tokens (flags.type) oder ''. */
+    _nmlType(tok) { return (tok && tok.flags && tok.flags.type) || ''; }
+    /** Neues Token aus der Token-Definition (nml: type, charges, turns, grantsCover). */
+    _makeNmlToken(defId, by, over) {
+      const def = this.byId[defId];
+      if (!def || !def.nml) throw new Error('Unbekanntes Niemandsland-Token: ' + defId);
+      const tok = this.instFromId(defId, by);
+      const o = over || {};
+      tok.facedown = !!o.facedown;
+      tok.image = o.image || def.image || '';
+      tok.flags = Object.assign({}, def.nml, { by });
+      if (o.turns != null) tok.flags.turns = Number(o.turns);
+      if (o.decoy) tok.flags.decoy = true;
+      if (o.srcCard) tok.flags.srcCard = o.srcCard;
+      if (tok.flags.charges != null) tok.charges = tok.flags.charges;
+      return tok;
+    }
+    /** Feld der Fronteinheit ist durch Leuchtmunition ausgeleuchtet. */
+    _nmlLit(loc) { return !!(loc && loc.zone === 'front' && this._nmlType(this.nmlAir(loc.player, loc.section, loc.row)) === 'leuchtmunition'); }
+    /** Nebel schützt die Einheit vor Aufklärungs-Triggern (Vorpostenmeldung, Aufklärung, Aufklärungsschlag). */
+    _scoutBlocked(inst) {
+      const loc = inst && this.findInst(inst.uid);
+      return !!(loc && loc.zone === 'front' && this._nmlType(this.nmlAir(loc.player, loc.section, loc.row)) === 'nebel');
+    }
+    /**
+     * Boden-Hindernisse, durch die ein Angriff geht: das Feld vor dem Angreifer und – nur im direkten Kampf
+     * (kein Steilfeuer) – das Feld vor dem Ziel. Luftfahrzeuge überfliegen alles.
+     * @returns {object[]} { player, section, row, type, tok }
+     */
+    _nmlCrossed(aLoc, tLoc) {
+      const out = [];
+      if (!aLoc || !aLoc.inst || (aLoc.zone && aLoc.zone !== 'front')) return out;
+      const def = this.defOf(aLoc.inst);
+      if (!def || isAir(def)) return out;
+      const locs = [aLoc];
+      if (tLoc && (tLoc.zone || 'front') === 'front' && !steilfeuerLevel(def)) locs.push(tLoc);
+      locs.forEach((l) => {
+        const found = l.player ? null : this.findInst(l.inst.uid);
+        const p = l.player || (found && found.player) || this.player(l.inst.owner);
+        const tok = this.nmlGround(p, l.section, l.row);
+        if (tok) out.push({ player: p, section: l.section, row: l.row, type: this._nmlType(tok), tok });
+      });
+      return out;
+    }
+    /** Wirkung der durchquerten Hindernisse auf diesen Angriff: höchstens +1 AP, Panzersperre −2 ATK. */
+    _nmlAttackMods(aLoc, tLoc) {
+      const crossed = this._nmlCrossed(aLoc, tLoc);
+      const def = crossed.length ? this.defOf(aLoc.inst) : null;
+      const has = (type) => crossed.some((c) => c.type === type);
+      const wire = !!def && isFootInfantry(def) && has('stacheldraht');
+      const barrier = !!def && isVehicle(def) && has('panzersperre');
+      const crater = !!def && isVehicle(def) && has('krater');
+      return { crossed, wire, ap: wire || barrier || crater ? 1 : 0, atk: barrier ? -2 : 0 };
+    }
+    /** Stacheldraht nutzt sich ab (Infanterie) oder wird niedergewalzt (gepanzert). */
+    _nmlWearWire(attacker, crossed) {
+      const def = this.defOf(attacker);
+      crossed.filter((c) => c.type === 'stacheldraht').forEach((c) => {
+        if (isArmorUnit(def)) {
+          this.clearNml(c.player, c.section, c.row, 'ground');
+          this._log(def.name + ' walzt den Stacheldraht nieder.');
+        } else if (isInfantry(def)) {
+          c.tok.flags.charges = Number(c.tok.flags.charges || 1) - 1;
+          c.tok.charges = c.tok.flags.charges;
+          if (c.tok.flags.charges <= 0) { this.clearNml(c.player, c.section, c.row, 'ground'); this._log('Stacheldraht ist durchschnitten.'); }
+        }
+      });
+    }
+    /** Schweres Steilfeuer (III–V): Krater am Einschlag; sprengt Mine und Stacheldraht. Panzersperren halten stand. */
+    _nmlImpact(tLoc, by) {
+      const type = this._nmlType(this.nmlGround(tLoc.player, tLoc.section, tLoc.row));
+      if (type === 'panzersperre') return;
+      this.placeNml(tLoc.player, tLoc.section, tLoc.row, 'ground', this._makeNmlToken('dc_tok_krater', by));
+      this._log('Einschlag: ' + (type === 'minenfeld' || type === 'stacheldraht' ? 'Das Hindernis wird gesprengt, ein ' : 'Ein ') + 'Granattrichter bleibt zurück.');
+    }
+    /** Ob das Feld ein Token dieser Art annimmt (Boden nur frei; Nebel nicht in ausgeleuchtete Felder). */
+    _nmlAccepts(p, section, row, defId) {
+      const def = this.byId[defId];
+      if (!def || !def.layer) return false;
+      if (def.layer === 'ground') return !this.nmlGround(p, section, row);
+      return !(def.nml.type === 'nebel' && this._nmlType(this.nmlAir(p, section, row)) === 'leuchtmunition');
+    }
+    /**
+     * Legt ein Kampfmittel vor eine Fronteinheit (Karten- und Fähigkeitseffekt).
+     * Leuchtmunition überschreibt Nebel und deckt die Einheit auf; Nebel verdrängt Leuchtmunition nicht.
+     * @returns {object|null} Token oder null, wenn das Feld es nicht annimmt
+     */
+    _deployNml(loc, defId, by, over) {
+      if (!this._nmlAccepts(loc.player, loc.section, loc.row, defId)) return null;
+      const tok = this.placeNml(loc.player, loc.section, loc.row, this.byId[defId].layer, this._makeNmlToken(defId, by, over));
+      if (tok.flags.type === 'leuchtmunition' && loc.inst.facedown) {
+        loc.inst.flags.kwHidden = false; // aufgeleuchtet: kein Hinterhalt
+        this._revealInst(loc.inst, { source: 'Leuchtmunition' });
+      }
+      return tok;
+    }
+    /** Gültige Zielfelder einer Kampfmittel-Karte (param.side: own | enemy | any). */
+    _nmlCardTargets(p, param) {
+      const side = param.side || 'own';
+      const out = [];
+      this.state.players.forEach((pl) => {
+        if ((side === 'own' && pl.id !== p.id) || (side === 'enemy' && pl.id === p.id)) return;
+        this.frontList(pl).forEach((l) => {
+          if (!this._nmlAccepts(pl, l.section, l.row, param.token)) return;
+          const name = l.inst.facedown && pl.id !== p.id ? 'Verdeckt' : this.defOf(l.inst).name;
+          out.push({ target: l.inst.uid, label: (pl.id === p.id ? '' : 'Gegner: ') + name, owner: pl.id, section: l.section, row: l.row });
+        });
+      });
+      return out;
+    }
+    /** Räumbare Boden-Token für p: alle des Gegners und feindlich gelegte vor der eigenen Front. */
+    _nmlClearTargets(p) {
+      const opp = this.opponent(p.id);
+      const out = [];
+      [opp, p].forEach((pl) => {
+        SECTIONS.forEach((s) => {
+          ROWS.forEach((r) => {
+            const tok = this.nmlGround(pl, s, r);
+            if (tok && (pl === opp || (tok.flags && tok.flags.by === opp.id))) out.push({ player: pl, section: s, row: r, tok });
+          });
+        });
+      });
+      return out;
+    }
+    /**
+     * Zugbeginn: Giftgas wirkt, dann laufen alle zeitlich begrenzten Token vor diesem Spieler ab –
+     * auch wenn hinter dem Feld keine Einheit mehr steht.
+     * @param {object} player
+     */
+    _tickNml(player) {
+      SECTIONS.forEach((s) => {
+        ROWS.forEach((r) => {
+          if (this._nmlType(this.nmlAir(player, s, r)) === 'giftgas') this._nmlGas(player, s, r);
+          NML_LAYERS.forEach((layer) => {
+            const cell = player.nml && player.nml[s] && player.nml[s][r];
+            const tok = cell && cell[layer];
+            if (!tok || !tok.flags || tok.flags.turns == null) return;
+            tok.flags.turns -= 1;
+            if (tok.flags.turns <= 0) this.clearNml(player, s, r, layer);
+          });
+        });
+      });
+    }
+    /** Giftgas: 1 nicht verhinderbarer Schaden und −1 ATK (Zug) für offene, ungepanzerte Infanterie ohne Gasmaske. */
+    _nmlGas(player, section, row) {
+      const u = player.front[section][row];
+      if (!u || u.facedown) return;
+      if (!isFootInfantry(this.defOf(u))) return;
+      if ((u.attachments || []).some((eq) => hasExactTag(this.defOf(eq), ['gasmaske']))) return;
+      u.flags = u.flags || {};
+      u.flags.gasUntil = this.state.turn;
+      this._damage(u, 1, { tag: 'gas', unpreventable: true });
+      if (this._isDead(u)) this._destroy({ inst: u, player, zone: 'front', section, row });
     }
     /**
      * Fortifikations-Bonus des Besitzers.
@@ -715,15 +934,15 @@
       return this._hasDoctrine(owner, 'BOLLWERK_TOKEN_PLUS') ? 1 : 0;
     }
     /**
-     * True, wenn die Stellung Deckung hat.
+     * True, wenn die Stellung Deckung hat: Boden-Token mit grantsCover oder Support mit Tag befestigung.
      * @param {object} p
      * @param {string} section
      * @param {number} row
      * @returns {boolean}
      */
     _hasCover(p, section, row) {
-      const tok = this.nmlAt(p, section, row);
-      if (tok) return true;
+      const tok = this.nmlGround(p, section, row);
+      if (tok && tok.flags && tok.flags.grantsCover) return true;
       return (p.support || []).some((s) => s && hasTag(this.defOf(s), 'befestigung'));
     }
     /**
@@ -1255,6 +1474,7 @@
       if (owner && owner.flags && owner.flags.infPlayed && owner.flags.infPlayed.turn === this.state.turn && owner.flags.infPlayed.uids.some((u) => u !== inst.uid)) {
         (def.effects || []).forEach((e) => { if (e.code === 'ATK_IF_INFANTRY_PLAYED') atk += Number((e.param || {}).atk || 1); });
       }
+      if (inst.flags.gasUntil === this.state.turn) atk -= 1; // Giftgas bis Zugende
       // t267: negierter Bonus – nicht über Druckwert (ATK) bzw. aktuelle Stabilität (DEF); Mali bleiben
       if (inst.flags.bonusNegatedUntil != null && inst.flags.bonusNegatedUntil >= this.state.turn) {
         atk = Math.min(atk, Number(def.atk) || 0);
@@ -1395,6 +1615,8 @@
         const td = this.defOf(t.inst);
         if (!td) return false;
         if (this._isDeployProtected(t.inst)) return false;
+        // Stacheldraht vor dem Ziel: frisch eingerückte Infanterie kann nicht sofort hindurch.
+        if (att.summonedTurn === this.state.turn && (t.zone || 'front') === 'front' && this._nmlAttackMods(attackerLoc, t).wire) return false;
         if (this._tacTargetAllowed && !this._tacTargetAllowed(att,t.inst)) return false;
         if (t.inst.facedown && this._defHas(td, 'GUERRILLA_HIDE')) return false;
         if ((td.name || '').includes('Himmelhund')) {
@@ -1755,7 +1977,7 @@
       else if (code === 'OWN_TURN') reason = 'Nur im eigenen Zug spielbar';
       else if (code === 'NO_TGT' || code === 'BAD_TGT' || code === 'NO_INF') reason = 'Kein gültiges Ziel';
       else if (code === 'NO_ATK' || code === 'NO_AIR' || code === 'NO_GHOST') reason = 'Nur als Reaktion – gerade läuft kein passender Angriff';
-      else if (code === 'NO_ARMOR' || code === 'NO_VEH' || code === 'NO_VET' || code === 'NO_MINE') reason = 'Kein gültiges Ziel (' + raw.replace(/\.$/, '') + ')';
+      else if (code === 'NO_ARMOR' || code === 'NO_VEH' || code === 'NO_VET' || code === 'NO_MINE' || code === 'NO_MINE_SLOT' || code === 'NO_NML_SLOT') reason = 'Kein gültiges Ziel (' + raw.replace(/\.$/, '') + ')';
       return { ok: false, code: code || 'REJECTED', timing: timing, reason: reason, raw: raw };
     }
 
@@ -1957,7 +2179,7 @@
       if (!card.facedown) this._onEnter(card, 'front');
       const d2 = this.defOf(card);
       if ((d2.effects || []).some((x) => x.code === 'AUFKLAERUNG' && x.param && x.param.onEnter)) {
-        const hid = this.frontList(this.opponent(pid)).filter((l) => l.inst.facedown);
+        const hid = this.frontList(this.opponent(pid)).filter((l) => l.inst.facedown && !this._scoutBlocked(l.inst));
         if (hid.length) {
           this.state.pending = this._sealPending({ kind: 'scout-rev', player: pid, uid: card.uid, left: 1, free: true, choices: hid.map((l) => ({ target: l.inst.uid, label: 'Verdeckt' })) });
         }
@@ -2148,17 +2370,9 @@
         if (src) src.inst.flags.exhausted = true;
         const loc = this.findInst(a.target);
         if (loc && loc.zone === 'front') {
-          loc.inst.flags.fogTurns = 2;
-          loc.inst.tokens = loc.inst.tokens || [];
-          loc.inst.tokens.push({ type: 'nebelfeld', turns: 2 });
-          const cur = loc.player.nml[loc.section][loc.row];
-          if (!cur) {
-            loc.player.nml[loc.section][loc.row] = { uid: 'fog-' + loc.inst.uid, cardId: 'token_fog', image: this.pickFogArt(), flags: { type: 'fog', turns: 2 }, def: 0 };
-          } else {
-            cur.flags = cur.flags || {};
-            cur.flags.fog = true;
-            cur.flags.fogTurns = 2;
-          }
+          const fx = src && src.inst ? (this.defOf(src.inst).effects || []).find((x) => x.code === 'FOG_TOKEN') : null;
+          const turns = (fx && fx.param && fx.param.turns) || 2;
+          if (!this._deployNml(loc, 'dc_tok_nebel', pid, { turns, image: this.pickFogArt() })) this._log('Leuchtmunition löst den Nebel sofort auf.');
         }
         this.state.pending = null;
         this._log('Nebelfeld liegt.');
@@ -2337,16 +2551,9 @@
         return { ok: true };
       }
       if (pend.kind === 'clear-mine') {
-        const opp = this.opponent(pid);
-        SECTIONS.forEach((s) => {
-          for (let r = 0; r < 3; r++) {
-            const tok = opp.nml[s][r];
-            if (tok && tok.uid === a.target) {
-              opp.grave.push(tok);
-              opp.nml[s][r] = null;
-            }
-          }
-        });
+        const hit = this._nmlClearTargets(this.player(pid)).find((m) => m.tok.uid === a.target);
+        if (!hit) throw new Error('Kein gültiges Hindernis');
+        this.clearNml(hit.player, hit.section, hit.row, 'ground');
         const pl = this.player(pid);
         if (pend.card) pl.grave.push(pend.card);
         this.state.pending = null;
@@ -2390,24 +2597,21 @@
         card.flags.freePlayOnTurn = this.state.turn;
         return { ok: true, need: 'slot' };
       }
-      if (pend.kind === 'lay-mine') {
+      if (pend.kind === 'lay-mine' || pend.kind === 'nml-place') {
+        const isMine = pend.kind === 'lay-mine';
+        const param = isMine ? { token: 'dc_tok_minenfeld', side: 'own' } : pend.param;
         const loc = this.findInst(a.target);
-        if (!loc || loc.player.id !== pid || loc.zone !== 'front') throw new Error('Keine eigene Einheit');
-        if (!loc.player.nml) loc.player.nml = { L: [null,null,null], C: [null,null,null], R: [null,null,null] };
-        if (!loc.player.nml[loc.section]) loc.player.nml[loc.section] = [null,null,null];
-        if (loc.player.nml[loc.section][loc.row]) throw new Error('Bereits vermint');
-        const tokDef = this.byId['dc_tok_minenfeld'];
-        const tok = this._makeInst(tokDef ? tokDef.id : 'dc_tok_minenfeld', pid);
-        tok.facedown = false;
-        tok.image = tok.image || 'MINE.png';
-        tok.flags.type = 'minenfeld';
-        tok.flags.charges = 2;
-        tok.charges = 2;
-        loc.player.nml[loc.section][loc.row] = tok;
-        const pl = this.player(pid);
-        if (pend.card) pl.grave.push(pend.card);
+        const side = param.side || 'own';
+        if (!loc || loc.zone !== 'front' || (side === 'own' && loc.player.id !== pid) || (side === 'enemy' && loc.player.id === pid)) {
+          throw new Error(side === 'own' ? 'Keine eigene Einheit' : 'Kein gültiges Zielfeld');
+        }
+        const hidden = isMine || !!param.facedown;
+        const tok = this._deployNml(loc, param.token, pid, { facedown: hidden, decoy: !!param.decoy, srcCard: hidden ? pend.card : null });
+        if (!tok) throw new Error(isMine ? 'Bereits vermint' : 'Das Feld ist belegt');
+        if (pend.card && !hidden) this.player(pid).grave.push(pend.card);
         this.state.pending = null;
-        this._evt('shout', { name: 'Minenfeld', image: 'Minenfeld.jpg' }, 'Minenfeld!');
+        if (hidden) this._evt('shout', { name: 'Verdecktes Hindernis' }, 'Im Niemandsland wird etwas vergraben.');
+        else this._evt('shout', this.defOf(tok), this.defOf(tok).name + '!');
         if (this.state.heldAttack) return this._resumeAfterReact(pid);
         return { ok: true };
       }
@@ -2845,21 +3049,14 @@
         return { ok: true, need: 'target' };
       }
       if (this._defHas(def, 'CLEAR_MINE')) {
-        const opp = this.opponent(p.id);
-        const mines = [];
-        SECTIONS.forEach((s) => {
-          for (let r = 0; r < 3; r++) {
-            if (opp.nml[s][r]) mines.push({ section: s, row: r, tok: opp.nml[s][r] });
-          }
-        });
+        const mines = this._nmlClearTargets(p);
         if (!mines.length) {
           p.hand.push(card);
-          return { ok: false, error: 'Kein feindliches Minenfeld.', code: 'NO_MINE' };
+          return { ok: false, error: 'Kein räumbares Hindernis.', code: 'NO_MINE' };
         }
         if (mines.length === 1) {
           const m = mines[0];
-          opp.grave.push(m.tok);
-          opp.nml[m.section][m.row] = null;
+          this.clearNml(m.player, m.section, m.row, 'ground');
           p.grave.push(card);
           this._evt('shout', def, 'Räumkommando!');
           if (this.state.heldAttack) return this._resumeAfterReact();
@@ -2869,7 +3066,7 @@
           kind: 'clear-mine',
           player: p.id,
           card: card,
-          choices: mines.map((m) => ({ target: m.tok.uid, label: m.section + (m.row + 1) }))
+          choices: mines.map((m) => ({ target: m.tok.uid, label: (m.player.id === p.id ? 'Eigene Front ' : 'Gegner ') + m.section + (m.row + 1) + ' · ' + (m.tok.facedown ? 'verdeckt' : this.defOf(m.tok).name) }))
         });
         return { ok: true, need: 'target' };
       }
@@ -2961,7 +3158,7 @@
         return { ok: true, need: 'target' };
       }
       if (this._defHas(def, 'LAY_MINE')) {
-        const units = this.frontList(p).filter((l) => !p.nml[l.section][l.row]);
+        const units = this.frontList(p).filter((l) => !this.nmlGround(p, l.section, l.row));
         if (!units.length) {
           p.hand.push(card);
           return { ok: false, error: 'Kein freier Minenplatz vor einer Einheit.', code: 'NO_MINE_SLOT' };
@@ -2972,6 +3169,16 @@
           card: card,
           choices: units.map((l) => ({ target: l.inst.uid, label: l.inst.facedown ? 'Verdeckt' : this.defOf(l.inst).name }))
         });
+        return { ok: true, need: 'target' };
+      }
+      if (this._defHas(def, 'LAY_NML')) {
+        const param = (def.effects.find((x) => x.code === 'LAY_NML').param) || {};
+        const choices = this._nmlCardTargets(p, param);
+        if (!choices.length) {
+          p.hand.push(card);
+          return { ok: false, error: 'Kein freies Feld im Niemandsland.', code: 'NO_NML_SLOT' };
+        }
+        this.state.pending = this._sealPending({ kind: 'nml-place', player: p.id, card: card, param: param, choices: choices });
         return { ok: true, need: 'target' };
       }
       if (this._defHas(def, 'HONORS')) {
@@ -3723,7 +3930,8 @@
       if (/minenfeld/i.test(text)) {
         this.state.players.forEach((pl) => {
           this.frontList(pl).forEach((l) => {
-            if (l.inst.tokens.some((t) => t.type === 'minenfeld')) {
+            const mt = this.nmlGround(pl, l.section, l.row);
+            if (mt && !mt.facedown && this._nmlType(mt) === 'minenfeld') {
               out.push({ uid: l.inst.uid, label: 'Mine an ' + this.defOf(l.inst).name });
             }
           });
@@ -3971,12 +4179,13 @@
         const loc = this.findInst(targetUid);
         const typ = String(par.token || defToken(par) || 'minenfeld').toLowerCase();
         if (loc && loc.zone === 'front') {
-          loc.inst.tokens.push({ type: typ, charges: typ === 'minenfeld' ? 2 : 2 });
+          if (typ === 'minenfeld') this._deployNml(loc, 'dc_tok_minenfeld', p.id);
+          else loc.inst.tokens.push({ type: typ, charges: 2 });
           this._log('Token ' + typ + ' auf ' + this.defOf(loc.inst).name); // Zeile ins Protokoll
         }
       } else if (code === 'REMOVE_TOKEN') {
         const loc = this.findInst(targetUid);
-        if (loc) loc.inst.tokens = loc.inst.tokens.filter((t) => t.type !== 'minenfeld');
+        if (loc && loc.zone === 'front' && this._nmlType(this.nmlGround(loc.player, loc.section, loc.row)) === 'minenfeld') this.clearNml(loc.player, loc.section, loc.row, 'ground');
       } else if (code === 'OUT_OF_COMBAT') {
         const loc = this.findInst(targetUid);
         if (loc) { loc.inst.flags.noAttack = true; if (loc.player.id !== p.id) loc.inst.flags.noAttackHold = true; } // t212: wirkt im nächsten gegnerischen Zug
@@ -4586,7 +4795,7 @@
         if (codes.indexOf('HONORS') >= 0) return front.some((l) => (l.inst.flags.kills || 0) >= 1);
         if (codes.indexOf('COURT_MARTIAL') >= 0) return front.length >= 2;
         if (codes.indexOf('RATIONS') >= 0) return front.some((l) => isInfantry(this.defOf(l.inst)));
-        if (codes.indexOf('LAY_MINE') >= 0) return front.some((l) => !defender.nml[l.section][l.row]);
+        if (codes.indexOf('LAY_MINE') >= 0) return front.some((l) => !this.nmlGround(defender, l.section, l.row));
         if (codes.indexOf('NAPALM') >= 0) return this.frontList(this.opponent(defender.id)).length > 0;
         return true;
       } catch (e) { return true; }
@@ -5002,7 +5211,7 @@
         (inst.attachments || []).some((eq) => (this.defOf(eq).effects || []).some((x) => x.code === 'REVEAL_STRIKE' || x.code === 'AUFKLAERUNG')) ||
         (inst.flags && inst.flags.equipRevealStrike);
       if (hasEquipReveal) {
-        const hid = this.frontList(this.opponent(pid)).filter((l) => l.inst.facedown);
+        const hid = this.frontList(this.opponent(pid)).filter((l) => l.inst.facedown && !this._scoutBlocked(l.inst));
         if (!hid.length) throw new Error('Nichts Verdecktes');
         const fx = (def.effects || []).find((x) => x.code === 'AUFKLAERUNG' || x.code === 'REVEAL_STRIKE');
         const n = (fx && fx.param && fx.param.n) ? Number(fx.param.n) : 1;
@@ -5148,10 +5357,11 @@
       if (inst && inst.flags && inst.flags.commandFreeUntil === this.state.turn) return 0;
       const base = Number(this.rules.attack_ap) || 1;
       if (!attackerLoc || !attackerLoc.inst || !targetLoc) return base;
-      if (targetLoc.zone !== 'support') return base;
+      if (targetLoc.zone !== 'support') return base + this._nmlAttackMods(attackerLoc, targetLoc).ap;
       const defn = this.defOf(attackerLoc.inst);
-      if (steilfeuerLevel(defn) === 5) return base + 2;
-      return base;
+      const nmlAp = this._nmlAttackMods(attackerLoc, targetLoc).ap;
+      if (steilfeuerLevel(defn) === 5) return base + 2 + nmlAp;
+      return base + nmlAp;
     }
     /**
      * Aktion ATTACK: prüft Legalität, zahlt Kosten, öffnet ggf. Reaktionen und führt den Kampf aus.
@@ -5256,7 +5466,7 @@
       aLoc.player.flags.tacAnyAttackTurn=this.state.turn;
       const tacCover=this._tacCombatBegin ? this._tacCombatBegin(A,T) : 0;
       const tacDefense=A.owner !== T.owner && this._tacDefenseBonus ? this._tacDefenseBonus(T) : 0;
-      if (T.facedown && this._defHas(this.defOf(A), 'REVEAL_STRIKE')) {
+      if (T.facedown && this._defHas(this.defOf(A), 'REVEAL_STRIKE') && !this._scoutBlocked(T)) {
         T.facedown = false;
         if (hasTag(this.defOf(T), 'fahrzeug')) this._damage(T, 3, { tag: 'scout' });
       }
@@ -5274,33 +5484,34 @@
       this.state._guerrilla = A;
       this._dropCover(A);
 
+      // Niemandsland: Hindernisse auf dem Angriffsweg (Werte vor der Abnutzung des Drahts).
+      const nml = this._nmlAttackMods(aLoc, tLoc);
+      this._nmlWearWire(A, nml.crossed);
       // mines in front of target
-      const nmlTok = tLoc.zone === 'front' ? this.nmlAt(tLoc.player, tLoc.section, tLoc.row) : null;
-      const mine = this.state._skipMines ? null : ((T.tokens || []).find((t) => t.type === 'minenfeld') ||
-        (nmlTok && (hasTag(this.defOf(nmlTok), 'minenfeld') || (nmlTok.flags && nmlTok.flags.type === 'minenfeld') || /minen/i.test(this.defOf(nmlTok).name + this.defOf(nmlTok).text)) ? nmlTok : null));
-      if (mine) {
-        const bonus = this._fortValueBonus(tLoc.player);
-        const dmg = 3 + bonus;
-        this._log('Minenfeld zündet vor dem Kampf (' + dmg + ' Schaden).');
-        this._damage(A, dmg, { tag: 'mine' });
-        if (mine.charges != null) {
-          mine.charges -= 1;
-          if (mine.charges <= 0 && T.tokens) T.tokens = T.tokens.filter((t) => t !== mine);
-        } else if (nmlTok && nmlTok === mine) {
-          mine.charges = (mine.charges || 2) - 1;
-          if (mine.charges <= 0) tLoc.player.nml[tLoc.section][tLoc.row] = null;
-        }
-        if (this._isDead(A)) {
-          this._destroy(aLoc);
-          return { ok: true };
+      const mine = tLoc.zone === 'front' ? this.nmlGround(tLoc.player, tLoc.section, tLoc.row) : null;
+      if (mine && this._nmlType(mine) === 'minenfeld' && !this.state._skipMines) {
+        mine.facedown = false;
+        if (mine.flags.decoy) {
+          this.clearNml(tLoc.player, tLoc.section, tLoc.row, 'ground');
+          this._log('Scheinmine: Es passiert nichts.');
+        } else {
+          const dmg = 3 + this._fortValueBonus(tLoc.player);
+          this._log('Minenfeld zündet vor dem Kampf (' + dmg + ' Schaden).');
+          this._damage(A, dmg, { tag: 'mine' });
+          mine.flags.charges = Number(mine.flags.charges || 1) - 1;
+          mine.charges = mine.flags.charges;
+          if (mine.flags.charges <= 0) this.clearNml(tLoc.player, tLoc.section, tLoc.row, 'ground');
+          if (this._isDead(A)) {
+            this._destroy(aLoc);
+            return { ok: true };
+          }
         }
       }
 
-      if ((T.attachments || []).some((c) => this._defHas(this.defOf(c), 'RAUCH'))) {
-        T.tokens = T.tokens || [];
-        if (!T.tokens.some((x) => x.type === 'nebelfeld' && x.rauch)) T.tokens.push({ type: 'nebelfeld', rauch: true });
-      }
-      const fog = T.tokens.find((t) => t.type === 'nebelfeld') || A.tokens.find((t) => t.type === 'nebelfeld'); // erstes Treffer-Element
+      // Nebel (eine der beiden Seiten oder Rauchgranate am Ziel) gibt Erstschlag; Leuchtmunition hebt ihn auf.
+      const airOf = (l) => (l.zone === 'front' ? this._nmlType(this.nmlAir(l.player, l.section, l.row)) : '');
+      const fog = !this._nmlLit(aLoc) && !this._nmlLit(tLoc) && (airOf(tLoc) === 'nebel' || airOf(aLoc) === 'nebel' ||
+        (T.attachments || []).some((c) => this._defHas(this.defOf(c), 'RAUCH')));
       if (this._defHas(this.defOf(T), 'RICHTMINE')) {
         this._log('Richtmine!');
         this._damage(A, 3, { tag: 'richtmine' });
@@ -5363,7 +5574,7 @@
         const pr = (aLoc.player.support || []).find((s) => s && !s.facedown && this._defHas(this.defOf(s), 'ONCE_SECTION_INFANTRY_ATK'));
         if (pr) { dmgToT += 1; aLoc.player.flags.predigerTurn = this.state.turn; this._log(this.defOf(pr).name + ': +1 ATK für den ersten Infanterieangriff.'); }
       }
-      if (this._kw(A, 'Hinterhalt') && A.flags && A.flags.kwAmbushReady) { dmgToT += 2; A.flags.kwAmbushReady = false; this._log('Hinterhalt: +2 ATK beim ersten Angriff nach dem Aufdecken.'); }
+      if (this._kw(A, 'Hinterhalt') && A.flags && A.flags.kwAmbushReady && !nml.wire && !this._nmlLit(aLoc)) { dmgToT += 2; A.flags.kwAmbushReady = false; this._log('Hinterhalt: +2 ATK beim ersten Angriff nach dem Aufdecken.'); }
       if (this._defHas(this.defOf(A), 'AMBUSH') && !fog) dmgToT += 1;
       if (this._defHas(this.defOf(A), 'FEUERUEBERLEGENHEIT') && !hasTag(this.defOf(T), 'gepanzert')) dmgToT += 1;
       if (this._defHas(this.defOf(A), 'VS_INF') && isInfantry(this.defOf(T))) dmgToT += 2;
@@ -5429,6 +5640,14 @@
       this._evt('shout', this.defOf(A), 'Feindkontakt! ' + this.defOf(A).name + ' gegen ' +
         (T.facedown ? 'eine verdeckte Einheit' : this.defOf(T).name) + '.');
       if (T.facedown) this._revealInst(T);
+      // Niemandsland: Leuchtmunition +1 für eigenes Steilfeuer, Krater +1 DEF für Infanterie gegen Steilfeuer, Panzersperre −2 ATK.
+      if (dmgToT > 0 && tLoc.zone === 'front') {
+        const sfA = steilfeuerLevel(aDef);
+        const flare = this.nmlAir(tLoc.player, tLoc.section, tLoc.row);
+        if (sfA && this._nmlType(flare) === 'leuchtmunition' && flare.flags.by === A.owner) dmgToT += 1;
+        if (sfA && isInfantry(tDef) && this._nmlType(this.nmlGround(tLoc.player, tLoc.section, tLoc.row)) === 'krater') dmgToT -= 1;
+      }
+      dmgToT = Math.max(0, dmgToT + nml.atk);
       // Feuerschutz reduziert nur Gegenschlag/Nebel-Erstschlag; Minen/Selbstschaden bleiben unberührt.
       dmgToA=Math.max(0,dmgToA-tacCover);
       dmgToT=Math.max(0,dmgToT-tacDefense);
@@ -5448,6 +5667,7 @@
         return { ok: true, need: 'sam' };
       }
       const gotA = this._applyCombatHits(aLoc, tLoc, dmgToT, dmgToA, !!fog);
+      if (tLoc.zone === 'front' && steilfeuerLevel(aDef) >= 3) this._nmlImpact(tLoc, A.owner);
       if (T.flags) T.flags.attackedTurn = this.state.turn;
       A.attackUsed = true;
       A.flags.exhausted = true;
@@ -5479,7 +5699,7 @@
       if (this._isDead(A)) this._destroy(aLoc);
       else {
         // Scharfschütze stellungswechsel
-        if (this._defHas(aDef, 'SET_FACEDOWN')) {
+        if (this._defHas(aDef, 'SET_FACEDOWN') && !this._nmlLit(aLoc)) {
           A.facedown = true; // verdeckte Lage
           this._log(aDef.name + ' geht in Deckung (verdeckt).'); // Zeile ins Protokoll
         }
@@ -5487,17 +5707,17 @@
       if (this.state._guerrilla && !this._isDead(this.state._guerrilla)) {
         const g0 = this.state._guerrilla;
         const watched = this.state.players.some((pl) => pl.id !== g0.owner && (pl.support || []).some((s) => s && this._defHas(this.defOf(s), 'NO_FACE_DOWN')));
-        if (!watched && this._defHas(this.defOf(g0), 'RELOCATE_HIDE')) {
+        const lit = this._nmlLit(this.findInst(g0.uid)); // Leuchtmunition: kein Absetzen
+        if (!watched && !lit && this._defHas(this.defOf(g0), 'RELOCATE_HIDE')) {
           g0.facedown = true; g0.flags.hideUntilOwner = true;
         }
-        if (!watched && this._defHas(this.defOf(g0), 'GUERRILLA_HIDE')) g0.facedown = true;
+        if (!watched && !lit && this._defHas(this.defOf(g0), 'GUERRILLA_HIDE')) g0.facedown = true;
       }
       if (false) {
         const g = this.state._guerrilla;
         const watched = this.state.players.some((pl) => pl.id !== g.owner && (pl.support || []).some((s) => s && this._defHas(this.defOf(s), 'NO_FACE_DOWN')));
         if (!watched && this._defHas(this.defOf(g), 'GUERRILLA_HIDE')) g.facedown = true;
       }
-      if (T && T.tokens) T.tokens = T.tokens.filter((x) => !(x.rauch));
       this.state._guerrilla = null;
       if (!this.state._inOpFight && aLoc && tLoc) {
         const pals = this._neighbors(aLoc.player, aLoc.section, aLoc.row);
@@ -5572,6 +5792,15 @@
       if (inst && inst.def != null && this._dynDefSyncInst && amount > 0) {
         const dl = this.findInst(inst.uid);
         if (dl && dl.zone === 'front') { try { this._dynDefSyncInst(inst); } catch (e) { /* Abgleich optional */ } }
+      }
+      if (meta && meta.unpreventable && inst && inst.def != null && amount > 0) { // Giftgas: keine Verringerung möglich
+        inst.def = Math.max(0, inst.def - amount);
+        if (this.state) this.state._lastDamage = amount;
+        inst.flags = inst.flags || {};
+        inst.flags.kwHitTurn = this.state.turn;
+        this._log(this.defOf(inst).name + ' nimmt ' + amount + ' Schaden → V ' + inst.def + '/' + inst.defMax + '.');
+        if (inst.def > 0) this._fireDamageTriggers(inst, amount);
+        return;
       }
       // Equipment: ignore first damage once
       if (inst && amount > 0) {
@@ -6400,8 +6629,8 @@
       const loc = this.findInst(targetUid);
       if (!loc) return false;
       if (action === 'clear_mine') {
-        loc.inst.tokens = (loc.inst.tokens || []).filter((t) => t.type !== 'minenfeld');
-        this._log('Minen geräumt.');
+        if (loc.zone === 'front') this.clearNml(loc.player, loc.section, loc.row, 'ground');
+        this._log('Hindernis geräumt.');
         return true;
       }
       if (action === 'place_cover') {
@@ -6630,6 +6859,8 @@
       if (!loc || loc.zone !== 'front' || loc.inst.facedown || !this._kw(loc.inst, 'Stellungswechsel')) return [];
       if (this._tacMayMove && !this._tacMayMove(loc.inst)) return [];
       if (loc.inst.flags && loc.inst.flags.kwMovedTurn === this.state.turn) return [];
+      const ground = this._nmlType(this.nmlGround(loc.player, loc.section, loc.row));
+      if (ground === 'krater' || (ground === 'stacheldraht' && isFootInfantry(this.defOf(loc.inst)))) return [];
       return adjacentSections(loc.section).filter((s) => loc.player.front[s] && !loc.player.front[s][loc.row]).map((s) => ({ section: s, row: loc.row }));
     }
     /**
@@ -6857,16 +7088,6 @@
           l.inst.facedown = false;
           l.inst.flags.hideUntilOwner = false;
         }
-        if (l.inst.flags && l.inst.flags.fogTurns) {
-          l.inst.flags.fogTurns -= 1;
-          if (l.inst.flags.fogTurns <= 0) {
-            l.inst.flags.fogTurns = 0;
-            l.inst.tokens = (l.inst.tokens || []).filter((x) => x.type !== 'nebelfeld');
-            const tok = nxt.nml[l.section][l.row];
-            if (tok && tok.flags && tok.flags.type === 'fog') nxt.nml[l.section][l.row] = null;
-            else if (tok && tok.flags) { tok.flags.fog = false; tok.flags.fogTurns = 0; }
-          }
-        }
         if (l.inst.flags && l.inst.flags.formUntil) {
           l.inst.def = Math.max(1, (l.inst.def || 1) - 2);
           if (l.inst.defMax != null) l.inst.defMax = Math.max(l.inst.def, l.inst.defMax - 2);
@@ -6943,6 +7164,8 @@
       this.state.players.forEach((pl) => this._expireSectionAuras(pl));
       try { this._cmTurnStart(nxt); } catch (e) { /* CM-Zugbeginn darf Zugwechsel nicht brechen */ }
       this.state.phase = 'main';
+      this._tickNml(nxt);
+      this._checkVictory();
       this.frontList(nxt).forEach((l) => {
         if (!l.inst.flags) return;
         if (l.inst.flags.digInBonus && l.inst.flags.digInUntil != null && l.inst.flags.digInUntil < this.state.turn) {
@@ -7347,7 +7570,7 @@
           if (s) this._destroy({ inst: s, player: pl, zone: 'support', index: i }, { tag: 'armageddon' });
         });
         if (pl.nml) {
-          ['L', 'C', 'R'].forEach((s) => { pl.nml[s] = [null, null, null]; });
+          SECTIONS.forEach((s) => { ROWS.forEach((r) => { NML_LAYERS.forEach((layer) => this.clearNml(pl, s, r, layer)); }); });
         }
       });
       // t259: Kartentext vollständig: Armageddon selbst und beide Hände auf den Ablagestapel,
@@ -7931,6 +8154,7 @@
   var PENDING_META = {
     deploy: { title: "Stellung wählen", pick: "slot", needs: true },
     "fog-place": { title: "Nebel legen", pick: "card", needs: true },
+    "nml-place": { title: "Niemandsland", pick: "slot", needs: true },
     "attack-target": { title: "Angriffsziel", pick: "card", needs: true },
     equip: { title: "Ausrüstung anlegen", pick: "card", needs: true },
     "discard-hand": { title: "Auf 7 Karten abwerfen", pick: "card", needs: true, multi: true },
@@ -7972,7 +8196,7 @@
     attrition: { title: "Abnutzung", pick: "card", needs: true },
     briefing: { title: "Lagebesprechung", pick: "card", needs: true },
     "clear-atk": { title: "Räumkommando", pick: "card", needs: true },
-    "clear-mine": { title: "Mine räumen", pick: "card", needs: true },
+    "clear-mine": { title: "Hindernis räumen", pick: "card", needs: true },
     court: { title: "Standgericht", pick: "card", needs: true },
     "double-dmg": { title: "Doppelter Schaden", pick: "card", needs: true },
     formation: { title: "Formation", pick: "card", needs: true },
@@ -8272,10 +8496,11 @@
         if (hurt.length) this._heal(hurt[0].inst, n);
       } else if (what === 'reveal' || what === 'observe') {
         const opp = this.opponent(p.id);
-        const hid = this.frontList(opp).filter((l) => l.inst.facedown);
+        const seen = this.frontList(opp).filter((l) => !this._scoutBlocked(l.inst)); // Nebel blockiert Aufklärungs-Trigger
+        const hid = seen.filter((l) => l.inst.facedown);
         /* t255: `observe` markiert zuerst verdeckte, dann noch nicht beobachtete Feinde. */
-        const fresh = this.frontList(opp).filter((l) => !(l.inst.flags && l.inst.flags.observed));
-        const pick = hid.length ? hid : (what === 'observe' ? (fresh.length ? fresh : this.frontList(opp)) : []);
+        const fresh = seen.filter((l) => !(l.inst.flags && l.inst.flags.observed));
+        const pick = hid.length ? hid : (what === 'observe' ? (fresh.length ? fresh : seen) : []);
         pick.slice(0, n).forEach((l) => { this._revealInst ? this._revealInst(l.inst) : (l.inst.facedown = false); l.inst.facedown = false; l.inst.flags.observed = true; });
         p.flags.cmRevealTurn = this.state.turn;
       } else if (what === 'strike') {

@@ -5564,7 +5564,8 @@ window.DC_SET_TYPES["Ausrüstung"] = [
     "def": 0,
     "verdeckt_ok": false,
     "tags": [
-      "ausruestung"
+      "ausruestung",
+      "gasmaske"
     ],
     "text": "Träger +1 DEF; Einmalig: Erleidet der Träger erstmals noch positiven, verhinderbaren Schaden, wird dieser Treffer um bis zu 1 verringert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.",
     "effects": [

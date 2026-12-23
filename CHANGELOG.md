@@ -4,6 +4,20 @@
 
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
+## 0.712 Alpha – 23.12.2026
+
+Niemandsland mit zwei Schichten (t387). Regeln: Division_Command/docs/regeln/NIEMANDSLAND.md.
+
+- **Datenmodell:** jedes Feld hat Boden und Luft getrennt; der doppelte Nebel-Speicher an der Einheit entfällt.
+- **Behoben:** Geister-Minen ohne Ladungen; Nebel lief ohne Einheit nie ab; Räumkommando nahm auch Nebel weg; Pionier-Räumung ließ die Mine liegen; jedes Token gab Deckung (auch das Minenfeld).
+- **Kampfmittel:** Minenfeld, Stacheldraht, Panzersperre, Granattrichter, Nebel, Giftgas, Leuchtmunition; schweres Steilfeuer (III–V) reißt Trichter und sprengt Mine und Draht.
+- **Neue Karten (neutral, noch ohne Motiv):** Drahtverhau, Höckersperre, Gasangriff, Leuchtkugeln, Scheinmine. Maskenplatte schützt gegen Gas.
+- **Darstellung:** zwei Schichten mit Zeichen und Zählern (2× Ladungen, 2Z Züge) und Tooltip.
+- **KI:** wählt Felder je nach Kampfmittel und Gegner, räumt vor Durchbrüchen, verlässt Gasfelder.
+- **Katalog:** 1.757 Karten-IDs (1.714 Deckkarten, 36 Doktrinen, 7 Token).
+- **Offline:** sw.js Cache divcmd-alpha49l.
+- **Version 0.712** an allen bekannten Stellen.
+
 ## 0.710 Alpha – 20.12.2026
 
 Gefechtsregeln angepasst (t386): 7 Handkarten und 10 Siegpunkte statt 5. Kartenwerte und Kartenbibliothek unverändert.

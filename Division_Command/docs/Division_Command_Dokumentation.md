@@ -43,7 +43,7 @@ Der lokale Server (`server.py`) stellt das Spiel im Browser bereit. Hauptmenü e
 ### 3.1 Grundaufbau und Ressourcen
 - **Front:** 9 nebeneinanderliegende Stellungen (1–9), aufgeteilt in 3 Abschnitte (je 3). Reichweite wird entlang der Linie gemessen (Reichweite 3, 5, 7).
 - **Support:** Unterstützungskarten ohne eigene ATK/DEF.
-- **Niemandsland:** Zwischen den Fronten.
+- **Niemandsland:** Zwischen den Fronten, je Feld eine Boden- und eine Luft-Schicht (seit v0.712, siehe [regeln/NIEMANDSLAND.md](regeln/NIEMANDSLAND.md)).
 - **Hand, Deck, Friedhof, Doktrin-Fenster, Stapel, Operationszone.**
 - **AP:** 5 pro Zug (Startspieler im ersten Zug 3 als Ausgleich). Jede Karte kostet ihre gedruckten AP, auch Soforteinsätze; Rabatte greifen, nie unter 0. Unbezahlbare Karten sind ausgegraut.
 - **Starthand:** 5 Karten.

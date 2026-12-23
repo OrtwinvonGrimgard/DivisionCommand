@@ -1,5 +1,193 @@
 {
- "remaining_count": 0,
+ "remaining_count": 11,
  "done_generated": 640,
- "cards": []
+ "cards": [
+  {
+   "id": "dc_tok_stacheldraht",
+   "name": "Stacheldraht",
+   "typ": "Token",
+   "nation": null,
+   "rarity": null,
+   "klasse": "",
+   "tags": [
+    "stacheldraht",
+    "token"
+   ],
+   "ap": 0,
+   "atk": null,
+   "def": null,
+   "text": "Infanterie im Angriff hindurch: +1 AP, kein Gefechtsbereit/Hinterhalt/Stellungswechsel. 3 Ladungen.",
+   "flavor": null
+  },
+  {
+   "id": "dc_tok_panzersperre",
+   "name": "Panzersperre",
+   "typ": "Token",
+   "nation": null,
+   "rarity": null,
+   "klasse": "",
+   "tags": [
+    "panzersperre",
+    "token"
+   ],
+   "ap": 0,
+   "atk": null,
+   "def": null,
+   "text": "Deckung. Fahrzeuge im Angriff hindurch: +1 AP und −2 ATK. Infanterie ignoriert sie.",
+   "flavor": null
+  },
+  {
+   "id": "dc_tok_krater",
+   "name": "Granattrichter",
+   "typ": "Token",
+   "nation": null,
+   "rarity": null,
+   "klasse": "",
+   "tags": [
+    "krater",
+    "token"
+   ],
+   "ap": 0,
+   "atk": null,
+   "def": null,
+   "text": "Deckung 3 Züge. Fahrzeuge +1 AP, kein Stellungswechsel, Infanterie +1 DEF gegen Steilfeuer.",
+   "flavor": null
+  },
+  {
+   "id": "dc_tok_nebel",
+   "name": "Nebel",
+   "typ": "Token",
+   "nation": null,
+   "rarity": null,
+   "klasse": "",
+   "tags": [
+    "nebel",
+    "token"
+   ],
+   "ap": 0,
+   "atk": null,
+   "def": null,
+   "text": "Verteidiger schlägt zuerst. Blockiert Aufklärungs-Trigger. 2 Züge.",
+   "flavor": null
+  },
+  {
+   "id": "dc_tok_giftgas",
+   "name": "Giftgas",
+   "typ": "Token",
+   "nation": null,
+   "rarity": null,
+   "klasse": "",
+   "tags": [
+    "giftgas",
+    "token"
+   ],
+   "ap": 0,
+   "atk": null,
+   "def": null,
+   "text": "Zugbeginn: offene, ungepanzerte Infanterie 1 Schaden (nicht verhinderbar) und −1 ATK. 2 Züge.",
+   "flavor": null
+  },
+  {
+   "id": "dc_tok_leuchtmunition",
+   "name": "Leuchtmunition",
+   "typ": "Token",
+   "nation": null,
+   "rarity": null,
+   "klasse": "",
+   "tags": [
+    "leuchtmunition",
+    "token"
+   ],
+   "ap": 0,
+   "atk": null,
+   "def": null,
+   "text": "Kein Nebel, Absetzen oder Hinterhalt; deckt auf. Steilfeuer des Schützen +1 ATK. 1 Zug.",
+   "flavor": null
+  },
+  {
+   "id": "dc_so_stacheldraht",
+   "name": "Drahtverhau",
+   "typ": "Soforteinsatz",
+   "nation": null,
+   "rarity": "bronze",
+   "klasse": "",
+   "tags": [
+    "soforteinsatz",
+    "stacheldraht"
+   ],
+   "ap": 1,
+   "atk": null,
+   "def": null,
+   "text": "Stacheldraht (3 Ladungen) vor eine Einheit: Infanterie +1 AP, kein Gefechtsbereit, Hinterhalt, Stellungswechsel.",
+   "flavor": "Drei Rollen Draht und ein sehr langer Nachmittag."
+  },
+  {
+   "id": "dc_so_panzersperre",
+   "name": "Höckersperre",
+   "typ": "Soforteinsatz",
+   "nation": null,
+   "rarity": "bronze",
+   "klasse": "",
+   "tags": [
+    "soforteinsatz",
+    "panzersperre"
+   ],
+   "ap": 1,
+   "atk": null,
+   "def": null,
+   "text": "Panzersperre vor eine Einheit: Deckung. Fahrzeuge im Angriff hindurch +1 AP und −2 ATK.",
+   "flavor": "Beton hat keine Angst vor Ketten."
+  },
+  {
+   "id": "dc_so_giftgas",
+   "name": "Gasangriff",
+   "typ": "Soforteinsatz",
+   "nation": null,
+   "rarity": "silver",
+   "klasse": "",
+   "tags": [
+    "soforteinsatz",
+    "giftgas"
+   ],
+   "ap": 2,
+   "atk": null,
+   "def": null,
+   "text": "Giftgas vor eine feindliche Einheit (2 Züge): offene Infanterie 1 Schaden je Zugbeginn und −1 ATK.",
+   "flavor": "Der Wind entscheidet, wer es bereut."
+  },
+  {
+   "id": "dc_so_leuchtmunition",
+   "name": "Leuchtkugeln",
+   "typ": "Soforteinsatz",
+   "nation": null,
+   "rarity": "bronze",
+   "klasse": "",
+   "tags": [
+    "soforteinsatz",
+    "leuchtmunition"
+   ],
+   "ap": 1,
+   "atk": null,
+   "def": null,
+   "text": "Vor eine Einheit (1 Zug): deckt auf, löscht Nebel, kein Absetzen/Hinterhalt, dein Steilfeuer +1 ATK.",
+   "flavor": "Für einen Moment ist die Nacht ehrlich."
+  },
+  {
+   "id": "dc_so_scheinmine",
+   "name": "Scheinmine",
+   "typ": "Soforteinsatz",
+   "nation": null,
+   "rarity": "bronze",
+   "klasse": "",
+   "tags": [
+    "soforteinsatz",
+    "scheinmine"
+   ],
+   "ap": 0,
+   "atk": null,
+   "def": null,
+   "text": "Lege verdeckt eine Attrappe vor eine eigene Einheit. Sie sieht aus wie ein Minenfeld und tut nichts.",
+   "flavor": "Umgegrabene Erde und ein ernstes Gesicht."
+  }
+ ]
 }

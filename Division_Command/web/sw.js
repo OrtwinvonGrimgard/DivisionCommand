@@ -1,8 +1,8 @@
 /**
- * Service Worker: legt das Offline-Cache (`divcmd-alpha49k`) für App-Shell
+ * Service Worker: legt das Offline-Cache (`divcmd-alpha49l`) für App-Shell
  * und Kern-Assets an. Bei geänderten Karten/Assets die Cache-Version erhöhen.
  */
-const CACHE = 'divcmd-alpha49k';
+const CACHE = 'divcmd-alpha49l';
 const ASSETS = [
   './',
   './index.html',

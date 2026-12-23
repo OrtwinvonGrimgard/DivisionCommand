@@ -616,6 +616,24 @@ button:disabled { opacity: .4; cursor: not-allowed; }
 .nml-row .slot.facedown { background: #0c0c0c; }
 .nml-row .slot img { width: 100%; height: 100%; object-fit: contain; }
 .nml-row.mine .token-tri { transform: rotate(180deg); }
+/* Niemandsland mit zwei Schichten: Boden-Token als Basis, Luft-Token halbtransparent darüber. */
+.nml-row .slot.nml-cell { overflow: hidden; }
+.nml-cell .nml-ground, .nml-cell .nml-air { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; pointer-events: none; }
+.nml-cell .nml-ground > .table-motif, .nml-cell .nml-air > .table-motif { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nml-cell .nml-air { z-index: 2; background: rgba(170, 180, 190, .34); }
+.nml-cell .nml-air > .table-motif { opacity: .45; }
+.nml-cell .nml-air.nml-giftgas { background: rgba(130, 170, 40, .42); }
+.nml-cell .nml-air.nml-leuchtmunition { background: radial-gradient(circle, rgba(255, 226, 140, .55), rgba(255, 190, 60, .18)); }
+.nml-glyph { width: auto; height: 68%; max-width: 80%; aspect-ratio: 1; fill: none; stroke: #e8dcb8; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; position: relative; filter: drop-shadow(0 1px 2px #000); }
+.nml-cell .nml-krater .nml-tile { display: flex; align-items: center; justify-content: center; position: absolute; inset: 0; background: radial-gradient(ellipse, #120b06 30%, #3a2a18 62%, transparent 72%); }
+.nml-cell .nml-tile { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.nml-badge { position: absolute; z-index: 3; left: 2px; bottom: 2px; padding: 0 3px; border-radius: 3px; background: #000c; color: #fff; font: 700 11px/14px system-ui, sans-serif; }
+.nml-air .nml-badge { left: auto; right: 2px; bottom: auto; top: 2px; }
+.nml-cell .nml-ground + .nml-air > .nml-glyph { height: 38%; align-self: flex-start; margin: 2px 0 0 2px; margin-right: auto; }
+#app .slot.nml-cell .unit-name, .nml-cell .unit-name { display: none !important; } /* Name steht im Tooltip; das flache Feld zeigt Zeichen und Zähler */
+.token-tri .nml-glyph { height: 100%; max-width: 100%; }
+/* Desktop-Tisch: belegte Felder bleiben in ihrer Reihe (sonst schneiden 56px Mindesthöhe Zeichen und Zähler ab). */
+@media (min-width: 900px) { body:not(.dc-cam) #app .nml-band .nml-row:has(.slot.filled) .slot { min-height: 0 !important; height: 100% !important; } }
 
 #kick-veil {
   display: none;

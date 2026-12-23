@@ -344,7 +344,8 @@
     p.hand.forEach(function (c) {
       var d = defOf(engine, c);
       if (d.typ !== 'Soforteinsatz') return;
-      if (hasCode(d, 'CANCEL_AIR_DAMAGE') || hasCode(d, 'PAUSE_UNIT') || hasCode(d, 'LAY_MINE') || hasCode(d, 'AMMO_COOK')) need = Math.max(need, 1);
+      if (hasCode(d, 'CANCEL_AIR_DAMAGE') || hasCode(d, 'PAUSE_UNIT') || hasCode(d, 'AMMO_COOK') ||
+        (hasCode(d, 'LAY_MINE') && bestNmlScore(engine, pid, { token: 'dc_tok_minenfeld', side: 'own' }) > 0)) need = Math.max(need, 1);
     });
     return need;
   }
@@ -418,6 +419,94 @@
     return null;
   }
 
+  /* Niemandsland: Wert eines Kampfmittels vor einem Feld. Verdeckte gegnerische Einheiten werden nicht eingesehen. */
+  var NML_HOSTILE = { stacheldraht: 1, panzersperre: 1, giftgas: 1, leuchtmunition: 1 };
+  function tagsOf(d) {
+    return [].concat((d && d.tags) || [], String((d && d.klasse) || '').split(','), (d && d.typ) || '').map(function (x) { return String(x).trim().toLowerCase(); });
+  }
+  function anyTag(d, names) { var t = tagsOf(d); return names.some(function (x) { return t.indexOf(x) >= 0; }); }
+  function isArmorDef(d) { return anyTag(d, ['gepanzert', 'kette', 'panzer']); }
+  function isVehicleDef(d) { return isArmorDef(d) || anyTag(d, ['rad', 'fahrzeug']); }
+  function isFootDef(d) { return anyTag(d, ['infanterie']) && !isArmorDef(d); }
+  /**
+   * Wie lohnend ist ein Token vor Feld (s, r)? > 0 sinnvoll, < 0 schädlich oder wirkungslos.
+   * @param {object} engine
+   * @param {number} pid legender Spieler
+   * @param {string} s Abschnitt
+   * @param {number} r Reihe
+   * @param {string} tokenType minenfeld|scheinmine|stacheldraht|panzersperre|giftgas|leuchtmunition|nebel
+   * @param {number} [ownerId] Seite des Feldes; Vorgabe: Hindernisse beim Gegner, Minen und Nebel vorne bei sich
+   * @returns {number}
+   */
+  function scoreNmlCell(engine, pid, s, r, tokenType, ownerId) {
+    if (ownerId == null) ownerId = NML_HOSTILE[tokenType] ? engine.opponent(pid).id : pid;
+    var pl = engine.player(ownerId);
+    var u = pl.front[s] && pl.front[s][r];
+    if (!u) return -20;
+    var own = ownerId === pid;
+    var hidden = !own && !!u.facedown;
+    var d = hidden ? {} : defOf(engine, u);
+    var st = hidden ? { atk: 2, def: 2 } : statsOf(engine, u);
+    var air = engine.nmlAir(pl, s, r);
+    var airType = (air && air.flags && air.flags.type) || '';
+    if (tokenType === airType) return -20;
+    if (tokenType === 'minenfeld' || tokenType === 'scheinmine') {
+      if (!own) return -20;
+      if (!frontCount(engine, engine.opponent(pid).id)) return 1;
+      return (tokenType === 'minenfeld' ? 8 : 4) + Math.min(10, (st.atk + st.def) / 2);
+    }
+    if (tokenType === 'stacheldraht') {
+      if (hidden) return 3;
+      if (own) return isFootDef(d) ? -6 : -2;
+      if (isArmorDef(d)) return -15;
+      return isFootDef(d) ? 12 + st.atk * 2 : -8;
+    }
+    if (tokenType === 'panzersperre') {
+      if (own) return isVehicleDef(d) ? -8 : 4;
+      if (hidden) return 1;
+      return isVehicleDef(d) ? 14 + st.atk * 2 : -8;
+    }
+    if (tokenType === 'giftgas') {
+      if (own) return -30;
+      if (hidden) return 2;
+      var mask = (u.attachments || []).some(function (eq) { return anyTag(defOf(engine, eq), ['gasmaske']); });
+      return isFootDef(d) && !mask ? 16 + st.atk + (st.def <= 1 ? 8 : 0) : -20;
+    }
+    if (tokenType === 'leuchtmunition') {
+      var fog = airType === 'nebel' ? 12 : 0;
+      if (own) return fog ? fog - 4 : -15;
+      var v = (hidden ? 14 : 0) + fog + (!hidden && (hasCode(d, 'RELOCATE_HIDE') || hasCode(d, 'GUERRILLA_HIDE')) ? 8 : 0);
+      return v || -10;
+    }
+    if (tokenType === 'nebel') return own ? 6 + st.atk : -10;
+    return 0;
+  }
+  /** Bestes Zielfeld einer Kampfmittel-Karte (-40, wenn es keines gibt). */
+  function bestNmlScore(engine, pid, param) {
+    var type = nmlParamType(engine, param);
+    return engine._nmlCardTargets(engine.player(pid), param).reduce(function (best, c) {
+      return Math.max(best, scoreNmlCell(engine, pid, c.section, c.row, type, c.owner));
+    }, -40);
+  }
+  function nmlParamType(engine, param) {
+    if (param.decoy) return 'scheinmine';
+    var d = engine.byId[param.token];
+    return (d && d.nml && d.nml.type) || '';
+  }
+  /** Räumung: hoch, wenn danach ein eigener Angriff durch das Feld möglich ist oder die eigene Einheit freikommt. */
+  function scoreNmlClear(engine, pid, m) {
+    var u = m.player.front[m.section][m.row];
+    var type = m.tok.facedown ? 'minenfeld' : (m.tok.flags && m.tok.flags.type);
+    if (m.player.id === pid) return u ? 10 : 1;
+    if (!u) return 1;
+    var ready = frontCount(engine, pid) && engine.frontList(engine.player(pid)).some(function (l) {
+      return !l.inst.facedown && !l.inst.attackUsed && engine._canAct(l.inst, pid) &&
+        engine.legalAttackTargets(l).some(function (t) { return t.inst.uid === u.uid; });
+    });
+    if (type === 'minenfeld') return ready ? 24 : 6;
+    if (type === 'krater') return ready ? 4 : 0;
+    return ready ? 8 : 2;
+  }
   /**
    * Bewertet eine Antwort auf ein offenes `pending`.
    * @param {object} engine
@@ -437,6 +526,17 @@
       });
       if (pend && (pend.kind === 'mass-pick' || pend.kind === 'mob-pick') && left) return -3 + Math.random();
       return 4 + Math.random();
+    }
+    if (pend && act.target && (pend.kind === 'lay-mine' || pend.kind === 'nml-place' || pend.kind === 'fog-place')) {
+      var at = engine.findInst(act.target);
+      if (at && at.zone === 'front') {
+        var type = pend.kind === 'fog-place' ? 'nebel' : pend.kind === 'lay-mine' ? 'minenfeld' : nmlParamType(engine, pend.param);
+        return 40 + scoreNmlCell(engine, pid, at.section, at.row, type, at.player.id) + Math.random() * 0.5;
+      }
+    }
+    if (pend && act.target && pend.kind === 'clear-mine') {
+      var hit = engine._nmlClearTargets(engine.player(pid)).find(function (m) { return m.tok.uid === act.target; });
+      if (hit) return 40 + scoreNmlClear(engine, pid, hit) + Math.random() * 0.5;
     }
     var loc = act.target ? engine.findInst(act.target) : null;
     if (!loc && act.target && engine.player) {
@@ -557,7 +657,18 @@
       s += 4;
       if (hasCode(d, 'CANCEL_AIR_DAMAGE')) s -= 25;
       if (hasCode(d, 'PAUSE_UNIT') && frontCount(engine, engine.opponent(pid).id) > 0) s += 8;
-      if (hasCode(d, 'LAY_MINE')) s += frontCount(engine, pid) ? 10 : 0;
+      if (hasCode(d, 'LAY_MINE')) {
+        var mineScore = bestNmlScore(engine, pid, { token: 'dc_tok_minenfeld', side: 'own' });
+        s += mineScore > 0 ? Math.min(14, mineScore) : -30;
+      }
+      if (hasCode(d, 'LAY_NML')) {
+        var nmlScore = bestNmlScore(engine, pid, d.effects.find(function (x) { return x.code === 'LAY_NML'; }).param || {});
+        s += nmlScore > 0 ? Math.min(24, nmlScore) : -60;
+      }
+      if (hasCode(d, 'CLEAR_MINE')) {
+        var clearScore = engine._nmlClearTargets(engine.player(pid)).reduce(function (best, m) { return Math.max(best, scoreNmlClear(engine, pid, m)); }, -60);
+        s += clearScore;
+      }
       if (hasCode(d, 'NAPALM') || hasCode(d, 'AIR_STRIKE')) s += threat(engine, pid) > 12 ? 12 : 2;
       if (hasCode(d, 'ARMAGEDDON')) return Number(cfg.allowInstant) ? scoreArmageddon(engine, pid, act) : -200;
     }
@@ -913,6 +1024,13 @@
   function scoreKwMove(engine, pid, a) {
     var loc = engine.findInst(a.uid);
     if (!loc || !a.slot) return 0;
+    // Aus dem Giftgas ziehen, nie hinein (nur ungepanzerte Infanterie leidet darunter).
+    if (isFootDef(defOf(engine, loc.inst))) {
+      var gasAt = function (s, r) { var t = engine.nmlAir(loc.player, s, r); return !!(t && t.flags && t.flags.type === 'giftgas'); };
+      var from = gasAt(loc.section, loc.row), to = gasAt(a.slot.section, a.slot.row);
+      if (from && !to) return 22;
+      if (to && !from) return -22;
+    }
     var sc = sectionCounts(engine, pid);
     var before = breachBalance(sc.own, sc.foe);
     var mode = Number(cfg.kwMove);
@@ -1229,6 +1347,8 @@
     cfg: cfg,
     step: step,
     actKey: actKey,
+    scoreNmlCell: scoreNmlCell,
+    scoreKwMove: scoreKwMove,
     applyCfg: applyCfg,
     useDefaults: useDefaults
   };

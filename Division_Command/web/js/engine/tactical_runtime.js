@@ -196,7 +196,7 @@
       p.flags=p.flags || {}; p.flags.tacScreen=p.flags.tacScreen || {};
       if (p.flags.tacScreen[section] === this.state.turn) return;
       const source=this.frontList(p).find(l=>l.section === section && !l.inst.facedown && fx(this,l.inst,'TACTICAL_SCREEN'));
-      if (!source) return;
+      if (!source || this._scoutBlocked(inst)) return;
       p.flags.tacScreen[section]=this.state.turn;
       inst.flags.kwHidden=true; this._revealInst(inst,{source:'Vorpostenmeldung'});
       this._log('Vorpostenmeldung '+section+': eintretende gegnerische Einheit aufgedeckt. Eingraben bleibt bestehen.');

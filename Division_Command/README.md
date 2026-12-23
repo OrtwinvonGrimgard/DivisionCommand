@@ -1,6 +1,6 @@
 # Division Command
 
-Alpha **0.710** — zynisch-dunkles Sammelkartenspiel (Front, Support, Niemandsland).
+Alpha **0.712** — zynisch-dunkles Sammelkartenspiel (Front, Support, Niemandsland).
 
 ## Starten (Windows)
 
