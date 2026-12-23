@@ -1182,7 +1182,7 @@
    "type": "Token",
    "nation": "neutral",
    "rarity": null,
-   "source_record_sha256": "2d3acdce069ea7c8508aab66bf8b57ffe6aaa19ca8c103d7001b670b405762f5",
+   "source_record_sha256": "e32b4e7372018d081ade9a790a6a125cd3615209ba1e667e18a1908f7da17f69",
    "kurz": "Verdecktes Boden-Token vor einer Einheit. Angreifer: 3 Schaden vor dem Kampf. 2 Ladungen. Keine Deckung.",
    "keywords": [],
    "printed_stats": {
@@ -1190,7 +1190,6 @@
     "atk": null,
     "def": null,
     "tags": [
-     "befestigung",
      "minenfeld",
      "token"
     ]
@@ -1381,8 +1380,8 @@
    "type": "Token",
    "nation": "neutral",
    "rarity": null,
-   "source_record_sha256": "4385f400e218ce999847de8e09107413c497fa1c14480f53afc214bd38744df7",
-   "kurz": "Kein Nebel, Absetzen oder Hinterhalt; deckt auf. Steilfeuer des Schützen +1 ATK. 1 Zug.",
+   "source_record_sha256": "4419570088c2e0fe2c7cf291da14a8a874cb92d45f5db66354a1b020f8fc19f9",
+   "kurz": "Kein Nebel, Absetzen oder Hinterhalt; deckt auf. Steilfeuer des Schützen +1 ATK. Nicht in Giftgas. 1 Zug.",
    "keywords": [],
    "printed_stats": {
     "ap": 0,

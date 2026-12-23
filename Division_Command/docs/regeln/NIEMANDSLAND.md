@@ -1,6 +1,6 @@
 # Niemandsland mit zwei Schichten (seit v0.712, t387)
 
-Jedes Feld vor einer Fronteinheit (`p.nml[Abschnitt][Reihe]`) hat zwei Schichten: **Boden** (`ground`) und **Luft** (`air`). Je Schicht liegt höchstens ein Token. Züge-Zähler laufen zu Beginn **jedes** Zuges ab, auch ohne Einheit dahinter.
+Jedes Feld vor einer Fronteinheit (`p.nml[Abschnitt][Reihe]`) hat zwei Schichten: **Boden** (`ground`) und **Luft** (`air`). Je Schicht liegt höchstens ein Token. Züge-Zähler zählen nur zu Beginn eines Zuges **des Feldbesitzers** herunter, auch ohne Einheit dahinter: „2 Züge“ sind zwei Züge des Feldbesitzers, also zwei volle Runden („1 Zug“ eine, „3 Züge“ drei). Giftgas wirkt zum selben Zeitpunkt, vor dem Herunterzählen.
 
 Ein Hindernis wirkt auf Angriffe, die durch sein Feld gehen: das Feld vor dem Angreifer und, bei direktem Angriff (ohne Steilfeuer), das Feld vor dem Ziel. Lufteinheiten überfliegen Boden-Hindernisse. Mehrere AP-Aufschläge addieren sich nicht (höchstens +1 AP).
 
@@ -69,3 +69,37 @@ Jedes Wirkmittel hat eine Bildmarke unter `web/assets/cards/tokens/`: Dreieck = 
 | Luftlandung | `LUFTLANDUNG.png` | Einheit mit Luftlandung |
 
 Gasschutz und Luftlandung sind reine Anzeige und ändern keine Regel.
+
+## Regelklarstellungen (seit v0.718, t390)
+
+- **Minenfeld und Scheinmine** reagieren nur auf den direkten Bodenangriff gegen die Einheit dahinter. Steilfeuer (I–V), Lufteinheiten und Luftlandung lösen nichts aus; das Token bleibt verdeckt liegen. (Schweres Steilfeuer III–V sprengt das Minenfeld wie oben beschrieben durch den Einschlag, ohne es zu zünden.)
+- **Stacheldraht** nutzt sich nur durch ungepanzerte Fußinfanterie im Bodenangriff ohne Steilfeuer ab; gepanzerte Einheiten walzen ihn unter derselben Bedingung nieder. Der AP-Aufschlag aus dem Feld vor dem Angreifer selbst gilt weiterhin auch für Fußinfanterie mit Steilfeuer.
+- **Luft-Schicht:** Liegt Leuchtmunition, verdrängt sie weder Nebel noch Giftgas. Leuchtmunition kann nicht in Giftgas geschossen werden. Sonst ersetzt das neue Token das alte (Leuchtmunition hebt Nebel auf).
+- **Beide Seiten wählbar** (z. B. Nebelteppich, Drahtverhau): Das ist Absicht; die Zielwahl warnt vor dem Selbstschaden.
+
+## Messung (t390, Bot gegen Bot, feste Seeds, Starter- und Mischdecks)
+
+Werkzeug: gezielte Auswertung außerhalb des Repos. Die Bots räumen und weichen nicht wie Menschen aus; die Zahlen sind Richtwerte.
+
+**0-AP-Minen und Scheinminen** (je 3.600 Partien mit und ohne die Karte; ohne = an ihrem Platz die vorherige Starterkarte):
+
+| Kennzahl | Minenfeld | Scheinmine |
+|---|---|---|
+| Ausgespielt in Partien | 37,6 % | 35,4 % |
+| Siegquote mit / ohne Karte | 49,8 % / 48,2 % (+1,6) | 52,2 % / 52,9 % (−0,7) |
+
+Über 5.040 Partien (alle Minen beider Seiten): 1.930 Minenzündungen mit 5.790 Schaden und 695 zerstörten Angreifern (0,38 Zündungen je Partie); 1.092 ausgelöste Attrappen. Kein Handlungsbedarf.
+
+**Giftgas + Binden** (Karsk, Vael, Dargan; Starterdecks um vier Binder-Testkarten und ein zweites Gas ergänzt, je 2.160 Partien). Binden gibt es nur auf den Testkarten aus `set_tactical_review`; in Starterdecks kommt die Kombination nicht vor.
+
+| Kennzahl | Bot frei | jede Bindung im Gas erzwungen | Binden abgeschaltet |
+|---|---|---|---|
+| Gasschaden (Ticks) | 1.258 | 1.269 | 1.230 |
+| davon auf gebundene Einheiten | 10 (0,8 %) | 46 (3,6 %) | 0 |
+| Gas-Verluste gebundener Einheiten | 0 | 6 | 0 |
+| Partien mit gebundener Einheit im Gas | 8 | 42 | 0 |
+| Siegquote der Gas-Nation | 45,8 % | 45,8 % | 47,2 % |
+
+Höchstens 2 Gas-Ticks je gebundener Einheit. Kein Handlungsbedarf; neu prüfen, falls Binden in Starterdecks kommt.
+
+**Balance-Gate quick** (15.936 Partien): grün, 0 Fehler. Am Rand (innerhalb der Toleranz von 2 SE): Starter Merovan 37,4 %, Orthea 39,0 %; Misch Averon 38,6 %, Dargan 39,0 %, Rothain 61,9 %, Karsk 61,4 %, Sahr 60,5 %.

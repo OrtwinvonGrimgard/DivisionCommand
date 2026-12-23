@@ -396,4 +396,80 @@ for (const [id, type, side] of [['dc_so_stacheldraht', 'stacheldraht', 1], ['dc_
   ok(Bot.scoreKwMove(g, 0, { uid: m.uid, slot: { section: 'L', row: 0 } }) < 0, 'nicht hinein');
 }
 
+/* t390: Nur direkter Bodenangriff ohne Steilfeuer zündet Minen. */
+{
+  DEFS.push(UNIT('t_air', 'Luft', ['luft', 'flugzeug']), UNIT('t_mortar', 'Infanterie', ['infanterie', 'steilfeuer-i']));
+  const zuendet = (id) => {
+    const { eng, a, t } = duel(id, 't_inf');
+    lay(eng, 1, 'C', 0, 'minenfeld', 1, { facedown: true });
+    attack(eng, a, t);
+    return ground(eng, 1).flags.charges === 1;
+  };
+  eq(zuendet('t_inf'), true, 'Direktangriff zündet');
+  eq(zuendet('t_tank'), true, 'Panzer zündet');
+  ['t_air', 't_mortar', 't_arty2'].forEach((id) => eq(zuendet(id), false, id + ' zündet keine Mine'));
+}
+
+/* t390: Draht nutzt sich nur durch Fußinfanterie ohne Steilfeuer ab. */
+{
+  const nachAngriff = (id) => {
+    const { eng, a, t } = duel(id, 't_inf');
+    lay(eng, 0, 'C', 0, 'stacheldraht', 1); lay(eng, 1, 'C', 0, 'stacheldraht', 0);
+    attack(eng, a, t);
+    return [ground(eng, 0), ground(eng, 1)].map((x) => (x ? x.flags.charges : 0));
+  };
+  assert.deepEqual(nachAngriff('t_inf'), [2, 2]); checks += 1;
+  ['t_air', 't_mortar', 't_arty2', 't_truck'].forEach((id) => { assert.deepEqual(nachAngriff(id), [3, 3], id + ' nutzt Draht nicht ab'); checks += 1; });
+  assert.deepEqual(nachAngriff('t_tank'), [0, 0], 'Panzer walzt'); checks += 1;
+}
+
+/* t390: Leuchtmunition und Giftgas verdrängen einander nicht; Nebel wird wie dokumentiert ersetzt. */
+{
+  const eng = game();
+  const u = L.put(eng, 1, 't_inf', 'C', 0);
+  const deploy = (type) => eng._deployNml(eng.findInst(u.uid), 'dc_tok_' + type, 0);
+  const typ = () => eng._nmlType(air(eng, 1));
+  ok(deploy('giftgas'), 'Gas liegt');
+  eq(deploy('leuchtmunition'), null, 'Leuchtmunition nicht in Gas'); eq(typ(), 'giftgas');
+  ok(deploy('nebel'), 'Nebel ersetzt Gas'); ok(deploy('giftgas'), 'Gas ersetzt Nebel'); ok(deploy('nebel'));
+  ok(deploy('leuchtmunition'), 'Leuchtmunition hebt Nebel auf');
+  eq(deploy('giftgas'), null, 'Gas nicht in Leuchtmunition'); eq(deploy('nebel'), null); eq(typ(), 'leuchtmunition');
+  ok(deploy('leuchtmunition'), 'auffrischen');
+  const lk = playCard(eng, 0, 'dc_so_giftgas');
+  eq(lk.r.code, 'NO_NML_SLOT', 'Gasangriff bietet das ausgeleuchtete Feld nicht an');
+}
+
+/* t390: Warnhinweis bei Karten, die beide Seiten wählen dürfen. */
+{
+  const eng = game();
+  L.put(eng, 0, 't_inf', 'C', 0); L.put(eng, 1, 't_inf', 'C', 0);
+  let p = playCard(eng, 0, 'dc_so_stacheldraht');
+  ok(p.r.ok && /eigene und gegnerische Seite/.test(eng.state.pending.hint) && /Draht/.test(eng.state.pending.hint), 'Hinweis Drahtverhau');
+  act(eng, { type: 'CANCEL_PENDING', player: 0 });
+  p = playCard(eng, 0, 'dc_nml_nebelteppich');
+  ok(p.r.ok && /eigene Angriffe|eigenen Angriffe/.test(eng.state.pending.hint), 'Hinweis Nebelteppich');
+  act(eng, { type: 'CANCEL_PENDING', player: 0 });
+  p = playCard(eng, 0, 'dc_so_giftgas');
+  ok(p.r.ok && !eng.state.pending.hint, 'nur Gegnerseite: kein Hinweis');
+}
+
+/* t390: Daten, Anzeige und Sichtbarkeit in den Starterdecks. */
+{
+  const tags = w.DC_CATALOG.cards.find((c) => c.id === 'dc_tok_minenfeld').tags;
+  ok(tags.indexOf('befestigung') < 0, 'Minenfeld ohne befestigung');
+  const app = fs.readFileSync(path.join(L.WEB, 'js/ui/app.js'), 'utf8');
+  ok(/engine\.nmlAir\(locu\.player, locu\.section, locu\.row\)/.test(app) && /class="token-air/.test(app), 'Eckzeichen zeigt Luft-Schicht');
+  ok(/class="nml-warn"/.test(app), 'Zielauswahl zeigt den Hinweis');
+  const by = {}; w.DC_CATALOG.cards.forEach((c) => { by[c.id] = c; });
+  const gesehen = new Set();
+  Object.entries(w.DC_NATION_DECKS).forEach(([n, d]) => {
+    const nml = d.cards.filter((id) => /^dc_(nml_|so_(stacheldraht|panzersperre|giftgas|leuchtmunition|minenfeld|scheinmine))/.test(id));
+    ok(nml.length >= 5, n + ' hat ' + nml.length + ' Niemandsland-Karten');
+    nml.forEach((id) => gesehen.add(id));
+  });
+  ['dc_nml_pionierzug', 'dc_nml_pionierpark', 'dc_nml_fallschirmjaeger', 'dc_nml_versorgungsabwurf', 'dc_nml_leuchtschirm', 'dc_so_stacheldraht',
+    'dc_so_panzersperre', 'dc_so_giftgas', 'dc_nml_gaswerfer', 'dc_nml_nebelteppich', 'dc_so_leuchtmunition', 'dc_so_scheinmine', 'dc_so_minenfeld']
+    .forEach((id) => ok(gesehen.has(id), id + ' kommt in einem Starterdeck vor'));
+}
+
 console.log('test_nml_t387: ' + checks + ' Prüfungen OK');

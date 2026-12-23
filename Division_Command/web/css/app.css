@@ -640,6 +640,12 @@ button:disabled { opacity: .4; cursor: not-allowed; }
 /* Marke an der Einheit: kleines Eckzeichen, damit Motiv, Name und Werte sichtbar bleiben. */
 #app .slot > .token-tri { position: absolute; z-index: 3; right: 2px; bottom: 20px; width: 30%; max-width: 40px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; pointer-events: none; }
 .token-tri > img.nml-token { width: 100%; height: 100%; object-fit: contain; }
+/* Luft-Schicht am Eckzeichen: rundes Zeichen; neben der Boden-Marke, sonst an deren Platz. */
+#app .slot > .token-air { position: absolute; z-index: 3; right: 2px; bottom: 20px; width: 30%; max-width: 40px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+#app .slot > .token-tri ~ .token-air { right: calc(min(30%, 40px) + 4px); }
+.token-air > img.nml-token { width: 100%; height: 100%; object-fit: contain; }
+.token-air .nml-glyph { height: 100%; max-width: 100%; }
+.nml-warn { margin: 6px auto; max-width: 560px; padding: 6px 10px; border: 1px solid #e2a23a; border-radius: 4px; background: #3a2408; color: #ffe2a8; font-size: 13px; }
 #app .slot > .token-tri > .table-hidden { position: absolute; inset: 0; min-height: 0; background: #14110d; clip-path: polygon(0 0, 100% 0, 50% 100%); }
 #app .slot > .token-tri > .table-hidden span { display: none; }
 #app .slot > .token-tri > .table-hidden::after { content: "?"; position: absolute; left: 0; right: 0; top: 6%; text-align: center; font: 700 13px/1.2 system-ui, sans-serif; color: #e8dcb8; }

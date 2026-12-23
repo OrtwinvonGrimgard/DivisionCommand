@@ -722,7 +722,7 @@
       eventPlaying = false; eventFlying = false;
       var ov = $('#overlay');
       if (ov) ov.style.display = 'none';
-      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.716 Alpha');
+      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.718 Alpha');
       window.dcTimerHold = true;
       render();
       // t256: Münzwurf erst nach dem Einblend-Countdown zeigen. Vorher lag er unter dem
@@ -1749,7 +1749,7 @@
     var extra = '';
     if (((pend.kind === 'instant-target' || pend.kind === 'honors' || pend.kind === 'mass-pick' || pend.kind === 'mob-pick' || pend.kind === 'rations' || pend.kind === 'discard-hand') && pend.upto) || pend.kind === 'mass-pick') extra = '<button type="button" class="primary" id="btn-confirm-tg">Auswahl bestätigen</button> ';
     var ov = $('#overlay');
-    ov.innerHTML = '<div class="modal"><h2>' + title + '</h2><p class="tiny">' + (pend.kind === 'instant-section' || pend.kind === 'nml-section' ? 'Abschnitt antippen (auch direkt auf der Front).' : pend.kind === 'nml-ability' ? 'Wirkmittel und Feld wählen. Kosten erst nach der Wahl.' : pend.kind === 'tac-break' ? 'Nachbarfeld wählen oder die kostenlose Reaktion ablehnen. Schaden und Ausrüstung bleiben erhalten.' : /^tac-/.test(pend.kind) ? 'Karte oder Abschnitt antippen. Kosten erst nach der vollständigen gültigen Wahl.' : 'Karte antippen. Goldener Rand = Zeiger. Kleinere Karte = gewählt.') + '</p><div class="choices pick-row">' + buttons +
+    ov.innerHTML = '<div class="modal"><h2>' + title + '</h2><p class="tiny">' + (pend.kind === 'instant-section' || pend.kind === 'nml-section' ? 'Abschnitt antippen (auch direkt auf der Front).' : pend.kind === 'nml-ability' ? 'Wirkmittel und Feld wählen. Kosten erst nach der Wahl.' : pend.kind === 'tac-break' ? 'Nachbarfeld wählen oder die kostenlose Reaktion ablehnen. Schaden und Ausrüstung bleiben erhalten.' : /^tac-/.test(pend.kind) ? 'Karte oder Abschnitt antippen. Kosten erst nach der vollständigen gültigen Wahl.' : 'Karte antippen. Goldener Rand = Zeiger. Kleinere Karte = gewählt.') + '</p>' + (pend.hint ? '<p class="nml-warn" role="alert">⚠ ' + escapeHtml(pend.hint) + '</p>' : '') + '<div class="choices pick-row">' + buttons +
 
       '</div>' + extra + '<button type="button" id="btn-cancel-pend"' + (pend.kind === 'tac-discard' || pend.kind === 'tac-aura-section' ? ' disabled title="Diese Auswahl ist verpflichtend"' : '') + '>Abbrechen</button></div>';
     hideHover();
@@ -2227,6 +2227,11 @@
         var hiddenTok = !!(tok.facedown && !mine);
         var tv = nmlTokenView(tok, mine ? locu.player : 1 - locu.player);
         tokHtml = '<div class="token-tri ' + cls + '">' + (hiddenTok ? tableArt(tv.def, true) : nmlIcon(tv.art, tv.type)) + '</div>';
+      }
+      var air = engine.nmlAir(locu.player, locu.section, locu.row);
+      if (air) {
+        var av = nmlTokenView(air, mine ? locu.player : 1 - locu.player);
+        tokHtml += '<div class="token-air nml-' + av.type + '">' + nmlIcon(av.art, av.type) + '</div>';
       }
     }
     var dig = isDigInProtected(inst);
@@ -3108,7 +3113,8 @@
         var exSec = engine.explainPlay ? engine.explainPlay(viewer, uid) : { ok: true };
         if (!exSec.ok) { rejectPlay(viewer, uid, exSec.reason, { code: exSec.code, raw: exSec.raw, via: 'drop' }); return; }
         dispatch({ type: 'PLAY', player: viewer, uid: uid });
-        if (engine.state.pending && (engine.state.pending.kind === 'instant-section' || engine.state.pending.kind === 'nml-section') && sec) {
+        // Sind beide Seiten wählbar (pend.hint), bleibt der Dialog mit Warnhinweis offen.
+        if (engine.state.pending && (engine.state.pending.kind === 'instant-section' || engine.state.pending.kind === 'nml-section') && sec && !engine.state.pending.hint) {
           dispatch({ type: 'CHOOSE_TARGET', player: viewer, target: 'sec:' + side + ':' + sec });
         }
         return;

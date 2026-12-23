@@ -16,7 +16,8 @@ for (const n of Object.keys(w.DC_NATION_DECKS)) {
   assert.strictEqual(d.cards.length, 60, n);
   for (const [typ, [total]] of Object.entries(M.QUOTA)) assert.strictEqual(t[typ], total, n + ' ' + typ);
   assert(w.DC_validateDeck(d.cards, d.doctrines).ok, n + ' legal');
-  assert(d.cards.every((id) => by(id).nation === n), n + ' eigene Nation');
+  // t390: neutrale Niemandsland-Karten aus dem Starterdeck dürfen mitgemischt werden.
+  assert(d.cards.every((id) => by(id).nation === n || (by(id).nation == null && /^dc_(so|nml)_/.test(id))), n + ' eigene Nation oder NML');
   assert.strictEqual(d.cards.filter((id) => by(id).set === 'set_nation_pool').length >= 30, true, n + ' Pool-Hälfte');
   assert.strictEqual(JSON.stringify(M.buildMixedDeck(w, n, 42).cards), JSON.stringify(d.cards), n + ' deterministisch');
 }

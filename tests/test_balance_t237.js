@@ -29,7 +29,8 @@ const swaps = { Theryn: 'dc_np_theryn_bannertraeger', Ossaria: 'dc_np_ossaria_to
 for (const [n, id] of Object.entries(swaps)) assert(w.DC_NATION_DECKS[n].cards.includes(id), n + ' Tausch ' + id);
 for (const [n, d] of Object.entries(w.DC_NATION_DECKS)) {
   assert.strictEqual(d.cards.length, 60); assert(w.DC_validateDeck(d.cards, d.doktrinen).ok, n + ' legal');
-  assert(d.cards.every((id) => by(id).nation === n), n + ' nur eigene Nation');
+  // t390: neutrale Niemandsland-Karten (dc_so_*/dc_nml_*) sind in Starterdecks erlaubt, fremde Nationen nie.
+  assert(d.cards.every((id) => by(id).nation === n || (by(id).nation == null && /^dc_(so|nml)_/.test(id))), n + ' nur eigene Nation oder NML');
 }
 // Werte bleiben im Band Median ±2 je AP-Stufe
 const med = { 1: 3, 2: 4, 3: 6, 4: 7, 5: 9, 6: 12 };

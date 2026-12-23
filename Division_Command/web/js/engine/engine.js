@@ -828,11 +828,13 @@
     /** Stacheldraht nutzt sich ab (Infanterie) oder wird niedergewalzt (gepanzert). */
     _nmlWearWire(attacker, crossed) {
       const def = this.defOf(attacker);
+      // Nur Bodenangriffe ohne Steilfeuer nutzen Draht ab oder walzen ihn nieder.
+      if (!def || isAir(def) || steilfeuerLevel(def)) return;
       crossed.filter((c) => c.type === 'stacheldraht').forEach((c) => {
         if (isArmorUnit(def)) {
           this.clearNml(c.player, c.section, c.row, 'ground');
           this._log(def.name + ' walzt den Stacheldraht nieder.');
-        } else if (isInfantry(def)) {
+        } else if (isFootInfantry(def)) {
           c.tok.flags.charges = Number(c.tok.flags.charges || 1) - 1;
           c.tok.charges = c.tok.flags.charges;
           if (c.tok.flags.charges <= 0) { this.clearNml(c.player, c.section, c.row, 'ground'); this._log('Stacheldraht ist durchschnitten.'); }
@@ -846,16 +848,30 @@
       this.placeNml(tLoc.player, tLoc.section, tLoc.row, 'ground', this._makeNmlToken('dc_tok_krater', by));
       this._log('Einschlag: ' + (type === 'minenfeld' || type === 'stacheldraht' ? 'Das Hindernis wird gesprengt, ein ' : 'Ein ') + 'Granattrichter bleibt zurück.');
     }
-    /** Ob das Feld ein Token dieser Art annimmt (Boden nur frei; Nebel nicht in ausgeleuchtete Felder). */
+    /**
+     * Ob das Feld ein Token dieser Art annimmt. Boden nur frei. Luft: Leuchtmunition und Giftgas verdrängen
+     * einander nicht, Nebel nicht in ausgeleuchtete Felder; sonst ersetzt das neue Token das alte.
+     */
     _nmlAccepts(p, section, row, defId) {
       const def = this.byId[defId];
       if (!def || !def.layer) return false;
       if (def.layer === 'ground') return !this.nmlGround(p, section, row);
-      return !(def.nml.type === 'nebel' && this._nmlType(this.nmlAir(p, section, row)) === 'leuchtmunition');
+      const type = def.nml.type, there = this._nmlType(this.nmlAir(p, section, row));
+      if (there === 'leuchtmunition') return type === 'leuchtmunition';
+      return !(type === 'leuchtmunition' && there === 'giftgas');
+    }
+    /** Warnhinweis für die Zielwahl, wenn ein Wirkmittel auf beide Seiten gelegt werden darf. */
+    _nmlSideHint(defId) {
+      const type = ((this.byId[defId] || {}).nml || {}).type;
+      const risk = type === 'nebel' ? 'Wo Nebel liegt, schlägt der Verteidiger zuerst – auch gegen deine eigenen Angriffe.'
+        : type === 'stacheldraht' ? 'Draht hemmt auch deine Infanterie: Vor eigenen Einheiten kann sie nicht umstellen und zahlt beim Angriff +1 AP.'
+          : 'Auf der eigenen Seite trifft das Wirkmittel deine Truppen.';
+      return 'Achtung, eigene und gegnerische Seite sind wählbar. ' + risk;
     }
     /**
      * Legt ein Kampfmittel vor eine Fronteinheit (Karten- und Fähigkeitseffekt).
-     * Leuchtmunition überschreibt Nebel und deckt die Einheit auf; Nebel verdrängt Leuchtmunition nicht.
+     * Leuchtmunition überschreibt Nebel und deckt die Einheit auf; Nebel und Giftgas verdrängen Leuchtmunition
+     * nicht, Leuchtmunition verdrängt kein Giftgas (siehe _nmlAccepts).
      * @returns {object|null} Token oder null, wenn das Feld es nicht annimmt
      */
     _deployNml(loc, defId, by, over) {
@@ -3338,7 +3354,8 @@
           p.hand.push(card);
           return { ok: false, error: 'Kein passender Abschnitt im Niemandsland.', code: 'NO_NML_SLOT' };
         }
-        this.state.pending = this._sealPending({ kind: 'nml-section', player: p.id, card: card, param: param, prompt: def.name, choices: choices });
+        const hint = param.token && param.side === 'any' ? this._nmlSideHint(param.token) : '';
+        this.state.pending = this._sealPending({ kind: 'nml-section', player: p.id, card: card, param: param, prompt: def.name, choices: choices, hint: hint });
         return { ok: true, need: 'target' };
       }
       if (this._defHas(def, 'LAY_NML')) {
@@ -3348,7 +3365,8 @@
           p.hand.push(card);
           return { ok: false, error: 'Kein freies Feld im Niemandsland.', code: 'NO_NML_SLOT' };
         }
-        this.state.pending = this._sealPending({ kind: 'nml-place', player: p.id, card: card, param: param, choices: choices });
+        const hint = param.side === 'any' ? this._nmlSideHint(param.token) : '';
+        this.state.pending = this._sealPending({ kind: 'nml-place', player: p.id, card: card, param: param, choices: choices, hint: hint });
         return { ok: true, need: 'target' };
       }
       if (this._defHas(def, 'HONORS')) {
@@ -5380,7 +5398,9 @@
       }
       if (codes.indexOf('NML_ABILITY') >= 0) {
         const st = this._nmlAbilityState(pid, inst.uid);
-        this.state.pending = this._sealPending({ kind: 'nml-ability', player: pid, uid: inst.uid, prompt: def.name + ' (' + st.cost + ' AP' + (st.loc.zone === 'front' ? ', statt Angriff' : '') + ')', choices: st.choices });
+        const open = (st.param.ops || []).filter((o) => o.op === 'lay' && (o.side || 'any') === 'any');
+        const hint = open.length ? this._nmlSideHint(open[0].token) : '';
+        this.state.pending = this._sealPending({ kind: 'nml-ability', player: pid, uid: inst.uid, prompt: def.name + ' (' + st.cost + ' AP' + (st.loc.zone === 'front' ? ', statt Angriff' : '') + ')', choices: st.choices, hint: hint });
         return { ok: true, need: 'target' };
       }
       const hasEquipReveal = codes.indexOf('REVEAL_STRIKE') >= 0 || codes.indexOf('AUFKLAERUNG') >= 0 ||
@@ -5665,7 +5685,9 @@
       this._nmlWearWire(A, nml.crossed);
       // mines in front of target
       const mine = tLoc.zone === 'front' ? this.nmlGround(tLoc.player, tLoc.section, tLoc.row) : null;
-      if (mine && this._nmlType(mine) === 'minenfeld' && !this.state._skipMines && !this._defHas(this.defOf(A), 'LUFTLANDUNG')) {
+      // Nur ein direkter Bodenangriff zündet: kein Steilfeuer, keine Lufteinheit, keine Luftlandung.
+      if (mine && this._nmlType(mine) === 'minenfeld' && !this.state._skipMines && !this._defHas(this.defOf(A), 'LUFTLANDUNG')
+        && !isAir(this.defOf(A)) && !steilfeuerLevel(this.defOf(A))) {
         mine.facedown = false;
         if (mine.flags.decoy) {
           this.clearNml(tLoc.player, tLoc.section, tLoc.row, 'ground');

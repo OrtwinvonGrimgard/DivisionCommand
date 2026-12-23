@@ -4,6 +4,19 @@
 
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
+## 0.718 Alpha – 23.12.2026
+
+Regelabgleich im Niemandsland und Karten in den Starterdecks (t390). Regeln: Division_Command/docs/regeln/NIEMANDSLAND.md.
+
+- **Minenfeld:** zündet nur beim direkten Bodenangriff – nicht gegen Steilfeuer, Lufteinheiten oder Luftlandung.
+- **Stacheldraht:** Ladungen verbraucht nur Fußinfanterie, niederwalzen nur gepanzerte Einheiten, jeweils im Bodenangriff ohne Steilfeuer.
+- **Giftgas und Leuchtmunition:** verdrängen einander nicht.
+- **Bedienung:** Warnhinweis bei Wirkmitteln, die auf beide Seiten gelegt werden dürfen; Eckzeichen an der Einheit zeigt auch die Luft-Schicht.
+- **Daten:** Minenfeld-Marke ohne das alte Schlagwort befestigung.
+- **Starterdecks:** 18 Niemandsland-Karten auf 84 Plätzen in den Decks aller 16 Nationen. Balance-Gate quick grün.
+- **Messung:** 0-AP-Minen/Scheinminen und Giftgas + Binden ohne Handlungsbedarf (Zahlen in NIEMANDSLAND.md).
+- **Offline-Cache:** divcmd-alpha49o.
+
 ## 0.716 Alpha – 23.12.2026
 
 Marken für die Effekte im Niemandsland (t389). Regeln unverändert: Division_Command/docs/regeln/NIEMANDSLAND.md.
