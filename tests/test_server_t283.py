@@ -7,6 +7,7 @@ import json
 import warnings
 import os
 import random
+import socket
 import subprocess
 import sys
 import time
@@ -64,6 +65,12 @@ def main():
         st, hd = req("POST", "/api/name", json.dumps({"name": "Host"}), dict(j, Origin="http://127.0.0.1:%d" % PORT))
         assert st == 200 and "Access-Control-Allow-Origin" not in hd, "same-origin erlaubt, kein CORS auf POST"
         assert req("POST", "/api/name", "{}", dict(j, **{"Content-Length": str(9 * 1024 * 1024)}))[0] == 413, "Größenlimit"
+        for _ in range(100):  # WebSocket-Thread startet nach dem HTTP-Server (Startwettlauf)
+            try:
+                socket.create_connection(("127.0.0.1", PORT + 1), timeout=1).close()
+                break
+            except OSError:
+                time.sleep(0.15)
         url = "ws://127.0.0.1:%d" % (PORT + 1)
         try:
             bad = connect(url, origin="http://evil.example", open_timeout=3)
