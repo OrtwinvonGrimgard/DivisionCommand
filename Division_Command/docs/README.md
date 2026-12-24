@@ -10,6 +10,7 @@ Alle Regeln, Lore-Texte, Planungen und technischen Erklärungen zu Division Comm
 | [ROGUELIKE_KAMPAGNE_PLAN.md](ROGUELIKE_KAMPAGNE_PLAN.md) | Planungsdokument zu Roguelike, Levelsystem/Offiziersakte und Kampagne (Konzept vom 04.12.2026). Der Roguelike-Teil ist durch [design/ROGUELITE_MODUS.md](design/ROGUELITE_MODUS.md) abgelöst (t365); Levelsystem und Kampagne sind nicht implementiert. |
 | [design/ROGUELITE_MODUS.md](design/ROGUELITE_MODUS.md) | Roguelite-Modus: Ablauf, Startdeck, Run-Karte, Belohnungen, Deckgröße pro Modus, Speichern, Abgrenzung zur Kampagne, vorläufige Entscheidungen; erste spielbare Version seit 0.684 (t365). |
 | [design/KAMPAGNE_MODUS.md](design/KAMPAGNE_MODUS.md) | Kampagnen-Modus: Konzept (t369, 0.692, kein Spielcode) auf dem Roguelite-Kern: Feldzüge, dauerhafter Armeebestand, Freischaltungen (Zweige, Booster, Fähigkeiten, Medaillen, Diplomatie), Rangaufstieg über 16 Stufen mit Porträt, Nationsdaten, Etappen, offene Entscheidungen. |
+| [design/FAEHIGKEITSVERTEILUNG.md](design/FAEHIGKEITSVERTEILUNG.md) | Fähigkeitsverteilung auf die Nationen (t392, 0.722): Stufe 1 (Niemandsland-Fähigkeiten der Starterdecks, umgesetzt in 0.720) je Nation und Stufe 2 (taktische Fähigkeiten, geplant, nicht umgesetzt). Festgeschrieben (24.12.2026, t392): später nicht neu verteilen. |
 
 Die Statusanalysen `entwicklung/STATUS_T258.md` bis `STATUS_T271.md` und die Balanceberichte sind historische Momentaufnahmen; sie bleiben unverändert und werden von `current_state.md` verlinkt.
 

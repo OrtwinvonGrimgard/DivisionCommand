@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 0.722 Alpha – 24.12.2026
+
+Nur Dokumentation (t392). Spielregeln, Karten und Decks unverändert.
+
+- **Fähigkeitsverteilung festgeschrieben:** neu `Division_Command/docs/design/FAEHIGKEITSVERTEILUNG.md`. Stufe 1 (Niemandsland-Fähigkeiten der Starterdecks, umgesetzt in 0.720) ist je Nation aus den Daten geprüft und als festgeschrieben markiert: später nicht neu verteilen. Stufe 2 (taktische Fähigkeiten) ist als geplante Verteilung festgehalten: Vorpostenmeldung Averon/Orthea, Binden Dargan/Karsk, Feuerschutz Caldris/Ossaria/Namar, Gefechtsabbruch Lyr/Sahr, Anmarschstörung Vesper/Eldran; nicht umgesetzt.
+- **Querverweise** in `docs/regeln/NIEMANDSLAND.md`, `docs/current_state.md` und `docs/README.md`.
+- **current_state.md:** veraltete Hinweise zu 0.720 korrigiert (v0.720 getaggt, Gate-Commit 7deda06c, CI 51615426690 erfolgreich).
+- **Offline-Cache:** divcmd-alpha49q.
+
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
 ## 0.720 Alpha – 24.12.2026

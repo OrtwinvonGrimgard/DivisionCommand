@@ -107,3 +107,5 @@ Höchstens 2 Gas-Ticks je gebundener Einheit. Kein Handlungsbedarf; neu prüfen,
 ## Starterdecks (seit v0.720, t391)
 
 18 verschiedene neutrale Niemandsland-Karten auf 74 Plätzen in den 16 Starterdecks. Dazu zählen eigene Nationskarten mit Niemandsland-Fähigkeit (Mörser mit Nebelgranate, Pioniere der Grenzmark; 10 Plätze). Jedes Starterdeck hat so mindestens 5 Niemandsland-Karten. Nebel in 12, Leuchtmunition in 12 von 16 Decks.
+
+Welche Nation welche Niemandsland-Fähigkeit im Starterdeck hat, steht in [`design/FAEHIGKEITSVERTEILUNG.md`](../design/FAEHIGKEITSVERTEILUNG.md). Diese Verteilung ist festgeschrieben (24.12.2026, t392): später nicht neu verteilen. Dort steht auch die geplante, noch nicht umgesetzte Stufe 2 mit den taktischen Fähigkeiten.
