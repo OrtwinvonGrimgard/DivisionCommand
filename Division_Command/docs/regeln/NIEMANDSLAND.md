@@ -103,3 +103,7 @@ Werkzeug: gezielte Auswertung außerhalb des Repos. Die Bots räumen und weichen
 Höchstens 2 Gas-Ticks je gebundener Einheit. Kein Handlungsbedarf; neu prüfen, falls Binden in Starterdecks kommt.
 
 **Balance-Gate quick** (15.936 Partien): grün, 0 Fehler. Am Rand (innerhalb der Toleranz von 2 SE): Starter Merovan 37,4 %, Orthea 39,0 %; Misch Averon 38,6 %, Dargan 39,0 %, Rothain 61,9 %, Karsk 61,4 %, Sahr 60,5 %.
+
+## Starterdecks (seit v0.720, t391)
+
+18 verschiedene neutrale Niemandsland-Karten auf 74 Plätzen in den 16 Starterdecks. Dazu zählen eigene Nationskarten mit Niemandsland-Fähigkeit (Mörser mit Nebelgranate, Pioniere der Grenzmark; 10 Plätze). Jedes Starterdeck hat so mindestens 5 Niemandsland-Karten. Nebel in 12, Leuchtmunition in 12 von 16 Decks.

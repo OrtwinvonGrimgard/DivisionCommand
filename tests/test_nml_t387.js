@@ -463,7 +463,9 @@ for (const [id, type, side] of [['dc_so_stacheldraht', 'stacheldraht', 1], ['dc_
   const by = {}; w.DC_CATALOG.cards.forEach((c) => { by[c.id] = c; });
   const gesehen = new Set();
   Object.entries(w.DC_NATION_DECKS).forEach(([n, d]) => {
-    const nml = d.cards.filter((id) => /^dc_(nml_|so_(stacheldraht|panzersperre|giftgas|leuchtmunition|minenfeld|scheinmine))/.test(id));
+    // t391: eigene Nationskarten mit Niemandsland-Fähigkeit (Mörser mit Nebelgranate, Pioniere der Grenzmark) zählen mit.
+    const nml = d.cards.filter((id) => /^dc_(nml_|so_(stacheldraht|panzersperre|giftgas|leuchtmunition|minenfeld|scheinmine))/.test(id)
+      || (by[id].effects || []).some((e) => e.code === 'NML_ABILITY'));
     ok(nml.length >= 5, n + ' hat ' + nml.length + ' Niemandsland-Karten');
     nml.forEach((id) => gesehen.add(id));
   });

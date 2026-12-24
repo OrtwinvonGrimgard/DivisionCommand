@@ -4,6 +4,18 @@
 
 **Versionsschema (ab 0.610):** Die Version hat drei Nachkommastellen: `0.xyz`. Wie weit sie springt, richtet sich nach dem Gewicht der Änderung: Fix oder Kleinigkeit +0,001, spürbare Erweiterung +0,002 bis +0,005, großes Feature oder Systemumbau etwa +0,010. Die bisherigen Stände 0.6a bis 0.6e entsprechen 0.601 bis 0.605. Ihre Tags (`v0.6a` … `v0.6e`) bleiben unverändert. Neue Tags heißen `v0.610` usw. Der Sprung 0.605 → 0.610 steht für den Umbau des Bot-Zugs.
 
+## 0.720 Alpha – 24.12.2026
+
+Starterdecks angepasst (t391). Regeln unverändert: Division_Command/docs/regeln/NIEMANDSLAND.md.
+
+- **14 Kartentausche** in Steinmark, Karsk, Theryn, Vael, Merovan, Ossaria, Caldris, Namar, Rothain, Sahr und Eldran; Lyr, Orthea, Averon, Vesper und Dargan unverändert. Jedes Deck: 60 Karten + 2 Doktrinen.
+- **Nebel** jetzt in 12 von 16 Starterdecks (vorher 7), **Leuchtmunition** in 12 von 16 (vorher 9).
+- **Neutrale Niemandsland-Karten:** 18 verschiedene auf 74 Plätzen (vorher 84); dazu 10 eigene Karten mit Niemandsland-Fähigkeit (Mörser, Pioniere der Grenzmark).
+- **Sahr** verliert die Goldkarte Gaswerfertrupp (jetzt Flussmörser).
+- **Test:** die Untergrenze von 5 Niemandsland-Karten je Starterdeck zählt eigene Karten mit Niemandsland-Fähigkeit mit.
+- **Balance-Gate voll (57.024 Partien): ROT**, 8 Fehler (0.718 ohne die Tausche: 7). Neu nur Misch Sahr 61,3 % (vorher 59,4 %). Unverändert außerhalb: Starter Merovan 38,2 %, Orthea 38,4 %; Misch Karsk 61,0 %, Averon 38,1 %; Doktrinen Blitzkrieg 38,9 %, Bollwerk 67,8 %, Scheinschwerpunkt 67,6 %.
+- **Offline-Cache:** divcmd-alpha49p.
+
 ## 0.718 Alpha – 23.12.2026
 
 Regelabgleich im Niemandsland und Karten in den Starterdecks (t390). Regeln: Division_Command/docs/regeln/NIEMANDSLAND.md.
