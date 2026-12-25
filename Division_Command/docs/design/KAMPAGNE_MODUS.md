@@ -1,4 +1,4 @@
-# Kampagnen-Modus – Konzept (Stand v0.704, Etappe K1, Weltkarte und Feldzugkarte mit Provinzen gebaut)
+# Kampagnen-Modus – Konzept (Stand v0.726, Etappe K2, Freischaltpläne aller 16 Nationen handgeprüft und festgeschrieben)
 
 Überarbeitet nach den zehn Entscheidungen des Nutzers vom 10.12.2026 (t370). Die Fassung v0.692 (3 Akte × 3 Feldzüge, Truppengattungs-Zweige, frei wählbarer Rang) ist damit ersetzt.
 
@@ -31,7 +31,7 @@
 
 ## 4. Ablauf
 
-1. **Nationswahl**: alle 16 Nationen; Rothain und Steinmark stehen oben (ausgearbeitet). Vor dem ersten Feldzug wählt der Spieler 1 der 2 Nationsdoktrinen. Bereits begonnene Nationen zeigen ihren Rang und werden fortgesetzt.
+1. **Nationswahl**: alle 16 Nationen, alphabetisch sortiert (seit K2 sind alle ausgearbeitet; bis 0.724 standen Rothain und Steinmark oben). Jede Option zeigt den Nationsnamen, bei begonnener Kampagne den Rang, sonst das Thema der Nation. Vor dem ersten Feldzug wählt der Spieler 1 der 2 Nationsdoktrinen. Bereits begonnene Nationen zeigen ihren Rang und werden fortgesetzt.
 2. **Hauptquartier** (zwischen Feldzügen): Rang mit Porträt im aktuellen Rang, Bestand x/100, offenes Booster-Angebot, Feldzug-Deck, Vorschau der Karten der nächsten Beförderung, Knöpfe „Feldzug beginnen“, „Deck anpassen“, „Deck automatisch“, „Nation wechseln“.
 3. **Feldzug**: 7 Knoten wie im bisherigen Roguelite. Nach jedem Gefechtssieg Belohnung 1 aus 3 (Elite 1 aus 4), Rast mit Nachschub oder Karte abgeben (Deck nicht unter 15). Alle Angebote nur aus dem Bestand.
 4. **Ende**: Boss-Sieg → Beförderung. Niederlage oder Aufgeben → „Feldzug verloren“, der nächste Feldzug beginnt wieder bei Knoten 1 mit dem Feldzug-Deck.
@@ -88,9 +88,330 @@
 | Feldmarschall | Bundesrichter-Kompanie, Dreischlüssel-Haubitze, Methodenschlag, Planfeuer, Drei Schlüssel, Verbandsabzeichen |
 | Generalfeldmarschall | Stabsoffizier, Bundesschild Neun, Kommission der Drei, Großfeuerplan, Großer Feuerplan, Verfahrenshoheit |
 
-### 5.3 Die übrigen 14 Nationen
+### 5.3 Die übrigen 14 Nationen (festgeschrieben in K2, t400, v0.726)
 
-Sie laufen in K1 mit der **generischen Vorlage** (`DCCampaign.planFor`, gleiche Regeln wie oben, Mörser/Panzer-Meilenstein mit der jeweils günstigsten Bronze-Karte). Der Test prüft für alle 16: 16 Stufen, 10 Startkarten, alle 100 Karten genau einmal, Start nur Bronze mit Infanterie und genau 1 Aufklärer, steigende Seltenheit. Eine Handprüfung je Nation (thematische Meilenstein-Karten) folgt in Etappe K2.
+Bis 0.724 liefen diese 14 Nationen mit der **generischen Vorlage** (`DCCampaign.planFor`). In K2 wurde jeder Plan gegen die Kriegsführung der Nation (`docs/nationen/<Nation>/Kriegsfuehrung.md`, `docs/nationen/TAKTIK_NATIONEN.md`) handgeprüft und kuratiert, dann in `PLANS` festgeschrieben. `planFor()` bleibt nur Rückfall für unbekannte Nationen.
+
+**Schema wie Rothain und Steinmark:** 10 Startkarten (4 Infanterien, 1 Aufklärer, 2 Soforteinsätze, 2 Ausrüstungen, 1 Unterstützung, alle Bronze, höchstens 2 AP je Karte), danach 15 Beförderungen mit je 3 Einheiten + 3 anderen Karten; erstes Geschütz mit Leutnant, erster Panzer mit Oberleutnant; Bronze bis Oberst, Silber ab Brigadegeneral, Gold ab Generaloberst, Generalfeldmarschall nur Gold.
+
+**Kuratierung (Tausch zweier Karten gleicher Art, damit Stufen, Typen und Seltenheit erhalten bleiben):**
+
+| Nation | Leitgedanke | Änderungen gegenüber der Vorlage |
+|---|---|---|
+| Averon | Aufklärungsschlag: erst orten, dann schlagen | Start: Ortung statt Bürger-Ruf, Sensorhelm statt Nov-Werkzeug; Leutnant: Netzmörser statt Werkhofgeschütz |
+| Caldris | Schützen und ruhen | Start: Verbandskasten statt Biometrieband; Leutnant: Ruhebatterie statt Seren-Kaliber |
+| Dargan | Zielangriff und Abschluss | Start: Registerpanzerung statt Nussbrauner Uniformrock; Leutnant: Zielbatterie statt Mahr-Geschütz |
+| Eldran | Auffangen und Gegenstoß | Start: Sperrzug Weißdorn statt Landsturm Kronfeld; Leutnant: Auffangbatterie statt Lafettenwacht |
+| Karsk | Der eine Stoß | Start: Durchbruch statt Blutstiller; Leutnant: Durchbruchsfeuer statt Schmerzfeuer; Oberleutnant: Stoßkeil statt Knochenkette |
+| Lyr | Auflauern und verteilen | Bergmörser von Oberfähnrich auf Leutnant verschoben (Tausch mit Steinwerfer), damit der Mörser-Meilenstein wie bei allen Nationen mit Leutnant kommt |
+| Merovan | Schieben und halten | Leutnant: Postenmörser statt Verzögerungsfeuer; Oberleutnant: Haltepanzer statt Etappenkeil |
+| Namar | Nachschub und Entsatz | Start: Hafenposten statt Hafenarbeiter-Miliz; Kaibatterie und Entsatzkolonne als Meilensteine bestätigt |
+| Orthea | Präzision und Aufdecken | Leutnant: Punktfeuerbatterie statt Probenheim-Rohr; Oberleutnant: Messpanzer statt Leichter Probenwagen |
+| Ossaria | Verlust wird Deckung | Leutnant: Abnutzungsbatterie statt Kareth-Kaliber; Oberleutnant: Plattenwagen statt Eron-Träger |
+| Sahr | Fließen und Umgehen | Start: Umwegbefehl statt Umschlagbefehl; Leutnant: Linienfeuer statt Marktgeschütz; Oberleutnant: Flankenkeil statt Pfadkeil |
+| Theryn | Masse und der eine Schlag | Leutnant: Sturmfeuer statt Glockenbatterie; Oberleutnant: Wellenpanzer statt Balkenwagen |
+| Vael | Feuer und Materialersatz | Start: Schichttrupp statt Lieferkompanie; Leutnant: Dauerfeuer statt Nachschubbatterie; Oberleutnant: Serienpanzer statt Auftragskette |
+| Vesper | Scheinschwerpunkt und Abriegeln | Leutnant: Scheinfeuerstellung statt Ämterlande-Geschütz; Oberleutnant: Attrappenwagen statt Aktenwagen |
+
+Theryn, Ossaria, Caldris, Lyr, Merovan, Namar, Orthea und Vesper behalten ihren Startbestand, wo er die Nationsidentität schon trägt; geprüft wurden alle 14 Startbestände.
+
+**Spielstände:** Ein Stand aus 0.724 behält seine freien Karten und bekommt beim Laden alle Karten nachgetragen, die der neue Plan bis zum erreichten Rang vorsieht (`migratePlan`); offene Booster-Angebote verlieren Karten, die dadurch schon frei sind.
+
+**Prüfung:** `tests/test_campaign_k2_t400.js` (npm test) prüft alle 16 Nationen hart.
+
+#### 5.3.1 Averon (festgeschrieben, t400)
+
+| Rang | Neue Karten |
+|---|---|
+| Fähnrich (Start) | Knotenwache, Reservisten-Zug, Bürgerwehr Averon, Eigeninitiative-Zug, Quellenläufer, Stille Woche, Ortung, Netzlampe, Sensorhelm, Parlamentsraster |
+| Oberfähnrich | Sensordrohne, Korridorläufer, Nordfall-Posten, Frühe Meldung, Halt in Oliv, Musterungsbefehl |
+| Leutnant | **Netzmörser**, Netztrupp Novaris, Sensorschützen, Erstschlag nach Ortung, Funkgerät Novaris, Lagebild aktualisieren |
+| Oberleutnant | **Sensorwagen**, Ed-Ruh-Pfad, Lina-Melder, Leichtweste, Bürger-Ruf, Nov-Werkzeug |
+| Hauptmann | Lauschposten, Westhaven-Sicherung, Werkhofgeschütz, Tarnnetz Averon, Arven-Widerspruch, Knotenhalle |
+| Stabshauptmann | Knotenrohr, Kurzes Rohr, Lagefeuer, Melderband, Neue Lage, Offenes Gerät |
+| Major | Nordmark-Rohr, Frühwarnbatterie, Lokalisierungsbatterie, Sandtarnstreifen, Sensor-Knoten, Verlustliste |
+| Oberstleutnant | Schnellfeuerwerfer, Kurzkrieg-Wagen, Lydon-Träger, Werkhöfe Novaris, Datenflut, Netzimpuls |
+| Oberst | Olivgrüner Panzerkeil, Verbindungskette, Aufklärungsspähwagen, Schnelle Verlegung, Land vor See, Lydon-Werk |
+| Brigadegeneral | Funkpanzer, Leichter Netzwagen, Offenes Feuer, Kurzer Befehl, Kurzer Schlag, Westhaven-Lager |
+| Generalmajor | Lageoffizier, Frühwarntrupp, Bodenlinie, Plattenträger, Schnellfeuergewehr, Netzprüfung |
+| Generalleutnant | Schnelle Hand, Verbindungskompanie, Rasterpanzer, Quellenmappe, Zielmarker, Nordfall-Übung |
+| General | Lokalisierbatterie, Westhaven-Batterie, Zeitgesteuerte Präzisionsrakete, Frühwarnnetz, Initiative ergreifen, Sensorkette |
+| Generaloberst | Ed Ruh, Frühstoß, Lina Nov, Zeitgewinn, Spähschlag, Offene Lagezentrale |
+| Feldmarschall | Zeitkeil, Werkhof-Nov, Netzkommando, Ortungsbefehl, Verbindungssiegel, Kurzer Schutz |
+| Generalfeldmarschall | Aufklärungspanzer, Novaris-Kolonne, Republikanische Antwort, Gebundene Verbindung, Lokalisierter Großschlag, Verbindungsnetz |
+
+#### 5.3.2 Caldris (festgeschrieben, t400)
+
+| Rang | Neue Karten |
+|---|---|
+| Fähnrich (Start) | Ruheposten, Wachablösung, Registrierter Schützenzug, Meldezug, Formularspäher, Verbandswechsel, Erholung, Aktenzeichen, Verbandskasten, Aktenlage |
+| Oberfähnrich | Biometrie-Melder, Etappenwache, Sanitätstrupp, Frist, Anstaltsstoff, Feind aufgeklärt |
+| Leutnant | **Ruhebatterie**, Schildwall-Zug, Aktenblick, Stabilität, Verband, Biometrieband |
+| Oberleutnant | **Etappenwagen**, Meldeläufer, Sanitätsaufklärer, Fürsorgemeldung, Nachtlager, Ruheabzeichen |
+| Hauptmann | Ruhezug, Deckungsfeuer, Lückenhof-Geschütz, Schild heben, Schutzschild leicht, Feldbäckerei |
+| Stabshauptmann | Seren-Kaliber, Abschnittsmörser, Schutzfeuerbatterie, Lagergepäck, Gemeinschaftsküche, Notfallpack |
+| Major | Versorgungskeil, Wohnblock-Riegel, Zuteilungsräumer, Rastabzeichen, Sanitätszelt, Sicherheitsforum |
+| Oberstleutnant | Bergepanzer Caldris, Sanitätspanzer, Grünfeld-Rohr, Umverteilung, Wohnzuteilung, Genesene zurück an die Front |
+| Oberst | Notfallträger, Pia Lück, Etappenpanzer, Schildplatte, Schutzfeuer, Verbandspäckchen |
+| Brigadegeneral | Schildreihe, Sperrfeuer Fürsorge, Ringwächter, Rückruf, Versorgungspunkt, Zuteilung |
+| Generalmajor | Etappenbeobachter, Seren-Zug, Genesene Kompanie, Bajonett der Genesenen, Lücke schließen, Meldung |
+| Generalleutnant | Schildträger, Sperrfeuer-Etappe, Defensivbatterie, Rastpause, Rastgepäck, Schutzplane |
+| General | Alm Ser, Forumspanzer, Klinikschild, Etappe sichern, Genesung, Ruhe vor dem Schlag |
+| Generaloberst | Schildwagen, Kontrollsalve, Schildgarde, Vollschutzweste, Gesundheim, Feldklinik |
+| Feldmarschall | Schlag nach der Genesung, Vollschutz, Genesener Hauptmann, Ruhezone, Etappenschutz, Ruhezeichen |
+| Generalfeldmarschall | Schildwall, Panzerschild Caldris, Oberste Fürsorge, Wall aus Schilden, Vollständige Ruhe, Unantastbare Etappe |
+
+#### 5.3.3 Dargan (festgeschrieben, t400)
+
+| Rang | Neue Karten |
+|---|---|
+| Fähnrich (Start) | Hauswächter Brunn, Zeilenträger, Schuldner-Kompanie, Hofwache Auenheim, Selm-Läufer, Aufruf der Pflicht, Abstrich, Registerpanzerung, Kaderabzeichen, Abschrift |
+| Oberfähnrich | Buchprüfer, Vorleser Kalden, Kaderzug, Stundung, Haftung übernehmen, Kader nachführen |
+| Leutnant | **Zielbatterie**, Zeilenvollstrecker, Abschriftleser, Nussbrauner Uniformrock, Schuldmarke, Aufgelaufene Schuld |
+| Oberleutnant | **Haftungspanzer**, Datums-Melder, Feldregistrator, Fällige Zahlung, Fälligkeitsmarke, Halle Kalden |
+| Hauptmann | Registerwache, Fälligkeitsfeuer, Manschetten-Batterie, Hausblatt, Kai Brunn, Keine Streichung |
+| Stabshauptmann | Vorlesefeuer, Zeilenrohr, Registermörser, Lehrbach, Manschette des Hauses Still, Stellung halten |
+| Major | Mahr-Geschütz, Eintreibungsbatterie, Brunn-Keil, Haftungsschild, Registerprüfung, Zeile setzen |
+| Oberstleutnant | Kai-Keil, Nussbrauner Panzerwagen, Kadersturm, Schuldakte, Haussiegel, Offene Rechnung |
+| Oberst | Tilgungswagen, Namenschuss, Aufrufpanzer, Staffelung, Versorgungszeile, Diktiergerät |
+| Brigadegeneral | Haftungsstoß, Gegenaufklärer, Haus Still, Vorlesehof, Tilgung, Namenhof |
+| Generalmajor | Schuldeneintreiber, Namenhof-Schütze, Schuldnerzug, Abschriftmappe, Buchungsstempel, Aufruf |
+| Generalleutnant | Haftungsgemeinschaft, Vollstrecker, Terminkeil, Kal-Feder, Markierter Schlag, Vollstreckungsklinge |
+| General | Abschlussgeschütz, Kalden-Batterie, Abschlussfeuer, Herberge Kalden, Markt Mahr, Haftungskasse |
+| Generaloberst | Abschlusswagen, Hauptmann Kader, Schreiberin Kal, Zeile schließen, Abschlussbuchung, Gezielter Zugriff |
+| Feldmarschall | Schuldbrecher, Hauptbuchhalter, Batterie der gebundenen Häuser, Schuldregister, Ältere Forderung, Schuldzeichen |
+| Generalfeldmarschall | Zielangriff-Keil, Buchhalterpanzer, Kaderkolonne, Schuldblatt, Endabrechnung, Das Große Buch |
+
+#### 5.3.4 Eldran (festgeschrieben, t400)
+
+| Rang | Neue Karten |
+|---|---|
+| Fähnrich (Start) | Kronenwache, Parlamentsbote, Sperrzug Weißdorn, Auffangposten, Schulrain-Läufer, Kronweisung, Auffangbefehl, Spiegel der Krone, Kronhelm, Zeughaus Brückenau |
+| Oberfähnrich | Markenläufer, Kronlinie, Landsturm Kronfeld, Zwei Hände, Halten und warten, Kronsiegel der Wacht |
+| Leutnant | **Auffangbatterie**, Gassenmelder, Markenspäher, Pionierschaufel, Sperrdraht-Satz, Kronakte |
+| Oberleutnant | **Stellungspanzer**, Wachtturmposten, Pioniere der Grenzmark, Doppelhaus, Flusshof, Haushaltsdebatte |
+| Hauptmann | Gegenstoßreserve, Grenzreiter, Lafettenwacht, Markenkragen, Ölflasche, Halt in Steingrün |
+| Stabshauptmann | Dauerrohr, Markengeschütz, Zeughausrohr, Auffangstellung, Feldlazarett der Krone, Hofbericht |
+| Major | Grenzhaubitze, Kronmörser, Sperrfeuerbatterie, Sperre verstärken, Gegenruf, Gleichmäßiger Ruf |
+| Oberstleutnant | Auffangkeil, Flussufer-Keil, Gegenstoßwagen, Grenzmarke, Kronland-Hof, Lichthofen |
+| Oberst | Markenwagen, Kronwagen Wacht, Tomas Lenn, Parlamentsgasse, Sperrenkette, Steingrünmantel |
+| Brigadegeneral | Reservekette Erlen, Auffangfeuer, Grenzaufklärer, Zeughausschlüssel, Mine im Weg, Bindungszeichen |
+| Generalmajor | Doppelhaus-Linie, Zeughauszug, Gebundene Kompanie, Bajonett der Garde, Kronbanner, Bindungstag |
+| Generalleutnant | Haustruppe, Kundschafter der Krone, Kronland-Panzer, Nachtstellung, Parlamentsstempel, Stille Ämter |
+| General | Brückenau-Batterie, Sperrfeuer, Burgfeuerstellung, Gegenstoß aus der Reserve, Königlicher Befehl, Kronrat tagt |
+| Generaloberst | Doppelstellung, Marei Aure, Bollwerkwagen, Auffanglinie, Kronengegenstoß, Pionierdepot |
+| Feldmarschall | Zeughausmeister, Garde der Kontinuität, Kronarsenal, Sperrgürtel, Doppelhaus-Siegel, Später Stoß |
+| Generalfeldmarschall | Gegenstoßkeil, Königliche Antwort, Marschall des Hauses, Dauerstellung, Antwort der Krone, Gebundene Front |
+
+#### 5.3.5 Karsk (festgeschrieben, t400)
+
+| Rang | Neue Karten |
+|---|---|
+| Fähnrich (Start) | Maßtrupp, Maßzug, Keilspitze, Verbindungstrupp, Kunstauge, Wundverschluss, Durchbruch, Blutbeutel, Feldverband, Implantatlager |
+| Oberfähnrich | Leistungszähler, Leistungsmesser, Stoßgruppe, Blutstiller, Filterpatrone, Maßplakette |
+| Leutnant | **Durchbruchsfeuer**, Ausfallreserve, Filtergrenadiere, Nervenklemme, Notimplantat, Schmerzstoß |
+| Oberleutnant | **Stoßkeil**, Optimierter Stoßtrupp, Nervenspäher, Schnittkabel, Sezierstation, Kampfimplantat |
+| Hauptmann | Kurzfeuerwerfer, Filterstellung, Filterwerk-Rohr, Prothesen-Nachlieferung, Stimulans, Stoßbajonett |
+| Stabshauptmann | Implantatrohr, Maßbatterie, Schmerzfeuer, Verlustquote, Durchbruchspunkt, Prioritätsmedizin |
+| Major | Öffnungsbatterie, Ersatzkeil, Filterpanzer, Schmerzchip, Servogurt, Weiter |
+| Oberstleutnant | Nervenpanzer, Knochenkette, Biometriespäher, Weiterkämpfen-Protokoll, Zweiter Stoß, Filtermaske Karsk |
+| Oberst | Leichter Stoßwagen, Maßpanzer, Knochenbatterie, Körper über Gewissen, Leistungsprotokoll, Nervenimpuls |
+| Brigadegeneral | Keilspitze Karsk, Schnitt-Melder, Stoßlotse, Nervenverstärker, Leistungstafel, Offene Wunde |
+| Generalmajor | Vermessungszug, Schwere Stoßgruppe, Durchbruchszug, Notersatz, Keilbefehl, Stoßklinge |
+| Generalleutnant | Implantatkompanie, Maßschlagrohr, Chirurgenrat, Stoßleitung, Wartungsplatte, Durchbruch erzwingen |
+| General | Leistungspanzer, Wartungskolonne, Durchbruchwagen, Endoskelett, Lücke reißen, Dosierter Schlag |
+| Generaloberst | Stoßfeuer, Chefarzt der Optimierung, Unermüdliche, Muskelservo, Offene Front, Implantatwerk |
+| Feldmarschall | Massenstoß, Stoßleitfeuer, Systemstoß, Medizinisch-technische Kette, Stoßtruppbefehl, Weiter vorwärts |
+| Generalfeldmarschall | Stoßleitpanzer, Maßoffizier, Letzter Stoß, Der eine Stoß, Körper als System, Stoßzentrale |
+
+#### 5.3.6 Lyr (festgeschrieben, t400)
+
+| Rang | Neue Karten |
+|---|---|
+| Fähnrich (Start) | Passmiliz, Talwache, Passhüter, Wächter am Grat, Abschriftblick, Signalfeuer, Stilltal abriegeln, Leseklammer, Talposten, Hangstellung |
+| Oberfähnrich | Hochweide-Zug, Weideposten, Steinwerfer, Warnschuss, Engenkette, Ruf der Leser |
+| Leutnant | Eidgenossen, **Bergmörser**, Bergführer, Rückzug nach Hause, Schieferumhang, Schonung |
+| Oberleutnant | **Tunnelkeil**, Hangläufer, Gamsjäger, Steinwall, Tunnelnetz, Bundesnadel |
+| Hauptmann | Eidhof-Kaliber, Nachtengen, Signalfeuer-Rohr, Verteilte Vorräte, Warnfeuer, Zweite Linie |
+| Stabshauptmann | Steinschlag-Batterie, Talbatterie, Aschen-Kette, Aus der Deckung, Bergmantel, Bergquelle |
+| Major | Engenwalze, Hangpanzer, Bergkette, Eidring, Pass entdeckt, Steinschleuder |
+| Oberstleutnant | Talpanzer, Zugangswächter, Passzoll-Rohr, Talabzeichen, Talruf hören, Eidkopie |
+| Oberst | Warnfeuerstellung, Leserbach-Keil, Mar Aschen, Eidstempel, Hangladung, Nachbarhilfe |
+| Brigadegeneral | Felskeil, Stilltal-Schützen, Lauernde Schützen, Pass öffnen, Tunnelplatte, Geröllhagel |
+| Generalmajor | Pfadwächter, Schieferjackenzug, Verteilte Posten, Zerstreute Posten, Steinwurf, Nadelöhr |
+| Generalleutnant | Talrufer, Talbruck-Geschütz, Warnsalve, Passbüchse, Hinterhalt, Passoptik |
+| General | Jona Leserbach, Passhaus-Schild, Steinriegel, Steinschlag, Kletterausrüstung, Passsperre |
+| Generaloberst | Engpasswagen, Passfeuer, Eidträger, Aus dem Hinterhalt, Lesehof, Engen und Pässe |
+| Feldmarschall | Enger Weg, Echo der Täler, Letzter Pass, Talbund, Auf der Lauer, Verstreute Posten |
+| Generalfeldmarschall | Talruf, Pass ohne Wiederkehr, Passwache Ältester, Passwache, Lawine, Der Eid der Täler |
+
+#### 5.3.7 Merovan (festgeschrieben, t400)
+
+| Rang | Neue Karten |
+|---|---|
+| Fähnrich (Start) | Staubrain-Zug, Ablösungstrupp, Kaikompanie, Südmark-Schützen, Fahrplanblick, Schichtablösung, Wachwechsel, Lizenzsiegel, Wartezettel, Feldküche |
+| Oberfähnrich | Wegkundschafter, Garnison Weg Sieben, Kolonnenschützen, Lizenzhof, Warteblatt, Aktenklammer Kronenhof |
+| Leutnant | **Postenmörser**, Verlegungskompanie, Warteblatt-Läufer, Etappenplatte, Kai halten, Fernkampf-Munitionskiste |
+| Oberleutnant | **Haltepanzer**, Wegspäher, Verzögerungsfeuer, Geleitfahrt, Marschkette, Neuviertel-Tisch |
+| Hauptmann | Wegposten, Etappenmelder, Kai-Batterie, Sofortgenehmigung, Erreichbarkeitsstempel, Fehlstimme |
+| Stabshauptmann | Nachtkai, Straßenfeuer, Achsenfeuer, Wegweiser, Erneute Verzögerung, Ader offen halten |
+| Major | Kolonnenpanzer, Port-Meris-Keil, Achsenkolonne, Garnison versorgen, Garnisonsgewehr, Haltespaten |
+| Oberstleutnant | Etappenkeil, Staubrain-Rohre, Wegbatterie, Kolonne nachziehen, Marschgepäck, Posten halten |
+| Oberst | Hafenring-Walze, Abgeordneter Luc, Reservelinie, Postenhelm, Umgruppieren, Wegpunkt melden |
+| Brigadegeneral | Achsenkeil, Wartebach-Wache, Lizenzmelder, Wegsperre, Sandtarnung, Ersatzpaspel |
+| Generalmajor | Achsenbeobachter, Paspelzug, Ausharrende, Verbindungsstraße, Kai-Optik, Kolonnenpanzerung |
+| Generalleutnant | Keilhaltzug, Kronenhof-Kaliber, Lizenzsalve, Wegkarte, Haltepunkt, Marschordnung |
+| General | Haltefeuer, Brückenkopf, Kai-Leutnant, Munitionskai, Umgruppierung, Keil gestoppt |
+| Generaloberst | Neuport-Schild, Wegsperrwagen, Garnisonsälteste, Nachdrücken, Straßenfreigabe, Postenkette |
+| Feldmarschall | Wegschlag, Stellung am Wegende, Letzte Stellung, Wegdepot, Durchhaltebefehl, Truppenverlegung |
+| Generalfeldmarschall | Offener Weg, Freigehaltene Achse, Wegpunktkommando, Nachschubader, Halt um jeden Preis, Lebensader Merovan |
+
+#### 5.3.8 Namar (festgeschrieben, t400)
+
+| Rang | Neue Karten |
+|---|---|
+| Fähnrich (Start) | Entsatzposten, Entsatztrupp, Kaiwache, Hafenposten, Restzähler, Ohne Rangabzeichen, Anteil abgeben, Dunkelblauer Rock, Kaikiste, Bahnstadt-Lager |
+| Oberfähnrich | Schnelle Entsatzgruppe, Hafenlotse, Hafenarbeiter-Miliz, Gemeinsamer Feind, Kranzeichen, Markt halten |
+| Leutnant | **Kaibatterie**, Kaischützen, Konvoiaufklärer, Mole schließen, Volle Ladung, Logistikchaos |
+| Oberleutnant | **Entsatzkolonne**, Lagerwurf, Schiffsmörser, Hafenfeuer, Konvoi durchbringen, Restlieferung |
+| Hauptmann | Schmugglerzug, Wegmelder, Zollspäher, Bahn frei, Fahrplan, Hafenlieferung |
+| Stabshauptmann | Bahnfeuer, Hintermark-Rohr, Hafenbatterie, Marinekragen, Maris-Halle, Restgutschein |
+| Major | Konvoifeuer, Bahnstadt-Keil, Lagerwagen, Versorgungsschiff, Aus vollen Lagern, Hafenhelm |
+| Oberstleutnant | Solkai-Träger, Straßenriegel, Kaipanzer, Kaipanzerung, Nachschub, Schmuggelware |
+| Oberst | Lieferketten-Panzer, Gassenfeuer, Volle Front, Signalpistole, Nachschubboot, Solkai-Werft |
+| Brigadegeneral | Ren Zoll, Containerpanzer, Kaihof-Zug, Zollsäckchen, Kai verteidigen, Lieferung eingetroffen |
+| Generalmajor | Wegtruppe, Kaihof-Auge, Konvoischutz, Ladungsliste, Hafenkran-Haken, Gelieferte Waffe |
+| Generalleutnant | Kaispitzel, Hafenregiment, Entsatzpanzer-Bataillon, Entlastung, Entsatz rufen, Wegjacke |
+| General | Volle Kolonne, Entsatzrohr, Kleinkai-Salve, Ganze Schiffsladung, Hilfe vom Kai, Lager der Vollen Front |
+| Generaloberst | Ada Mar, Entsatzwagen, Hafengeschütz, Hafenkontor, Speicher am Hafen, Gewaltmarsch |
+| Feldmarschall | Hafenbund-Garde, Schlag der Ankunft, Entsatzschlag, Nachschubstrang, Letzte Lieferung, Entsatzpaket |
+| Generalfeldmarschall | Hafenmeister, Kaiherr-Panzer, Lieferung trotz allem, Offener Kai, Großer Konvoi, Unverschlossener Kai |
+
+#### 5.3.9 Orthea (festgeschrieben, t400)
+
+| Rang | Neue Karten |
+|---|---|
+| Fähnrich (Start) | Messau-Fuß, Probenzug, Kreuzpeilungstrupp, Fachtrupp, Trotzmelder, Quelle nennen, Trotz, Messgerät, Zielmarkierer, Messau-Bank |
+| Oberfähnrich | Unterschriftswache, Messkette Alpha, Probenträger, Nachmessen, Aufdecken, Irrtum eingestehen |
+| Leutnant | **Punktfeuerbatterie**, Lokalisierer, Klinikwache, Zielmarkierung, Abbruchregel, Fachprüfung |
+| Oberleutnant | **Messpanzer**, Nachmessbatterie, Probenheim-Rohr, Feldprotokoll, Institutsgürtel, Ortungsband |
+| Hauptmann | Beobachter, Peilstation mobil, Abbruchsalve, Probenkoffer, Sensorbrille, Technische Linie |
+| Stabshauptmann | Punktrohr, Randmess-Kaliber, Präzisionsmörser, Befehl abzeichnen, Zahlenhof, Zweite Messung |
+| Major | Messwagen, Modellträger, Sensorkeil, Einzelziel-Salve, Feldlaborkoffer, Klarstellung |
+| Oberstleutnant | Werkbach-Riegel, Feldversuch Kette, Leichter Probenwagen, Laborversorgung, Messgewehr, Messung |
+| Oberst | Colin Abweich, Fachoffizier, Probenpanzer, Nachbesetzung nach Maß, Optik Feinmessung, Peilantenne |
+| Brigadegeneral | Linieninfanterie, Modellprüfer, Methodenspäher, Zielkorrektur, Laborzelt, Methodenblatt |
+| Generalmajor | Beobachterkette, Abweich-Zug, Präzisionsschützen, Probennetz, Abbruchsiegel, Leitrechner |
+| Generalleutnant | Feuerleitbatterie, Feuerleitstand, Zielrechnungsrohr, Versuchsabbruch, Verdeckte Prüfung, Erkenntnisvorsprung |
+| General | Abbruchkeil, Asteron-Schild, Nera Aster, Gemessener Schlag, Laborpanzerung, Zielrechner tragbar |
+| Generaloberst | Zielrechner-Wagen, Leitender Vermesser, Institut der Erkenntnis, Tiefklinik, Saal der Unterschrift, Klinikverfahren |
+| Feldmarschall | Gesamtlagebild, Zielrechnung, Volle Sicht, Messnetz, Peilung, Punktvisier |
+| Generalfeldmarschall | Zentrale Feuerleitung, Einzelschuss, Einzelschusspanzer, Punktziel, Volltreffer berechnet, Rechenzentrum Orthea |
+
+#### 5.3.10 Ossaria (festgeschrieben, t400)
+
+| Rang | Neue Karten |
+|---|---|
+| Fähnrich (Start) | Namenszug, Totenwache, Erbzug der Toten, Grabwacht, Namensblick, Verlust wird Deckung, Abberufung, Erinnerungsmarke, Namensschild, Bergungspunkt |
+| Oberfähnrich | Grabsucher, Namensträger, Wallbauer, Korrigieren, Schmiedehammer, Schutzblatt |
+| Leutnant | **Abnutzungsbatterie**, Grenzmelder, Linsenläufer, Gedenkmarke, Bergung, Feldschmied |
+| Oberleutnant | **Plattenwagen**, Grenzhof-Schützen, Trauerzug, Grenze halten, Helles Amt, Hof der Namen |
+| Hauptmann | Kareth-Kaliber, Nahbereichsmörser, Totenglocke, Knochenplatte, Linse, Maskenplatte |
+| Stabshauptmann | Bergungsbatterie, Marenfeld-Geschütz, Schmiedefeuer-Rohr, Personalvorschrift, Panzerplattenausgabe, Reihenfolge |
+| Major | Grenzplatte, Knochenkeil, Werkhof-Schild, Schmiedefeuer, Ahnen rufen, Grabklinge |
+| Oberstleutnant | Eron-Träger, Stellungsbeobachter, Valeris-Rohr, Namensplatte, Prozession der Namen, Rüstung flicken |
+| Oberst | Linsenpanzer, Retter Grenz, Abnutzungskette, Jeder Meter zählt, Totenehre, Totenschild |
+| Brigadegeneral | Ahnenschmiedwagen, Steinbrunn-Lehrling, Hofspäher, Plattenrüstung, Werkvertrag, Gepanzerter Vorstoß |
+| Generalmajor | Totenwall-Keil, Plattenzug, Ahnenkompanie, Kein Heldengedenken, Knochennagel, Untersuchung |
+| Generalleutnant | Plattenträger-Zug, Zeichendeuter, Schutzsalve, Ahnenrüstung, Aufruf der Namen, Plattenschutz |
+| General | Wallfeuer, Altenfeld-Riegel, Ina Oss, Rüstkammer der Toten, Ahnentafel, Wall verstärken |
+| Generaloberst | Ossar-Walze, Totenwallpanzer, Untersuchungssalve, Namensliste, Schwere Platte, Ahnenhalle |
+| Feldmarschall | Wächter der Namen, Letzte Platte, Namensruf-Batterie, Namensruf, Zermürbung, Panzerstiefel |
+| Generalfeldmarschall | Ahnenschmied, Unbrechbare Platte, Schmied der Erinnerung, Die Toten auf der Rüstung, Totenwall, Wall der Gefallenen |
+
+#### 5.3.11 Sahr (festgeschrieben, t400)
+
+| Rang | Neue Karten |
+|---|---|
+| Fähnrich (Start) | Flankenläufer, Kolonnenwache, Karawanenzug, Straßenmeister, Abseitsläufer, Stoß von der Seite, Umwegbefehl, Marktvertrag, Packsattel, Doppelkolonne |
+| Oberfähnrich | Navigator, Flussläufer, Handelsfrontmiliz, Sandmantel, Tuchknoten, Umschlagbefehl |
+| Leutnant | **Linienfeuer**, Linienzug Sahr, Pfadfinder, Handelsrabatt, Strömung nutzen, Uferversorgung |
+| Oberleutnant | **Flankenkeil**, Karawanenspäher, Flusskundschafter, Durchlass, Fristtafel, Handelskette |
+| Hauptmann | Flussmörser, Marktgeschütz, Routenwache, Linienknoten, Meilenstein, Pfadöffnung |
+| Stabshauptmann | Umschlagwagen, Flusskette, Linienrohr, Umschlagplatz, Wasserstelle, Zollzeichen |
+| Major | Sarun-Batterie, Straßenwurf, Routenbatterie, Flankenklinge, Flussmantel, Leichtes Gepäck |
+| Oberstleutnant | Pfadkeil, Knotenwagen, Lagerkeil, Neue Route, Routenkarte, Doppelumgehung |
+| Oberst | Handelswagen, Durchlassfeuer, Umgehungsbatterie, Satteltasche, Passdurchlass, Vorratshalle |
+| Brigadegeneral | Hesse Sar, Meldekarawane, Uferkeil, Wegmarke, Fluss überqueren, Linie binden |
+| Generalmajor | Hauptkolonne, Straßenbataillon, Flankenstoß-Kompanie, Handelsschild, Weg abschneiden, Nachtumgehung |
+| Generalleutnant | Umgehungstrupp, Routenspäher, Flankenpanzer, Offener Knotenpunkt, Passschlüssel, Umschlagzentrale |
+| General | Vorratsrohr, Doppelkolonnen-Keil, Lotte Knoten, Routennetz, Schwimmpanzerung, Seitenweg |
+| Generaloberst | Linienbatterie, Wegsperrenbatterie, Karawanenmeister, Linienhalt, Umgehungsmarsch, Vertragsnetz |
+| Feldmarschall | Umgehungspanzer, Flankenmeister, Batterie der weiten Wege, Flusssperre, Endlose Kolonne, Weite Umgehung |
+| Generalfeldmarschall | Flankenstoß, Kolonne ohne Ende, Herr der Routen, Die große Umgehung, Handelsfront, Gilde der Routen |
+
+#### 5.3.12 Theryn (festgeschrieben, t400)
+
+| Rang | Neue Karten |
+|---|---|
+| Fähnrich (Start) | Speerspitzenwelle, Pflichtzug, Nachfolgende Welle, Vorderste Welle, Wellenmelder, Kampfruf, Marschorder, Feldabzeichen, Gebetswimpel, Lagerprediger |
+| Oberfähnrich | Nachrückzug, Dritte Welle, Eiferer, Rekrutenwelle, Sammelsignal, Feldstandarte |
+| Leutnant | **Sturmfeuer**, Passläufer, Ritusspäher, Eifer, Lücke füllen, Märtyrersegen |
+| Oberleutnant | **Wellenpanzer**, Glaubensmelder, Pilgerkundschafter, Pilgerschild, Feldaltar, Kettengebet |
+| Hauptmann | Glockenbatterie, Sammelfeuer, Glaubenskette, Nachrückbefehl, Opfergabe, Sammelfahne |
+| Stabshauptmann | Maßfeuer, Ordnungsbatterie, Pflichtsalve, Sammelplatz, Werkhof, Alle sind gerufen |
+| Major | Werkbatterie, Wellenmörser, Genossenschaftskette, Bannerstange, Eiferklinge, Gebet vor der Schlacht |
+| Oberstleutnant | Pflichtpanzer, Balkenwagen, Werkspanzer, Glaubenszeichen, Breite Front, Genossenschaftslager |
+| Oberst | Pilgerwagen, Weihegeschütz, Wellenkeil, Glaubenssegen, Ritusnennung, Volkszorn |
+| Brigadegeneral | Reliquienpanzer, Folgewelle, Bannerträger, Zentralratsplan, Welle binden, Blutzeugnis |
+| Generalmajor | Seher der Pflicht, Sturmkolonne, Geweihte Linie, Sturm der Gläubigen, Blutbanner, Sturmglocke |
+| Generalleutnant | Bannerläufer, Maßkommandant, Brandungsbatterie, Sturmleiter, Gebetsband, Pflichtruf |
+| General | Vorbereitungsfeuer, Glaubenszeuge, Pflichtkeil, Balkenschild, Glaubensfahne, Der eine Schlag |
+| Generaloberst | Sturmwagen, Eifererzug, Sturmführer, Reliquie, Volksaufgebot, Stiller Widerstand |
+| Feldmarschall | Heilige Front, Massenschlag, Ruf über das Feld, Sturmlauf, Ruf zum Aufgebot, Banner der Pflicht |
+| Generalfeldmarschall | Rituspanzer, Panzer des Aufrufs, Hohe Priesterschaft, Letzter Ruf, Heilige Woge, Glaubensaufgebot |
+
+#### 5.3.13 Vael (festgeschrieben, t400)
+
+| Rang | Neue Karten |
+|---|---|
+| Fähnrich (Start) | Werkschutz, Schichttrupp, Depotwache, Kontingentlinie, Lagebild, Nachschubstoß, Kettentausch, Ersatzkette, Liefermarke, Auftragsring |
+| Oberfähnrich | Lieferkompanie, Stellungshalter, Verbrauchsspäher, Nüchterne Jacke, Werkalarme, Werkssiegel |
+| Leutnant | **Dauerfeuer**, Zielmesser, Zielerfasser, Munitionsschub, Reparatur im Feld, Splitterhagel |
+| Oberleutnant | **Serienpanzer**, Reparaturtrupp, Werkschutzzug, Werkspanzerung, Auftragsstempel, Bilanzrede |
+| Hauptmann | Verbrauchsprüfer, Nachschubbatterie, Nachtlieferung, Dauerfeuerbefehl, Erzfall-Bericht, Kaliberkiste |
+| Stabshauptmann | Rohrpark, Industrierohr, Munitionsmörser, Munitionsregen, Panzerplatte Serie, Lieferstopp |
+| Major | Ersatzwalze, Auftragskette, Fabrikpanzer Serie Neun, Puppenstaat, Schichtplan, Sofortbestellung |
+| Oberstleutnant | Industriekette, Flächenbeschuss, Walzenbatterie, Vertragsklammer, Auftragsbuch, Ersatz ab Lager |
+| Oberst | Industriewalze, Quartalspanzer, Materialkeil, Ersatzrohr, Schwere Munition, Vertragsgewehr |
+| Brigadegeneral | Depotläufer, Werkmeister Front, Wirtschaftsspäher, Schwarze Liste, Lieferschein eingetroffen, Quartalsende |
+| Generalmajor | Bilanzsoldaten, Lieferkordon, Vertragssoldaten, Feuerleitcomputer, Zieloptik Konzern, Reaktivpanzerung |
+| Generalleutnant | Aktionärsgarde, Kaliberbatterie, Werksbatterie, Rollende Walze, Feuerleitung, Flächensalve |
+| General | Feuerwalzen-Rohr, Konzernverbindungsoffizier, Werkskeil, Kolonnenbruch, Endloser Munitionsgurt, Werksanzeige |
+| Generaloberst | Nachlieferungswagen, Schwere Lieferung, Konzernstab, Bezahlter Treffer, Großlieferung, Munitionslager |
+| Feldmarschall | Volltreffer-Haubitze, Industrieschlag, Konzernbevollmächtigter, Rüstungswerk, Materialnachschub, Nachlieferung |
+| Generalfeldmarschall | Volltreffer, Kriegsaktie Panzer, Konzernfaust, Walzenfeuer, Industrielle Walze, Kriegsbörse |
+
+#### 5.3.14 Vesper (festgeschrieben, t400)
+
+| Rang | Neue Karten |
+|---|---|
+| Fähnrich (Start) | Frontwache, Täuschungszug, Scheinkompanie, Grenzwächter, Überwachungsposten, Enttarnung, Aktenbefehl, Gefälschte Marke, Schwarzes Siegel, Archive |
+| Oberfähnrich | Siegelposten, Hinterhaltszug Velis, Unsichtbare Wache, Vorbereitete Lage, Olivfarbener Halt, Geheime Quote |
+| Leutnant | **Scheinfeuerstellung**, Aktenleser, Stillrain-Läufer, Versorgungsnacht, Schalldämpfer, Schattenoperation |
+| Oberleutnant | **Attrappenwagen**, Ämterlande-Geschütz, Systemmörser, Doppelzüngigkeit, Gegenzug, Ohne Befehlshaber |
+| Hauptmann | Systemtreue Linie, Gegenlage-Melder, Aktenwagen, Lesegerät, Markt von Velis, Siegelwerk |
+| Stabshauptmann | Schattenmelder, Falschfeuer, Grenzfeuer, Kragen der Familie Still, Unscheinbarer Mantel, Velis-Front |
+| Major | Siegelrohr, Kurzrohrgeschütz, Archivkeil, Falsche Meldung, Falsche Papiere, Systemausweis |
+| Oberstleutnant | Lagepanzer, Siegelwagen, Scheinkeil, Verdeckte Vergünstigung, Fallakte, Grenzsiegel |
+| Oberst | Täuschungspanzer, Leerschuss, Abriegelungsbatterie, Hinterraum, Siegelstadt, Ausgelegter Köder |
+| Brigadegeneral | Schattenkeil, Desinformanten, Falschmeldungsspäher, Systemzugriff, Tarnanzug Velis, Aktenmappe |
+| Generalmajor | Siegelmeister, Doppelrede-Linie, Stillheim-Wache, Verborgener Zug, Vel-Stempel, Zwei Lagebilder |
+| Generalleutnant | Abriegelungstrupp, Doppelagent, Doppelaktenwagen, Doppeltes Spiel, Hinterhaltsmesser, Kessel schließen |
+| General | Abriegelbatterie, Riegelfeuer, Abriegelwagen, Störsender, Ämterlande, Stillheim |
+| Generaloberst | Ivo Vel, Nila Still, Riegelwagen, Abriegelungsbefehl, Scheinangriff, Systemarchiv |
+| Feldmarschall | Velis-Batterie, Operationsleitung Vesper, Systemantwort, Desinformationsnetz, Falsche Akte, Lagezeichen |
+| Generalfeldmarschall | Scheinschwerpunkt-Keil, Velis-Kolonne, Spielmeister, Der große Bluff, Lagebrett, Das Spiel des Systems |
 
 ## 6. Beförderung, Booster, freie Feldzüge
 
@@ -195,7 +516,7 @@ Diplomatie meint **neue Soforteinsätze mit staatlichem Bezug**, z. B. „Nichta
 | K1 | Spielbare Kampagne: Nationswahl, Fähnrich-Start, Feldzug = Roguelite-Lauf, Beförderung mit Porträt, Freischaltplan bis GFM (Rothain, Steinmark festgeschrieben, 14 Nationen generisch), Booster, Reset bei Niederlage, Auto-Deck plus Anpassen, Speicherstand, Roguelite-Menü entfernt, Akte-Rang aus der Kampagne | **v0.694 gebaut** |
 | K1b | Weltkarte mit Gebieten (erobert/verloren), Zielwahl per Klick | **v0.696 gebaut** |
 | K1c | Feldzugkarte: 5 Provinzen je Nation, Gefechte erobern sie bis zur Hauptstadt; detailreiche Weltkarte | **v0.704 gebaut** |
-| K2 | Handgeprüfte Pläne für die übrigen 14 Nationen, Kampagnen-Übersicht aller Nationen | offen |
+| K2 | Handgeprüfte Pläne für die übrigen 14 Nationen, Kampagnen-Übersicht aller Nationen (Tabellen 5.1–5.3), Nationswahl alphabetisch | **v0.726 gebaut** (t400) |
 | K3 | Fähigkeiten und Medaillen (Belohnungen außerhalb der Karten), Kartenfreischaltung sichtbar in der Bibliothek | offen |
 | K4 | Diplomatie-Soforteinsätze (neue Karten und Effekte) | offen |
 | K5 | Feldzug-Karte mit Verzweigungen, Missions-Modifikatoren je Rang | offen |

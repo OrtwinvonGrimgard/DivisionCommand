@@ -7,7 +7,8 @@
  * Niederlage = der Feldzug beginnt von vorn; Rang und Freischaltungen bleiben.
  * Als Generalfeldmarschall (Rang 16) sind alle 100 Nationskarten frei; danach folgen „freie Feldzüge“
  * (gleicher Ablauf, komplette Division, keine neuen Freischaltungen, nur Statistik).
- * Freischaltplan: PLANS (handgeprüft für Rothain und Steinmark), sonst generische Vorlage planFor().
+ * Freischaltplan: PLANS – alle 16 Nationen festgeschrieben (Rothain und Steinmark seit K1, die übrigen 14 seit
+ * t400, Etappe K2: handgeprüft und thematisch kuratiert). planFor() bleibt nur Rückfall für unbekannte Nationen.
  * t372 (0.696): Weltkarte – jeder Feldzug geht gegen ein angreifbares Nachbargebiet (DCWorldMap); Sieg = Gebiet
  * erobert, Niederlage = Vorstoß abgewiesen (Gebiet „verloren“, territories/lostRegions/history im Speicherstand).
  * t378 (0.704): Provinzen – jede Zielnation hat 5 Provinzen (js/data/provinces.js, DCProvinces). Die 5 Gefechte eines
@@ -43,7 +44,8 @@
   /** Bevorzugte Meilenstein-Karten (Mörser/Panzer) je Nation. */
   var PREFER = { Rothain: { art: 'dc_np_rothain_erbmoerser', tank: 'dc_np_rothain_erbpanzer_kronlinie' }, Steinmark: { art: 'dc_np_steinmark_normmoerser', tank: 'dc_b_normwagen_547' } };
 
-  /* PLANS_BEGIN (erzeugt mit planFor() und von Hand geprüft; Index = Rang 0–15) */
+  /* PLANS_BEGIN (Rothain, Steinmark: erzeugt mit planFor() und von Hand geprüft; die übrigen 14 Nationen: t400, Etappe K2,
+     aus der Vorlage erzeugt, handgeprüft und thematisch kuratiert – Startbestand, Meilensteine Mörser/Panzer; Index = Rang 0–15) */
   var PLANS = {
     Rothain: [
       ['dc_b_kronwache_602', 'dc_np_rothain_kolonne_flussrot', 'dc_b_abloesungskette_604', 'dc_b_schwurzug_601', 'dc_b_kronreiter_620', 'dc_np_rothain_frische_kraefte', 'dc_b_notdepot_643', 'dc_b_erbe_gewehr_651', 'dc_b_kronplakette_652', 'dc_b_depot_erbe_628'],
@@ -80,6 +82,258 @@
       ['dc_b_ida_holm_567', 'dc_b_vollverband_keil_553', 'dc_np_steinmark_freigabewagen', 'dc_b_kommissionsdepot_574', 'dc_np_steinmark_bezirksarchiv', 'dc_np_steinmark_ordnungsamt_front'],
       ['dc_np_steinmark_bundesrichter_kompanie', 'dc_np_steinmark_dreischluessel_haubitze', 'dc_b_methodenschlag_554', 'dc_b_feuerplan_582', 'dc_b_drei_schluessel_581', 'dc_b_normverband_599'],
       ['dc_b_stabsoffizier_569', 'dc_np_steinmark_bundesschild_neun', 'dc_np_steinmark_kommission_der_drei', 'dc_b_grossfeuerplan_575', 'dc_np_steinmark_grosser_feuerplan', 'dc_np_steinmark_verfahrenshoheit']
+    ],
+    Averon: [
+      ['dc_b_knotenwache_781', 'dc_b_reservisten_zug_782', 'dc_np_averon_buergerwehr_averon', 'dc_np_averon_eigeninitiative_zug', 'dc_b_quellenlaeufer_806', 'dc_b_stille_woche_824', 'dc_np_averon_ortung', 'dc_b_netzlampe_837', 'dc_np_averon_sensorhelm', 'dc_b_parlamentsraster_811'],
+      ['dc_np_averon_sensordrohne', 'dc_b_korridorlaeufer_784', 'dc_b_nordfall_posten_783', 'dc_b_fruehe_meldung_819', 'dc_b_oliv_halt_830', 'dc_b_rasterfrage_827'],
+      ['dc_np_averon_netzmoerser', 'dc_np_averon_netztrupp_novaris', 'dc_np_averon_sensorschuetzen', 'dc_np_averon_erstschlag_nach_ortung', 'dc_np_averon_funkgeraet_novaris', 'dc_np_averon_lagebild_aktualisieren'],
+      ['dc_b_sensorwagen_787', 'dc_b_ed_ruh_pfad_804', 'dc_b_lina_melder_803', 'dc_np_averon_leichtweste', 'dc_b_buerger_ruf_825', 'dc_b_nov_werkzeug_835'],
+      ['dc_np_averon_lauschposten', 'dc_b_westhaven_sicherung_785', 'dc_b_werkhofgeschuetz_798', 'dc_np_averon_tarnnetz_averon', 'dc_b_arven_widerspruch_818', 'dc_b_knotenhalle_810'],
+      ['dc_b_knotenrohr_795', 'dc_b_kurzes_rohr_801', 'dc_b_lagefeuer_796', 'dc_b_melderband_838', 'dc_b_neue_lage_820', 'dc_b_offenes_geraet_831'],
+      ['dc_b_nordmark_rohr_799', 'dc_np_averon_fruehwarnbatterie', 'dc_np_averon_lokalisierungsbatterie', 'dc_b_sandstreifen_833', 'dc_b_sensor_knoten_834', 'dc_b_verlustliste_840'],
+      ['dc_np_averon_schnellfeuerwerfer', 'dc_b_kurzkrieg_wagen_790', 'dc_b_lydon_traeger_791', 'dc_b_werkhoefe_novaris_812', 'dc_np_averon_datenflut', 'dc_np_averon_netzimpuls'],
+      ['dc_b_olivkeil_789', 'dc_b_verbindungskette_788', 'dc_np_averon_aufklaerungsspaehwagen', 'dc_np_averon_schnelle_verlegung', 'dc_b_boden_vor_see_829', 'dc_b_lydon_werk_817'],
+      ['dc_np_averon_funkpanzer', 'dc_np_averon_leichter_netzwagen', 'dc_b_offenes_feuer_802', 'dc_b_zwei_saetze_828', 'dc_np_averon_kurzer_schlag', 'dc_b_westhaven_lager_816'],
+      ['dc_b_lage_offen_805', 'dc_np_averon_fruehwarntrupp', 'dc_b_bodenlinie_786', 'dc_b_plattentraeger_832', 'dc_np_averon_schnellfeuergewehr', 'dc_b_netz_check_826'],
+      ['dc_np_averon_schnelle_hand', 'dc_np_averon_verbindungskompanie', 'dc_b_rasterpanzer_792', 'dc_b_quellenmappe_836', 'dc_np_averon_zielmarker', 'dc_b_nordfall_uebung_813'],
+      ['dc_b_lokalisierbatterie_797', 'dc_b_westhaven_batterie_800', 'dc_np_averon_praezisionsrakete_zeit', 'dc_np_averon_fruehwarnnetz', 'dc_np_averon_initiative_ergreifen', 'dc_np_averon_sensorkette'],
+      ['dc_b_ed_ruh_808', 'dc_b_fruehstoss_793', 'dc_b_lina_nov_807', 'dc_np_averon_zeitgewinn', 'dc_b_aufklaerungsschlag_822', 'dc_b_lage_offen_desk_814'],
+      ['dc_np_averon_zeitkeil', 'dc_b_werkhof_nov_809', 'dc_np_averon_netzkommando', 'dc_b_lokalisierung_823', 'dc_b_verbindungssiegel_839', 'dc_b_kurzer_schutz_821'],
+      ['dc_b_aufklaerungspanzer_794', 'dc_np_averon_novaris_kolonne', 'dc_np_averon_republikanische_antwort', 'dc_np_averon_gebundene_verbindung', 'dc_np_averon_lokalisierter_grossschlag', 'dc_b_verbindungsnetz_815']
+    ],
+    Caldris: [
+      ['dc_b_ruheposten_301', 'dc_b_wachabloesung_302', 'dc_b_listenfuss_303', 'dc_b_meldezug_305', 'dc_b_formularspaeher_326', 'dc_np_caldris_verbandswechsel', 'dc_b_erholung_339', 'dc_b_aktenzeichen_352', 'dc_b_verbandskasten_351', 'dc_b_aktenlage_337'],
+      ['dc_np_caldris_biometrie_melder', 'dc_np_caldris_etappenwache', 'dc_np_caldris_sanitaetstrupp', 'dc_b_frist_345', 'dc_b_institutionsstoff_353', 'dc_b_sichtbarkeit_350'],
+      ['dc_b_ruhebatterie_316', 'dc_np_caldris_schildwall_zug', 'dc_b_aktenblick_324', 'dc_b_stabilitaet_349', 'dc_b_verband_343', 'dc_b_biometrieband_355'],
+      ['dc_b_etappenwagen_308', 'dc_b_meldelaeufer_323', 'dc_np_caldris_sanitaetsaufklaerer', 'dc_np_caldris_fuersorgemeldung', 'dc_np_caldris_nachtlager', 'dc_np_caldris_ruheabzeichen'],
+      ['dc_np_caldris_ruhezug', 'dc_b_deckungsfeuer_315', 'dc_b_lueckenhof_geschuetz_322', 'dc_np_caldris_schild_heben', 'dc_np_caldris_schutzschild_leicht', 'dc_b_feldbaeckerei_331'],
+      ['dc_b_seren_kaliber_318', 'dc_np_caldris_abschnittsmoerser', 'dc_np_caldris_schutzfeuerbatterie', 'dc_b_feldlager_354', 'dc_b_gemeinschaftskueche_336', 'dc_b_notfallpack_358'],
+      ['dc_b_versorgungskeil_307', 'dc_b_wohnblock_riegel_310', 'dc_b_zuteilungsraeumer_313', 'dc_b_rastenmarke_360', 'dc_b_sanitaetszelt_330', 'dc_b_sicherheitsforum_335'],
+      ['dc_np_caldris_bergepanzer_caldris', 'dc_np_caldris_sanitaetspanzer', 'dc_b_gruenfeld_rohr_319', 'dc_b_umverteilung_344', 'dc_b_wohnzuteilung_334', 'dc_np_caldris_genesene_zurueck_an_die_front'],
+      ['dc_b_notfalltraeger_311', 'dc_b_pia_lueck_328', 'dc_np_caldris_etappenpanzer', 'dc_np_caldris_schildplatte', 'dc_np_caldris_schutzfeuer', 'dc_np_caldris_verbandspaeckchen'],
+      ['dc_b_schildreihe_306', 'dc_np_caldris_sperrfeuer_fuersorge', 'dc_b_ringwaechter_325', 'dc_b_rueckruf_348', 'dc_b_versorgungspunkt_332', 'dc_b_zuteilung_347'],
+      ['dc_np_caldris_etappenbeobachter', 'dc_b_seren_zug_304', 'dc_np_caldris_genesene_kompanie', 'dc_np_caldris_genesungsbajonett', 'dc_b_kein_loch_346', 'dc_b_meldung_342'],
+      ['dc_np_caldris_schildtraeger', 'dc_b_sperrfeuer_etappe_317', 'dc_np_caldris_defensivbatterie', 'dc_b_rasten_341', 'dc_b_ruhegeschirr_357', 'dc_b_schutzplane_356'],
+      ['dc_b_alm_ser_327', 'dc_b_forumspanzer_312', 'dc_b_klinikschild_309', 'dc_np_caldris_etappe_sichern', 'dc_np_caldris_genesung', 'dc_np_caldris_ruhe_vor_dem_schlag'],
+      ['dc_np_caldris_schildwagen', 'dc_b_kontrollsalve_321', 'dc_np_caldris_schildgarde', 'dc_np_caldris_vollschutzweste', 'dc_b_gesundheim_333', 'dc_np_caldris_feldklinik'],
+      ['dc_np_caldris_schlag_nach_der_genesung', 'dc_b_vollschutz_320', 'dc_b_genesener_schlag_329', 'dc_np_caldris_ruhezone', 'dc_b_etappensicherung_340', 'dc_b_rasten_359'],
+      ['dc_b_schildwall_314', 'dc_np_caldris_panzerschild_caldris', 'dc_np_caldris_oberste_fuersorge', 'dc_np_caldris_wall_aus_schilden', 'dc_b_vollstaendige_ruhe_338', 'dc_np_caldris_unantastbare_etappe']
+    ],
+    Dargan: [
+      ['dc_b_hauswaechter_brunn_902', 'dc_b_zeilentraeger_901', 'dc_np_dargan_schuldner_kompanie', 'dc_b_auenheim_hof_904', 'dc_b_selm_laeufer_926', 'dc_np_dargan_aufruf_der_pflicht', 'dc_b_kurzer_strich_950', 'dc_np_dargan_registerpanzer', 'dc_np_dargan_kaderabzeichen', 'dc_b_abschrift_931'],
+      ['dc_np_dargan_buchpruefer', 'dc_b_vorleser_kalden_903', 'dc_np_dargan_kaderzug', 'dc_b_stundung_944', 'dc_np_dargan_haftung_uebernehmen', 'dc_np_dargan_kader_nachfuehren'],
+      ['dc_np_dargan_zielbatterie', 'dc_np_dargan_zeilenvollstrecker', 'dc_b_abschriftleser_923', 'dc_b_nussrock_953', 'dc_np_dargan_schuldmarke', 'dc_np_dargan_zinseszins'],
+      ['dc_b_haftwagen_907', 'dc_b_datums_melder_924', 'dc_np_dargan_feldregistrator', 'dc_b_faellige_zeile_939', 'dc_b_faelligkeitsmarke_957', 'dc_b_halle_kalden_930'],
+      ['dc_np_dargan_registerwache', 'dc_b_faelligkeitsfeuer_919', 'dc_b_manschettenrohr_921', 'dc_b_hausblatt_947', 'dc_b_kai_brunn_936', 'dc_b_kein_streichen_948'],
+      ['dc_b_vorlesefeuer_916', 'dc_b_zeilenrohr_915', 'dc_np_dargan_registermoerser', 'dc_b_lehrbach_937', 'dc_b_stillmanschette_955', 'dc_b_tausch_945'],
+      ['dc_b_mahr_geschuetz_918', 'dc_np_dargan_zinsbatterie', 'dc_b_brunn_keil_911', 'dc_np_dargan_haftungsschild', 'dc_np_dargan_registerpruefung', 'dc_np_dargan_zeile_setzen'],
+      ['dc_b_kai_keil_908', 'dc_b_nussbraun_wagen_909', 'dc_np_dargan_kadersturm', 'dc_b_fallakte_960', 'dc_b_haussiegel_958', 'dc_b_offene_zeile_951'],
+      ['dc_np_dargan_tilgungswagen', 'dc_b_namenschuss_922', 'dc_b_aufrufpanzer_910', 'dc_b_staffelung_940', 'dc_b_versorgungszeile_949', 'dc_b_vorlesegeraet_954'],
+      ['dc_np_dargan_haftungsstoss', 'dc_b_gegenrechnung_925', 'dc_b_haus_still_929', 'dc_b_vorlesehof_932', 'dc_np_dargan_tilgung', 'dc_b_namenhof_938'],
+      ['dc_np_dargan_schuldeneintreiber', 'dc_b_namenhof_schuetze_905', 'dc_b_stillschuld_zug_906', 'dc_b_abschriftmappe_952', 'dc_np_dargan_buchungsstempel', 'dc_b_aufruf_946'],
+      ['dc_np_dargan_haftende_haeuser', 'dc_np_dargan_vollstrecker', 'dc_b_zwei_daten_912', 'dc_b_kal_feder_956', 'dc_np_dargan_markierter_schlag', 'dc_np_dargan_vollstreckungsklinge'],
+      ['dc_b_abschlussgeschuetz_917', 'dc_b_kalden_batterie_920', 'dc_np_dargan_abschlussfeuer', 'dc_b_herberge_kalden_933', 'dc_b_markt_mahr_934', 'dc_np_dargan_haftungskasse'],
+      ['dc_b_abschlusswagen_913', 'dc_b_hauptmann_kader_928', 'dc_b_schreiberin_kal_927', 'dc_np_dargan_zeile_schliessen', 'dc_b_abschluss_943', 'dc_b_zielangriff_942'],
+      ['dc_np_dargan_schuldbrecher', 'dc_np_dargan_hauptbuchhalter', 'dc_np_dargan_gebundene_haeuser', 'dc_np_dargan_schuldregister', 'dc_b_frueheres_datum_941', 'dc_b_schuldzeichen_959'],
+      ['dc_b_zielangriff_keil_914', 'dc_np_dargan_buchkrieg', 'dc_np_dargan_kaderkolonne', 'dc_b_schuldblatt_935', 'dc_np_dargan_endabrechnung', 'dc_np_dargan_das_grosse_buch']
+    ],
+    Eldran: [
+      ['dc_b_kronenwache_721', 'dc_b_parlamentsbote_722', 'dc_np_eldran_sperrzug_weissdorn', 'dc_b_auffangposten_723', 'dc_b_schulrain_laeufer_746', 'dc_b_aktenbefehl_767', 'dc_b_auffangbefehl_759', 'dc_b_kronenspiegel_771', 'dc_np_eldran_kronhelm', 'dc_b_zeughaus_brueckenau_751'],
+      ['dc_b_markenlaeufer_724', 'dc_np_eldran_kronlinie', 'dc_np_eldran_landsturm_kronfeld', 'dc_b_zwei_haende_768', 'dc_np_eldran_halten_und_warten', 'dc_np_eldran_kronsiegel_der_wacht'],
+      ['dc_b_auffangbatterie_736', 'dc_b_gassenmelder_744', 'dc_b_markenspaeher_743', 'dc_np_eldran_pionierschaufel', 'dc_np_eldran_sperrdraht_kit', 'dc_b_aktenmappe_780'],
+      ['dc_b_stellungspanzer_727', 'dc_np_eldran_wachtturmposten', 'dc_np_eldran_pioniere_der_grenzmark', 'dc_b_doppelhaus_750', 'dc_b_flusshof_757', 'dc_b_haushaltsfrage_764'],
+      ['dc_np_eldran_gegenstossreserve', 'dc_np_eldran_grenzreiter', 'dc_b_lafettenwacht_738', 'dc_b_markenkragen_775', 'dc_b_oelflasche_777', 'dc_b_steingruen_halt_770'],
+      ['dc_b_dauerrohr_741', 'dc_b_markengeschuetz_739', 'dc_b_zeughausrohr_735', 'dc_np_eldran_auffangstellung', 'dc_np_eldran_feldlazarett_der_krone', 'dc_np_eldran_hofbericht'],
+      ['dc_np_eldran_grenzhaubitze', 'dc_np_eldran_kronmoerser', 'dc_np_eldran_sperrfeuerbatterie', 'dc_np_eldran_sperre_verstaerken', 'dc_b_gegenruf_760', 'dc_b_gleichmaessiger_ruf_765'],
+      ['dc_b_auffangkeil_728', 'dc_b_flussufer_keil_731', 'dc_b_gegenstosswagen_730', 'dc_b_grenzmarke_778', 'dc_b_kronland_hof_756', 'dc_b_lichthofen_758'],
+      ['dc_b_markenwagen_729', 'dc_np_eldran_kronwagen_wacht', 'dc_b_tomas_lenn_748', 'dc_b_parlamentsgasse_752', 'dc_b_sperrenkette_769', 'dc_b_steingruenmantel_773'],
+      ['dc_np_eldran_reservekette_erlen', 'dc_b_auffangfeuer_742', 'dc_b_grenzlese_745', 'dc_b_zeughausschluessel_774', 'dc_np_eldran_mine_im_weg', 'dc_b_bindungszeichen_772'],
+      ['dc_b_doppelhaus_linie_726', 'dc_b_zeughauszug_725', 'dc_np_eldran_gebundene_kompanie', 'dc_np_eldran_bajonett_der_garde', 'dc_np_eldran_kronbanner', 'dc_b_bindungstag_753'],
+      ['dc_np_eldran_haushaltstruppe', 'dc_np_eldran_kundschafter_der_krone', 'dc_b_kronland_panzer_732', 'dc_b_nachtstellung_766', 'dc_b_parlamentsstempel_776', 'dc_b_stille_aemter_754'],
+      ['dc_b_brueckenau_batterie_740', 'dc_b_sperrfeuer_737', 'dc_np_eldran_burgfeuerstellung', 'dc_np_eldran_gegenstoss_aus_der_reserve', 'dc_np_eldran_koeniglicher_befehl', 'dc_np_eldran_kronrat_tagt'],
+      ['dc_b_doppelstellung_733', 'dc_b_marei_aure_747', 'dc_np_eldran_bollwerkwagen', 'dc_b_auffangen_762', 'dc_b_gegenstoss_763', 'dc_np_eldran_pionierdepot'],
+      ['dc_b_zeughausmeister_749', 'dc_np_eldran_garde_der_kontinuitaet', 'dc_np_eldran_kronarsenal', 'dc_np_eldran_sperrguertel', 'dc_b_doppelhaus_siegel_779', 'dc_b_spaeter_stoss_761'],
+      ['dc_b_gegenstosskeil_734', 'dc_np_eldran_koenigliche_antwort', 'dc_np_eldran_marschall_des_hauses', 'dc_b_dauerstellung_755', 'dc_np_eldran_antwort_der_krone', 'dc_np_eldran_gebundene_front']
+    ],
+    Karsk: [
+      ['dc_b_masstrupp_362', 'dc_np_karsk_masszug', 'dc_b_keilspitze_364', 'dc_b_schnittstelle_363', 'dc_b_kunstauge_380', 'dc_np_karsk_wundverschluss', 'dc_b_durchbruch_401', 'dc_b_blutbeutel_414', 'dc_b_feldverband_407', 'dc_b_implantatlager_388'],
+      ['dc_b_leistungszaehler_382', 'dc_np_karsk_leistungsmesser', 'dc_b_stossgruppe_361', 'dc_b_blutstiller_400', 'dc_b_filterpatrone_410', 'dc_b_massplakette_416'],
+      ['dc_np_karsk_durchbruchsfeuer', 'dc_np_karsk_ausfallreserve', 'dc_np_karsk_filtergrenadiere', 'dc_b_nervenklemme_409', 'dc_b_notimplantat_402', 'dc_b_schmerzstoss_398'],
+      ['dc_b_stosskeil_371', 'dc_np_karsk_optimierter_stosstrupp', 'dc_b_nervenspaeher_381', 'dc_b_schnittkabel_415', 'dc_b_sezierstation_391', 'dc_np_karsk_kampfimplantat'],
+      ['dc_np_karsk_kurzfeuerwerfer', 'dc_b_filterstellung_377', 'dc_b_filterwerk_rohr_392', 'dc_np_karsk_nachlieferung_koerperteile', 'dc_np_karsk_stimulans', 'dc_np_karsk_stossbajonett'],
+      ['dc_b_implantatrohr_408', 'dc_b_massbatterie_375', 'dc_b_schmerzfeuer_376', 'dc_b_ausfallquote_403', 'dc_b_durchbruchspunkt_387', 'dc_b_prioritaetsmedizin_393'],
+      ['dc_np_karsk_oeffnungsbatterie', 'dc_b_ersatzkeil_366', 'dc_b_filterpanzer_365', 'dc_b_schmerzchip_412', 'dc_b_servogurt_413', 'dc_b_weiter_397'],
+      ['dc_b_nervenpanzer_369', 'dc_b_knochenkette_370', 'dc_np_karsk_biometriespaeher', 'dc_b_weiterkaempfen_protokoll_389', 'dc_b_zweiter_stoss_399', 'dc_np_karsk_filtermaske_karsk'],
+      ['dc_np_karsk_leichter_stosswagen', 'dc_np_karsk_masspanzer', 'dc_b_knochenbatterie_411', 'dc_np_karsk_koerper_ueber_gewissen', 'dc_np_karsk_leistungsprotokoll', 'dc_np_karsk_nervenboost'],
+      ['dc_np_karsk_keilspitze_karsk', 'dc_b_schnitt_melder_383', 'dc_np_karsk_stosslotse', 'dc_np_karsk_nervenverstaerker', 'dc_b_leistungsboard_390', 'dc_b_offene_wunde_404'],
+      ['dc_b_masseinheit_368', 'dc_b_schwere_stossgruppe_367', 'dc_np_karsk_durchbruchszug', 'dc_b_ersatzgriff_406', 'dc_b_keilbefehl_405', 'dc_b_stossklinge_417'],
+      ['dc_np_karsk_implantatkompanie', 'dc_np_karsk_massschlagrohr', 'dc_b_chirurgenrat_385', 'dc_b_stossleitung_395', 'dc_b_wartungsplatte_418', 'dc_np_karsk_durchbruch_erzwingen'],
+      ['dc_b_leistungspanzer_373', 'dc_b_wartungskolonne_372', 'dc_np_karsk_durchbruchwagen', 'dc_np_karsk_endoskelett', 'dc_np_karsk_luecke_reissen', 'dc_np_karsk_massschlag'],
+      ['dc_b_stossfeuer_378', 'dc_b_optimat_384', 'dc_np_karsk_unermuedliche', 'dc_np_karsk_muskelservo', 'dc_b_offene_front_394', 'dc_np_karsk_implantatwerk'],
+      ['dc_b_massenschlag_379', 'dc_np_karsk_stossleitfeuer', 'dc_b_systemstoss_374', 'dc_np_karsk_medizinisch_technische_kette', 'dc_b_stosstrupp_419', 'dc_b_weiterkaempfen_420'],
+      ['dc_np_karsk_stossleitpanzer', 'dc_b_masskommandant_386', 'dc_np_karsk_letzter_stoss', 'dc_np_karsk_der_eine_stoss', 'dc_b_koerper_als_system_396', 'dc_np_karsk_stosszentrale']
+    ],
+    Lyr: [
+      ['dc_b_passmiliz_65', 'dc_b_talwache_64', 'dc_np_lyr_passhueter', 'dc_np_lyr_waechter_am_grat', 'dc_b_abschriftblick_227', 'dc_b_signalfeuer_240', 'dc_b_tuer_zu_stilltal_245', 'dc_b_leserklammer_257', 'dc_b_talposten_252', 'dc_b_hangstellung_232'],
+      ['dc_b_hochweide_zug_68', 'dc_b_weideposten_66', 'dc_np_lyr_steinwerfer', 'dc_np_lyr_schuss_vor_den_bug', 'dc_b_engenkette_258', 'dc_b_leserruf_244'],
+      ['dc_np_lyr_eidgenossen', 'dc_np_lyr_bergmoerser', 'dc_b_bergfuehrer_224', 'dc_b_nachhausegehen_251', 'dc_b_schieferumhang_254', 'dc_b_schonung_247'],
+      ['dc_b_tunnelkeil_70', 'dc_b_hanglaeufer_225', 'dc_np_lyr_gamsjaeger', 'dc_b_steinwall_231', 'dc_b_tunnelnetz_236', 'dc_b_verbundnadel_261'],
+      ['dc_b_eidhof_kaliber_81', 'dc_b_nachtengen_84', 'dc_b_signalfeuer_rohr_78', 'dc_b_verteilte_vorraete_234', 'dc_b_warnfeuer_242', 'dc_b_zweite_linie_248'],
+      ['dc_b_steinschlag_batterie_79', 'dc_np_lyr_talbatterie', 'dc_b_aschen_kette_76', 'dc_np_lyr_aus_der_deckung', 'dc_np_lyr_bergmantel', 'dc_np_lyr_bergquelle'],
+      ['dc_b_engenwalze_71', 'dc_b_hangpanzer_73', 'dc_np_lyr_bergkette', 'dc_np_lyr_eidring', 'dc_np_lyr_pass_entdeckt', 'dc_np_lyr_steinschleuder'],
+      ['dc_np_lyr_talpanzer', 'dc_np_lyr_zugangswaechter', 'dc_b_passzoll_rohr_82', 'dc_np_lyr_talabzeichen', 'dc_np_lyr_talruf_hoeren', 'dc_b_eidkopie_237'],
+      ['dc_np_lyr_warnfeuerstellung', 'dc_b_leserbach_keil_74', 'dc_b_mar_aschen_229', 'dc_b_eidstempel_260', 'dc_b_hangladung_259', 'dc_b_nachbarhilfe_238'],
+      ['dc_np_lyr_felskeil', 'dc_b_stilltal_fuss_67', 'dc_np_lyr_lauernde_schuetzen', 'dc_b_passoeffnen_246', 'dc_b_tunnelplatte_256', 'dc_np_lyr_geroellhagel'],
+      ['dc_b_pfadwaechter_226', 'dc_b_schieferjacke_69', 'dc_np_lyr_verteilte_posten', 'dc_np_lyr_zerstreute_posten', 'dc_b_steinwurf_253', 'dc_np_lyr_nadeloehr'],
+      ['dc_np_lyr_talrufer', 'dc_b_talbruck_geschuetz_83', 'dc_b_warnsalve_80', 'dc_np_lyr_passbuechse', 'dc_b_hinterhalt_241', 'dc_b_passoptik_255'],
+      ['dc_b_jona_leserbach_228', 'dc_b_passhaus_schild_72', 'dc_b_steinriegel_75', 'dc_b_steinschlag_243', 'dc_np_lyr_kletterausruestung', 'dc_b_passsperre_233'],
+      ['dc_np_lyr_engpasswagen', 'dc_np_lyr_passfeuer', 'dc_np_lyr_eidtraeger', 'dc_np_lyr_aus_dem_hinterhalt', 'dc_b_lesehof_235', 'dc_np_lyr_engen_und_paesse'],
+      ['dc_b_enger_weg_223', 'dc_np_lyr_echo_der_taeler', 'dc_b_letzter_pass_77', 'dc_np_lyr_talbund', 'dc_b_lauer_249', 'dc_b_verteilte_stellung_250'],
+      ['dc_b_talruf_230', 'dc_np_lyr_pass_ohne_wiederkehr', 'dc_np_lyr_passwache_aeltester', 'dc_b_passwache_239', 'dc_np_lyr_lawine', 'dc_np_lyr_der_eid_der_taeler']
+    ],
+    Merovan: [
+      ['dc_b_staubrain_zug_44', 'dc_b_abloesungstrupp_45', 'dc_b_kaikompanie_43', 'dc_b_suedmark_fuss_47', 'dc_b_fahrplanblick_188', 'dc_b_abloesung_204', 'dc_b_wachwechsel_201', 'dc_b_lizenzsiegel_216', 'dc_b_wartezettel_219', 'dc_b_feldkueche_193'],
+      ['dc_np_merovan_wegkundschafter', 'dc_np_merovan_garnison_weg_sieben', 'dc_np_merovan_kolonnenschuetzen', 'dc_b_lizenzhof_197', 'dc_b_warteblatt_199', 'dc_b_clip_kronenhof_221'],
+      ['dc_np_merovan_postenmoerser', 'dc_np_merovan_verlegungskompanie', 'dc_b_warteblatt_laeufer_186', 'dc_b_etappenplatte_217', 'dc_b_kaihalten_205', 'dc_b_kaliberkiste_ferne_220'],
+      ['dc_np_merovan_haltepanzer', 'dc_b_wegspaeher_185', 'dc_b_verspaetungsfeuer_60', 'dc_b_lizenzfahrt_203', 'dc_b_marschkette_214', 'dc_b_neuviertel_tisch_198'],
+      ['dc_np_merovan_wegposten', 'dc_np_merovan_etappenmelder', 'dc_b_kai_batterie_57', 'dc_b_sofortlizenz_209', 'dc_b_stempel_erreichbar_222', 'dc_b_stimmloch_206'],
+      ['dc_b_nachtkai_63', 'dc_b_strassenfeuer_58', 'dc_np_merovan_achsenfeuer', 'dc_b_wegweiser_192', 'dc_b_zweite_verspaetung_212', 'dc_np_merovan_ader_offen_halten'],
+      ['dc_b_kolonnenpanzer_50', 'dc_b_port_meris_keil_55', 'dc_np_merovan_achsenkolonne', 'dc_np_merovan_garnison_versorgen', 'dc_np_merovan_garnisonsgewehr', 'dc_np_merovan_haltespaten'],
+      ['dc_b_etappenkeil_49', 'dc_b_staubrain_rohre_61', 'dc_np_merovan_wegbatterie', 'dc_np_merovan_kolonne_nachziehen', 'dc_np_merovan_marschgepaeck', 'dc_np_merovan_posten_halten'],
+      ['dc_b_hafenring_walze_53', 'dc_b_lucs_sitz_190', 'dc_b_reservelinie_52', 'dc_np_merovan_postenhelm', 'dc_np_merovan_umgruppieren', 'dc_np_merovan_wegpunkt_melden'],
+      ['dc_np_merovan_achsenkeil', 'dc_b_wartebach_wache_46', 'dc_b_lizenzmelder_187', 'dc_np_merovan_wegsperre', 'dc_b_sandfarbe_208', 'dc_b_spare_paspel_213'],
+      ['dc_np_merovan_achsenbeobachter', 'dc_b_paspelhell_48', 'dc_np_merovan_ausharrende', 'dc_b_verbindungsstrasse_194', 'dc_b_kai_optik_215', 'dc_np_merovan_kolonnenpanzerung'],
+      ['dc_np_merovan_keilhaltzug', 'dc_b_kronenhof_kaliber_62', 'dc_b_lizenzsalve_59', 'dc_np_merovan_wegkarte', 'dc_b_haltepunkt_195', 'dc_b_marschordnung_196'],
+      ['dc_np_merovan_haltefeuer', 'dc_b_brueckenkopf_51', 'dc_b_kai_leutnant_189', 'dc_b_munitionskai_218', 'dc_b_umgruppierung_202', 'dc_np_merovan_keilhalt'],
+      ['dc_b_neuport_schild_54', 'dc_np_merovan_wegsperrwagen', 'dc_np_merovan_garnisonsaelteste', 'dc_np_merovan_schieben', 'dc_b_strassenoeffnen_207', 'dc_np_merovan_postenkette'],
+      ['dc_b_wegschlag_184', 'dc_np_merovan_stellung_am_wegende', 'dc_b_letzte_stellung_56', 'dc_np_merovan_wegdepot', 'dc_b_ausharren_211', 'dc_b_verlegung_210'],
+      ['dc_b_offener_weg_191', 'dc_np_merovan_freigehaltene_achse', 'dc_np_merovan_wegpunktkommando', 'dc_b_nachschubader_200', 'dc_np_merovan_halt_um_jeden_preis', 'dc_np_merovan_lebensader_merovan']
+    ],
+    Namar: [
+      ['dc_b_entsatzposten_483', 'dc_b_entsatztrupp_482', 'dc_b_kaiwache_481', 'dc_b_hafenposten_484', 'dc_b_restzaehler_506', 'dc_b_keine_sterne_529', 'dc_b_anteil_lassen_527', 'dc_b_dunkelblau_533', 'dc_b_kaikiste_531', 'dc_b_bahnstadt_lager_518'],
+      ['dc_np_namar_schnelle_entsatzgruppe', 'dc_np_namar_hafenlotse', 'dc_np_namar_hafenarbeiter_miliz', 'dc_b_gemeinsamer_feind_523', 'dc_b_kranzeichen_535', 'dc_b_markt_bleibt_530'],
+      ['dc_np_namar_kaibatterie', 'dc_np_namar_kaischuetzen', 'dc_np_namar_konvoiaufklaerer', 'dc_b_mole_schliessen_525', 'dc_b_volle_ladung_519', 'dc_np_namar_chaoslogistik'],
+      ['dc_b_entsatzkolonne_487', 'dc_b_lagerwurf_498', 'dc_np_namar_schiffsmoerser', 'dc_np_namar_hafenfeuer', 'dc_np_namar_konvoi_durchbringen', 'dc_b_angekommener_rest_524'],
+      ['dc_np_namar_schmugglerzug', 'dc_b_wegmelder_504', 'dc_b_zollspaeher_503', 'dc_b_bahn_frei_528', 'dc_b_fahrplan_538', 'dc_b_hafenlieferung_510'],
+      ['dc_b_bahnfeuer_496', 'dc_b_hintermark_rohr_501', 'dc_b_kai_batterie_495', 'dc_b_marinekrause_534', 'dc_b_maris_halle_517', 'dc_b_restschein_540'],
+      ['dc_np_namar_konvoifeuer', 'dc_b_bahnstadt_keil_489', 'dc_b_lagerwagen_492', 'dc_b_versorgungsschiff_512', 'dc_np_namar_aus_vollen_lagern', 'dc_np_namar_hafenhelm'],
+      ['dc_b_solkai_traeger_490', 'dc_b_strassenriegel_491', 'dc_np_namar_kaipanzer', 'dc_np_namar_kaipanzerung', 'dc_np_namar_nachschub', 'dc_np_namar_schmuggelware'],
+      ['dc_np_namar_lieferkette', 'dc_b_strassenfeuer_499', 'dc_b_volle_front_502', 'dc_np_namar_signalpistole', 'dc_b_nachschubboot_511', 'dc_b_solkai_werft_516'],
+      ['dc_b_ren_zoll_508', 'dc_np_namar_containerpanzer', 'dc_b_kaihof_zug_485', 'dc_b_zollsaeckchen_537', 'dc_np_namar_kai_verteidigen', 'dc_np_namar_lieferung_eingetroffen'],
+      ['dc_b_wegtruppe_486', 'dc_b_kaihof_auge_505', 'dc_np_namar_konvoischutz', 'dc_b_ladungsliste_532', 'dc_np_namar_hafenkran_haken', 'dc_np_namar_lieferwaffe'],
+      ['dc_np_namar_kaispitzel', 'dc_np_namar_hafenregiment', 'dc_b_entsatzbataillon_493', 'dc_b_entlastung_520', 'dc_b_entsatz_rufen_526', 'dc_b_wegjacke_536'],
+      ['dc_b_volle_kolonne_488', 'dc_b_entsatzrohr_497', 'dc_b_kleinkai_salve_500', 'dc_np_namar_ganze_schiffsladung', 'dc_np_namar_hilfe_vom_kai', 'dc_b_volle_front_lager_514'],
+      ['dc_b_ada_mar_507', 'dc_np_namar_entsatzwagen', 'dc_np_namar_hafengeschuetz', 'dc_np_namar_hafenkontor', 'dc_np_namar_speicher_am_hafen', 'dc_b_marsch_aus_dem_vollen_522'],
+      ['dc_np_namar_hafenbund_garde', 'dc_np_namar_schlag_der_ankunft', 'dc_b_entsatzschlag_494', 'dc_b_nachschubader_513', 'dc_b_letzte_lieferung_521', 'dc_b_entsatz_539'],
+      ['dc_b_hafenmeister_509', 'dc_np_namar_herr_der_kais', 'dc_np_namar_lieferung_trotz_allem', 'dc_b_offener_kai_515', 'dc_np_namar_die_grosse_flotte', 'dc_np_namar_kai_ohne_schloss']
+    ],
+    Orthea: [
+      ['dc_b_messau_fuss_422', 'dc_b_probenzug_421', 'dc_np_orthea_kreuzpeilungstrupp', 'dc_b_fachlauf_425', 'dc_b_trotzmelder_446', 'dc_b_quelle_nennen_466', 'dc_b_trotz_465', 'dc_b_messgeraet_471', 'dc_b_zielmarkierer_472', 'dc_b_messau_bank_456'],
+      ['dc_b_unterschriftswache_423', 'dc_np_orthea_messkette_alpha', 'dc_np_orthea_probentraeger', 'dc_np_orthea_nachmessen', 'dc_b_aufdecken_459', 'dc_b_irrtum_sagen_469'],
+      ['dc_np_orthea_punktfeuerbatterie', 'dc_b_lokalisierer_444', 'dc_np_orthea_klinikwache', 'dc_b_zielmarkierung_462', 'dc_b_abbruchregel_458', 'dc_b_fachpruefung_470'],
+      ['dc_np_orthea_messpanzer', 'dc_np_orthea_nachmessbatterie', 'dc_b_probenheim_rohr_441', 'dc_b_feldprotokoll_478', 'dc_b_institutsguertel_451', 'dc_b_lokalisierung_480'],
+      ['dc_b_beobachter_443', 'dc_np_orthea_peilstation_mobil', 'dc_b_abbruchsalve_442', 'dc_b_probenkoffer_475', 'dc_b_sensorbrille_474', 'dc_b_technische_linie_473'],
+      ['dc_b_punktrohr_437', 'dc_b_randmess_kaliber_438', 'dc_np_orthea_praezisionsmoerser', 'dc_b_unterschreiben_468', 'dc_b_zahlenhof_455', 'dc_b_zweite_messung_464'],
+      ['dc_b_messwagen_433', 'dc_b_modelltraeger_428', 'dc_b_sensorkeil_427', 'dc_np_orthea_einzelziel_salve', 'dc_np_orthea_feldlaborkoffer', 'dc_np_orthea_klarstellung'],
+      ['dc_b_werkbach_riegel_430', 'dc_np_orthea_feldversuch_kette', 'dc_np_orthea_leichter_probenwagen', 'dc_np_orthea_laborversorgung', 'dc_np_orthea_messgewehr', 'dc_np_orthea_messung'],
+      ['dc_b_colin_abweich_448', 'dc_b_fachoffizier_449', 'dc_b_probenpanzer_431', 'dc_np_orthea_nachbesetzung_nach_mass', 'dc_np_orthea_optik_feinmessung', 'dc_np_orthea_peilantenne'],
+      ['dc_b_linieninfanterie_426', 'dc_np_orthea_modellpruefer', 'dc_b_methodenspaeher_445', 'dc_np_orthea_zielkorrektur', 'dc_b_laborzelt_450', 'dc_b_methodenblatt_454'],
+      ['dc_np_orthea_beobachterkette', 'dc_b_abweich_zug_424', 'dc_np_orthea_praezisionsschuetzen', 'dc_b_probennetz_457', 'dc_b_abbruchsiegel_477', 'dc_b_leitrechner_476'],
+      ['dc_b_feuerleit_439', 'dc_b_feuerleitstand_440', 'dc_np_orthea_zielrechnungsrohr', 'dc_b_modellstopp_463', 'dc_b_stillprobe_467', 'dc_np_orthea_erkenntnisvorsprung'],
+      ['dc_b_abbruchkeil_432', 'dc_b_asteron_schild_429', 'dc_b_nera_aster_447', 'dc_np_orthea_gemessener_schlag', 'dc_np_orthea_laborpanzerung', 'dc_np_orthea_zielrechner_tragbar'],
+      ['dc_np_orthea_zielrechner_wagen', 'dc_np_orthea_chefmesser', 'dc_np_orthea_institut_der_erkenntnis', 'dc_b_kliniktief_453', 'dc_b_saal_der_unterschrift_452', 'dc_np_orthea_klinikverfahren'],
+      ['dc_np_orthea_gesamtlagebild', 'dc_b_zielrechnung_436', 'dc_b_volle_sicht_435', 'dc_np_orthea_messnetz', 'dc_b_lokalisierung_461', 'dc_b_punktfeuer_479'],
+      ['dc_np_orthea_zentrale_feuerleitung', 'dc_b_einzelschuss_434', 'dc_np_orthea_einzelschusspanzer', 'dc_b_punktfeuer_460', 'dc_np_orthea_volltreffer_berechnet', 'dc_np_orthea_rechenzentrum_orthea']
+    ],
+    Ossaria: [
+      ['dc_b_namenszug_85', 'dc_b_totenwache_86', 'dc_np_ossaria_erbzug_der_toten', 'dc_np_ossaria_grabwacht', 'dc_b_namensblick_266', 'dc_np_ossaria_verlust_wird_deckung', 'dc_b_absetzung_289', 'dc_b_erinnerungsmarke_293', 'dc_b_namensschild_292', 'dc_b_bergungspunkt_276'],
+      ['dc_np_ossaria_grabsucher', 'dc_np_ossaria_namenstraeger', 'dc_np_ossaria_wallbauer', 'dc_b_korrigieren_283', 'dc_b_schmiedehammer_295', 'dc_b_schutzblatt_285'],
+      ['dc_np_ossaria_abnutzungsbatterie', 'dc_b_grenzmelder_264', 'dc_b_linsenlaeufer_263', 'dc_np_ossaria_gedenkmarke', 'dc_b_bergung_281', 'dc_b_feldschmied_270'],
+      ['dc_np_ossaria_plattenwagen', 'dc_b_grenzhof_fuss_89', 'dc_b_trauerzug_87', 'dc_b_grenze_halten_288', 'dc_b_helles_amt_275', 'dc_b_hof_der_namen_274'],
+      ['dc_b_kareth_kaliber_102', 'dc_np_ossaria_nahdruckmoerser', 'dc_np_ossaria_totenglocke', 'dc_b_knochenplatte_291', 'dc_b_linse_298', 'dc_b_maskenplatte_300'],
+      ['dc_b_bergungsbatterie_100', 'dc_b_marenfeld_geschuetz_105', 'dc_b_schmiedefeuer_rohr_99', 'dc_b_personalregel_286', 'dc_b_plattenfreigabe_282', 'dc_b_reihenfolge_287'],
+      ['dc_b_grenzplatte_94', 'dc_b_knochenkeil_91', 'dc_b_werkhof_schild_92', 'dc_b_schmiedefeuer_271', 'dc_np_ossaria_ahnen_rufen', 'dc_np_ossaria_grabklinge'],
+      ['dc_b_eron_traeger_97', 'dc_np_ossaria_stellungsbeobachter', 'dc_b_valeris_rohr_103', 'dc_np_ossaria_namensplatte', 'dc_np_ossaria_prozession_der_namen', 'dc_np_ossaria_ruestung_flicken'],
+      ['dc_b_linsenpanzer_95', 'dc_b_retter_grenz_268', 'dc_np_ossaria_abnutzungskette', 'dc_np_ossaria_teurer_meter', 'dc_np_ossaria_totenehre', 'dc_np_ossaria_totenschild'],
+      ['dc_np_ossaria_ahnenschmiedwagen', 'dc_b_steinbrunn_lehrling_90', 'dc_b_hofspaeher_265', 'dc_b_plattenruestung_294', 'dc_b_werkvertrag_277', 'dc_np_ossaria_gepanzerter_vorstoss'],
+      ['dc_b_totenwall_keil_98', 'dc_b_plattenzug_88', 'dc_np_ossaria_ahnenkompanie', 'dc_b_kein_schrein_284', 'dc_b_knochennagel_297', 'dc_b_untersuchung_280'],
+      ['dc_np_ossaria_plattentraeger_zug', 'dc_np_ossaria_zeichendeuter', 'dc_b_schutzsalve_104', 'dc_np_ossaria_ahnenruestung', 'dc_np_ossaria_aufruf_der_namen', 'dc_np_ossaria_plattenschutz'],
+      ['dc_np_ossaria_wallfeuer', 'dc_b_altenfeld_riegel_96', 'dc_b_ina_oss_267', 'dc_np_ossaria_ruestkammer_der_toten', 'dc_b_ahnentafel_272', 'dc_np_ossaria_wall_verstaerken'],
+      ['dc_b_ossar_walze_93', 'dc_np_ossaria_totenwallpanzer', 'dc_b_untersuchungsalve_101', 'dc_b_namensliste_273', 'dc_b_schwere_platte_296', 'dc_np_ossaria_ahnenhalle'],
+      ['dc_np_ossaria_waechter_der_namen', 'dc_b_letzte_platte_262', 'dc_np_ossaria_namensruf_batterie', 'dc_b_namensruf_279', 'dc_b_abnutzung_290', 'dc_b_gepanzerter_fuss_299'],
+      ['dc_b_ahnenschmied_269', 'dc_np_ossaria_unbrechbare_platte', 'dc_np_ossaria_schmied_der_erinnerung', 'dc_np_ossaria_die_toten_auf_der_ruestung', 'dc_b_totenwall_278', 'dc_np_ossaria_wall_der_gefallenen']
+    ],
+    Sahr: [
+      ['dc_b_flankenlaeufer_662', 'dc_b_kolonnenwache_661', 'dc_b_karawanenzug_664', 'dc_b_strassenmeister_663', 'dc_b_abseitslaeufer_686', 'dc_np_sahr_stoss_von_der_seite', 'dc_b_umwegbefehl_699', 'dc_b_marktvertrag_711', 'dc_b_packsattel_715', 'dc_b_doppelkolonne_696'],
+      ['dc_np_sahr_navigator', 'dc_np_sahr_flusslaeufer', 'dc_np_sahr_handelsfrontmiliz', 'dc_b_sandmantel_713', 'dc_b_tuchknoten_717', 'dc_b_umschlagbefehl_707'],
+      ['dc_np_sahr_linienfeuer', 'dc_np_sahr_linienzug_sahr', 'dc_b_pfadfinder_683', 'dc_np_sahr_handelsrabatt', 'dc_np_sahr_stroemung_nutzen', 'dc_np_sahr_uferversorgung'],
+      ['dc_b_flankenkeil_668', 'dc_b_zollspaeher_684', 'dc_np_sahr_flusskundschafter', 'dc_b_durchlass_700', 'dc_b_fristtafel_704', 'dc_b_handelskette_709'],
+      ['dc_np_sahr_flussmoerser', 'dc_b_marktgeschuetz_678', 'dc_np_sahr_routenwache', 'dc_b_linienknoten_690', 'dc_b_meilenstein_698', 'dc_b_pfadoeffnung_710'],
+      ['dc_b_umschlagwagen_667', 'dc_np_sahr_flusskette', 'dc_b_linienrohr_675', 'dc_b_umschlagplatz_692', 'dc_b_wasserstelle_697', 'dc_b_zollzeichen_714'],
+      ['dc_b_sarun_batterie_681', 'dc_b_strassenwurf_679', 'dc_np_sahr_routenbatterie', 'dc_np_sahr_flankenklinge', 'dc_np_sahr_flussmantel', 'dc_np_sahr_leichtes_gepaeck'],
+      ['dc_b_pfadkeil_671', 'dc_b_knotenwagen_670', 'dc_b_lagerkeil_669', 'dc_np_sahr_neue_route', 'dc_np_sahr_routenkarte', 'dc_b_doppelumgehung_708'],
+      ['dc_np_sahr_handelswagen', 'dc_b_durchlassfeuer_682', 'dc_b_umgehungsbatterie_676', 'dc_b_satteltasche_720', 'dc_b_schnellpass_705', 'dc_b_vorratshalle_691'],
+      ['dc_b_hesse_sar_688', 'dc_b_meldekarawane_685', 'dc_np_sahr_uferkeil', 'dc_b_wegmarke_718', 'dc_np_sahr_fluss_ueberqueren', 'dc_np_sahr_linie_binden'],
+      ['dc_b_hauptkolonne_665', 'dc_b_strassenbataillon_666', 'dc_np_sahr_flankenstoss_kompanie', 'dc_np_sahr_handelsschild', 'dc_np_sahr_wegschnitt', 'dc_b_nachtumgehung_706'],
+      ['dc_np_sahr_umgehungstrupp', 'dc_np_sahr_routenspaeher', 'dc_b_flankenpanzer_672', 'dc_b_offener_knoten_712', 'dc_b_passschluessel_716', 'dc_b_umschlagzentrale_694'],
+      ['dc_b_vorratsrohr_680', 'dc_b_doppelkolonnen_keil_673', 'dc_b_lotte_knoten_687', 'dc_np_sahr_routennetz', 'dc_np_sahr_ruderpanzer', 'dc_np_sahr_seitenweg'],
+      ['dc_b_linienbatterie_677', 'dc_np_sahr_wegschliesser', 'dc_b_karawanenmeister_689', 'dc_b_linienkrieg_702', 'dc_b_umgehen_703', 'dc_b_vertragsnetz_693'],
+      ['dc_np_sahr_umgehungspanzer', 'dc_np_sahr_flankenmeister', 'dc_np_sahr_batterie_der_weiten_wege', 'dc_np_sahr_flusssperre', 'dc_b_endlose_kolonne_719', 'dc_b_weite_umgehung_701'],
+      ['dc_b_flankenstoss_674', 'dc_np_sahr_kolonne_ohne_ende', 'dc_np_sahr_herr_der_routen', 'dc_np_sahr_die_grosse_umgehung', 'dc_b_handelsfront_695', 'dc_np_sahr_gilde_der_routen']
+    ],
+    Theryn: [
+      ['dc_b_erste_welle_2', 'dc_b_pflichtzug_1', 'dc_np_theryn_nachfolgende_welle', 'dc_np_theryn_vorderste_welle', 'dc_b_wellenmelder_20', 'dc_b_kampfruf_125', 'dc_b_marschbefehl_121', 'dc_b_feldzeichen_135', 'dc_b_gebetsfahne_132', 'dc_b_feldprediger_112'],
+      ['dc_b_nachruecker_4', 'dc_np_theryn_dritte_welle', 'dc_np_theryn_eiferer', 'dc_b_rekrutenwelle_129', 'dc_b_sammelruf_123', 'dc_b_standarte_131'],
+      ['dc_b_sturmfeuer_16', 'dc_b_passlaeufer_21', 'dc_b_ritusspaeher_106', 'dc_np_theryn_eifer', 'dc_np_theryn_luecke_fuellen', 'dc_np_theryn_maertyrersegen'],
+      ['dc_b_wellenpanzer_7', 'dc_np_theryn_glaubensmelder', 'dc_np_theryn_pilgerkundschafter', 'dc_np_theryn_pilgerschild', 'dc_b_feldaltar_138', 'dc_b_kettengebet_141'],
+      ['dc_np_theryn_glockenbatterie', 'dc_np_theryn_sammelfeuer', 'dc_np_theryn_glaubenskette', 'dc_b_nachruckbefehl_124', 'dc_b_opfergabe_126', 'dc_b_sammelfahne_137'],
+      ['dc_b_massfeuer_134', 'dc_b_ordnungsbatterie_120', 'dc_b_pflichtsalve_17', 'dc_b_sammelpunkt_111', 'dc_b_werkhof_115', 'dc_np_theryn_alle_sind_gerufen'],
+      ['dc_b_werkbatterie_15', 'dc_np_theryn_wellenmoerser', 'dc_b_genossenschaftskette_11', 'dc_np_theryn_bannerstange', 'dc_np_theryn_eiferklinge', 'dc_np_theryn_gebet_vor_der_schlacht'],
+      ['dc_b_pflichtpanzer_3', 'dc_b_balkenwagen_10', 'dc_b_werkspanzer_9', 'dc_np_theryn_glaubenszeichen', 'dc_b_breite_front_119', 'dc_b_genossenschaftslager_118'],
+      ['dc_np_theryn_pilgerwagen', 'dc_b_weihegeschuetz_139', 'dc_b_wellenkeil_13', 'dc_b_glaubenssegen_140', 'dc_b_ritusnennung_117', 'dc_b_volkszorn_128'],
+      ['dc_np_theryn_reliquienpanzer', 'dc_b_zweite_welle_5', 'dc_np_theryn_bannertraeger', 'dc_b_zentralratsplan_114', 'dc_np_theryn_welle_binden', 'dc_b_blutzeuge_122'],
+      ['dc_np_theryn_seher_der_pflicht', 'dc_b_stosskolonne_6', 'dc_np_theryn_geweihte_linie', 'dc_np_theryn_sturm_der_glaeubigen', 'dc_b_blutbanner_136', 'dc_b_sturmglocke_127'],
+      ['dc_b_bannerlaeufer_107', 'dc_b_masskommandant_110', 'dc_b_wellenbrecher_18', 'dc_b_sturmleitern_133', 'dc_np_theryn_gebetsband', 'dc_np_theryn_pflichtruf'],
+      ['dc_np_theryn_vorbereitungsfeuer', 'dc_b_glaubenszeuge_108', 'dc_b_pflichtbrecher_12', 'dc_b_balkenschild_142', 'dc_b_glaubensbanner_113', 'dc_np_theryn_der_eine_schlag'],
+      ['dc_np_theryn_sturmwagen', 'dc_b_eifererzug_109', 'dc_np_theryn_sturmfuehrer', 'dc_np_theryn_reliquie', 'dc_b_breites_aufgebot_143', 'dc_b_leises_nein_116'],
+      ['dc_b_heilige_front_8', 'dc_b_massenschlag_19', 'dc_np_theryn_ruf_ueber_das_feld', 'dc_b_sturmangriff_144', 'dc_np_theryn_ruf_zum_aufgebot', 'dc_np_theryn_banner_der_pflicht'],
+      ['dc_b_rituspanzer_14', 'dc_np_theryn_der_wagen_des_rufes', 'dc_np_theryn_hohe_priesterschaft', 'dc_b_letzter_ruf_130', 'dc_np_theryn_heilige_woge', 'dc_np_theryn_glaubensaufgebot']
+    ],
+    Vael: [
+      ['dc_b_werkschutz_22', 'dc_b_schichttrupp_24', 'dc_b_depotwache_23', 'dc_b_kontingentlinie_26', 'dc_b_lagebild_149', 'dc_b_nachschubstoss_162', 'dc_b_kettentausch_164', 'dc_b_ersatzkette_174', 'dc_b_liefermarke_180', 'dc_b_auftragsring_154'],
+      ['dc_np_vael_lieferkompanie', 'dc_np_vael_bodenhalter', 'dc_b_verbrauchsspaeher_147', 'dc_b_nuechterne_jacke_181', 'dc_b_werkalarme_167', 'dc_b_werkssiegel_176'],
+      ['dc_b_dauerfeuer_37', 'dc_b_zielmesser_146', 'dc_np_vael_zielerfasser', 'dc_np_vael_munitionsschub', 'dc_np_vael_reparatur_im_feld', 'dc_np_vael_splitterhagel'],
+      ['dc_b_serienpanzer_28', 'dc_np_vael_reparaturtrupp', 'dc_np_vael_werkschutzzug', 'dc_np_vael_werkspanzerung', 'dc_b_auftragsstempel_183', 'dc_b_bilanzrede_156'],
+      ['dc_np_vael_verbrauchspruefer', 'dc_b_munitionskehle_39', 'dc_b_nachtlieferung_42', 'dc_b_dauerfeuerbefehl_170', 'dc_b_erzfall-bericht_159', 'dc_b_kaliberkiste_175'],
+      ['dc_b_rohrpark_36', 'dc_np_vael_industrierohr', 'dc_np_vael_munitionsmoerser', 'dc_b_munitionsregen_163', 'dc_b_panzerplatte_serie_178', 'dc_b_preisdruck_168'],
+      ['dc_b_ersatzwalze_31', 'dc_b_auftragskette_29', 'dc_np_vael_fabrikpanzer_serie_neun', 'dc_b_puppenstaat_158', 'dc_b_schichtplan_155', 'dc_b_sofortbestellung_165'],
+      ['dc_np_vael_industriekette', 'dc_b_flaechenauftrag_40', 'dc_np_vael_walzenbatterie', 'dc_b_vertragsclip_182', 'dc_np_vael_auftragsbuch', 'dc_np_vael_ersatz_ab_lager'],
+      ['dc_b_industriewalze_34', 'dc_b_quartalspanzer_32', 'dc_np_vael_materialkeil', 'dc_np_vael_ersatzrohr', 'dc_np_vael_schwere_munition', 'dc_np_vael_vertragsgewehr'],
+      ['dc_b_depotlaeufer_148', 'dc_b_werkmeister_front_151', 'dc_np_vael_wirtschaftsspaeher', 'dc_b_dunkle_zeile_160', 'dc_np_vael_lieferschein_eingetroffen', 'dc_b_quartalsende_161'],
+      ['dc_b_bilanzsoldaten_27', 'dc_b_lieferkordon_25', 'dc_np_vael_vertragssoldaten', 'dc_np_vael_feuerleitcomputer', 'dc_b_zieloptik_konzern_177', 'dc_np_vael_reaktivpanzer'],
+      ['dc_np_vael_aktionaersgarde', 'dc_b_kaliberzeile_38', 'dc_b_werksbatterie_41', 'dc_np_vael_rollende_walze', 'dc_b_feuerleitung_153', 'dc_b_flaechensalve_166'],
+      ['dc_np_vael_feuerwalzen_rohr', 'dc_b_konzernsekundant_150', 'dc_b_werkskeil_30', 'dc_b_kolonnenbruch_169', 'dc_b_munitionsgurt_endlos_179', 'dc_b_werksanzeige_157'],
+      ['dc_np_vael_nachlieferungswagen', 'dc_b_schwere_lieferung_33', 'dc_np_vael_konzernstab', 'dc_np_vael_bezahlter_treffer', 'dc_np_vael_grosslieferung', 'dc_np_vael_munitionslager'],
+      ['dc_np_vael_volltreffer_haubitze', 'dc_b_industrieschlag_145', 'dc_b_kriegsaktie_152', 'dc_np_vael_ruestungswerk', 'dc_b_materialersatz_173', 'dc_b_nachlieferung_171'],
+      ['dc_b_volltreffer_35', 'dc_np_vael_kriegsaktie_panzer', 'dc_np_vael_konzernfaust', 'dc_b_feuerwalze_172', 'dc_np_vael_industrielle_walze', 'dc_np_vael_kriegsboerse']
+    ],
+    Vesper: [
+      ['dc_b_frontwache_841', 'dc_b_spielkorps_zug_842', 'dc_np_vesper_scheinkompanie', 'dc_b_grenzspieler_844', 'dc_np_vesper_ueberwachungsposten', 'dc_np_vesper_enttarnung', 'dc_b_aktenbefehl_887', 'dc_b_falschmarke_897', 'dc_b_schwarzes_siegel_891', 'dc_b_archive_871'],
+      ['dc_b_siegelposten_843', 'dc_np_vesper_hinterhaltszug_velis', 'dc_np_vesper_unsichtbare_wache', 'dc_b_gesetzte_lage_879', 'dc_b_oliv_halt_890', 'dc_b_stille_quote_884'],
+      ['dc_np_vesper_scheinfeuerstellung', 'dc_b_aktenleser_863', 'dc_b_stillrain_laeufer_866', 'dc_b_versorgungsnacht_889', 'dc_np_vesper_schalldaempfer', 'dc_np_vesper_schattenoperation'],
+      ['dc_np_vesper_attrappenwagen', 'dc_b_aemterlande_geschuetz_858', 'dc_np_vesper_systemmoerser', 'dc_b_doppelrede_885', 'dc_b_gegenzug_880', 'dc_b_kein_herr_888'],
+      ['dc_np_vesper_systemtreue_linie', 'dc_b_gegenlage_melder_864', 'dc_b_aktenwagen_847', 'dc_b_lesegeraet_894', 'dc_b_marktvel_876', 'dc_b_siegelwerk_877'],
+      ['dc_np_vesper_schattenmelder', 'dc_b_falschfeuer_856', 'dc_b_grenzfeuer_859', 'dc_b_stillkragen_895', 'dc_b_stumpfmantel_893', 'dc_b_velis_front_870'],
+      ['dc_b_siegelrohr_855', 'dc_b_stumpfrohr_861', 'dc_b_archive_keil_851', 'dc_np_vesper_falsche_meldung', 'dc_np_vesper_falsche_papiere', 'dc_np_vesper_systemausweis'],
+      ['dc_b_lagepanzer_850', 'dc_b_olivsiegel_wagen_849', 'dc_b_scheinkeil_848', 'dc_np_vesper_verdeckter_rabatt', 'dc_b_fallakte_900', 'dc_b_grenzsiegel_898'],
+      ['dc_np_vesper_taeuschungspanzer', 'dc_b_leerschuss_862', 'dc_np_vesper_abriegelungsbatterie', 'dc_b_hinterraum_878', 'dc_b_siegelstadt_872', 'dc_np_vesper_gefuetterter_koeder'],
+      ['dc_np_vesper_schattenkeil', 'dc_np_vesper_desinformanten', 'dc_b_doppelversion_865', 'dc_np_vesper_systemzugriff', 'dc_np_vesper_tarnanzug_velis', 'dc_b_aktenmappe_892'],
+      ['dc_b_siegelmeister_869', 'dc_b_doppelrede_linie_845', 'dc_b_stillheim_wache_846', 'dc_np_vesper_zug_im_spiel', 'dc_b_vel_stempel_896', 'dc_b_zwei_lagen_886'],
+      ['dc_np_vesper_abriegelungstrupp', 'dc_np_vesper_doppelagent', 'dc_b_zwei_versionen_852', 'dc_np_vesper_doppeltes_spiel', 'dc_np_vesper_hinterhaltsmesser', 'dc_np_vesper_raum_schliessen'],
+      ['dc_b_abriegelbatterie_857', 'dc_np_vesper_riegelfeuer', 'dc_b_abriegelwagen_853', 'dc_np_vesper_stoersender', 'dc_b_aemterlande_874', 'dc_b_stillheim_873'],
+      ['dc_b_ivo_vel_867', 'dc_b_nila_still_868', 'dc_np_vesper_riegelwagen', 'dc_b_abriegeln_883', 'dc_b_scheinschwerpunkt_882', 'dc_np_vesper_systemarchiv'],
+      ['dc_b_velis_batterie_860', 'dc_np_vesper_operationsleitung_vesper', 'dc_np_vesper_systemantwort', 'dc_np_vesper_desinformationsnetz', 'dc_b_falsche_akte_881', 'dc_b_lagezeichen_899'],
+      ['dc_b_scheinschwerpunkt_keil_854', 'dc_np_vesper_velis_kolonne', 'dc_np_vesper_spielmeister', 'dc_np_vesper_der_grosse_bluff', 'dc_b_lagebrett_875', 'dc_np_vesper_das_spiel_des_systems']
     ]
   };
   /* PLANS_END */
@@ -146,7 +400,7 @@
     cards.forEach(function (c) { if (!seen[c.id]) plan[MAX_RANK].push(c.id); });
     return plan;
   }
-  /** Freischaltplan einer Nation (PLANS, sonst Vorlage). */
+  /** Freischaltplan einer Nation (PLANS für alle 16 Nationen, sonst Vorlage). */
   function plan(catalog, nation) {
     return PLANS[nation] ? PLANS[nation].map(function (l) { return l.slice(); }) : planFor(catalog, nation);
   }
@@ -540,6 +794,22 @@
     return RANKS[best];
   }
 
+  /**
+   * t400 (K2): Neue Freischaltpläne. Ein älterer Stand behält seine bereits freien Karten und bekommt alle Karten
+   * nachgetragen, die der neue Plan bis zum erreichten Rang vorsieht (Bestand dadurch nie kleiner). Offene
+   * Booster-Angebote werden auf Karten begrenzt, die nach dem neuen Plan noch nicht frei sind.
+   */
+  function migratePlan(st, nation) {
+    if (!st || !Array.isArray(st.unlocked) || !PLANS[nation]) return false;
+    var want = unlockedUpTo(null, nation, st.rank | 0), changed = false;
+    want.forEach(function (id) { if (st.unlocked.indexOf(id) < 0) { st.unlocked.push(id); changed = true; } });
+    if (Array.isArray(st.booster)) {
+      var b = st.booster.filter(function (id) { return st.unlocked.indexOf(id) < 0; });
+      if (b.length !== st.booster.length) { st.booster = b.length ? b : null; changed = true; }
+    }
+    return changed;
+  }
+
   /* ---------- Speichern ---------- */
   function readAll(storage) {
     try {
@@ -559,6 +829,7 @@
       if (!Array.isArray(st.promotions)) st.promotions = [];
       if (st.run && (!Array.isArray(st.run.deck) || !Array.isArray(st.run.nodes))) st.run = null;
       migrateTerritories(st);
+      migratePlan(st, n);
       ensureRunProvinces(st);
     });
     if (p.active && !p.nations[p.active]) p.active = null;

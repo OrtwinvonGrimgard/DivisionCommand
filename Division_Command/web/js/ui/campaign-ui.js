@@ -19,7 +19,6 @@
   (CAT.cards || []).forEach(function (c) { byId[c.id] = c; });
   var RAR = { bronze: 'Bronze', silver: 'Silber', gold: 'Gold' };
   var BOT = { schloter: 'Schloter (leicht)', test: 'Test (stark)' };
-  var FEATURED = ['Rothain', 'Steinmark'];
   var ui = { removing: false, abandonArmed: false, showDeck: false, nation: null, doctrine: null, edit: null, seed: newSeed(), sel: null, view: 'run', hqView: 'world', prov: null };
   var MAP = window.DCWorldMap;
   var PROV_LABEL = { taken: 'Erobert', current: 'Nächstes Gefecht', repelled: 'Vorstoß hier abgewiesen', enemy: 'Feindliches Hinterland' };
@@ -380,10 +379,8 @@
   }
   /** Nationswahl (nur vor dem ersten Feldzug einer Nation; Start immer als Fähnrich). */
   function paintStart(root, p) {
-    var nations = R.nations().slice().sort(function (a, b) {
-      var fa = FEATURED.indexOf(a), fb = FEATURED.indexOf(b);
-      return (fa < 0 ? 99 : fa) - (fb < 0 ? 99 : fb) || a.localeCompare(b);
-    });
+    // t400 (K2): alle 16 Nationen sind ausgearbeitet – alphabetisch statt Rothain/Steinmark zuerst.
+    var nations = R.nations().slice().sort(function (a, b) { return a.localeCompare(b); });
     if (!ui.nation || nations.indexOf(ui.nation) < 0) ui.nation = nations[0];
     var docs = R.nationDoctrines(ui.nation);
     if (docs.indexOf(ui.doctrine) < 0) ui.doctrine = docs[0];

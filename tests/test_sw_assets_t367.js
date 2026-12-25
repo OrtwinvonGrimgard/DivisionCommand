@@ -24,7 +24,7 @@ const set = new Set(assets.concat(thumbs));
 let checks = 0;
 const ok = (c, m) => { assert.ok(c, m); checks++; };
 
-ok(/const CACHE = 'divcmd-alpha49r'/.test(sw), 'Cache-Name divcmd-alpha49r');
+ok(/const CACHE = 'divcmd-alpha49s'/.test(sw), 'Cache-Name divcmd-alpha49s');
 ok(/keys\.filter\(k => KEEP\.indexOf\(k\) < 0\)/.test(sw) && /caches\.delete/.test(sw), 'alte Caches werden beim activate gelöscht');
 ok(!/cache\.addAll/.test(sw), 'kein addAll (eine fehlende Datei darf nicht die ganze Installation verhindern)');
 ok(/ignoreSearch: true/.test(sw), 'Cache-Treffer ohne Rücksicht auf ?v=');

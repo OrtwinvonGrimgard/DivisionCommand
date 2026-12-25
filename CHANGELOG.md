@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 0.726 Alpha – 25.12.2026
+
+Kampagne Etappe K2 (t400). Gefecht, Starterdecks, Kartenwerte und Regeln unverändert.
+
+- **Freischaltpläne der übrigen 14 Nationen festgeschrieben:** Averon, Caldris, Dargan, Eldran, Karsk, Lyr, Merovan, Namar, Orthea, Ossaria, Sahr, Theryn, Vael und Vesper liefen bisher mit der generischen Vorlage. Jeder Plan wurde gegen die Kriegsführung der Nation handgeprüft und kuratiert und steht jetzt in `PLANS` (`web/js/data/campaign.js`). Alle 16 Nationen haben je 100 verschiedene Karten (60 `set_nations` + 40 `set_nation_pool`), 10 Startkarten und 15 Beförderungen zu je 6 Karten.
+- **Kuratierung:** Startbestände thematisch geschärft (z. B. Averon mit Ortung und Sensorhelm, Karsk mit Durchbruch, Sahr mit Umwegbefehl); Meilensteine mit Leitkarten der Nation (z. B. Netzmörser, Punktfeuerbatterie, Zielbatterie, Auffangbatterie, Scheinfeuerstellung); Lyr erhält den ersten Mörser wie alle anderen mit Leutnant statt Oberfähnrich.
+- **Nationswahl** alphabetisch; Rothain und Steinmark stehen nicht mehr oben.
+- **Spielstände:** Ältere Kampagnenstände behalten ihre freien Karten und bekommen beim Laden die Karten nachgetragen, die der neue Plan bis zum erreichten Rang vorsieht.
+- **Test:** neu `tests/test_campaign_k2_t400.js` (npm test), prüft alle 16 Nationen hart, einschließlich Auto-Deck auf allen Rängen.
+- **Offline-Cache:** divcmd-alpha49s.
+
 ## 0.724 Alpha – 25.12.2026
 
 Binden umgebaut (t396, Festlegung von General Kolm). Starterdecks unverändert; Stufe 2 bleibt Planung.
