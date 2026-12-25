@@ -1136,7 +1136,7 @@ Auf der Kartenfläche steht ein knapper Text (höchstens 120 Zeichen) plus Schl�
 
 **Volltext:**
 
-> Gefechtsabbruch (Reaktion, 1 AP; einmal pro gegnerischem Zug): Nachdem ein gegnerischer Angriff gegen diese offene Einheit vollständig abgewickelt wurde, einschließlich Gegenschlag und Zerstörungen, darfst du sie, falls sie überlebt hat, auf ein freies unmittelbar benachbartes Feld derselben eigenen Frontreihe versetzen. Kein Sprung über ein Feld. Sie behält Schaden, Ausrüstung, Token und Instanz-ID. Keine Heilung, kein Verdecken, kein neuer Einsatz und kein neues Eingraben. Bis zum Ende deines nächsten Zuges kann sie nicht angreifen, auch nicht durch Zusatzangriff. Ist sie gebunden oder gibt es kein freies legales Nachbarfeld, ist die Reaktion nicht möglich. Abgelehnte Reaktion kostet nichts. Nicht bei Soforteinsatzschaden oder eigenem Angriff; keine Wirkung für eine zerstörte Einheit.
+> Gefechtsabbruch (Reaktion, 1 AP; einmal pro gegnerischem Zug): Nachdem ein gegnerischer Angriff gegen diese offene Einheit vollständig abgewickelt wurde, einschließlich Gegenschlag und Zerstörungen, darfst du sie, falls sie überlebt hat, auf ein freies unmittelbar benachbartes Feld derselben eigenen Frontreihe versetzen. Kein Sprung über ein Feld. Sie behält Schaden, Ausrüstung, Token und Instanz-ID. Keine Heilung, kein Verdecken, kein neuer Einsatz und kein neues Eingraben. Bis zum Ende deines nächsten Zuges kann sie nicht angreifen, auch nicht durch Zusatzangriff. Ist ihre Bewegung gesperrt oder gibt es kein freies legales Nachbarfeld, ist die Reaktion nicht möglich. Abgelehnte Reaktion kostet nichts. Nicht bei Soforteinsatzschaden oder eigenem Angriff; keine Wirkung für eine zerstörte Einheit.
 
 ## `dc_tac_beobachtungswagen_am_rand` – Beobachtungswagen am Rand (Einheit)
 
@@ -1156,11 +1156,11 @@ Auf der Kartenfläche steht ein knapper Text (höchstens 120 Zeichen) plus Schl�
 
 ## `dc_tac_haltezug_am_knotenpunkt` – Haltezug am Knotenpunkt (Einheit)
 
-**Fläche:** Binden (1 AP, statt Angriff): gegenüberliegender Feind darf sein Feld bis Ende seines nächsten Zuges nicht verlassen.
+**Fläche:** Binden (passiv): direkte Bodenangriffe müssen einen offenen, angreifbaren Binder im Abschnitt wählen.
 
 **Volltext:**
 
-> Binden (1 AP; verbraucht den Angriff dieser Einheit): Nur in deinem Zug, einmal pro Zug, wenn diese offene Einheit jetzt legal angreifen könnte. Wähle eine offene, nicht eingegrabene gegnerische Fronteinheit im gegenüberliegenden Abschnitt. Bis zum Ende des nächsten Zuges ihres Besitzers darf sie ihr Feld weder durch Versetzen, Tausch, erzwungene Bewegung noch Rücknahme auf die Hand verlassen. Zerstörung oder Opferung bleibt möglich. Sie darf weiter angreifen und Fähigkeiten nutzen. Kein Schaden. Höchstens ein Bindeneinsatz pro Besitzer pro Zug. Nicht stapelbar; eine weitere Bindung desselben Ziels ist bis zum Ablauf unzulässig. Der Status bleibt bis zum Ablauf auch bestehen, wenn der Binder zerstört wird.
+> Binden (passiv, keine AP): Solange diese Einheit offen in der Front liegt und für einen gegnerischen direkten Bodenangriff nach der normalen Zielprüfung (Reichweite, Sicht, Eingraben) legal angreifbar ist, bindet sie diesen Angriff. Steht im gegenüberliegenden Abschnitt des Angreifers mindestens ein solcher Binder, muss der Angreifer einen dieser Binder angreifen; er darf weder schräg in einen Nachbarabschnitt ausweichen noch eine andere Einheit oder Unterstützung wählen. Steht dort kein solcher Binder, kann der Angreifer aber in einen Nachbarabschnitt angreifen, in dem mindestens ein für ihn legal angreifbarer offener Binder steht, dann darf er in diesem Nachbarabschnitt nur einen Binder wählen; der gegenüberliegende Abschnitt und andere Abschnitte ohne Binder bleiben frei. Stehen mehrere Binder im selben Abschnitt, ist die Wahl zwischen ihnen frei. Verdeckte oder eingegrabene Binder binden nicht. Im Nebel wirkt Binden normal. Steilfeuer I–V und Lufteinheiten umgehen Binden. Binden verursacht keinen Schaden und sperrt keine Bewegung.
 
 ## `dc_tac_nachhutkompanie` – Nachhutkompanie (Einheit)
 
@@ -1168,15 +1168,15 @@ Auf der Kartenfläche steht ein knapper Text (höchstens 120 Zeichen) plus Schl�
 
 **Volltext:**
 
-> Gefechtsabbruch (Reaktion, 1 AP; einmal pro gegnerischem Zug): Nachdem ein gegnerischer Angriff gegen diese offene Einheit vollständig abgewickelt wurde, einschließlich Gegenschlag und Zerstörungen, darfst du sie, falls sie überlebt hat, auf ein freies unmittelbar benachbartes Feld derselben eigenen Frontreihe versetzen. Kein Sprung über ein Feld. Sie behält Schaden, Ausrüstung, Token und Instanz-ID. Keine Heilung, kein Verdecken, kein neuer Einsatz und kein neues Eingraben. Bis zum Ende deines nächsten Zuges kann sie nicht angreifen, auch nicht durch Zusatzangriff. Ist sie gebunden oder gibt es kein freies legales Nachbarfeld, ist die Reaktion nicht möglich. Abgelehnte Reaktion kostet nichts. Nicht bei Soforteinsatzschaden oder eigenem Angriff; keine Wirkung für eine zerstörte Einheit.
+> Gefechtsabbruch (Reaktion, 1 AP; einmal pro gegnerischem Zug): Nachdem ein gegnerischer Angriff gegen diese offene Einheit vollständig abgewickelt wurde, einschließlich Gegenschlag und Zerstörungen, darfst du sie, falls sie überlebt hat, auf ein freies unmittelbar benachbartes Feld derselben eigenen Frontreihe versetzen. Kein Sprung über ein Feld. Sie behält Schaden, Ausrüstung, Token und Instanz-ID. Keine Heilung, kein Verdecken, kein neuer Einsatz und kein neues Eingraben. Bis zum Ende deines nächsten Zuges kann sie nicht angreifen, auch nicht durch Zusatzangriff. Ist ihre Bewegung gesperrt oder gibt es kein freies legales Nachbarfeld, ist die Reaktion nicht möglich. Abgelehnte Reaktion kostet nichts. Nicht bei Soforteinsatzschaden oder eigenem Angriff; keine Wirkung für eine zerstörte Einheit.
 
 ## `dc_tac_schwerer_bindungskeil` – Schwerer Bindungskeil (Einheit)
 
-**Fläche:** Binden (1 AP, statt Angriff): gegenüberliegender Feind darf sein Feld bis Ende seines nächsten Zuges nicht verlassen.
+**Fläche:** Binden (passiv): direkte Bodenangriffe müssen einen offenen, angreifbaren Binder im Abschnitt wählen.
 
 **Volltext:**
 
-> Binden (1 AP; verbraucht den Angriff dieser Einheit): Nur in deinem Zug, einmal pro Zug, wenn diese offene Einheit jetzt legal angreifen könnte. Wähle eine offene, nicht eingegrabene gegnerische Fronteinheit im gegenüberliegenden Abschnitt. Bis zum Ende des nächsten Zuges ihres Besitzers darf sie ihr Feld weder durch Versetzen, Tausch, erzwungene Bewegung noch Rücknahme auf die Hand verlassen. Zerstörung oder Opferung bleibt möglich. Sie darf weiter angreifen und Fähigkeiten nutzen. Kein Schaden. Höchstens ein Bindeneinsatz pro Besitzer pro Zug. Nicht stapelbar; eine weitere Bindung desselben Ziels ist bis zum Ablauf unzulässig. Der Status bleibt bis zum Ablauf auch bestehen, wenn der Binder zerstört wird.
+> Binden (passiv, keine AP): Solange diese Einheit offen in der Front liegt und für einen gegnerischen direkten Bodenangriff nach der normalen Zielprüfung (Reichweite, Sicht, Eingraben) legal angreifbar ist, bindet sie diesen Angriff. Steht im gegenüberliegenden Abschnitt des Angreifers mindestens ein solcher Binder, muss der Angreifer einen dieser Binder angreifen; er darf weder schräg in einen Nachbarabschnitt ausweichen noch eine andere Einheit oder Unterstützung wählen. Steht dort kein solcher Binder, kann der Angreifer aber in einen Nachbarabschnitt angreifen, in dem mindestens ein für ihn legal angreifbarer offener Binder steht, dann darf er in diesem Nachbarabschnitt nur einen Binder wählen; der gegenüberliegende Abschnitt und andere Abschnitte ohne Binder bleiben frei. Stehen mehrere Binder im selben Abschnitt, ist die Wahl zwischen ihnen frei. Verdeckte oder eingegrabene Binder binden nicht. Im Nebel wirkt Binden normal. Steilfeuer I–V und Lufteinheiten umgehen Binden. Binden verursacht keinen Schaden und sperrt keine Bewegung.
 
 ## `dc_tac_taktische_verkehrsleitstelle` – Taktische Verkehrsleitstelle (Unterstützung)
 

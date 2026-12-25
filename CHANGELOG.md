@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 0.724 Alpha – 25.12.2026
+
+Binden umgebaut (t396, Festlegung von General Kolm). Starterdecks unverändert; Stufe 2 bleibt Planung.
+
+- **Binden ist ein passives Pflichtziel** für direkte Bodenangriffe, ohne AP-Kosten. Steht im gegenüberliegenden Abschnitt des Angreifers mindestens ein offener, legal angreifbarer Binder, muss der Angreifer einen dieser Binder angreifen und darf nicht schräg ausweichen. Steht dort keiner, darf der Angreifer in einem Nachbarabschnitt mit legal angreifbarem Binder nur einen Binder dieses Abschnitts wählen. Mehrere Binder im selben Abschnitt: freie Wahl.
+- **Grenzen:** Binden filtert erst nach der normalen Zielprüfung. Verdeckte oder eingegrabene Binder binden nicht; im Nebel wirkt Binden normal. Steilfeuer I–V und Lufteinheiten umgehen Binden.
+- **Alte Bewegungsblockade entfernt:** 1-AP-Aktion, Angriffsverbrauch, Status „Gebunden“, Auswahl `tac-bind` und die zugehörigen Prüfungen.
+- **Karten:** Haltezug am Knotenpunkt bleibt 3 AP, 2 ATK / 3 DEF. Schwerer Bindungskeil von 4 ATK / 5 DEF auf 3 ATK / 5 DEF (5 AP). Beide Vorderseiten neu gerendert.
+- **Offline-Cache:** divcmd-alpha49r.
+
 ## 0.722 Alpha – 24.12.2026
 
 Nur Dokumentation (t392). Spielregeln, Karten und Decks unverändert.

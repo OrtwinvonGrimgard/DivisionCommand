@@ -90,7 +90,7 @@ Werkzeug: gezielte Auswertung außerhalb des Repos. Die Bots räumen und weichen
 
 Über 5.040 Partien (alle Minen beider Seiten): 1.930 Minenzündungen mit 5.790 Schaden und 695 zerstörten Angreifern (0,38 Zündungen je Partie); 1.092 ausgelöste Attrappen. Kein Handlungsbedarf.
 
-**Giftgas + Binden** (Karsk, Vael, Dargan; Starterdecks um vier Binder-Testkarten und ein zweites Gas ergänzt, je 2.160 Partien). Binden gibt es nur auf den Testkarten aus `set_tactical_review`; in Starterdecks kommt die Kombination nicht vor.
+**Giftgas + Binden** (Messung mit der früheren Bewegungsblockade; seit 0.724 ist Binden ein passives Pflichtziel ohne Bewegungsblockade, daher neu zu messen, falls Binden in Starterdecks kommt) (Karsk, Vael, Dargan; Starterdecks um vier Binder-Testkarten und ein zweites Gas ergänzt, je 2.160 Partien). Binden gibt es nur auf den Testkarten aus `set_tactical_review`; in Starterdecks kommt die Kombination nicht vor.
 
 | Kennzahl | Bot frei | jede Bindung im Gas erzwungen | Binden abgeschaltet |
 |---|---|---|---|

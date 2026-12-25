@@ -3,14 +3,13 @@
 (function (g) {
   'use strict';
   const P = g.DCEngine.Engine.prototype, S = ['L','C','R'];
-  const CODES = ['TACTICAL_BIND','TACTICAL_INTERDICT','TACTICAL_COVER'];
+  const CODES = ['TACTICAL_INTERDICT','TACTICAL_COVER']; // Binden ist seit 0.724 passiv (Pflichtziel), keine Aktivierung.
   const fx = (eng, inst, code) => ((eng.defOf(inst) || {}).effects || []).find(e => e.code === code);
   const sig = l => l && [l.player.id,l.zone,l.section,l.row].join(':');
   const isInf = d => d && (d.klasse === 'Infanterie' || (d.tags || []).includes('infanterie'));
   const need = (ok, msg) => { if (!ok) throw new Error(msg); };
   Object.assign(g.DCEngine.PENDING_META, {
     'tac-aura-section': {title:'Glaubensbanner: eigenen Abschnitt für Infanterie +1 DEF festlegen',pick:'section',needs:true},
-    'tac-bind': {title:'Binden: offene gegnerische Front im gegenüberliegenden Abschnitt',pick:'card',needs:true},
     'tac-interdict': {title:'Anmarschstörung: gegnerischen Abschnitt wählen (+1 AP beim nächsten Einsatz)',pick:'section',needs:true},
     'tac-cover-ally': {title:'Feuerschutz 2: offenen unmittelbaren Nachbarn wählen',pick:'card',needs:true},
     'tac-cover-target': {title:'Feuerschutz 2: gemeinsames legales Angriffsziel wählen',pick:'card',needs:true},
@@ -23,9 +22,9 @@
   };
   P._tacMayMove = function (inst) {
     const f = (inst && inst.flags) || {};
-    return !(f.tacBoundUntil != null && this.state.turn <= f.tacBoundUntil) && f.tacNoMoveTurn !== this.state.turn;
+    return f.tacNoMoveTurn !== this.state.turn;
   };
-  P._tacAssertMove = function (inst) { need(this._tacMayMove(inst),'Einheit darf ihr Feld nicht verlassen (Binden/Bewegungsverbot)'); };
+  P._tacAssertMove = function (inst) { need(this._tacMayMove(inst),'Einheit darf ihr Feld nicht verlassen (Bewegungsverbot)'); };
   P._tacDepart = function (inst, leaving) {
     this.state.players.forEach(p => {
       const m = p.flags && p.flags.tacCover;
@@ -34,7 +33,7 @@
     if (leaving && inst.flags.tacBannerBonus) {
       const n=inst.flags.tacBannerBonus; inst.defMax=Math.max(1,inst.defMax-n); if (inst.def>0) inst.def=Math.max(1,inst.def-n); inst.flags.tacBannerBonus=0;
     }
-    if (leaving) ['tacBoundUntil','tacNoMoveTurn','tacNoAttackUntil','tacAttackSpentTurn'].forEach(k => delete inst.flags[k]);
+    if (leaving) ['tacNoMoveTurn','tacNoAttackUntil','tacAttackSpentTurn'].forEach(k => delete inst.flags[k]);
   };
   P._tacCleanup = function () {
     if (!this.state || !this.state.players) return;
@@ -56,7 +55,7 @@
         const delta=bonus-Number(f.tacBannerBonus || 0);
         if (delta) { l.inst.defMax=Math.max(1,l.inst.defMax+delta); l.inst.def=delta>0 ? l.inst.def+delta : Math.max(1,Math.min(l.inst.def+delta,l.inst.defMax)); }
         f.tacBannerBonus=bonus;
-        ['tacBoundUntil','tacNoAttackUntil'].forEach(k => { if (f[k] != null && turn > f[k]) delete f[k]; });
+        ['tacNoAttackUntil'].forEach(k => { if (f[k] != null && turn > f[k]) delete f[k]; });
         if (f.tacNoMoveTurn !== turn) delete f.tacNoMoveTurn;
       });
     });
@@ -92,13 +91,6 @@
     need(this._tacReady(l),'Diese Einheit könnte jetzt nicht legal angreifen');
     need(p.ap >= Number(this.rules.attack_ap || 1),'Zu wenig AP für einen legalen Angriff');
     const targets=this._tacTargets(l);
-    if (code === 'TACTICAL_BIND') {
-      need(p.flags.tacBindUsedTurn !== this.state.turn,'Binden schon einmal in diesem Zug genutzt');
-      need(this.legalAttackTargets(l).length,'Kein legaler Angriff möglich');
-      const choices=this.frontList(this.opponent(pid)).map(t=>this.findInst(t.inst.uid)).filter(t=>t.section === l.section && !t.inst.facedown && !this._hostileTargetBlocked(t.inst) && !(t.inst.flags.tacBoundUntil != null && this.state.turn <= t.inst.flags.tacBoundUntil)).map(t=>({target:t.inst.uid,label:this.defOf(t.inst).name}));
-      need(choices.length,'Kein offenes, ungebundenes legales Ziel im gegenüberliegenden Abschnitt');
-      return {kind:'tac-bind',player:pid,uid,choices};
-    }
     need(l.inst.flags.tacCoverUsedTurn !== this.state.turn,'Feuerschutz dieser Einheit schon genutzt');
     need(!p.flags.tacCover,'Schon ein eigener Feuerschutz aktiv');
     const adj=this._tacAdjacent(l).map(s=>l.player.front[s.section][s.row]).filter(Boolean);
@@ -159,12 +151,6 @@
       l.inst.flags.tacCoverUsedTurn=this.state.turn;
       p.flags.tacCover={turn:this.state.turn,ids,positions:ids.map(id=>sig(this.findInst(id))),amount:Number((fx(this,l.inst,'TACTICAL_COVER').param || {}).amount || 2)};
       this._log('Feuerschutz 2 bereit: nächster Angriff des gewählten Nachbarn gegen genau dieses Ziel.');
-    } else if (q.kind === 'tac-bind') {
-      need(fresh.choices.some(c=>c.target === a.target),'Bindenziel nicht mehr zulässig');
-      const t=this.findInst(a.target); this._spend(p,1);
-      l.inst.flags.tacAttackSpentTurn=this.state.turn; p.flags.tacBindUsedTurn=this.state.turn;
-      t.inst.flags.tacBoundUntil=this.state.turn+1;
-      this._log('Binden: '+this.defOf(t.inst).name+' darf bis Ende seines nächsten Zuges das Feld nicht verlassen.');
     } else if (q.kind === 'tac-interdict') {
       need(fresh.choices.some(c=>c.target === a.target),'Abschnitt nicht mehr zulässig');
       this._spend(p,1); l.inst.flags.tacInterdictUsedTurn=this.state.turn;
@@ -260,7 +246,6 @@
   };
   P.tacticalStatus = function (inst) {
     const f=inst.flags || {}, out=[];
-    if (f.tacBoundUntil != null && this.state.turn<=f.tacBoundUntil) out.push('Gebunden: kein Versetzen, Tauschen oder Rücknehmen bis Ende des nächsten Besitzerzuges; Angriff bleibt erlaubt.');
     if (f.tacNoMoveTurn === this.state.turn) out.push('Bewegungsverbot bis Zugende (kein Angriffsverbot).');
     if (f.tacNoAttackUntil != null && this.state.turn<=f.tacNoAttackUntil) out.push('Gefechtsabbruch: Angriffsverbot bis Ende des nächsten eigenen Zuges.');
     if (f.tacAttackSpentTurn === this.state.turn) out.push('Angriff für taktische Fähigkeit verbraucht (kein tatsächlicher Angriff).');

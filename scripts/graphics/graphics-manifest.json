@@ -58529,8 +58529,8 @@
    "type": "Einheit",
    "nation": "neutral",
    "rarity": "bronze",
-   "source_record_sha256": "b1c3541f95e0a1c6b97992faded0746dba28216cf182632161e3900509a9e427",
-   "kurz": "Binden (1 AP, statt Angriff): gegenüberliegender Feind darf sein Feld bis Ende seines nächsten Zuges nicht verlassen.",
+   "source_record_sha256": "74b3edadf677e5c231aff7760cb654f879d7d74bbecf66838b5030288fd80d4d",
+   "kurz": "Binden (passiv): direkte Bodenangriffe müssen einen offenen, angreifbaren Binder im Abschnitt wählen.",
    "keywords": [
     "Binden"
    ],
@@ -58555,7 +58555,7 @@
     "tex_seed": 550011002
    },
    "renderer": "0f4cbe6e73eb7f5b987e4e184f650b17d5525257eb5e873ea015d1ea5eaf9ef3",
-   "output_sha256": "e515d6eaa0f38533ae77c91f47cd0618bd0d9e98808cce6bcc66972193553074",
+   "output_sha256": "47d554dfef75437ba9d543d6927d4118e97b66f21308779b12e9a537c8f99e3c",
    "thumb": "faces-v2-thumb/dc_tac_haltezug_am_knotenpunkt.webp"
   },
   {
@@ -58564,14 +58564,14 @@
    "type": "Einheit",
    "nation": "neutral",
    "rarity": "silver",
-   "source_record_sha256": "96f57d95e2c7af92d2993cf93202aa4760b9c11f025a4942e1b4b1234dc006ce",
-   "kurz": "Binden (1 AP, statt Angriff): gegenüberliegender Feind darf sein Feld bis Ende seines nächsten Zuges nicht verlassen.",
+   "source_record_sha256": "c22b56517dbd3d5356204aa2455b88a9e421c72b505c3a86b25fe66d9774d39a",
+   "kurz": "Binden (passiv): direkte Bodenangriffe müssen einen offenen, angreifbaren Binder im Abschnitt wählen.",
    "keywords": [
     "Binden"
    ],
    "printed_stats": {
     "ap": 5,
-    "atk": 4,
+    "atk": 3,
     "def": 5,
     "tags": [
      "einheit",
@@ -58591,7 +58591,7 @@
     "tex_seed": 1501917495
    },
    "renderer": "0f4cbe6e73eb7f5b987e4e184f650b17d5525257eb5e873ea015d1ea5eaf9ef3",
-   "output_sha256": "4362488239bf4385ed12fa370867271665cfbbce73b83403dd0b2d2ba1357486",
+   "output_sha256": "8067898641197c4800bd2ee888cf6dbff2a3a0def424645395e7c19afbcf040f",
    "thumb": "faces-v2-thumb/dc_tac_schwerer_bindungskeil.webp"
   },
   {
@@ -58739,7 +58739,7 @@
    "type": "Einheit",
    "nation": "neutral",
    "rarity": "bronze",
-   "source_record_sha256": "b04e81a8d80c420de96a6c31fe81d550f2d1b8ab91ae60da18943a7e7fbaa1ba",
+   "source_record_sha256": "4636a823c47761c51c2b49a0d4e9cee0ed2618c576ed0ed3157686418806a50e",
    "kurz": "Gefechtsabbruch (Reaktion, 1 AP): überlebt sie einen Angriff, auf ein freies Nachbarfeld; greift dann 1 Zug nicht an.",
    "keywords": [
     "Gefechtsabbruch"
@@ -58774,7 +58774,7 @@
    "type": "Einheit",
    "nation": "neutral",
    "rarity": "silver",
-   "source_record_sha256": "84b402784eb14e4e0609bc0f1808e02e58fe13450e5c24ff697819e1714e51b9",
+   "source_record_sha256": "14f5622a6a2d36c6239c5464106f11adc17ad96d4b37a399423842900851b9a4",
    "kurz": "Gefechtsabbruch (Reaktion, 1 AP): überlebt sie einen Angriff, auf ein freies Nachbarfeld; greift dann 1 Zug nicht an.",
    "keywords": [
     "Gefechtsabbruch"

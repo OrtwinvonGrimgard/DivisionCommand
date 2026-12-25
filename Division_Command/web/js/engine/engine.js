@@ -1788,7 +1788,48 @@
           if (s) filtered.push({ inst: s, zone: 'support', index: i, section: 'SUP', row: i }); // Unterstützungszone
         });
       }
-      return filtered;
+      // Binden (0.724, passives Pflichtziel): filtert erst NACH der normalen Zielprüfung.
+      return this._tacBindSkip ? filtered : this._tacBindFilter(attackerLoc, filtered);
+    }
+    /**
+     * Binden als passives Pflichtziel (0.724). Nur direkte Bodenangriffe: Steilfeuer I–V und
+     * Lufteinheiten umgehen Binden. Ein Binder bindet nur offen (nicht verdeckt) und nur, wenn er
+     * für diesen Angreifer nach der normalen Zielprüfung legal angreifbar ist (Eingraben schützt).
+     * Steht im gegenüberliegenden Abschnitt ein solcher Binder, sind nur diese Binder Ziele.
+     * Sonst darf in einem Nachbarabschnitt mit legal angreifbarem Binder nur ein Binder dieses
+     * Abschnitts gewählt werden; andere Abschnitte und die Unterstützung bleiben frei.
+     * @param {object} attackerLoc
+     * @param {object[]} targets legale Ziele nach der normalen Prüfung
+     * @returns {object[]}
+     */
+    _tacBindFilter(attackerLoc, targets) {
+      if (!attackerLoc || !attackerLoc.inst || !targets || !targets.length) return targets;
+      const ad = this.defOf(attackerLoc.inst);
+      if (!ad || steilfeuerLevel(ad) > 0 || isAir(ad)) return targets;
+      const ownerId = (attackerLoc.player && attackerLoc.player.id != null) ? attackerLoc.player.id : attackerLoc.inst.owner;
+      const isBinder = (t) => (t.zone || 'front') === 'front' && t.inst.owner !== ownerId && !t.inst.facedown &&
+        ((this.defOf(t.inst) || {}).effects || []).some((e) => e.code === 'TACTICAL_BIND');
+      const opp = attackerLoc.section;
+      const opposite = targets.filter((t) => isBinder(t) && t.section === opp);
+      if (opposite.length) return opposite;
+      const bound = new Set(targets.filter((t) => isBinder(t) && t.section !== opp).map((t) => t.section));
+      if (!bound.size) return targets;
+      return targets.filter((t) => !((t.zone || 'front') === 'front' && bound.has(t.section) && !isBinder(t)));
+    }
+    /**
+     * True, wenn `targetUid` nach der normalen Zielprüfung legal wäre, aber durch Binden ausgeschlossen ist.
+     * @param {object} attackerLoc
+     * @param {string} targetUid
+     * @returns {boolean}
+     */
+    _tacBindBlocks(attackerLoc, targetUid) {
+      if (!attackerLoc || !targetUid) return false;
+      const prev = this._tacBindSkip;
+      let raw;
+      this._tacBindSkip = true;
+      try { raw = this.legalAttackTargets(attackerLoc); } finally { this._tacBindSkip = prev; }
+      if (!raw.some((t) => t.inst && t.inst.uid === targetUid)) return false;
+      return !this._tacBindFilter(attackerLoc, raw).some((t) => t.inst && t.inst.uid === targetUid);
     }
     /**
      * Unmittelbare Nachbarstellungen derselben Front.
@@ -3017,6 +3058,7 @@
       if (pend.kind === 'attack-target') {
         const loc = this.findInst(pend.attacker || pend.uid);
         const tgt = this.findInst(a.target);
+        if (loc && tgt && this._tacBindBlocks(loc, tgt.inst.uid)) throw new Error('Binden: direkter Bodenangriff muss den Binder angreifen');
         if (loc && tgt) {
           const need = this._attackCost(loc, tgt);
           const spent = Number(pend.baseCostSpent) || (Number(this.rules.attack_ap) || 1);
@@ -5575,6 +5617,7 @@
       if (loc.inst.flags.noAttack) throw new Error('Kann nicht angreifen');
       if (loc.inst.flags.kwNoAtkTurn === this.state.turn) throw new Error('Stellungswechsel: greift in diesem Zug nicht an');
       if (a.target && this._tacTargetAllowed) { const t=this.findInst(a.target); if (t && !this._tacTargetAllowed(loc.inst,t.inst)) throw new Error('Feldaltar: nicht Ziel des ersten gegnerischen Angriffs'); }
+      if (a.target && this._tacBindBlocks(loc, a.target)) throw new Error('Binden: direkter Bodenangriff muss den Binder angreifen');
       const tLocCost = a.target ? this.findInst(a.target) : null;
       const atkCost = a.target ? this._attackCost(loc, tLocCost) : (Number(this.rules.attack_ap) || 1);
       this._spend(p, atkCost);
@@ -8141,6 +8184,7 @@
       const aLoc = this.findInst(attackerUid);
       const tLoc = this.findInst(targetUid);
       if (!aLoc || !tLoc) return this._nextCommandAttack(pid);
+      if (this._tacBindBlocks(aLoc, tLoc.inst.uid)) return this._nextCommandAttack(pid);
       // Bereits angegriffen: Befehl erlaubt trotzdem diesen Angriff.
       aLoc.inst.attackUsed = false;
       if (aLoc.inst.flags) aLoc.inst.flags.exhausted = false;

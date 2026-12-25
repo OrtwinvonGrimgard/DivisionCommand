@@ -113,6 +113,7 @@ Die AP-Kosten bleiben bei jedem Tausch gleich.
 - **Nicht umgesetzt.** Stufe 2 ist nur Planung.
 - Die taktischen Karten sind **neutrale Probekarten** (`set_tactical_review`). `tests/test_nation_pools.js`, `tests/test_balance_t237.js` und `tests/test_balance_t238.js` lassen solche Karten in Starterdecks nicht zu; die Tests müssten bei einer Umsetzung angepasst werden.
 - In einem lokalen Probelauf war `test_effects.js` für **Karsk** rot; die Ursache ist offen.
+- Binden ist seit 0.724 ein passives Pflichtziel für direkte Bodenangriffe, ohne Bewegungsblockade (siehe [`regeln/TAKTISCHE_SCHLUESSELWOERTER.md`](../regeln/TAKTISCHE_SCHLUESSELWOERTER.md)). Die Zuordnung zu Dargan und Karsk bleibt festgeschrieben.
 - Karsk und Dargan haben Gas. Kommt Binden in Starterdecks, ist **Gas + Binden** neu zu messen (siehe Messung in [`regeln/NIEMANDSLAND.md`](../regeln/NIEMANDSLAND.md)).
 - Vor einem Push einer Umsetzung ist das volle Balance-Gate zu messen.
 

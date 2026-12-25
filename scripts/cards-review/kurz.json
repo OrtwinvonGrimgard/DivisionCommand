@@ -10069,14 +10069,14 @@
   ]
  },
  "dc_tac_haltezug_am_knotenpunkt": {
-  "kurz": "Binden (1 AP, statt Angriff): gegenüberliegender Feind darf sein Feld bis Ende seines nächsten Zuges nicht verlassen.",
+  "kurz": "Binden (passiv): direkte Bodenangriffe müssen einen offenen, angreifbaren Binder im Abschnitt wählen.",
   "gekuerzt": true,
   "keywords": [
    "Binden"
   ]
  },
  "dc_tac_schwerer_bindungskeil": {
-  "kurz": "Binden (1 AP, statt Angriff): gegenüberliegender Feind darf sein Feld bis Ende seines nächsten Zuges nicht verlassen.",
+  "kurz": "Binden (passiv): direkte Bodenangriffe müssen einen offenen, angreifbaren Binder im Abschnitt wählen.",
   "gekuerzt": true,
   "keywords": [
    "Binden"

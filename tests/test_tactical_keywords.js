@@ -68,7 +68,6 @@ function test(name,fn){fn();passed++;console.log('  PASS '+name);}
 /**
  * Rüstet das Brett für Bindungs-Schlüsselworttests.
  */
-function bindSetup(target='tac_move'){const e=fresh(),a=put(e,0,CARD.bind),t=put(e,1,target);ability(e,0,a);choose(e,0,t.uid);return {e,a,t};}
 /**
  * Rüstet das Brett für Deckungs-Schlüsselworttests.
  */
@@ -109,36 +108,75 @@ test('generierte Quellen und Ausgaben sind byte-idempotent',()=>{
  files.forEach((f,i)=>assert.equal(fs.readFileSync(path.join(__dirname,'..',f),'utf8'),before[i],f+' reproduzierbar'));
 });
 
-// -------- Binden: echte Bewegungsprüfung, keine Schadens-/Angriffs-Synonyme.
-test('Binden zahlt 1 AP, reserviert Angriff, erzeugt keinen Angriff/Schaden',()=>{
- const {e,a,t}=bindSetup();assert.equal(e.player(0).ap,29);assert.equal(a.flags.tacAttackSpentTurn,10);assert.equal(t.flags.tacBoundUntil,11);assert.equal(t.def,30);assert(!a.attackUsed);assert(!e.player(0).flags.kwAtk || !e.player(0).flags.kwAtk.length);assert(!e.player(0).flags.tacAnyAttackTurn);
- bad(e,0,'ATTACK',{uid:a.uid,target:t.uid});e._applyEffect(e.player(0),null,{code:'EXTRA_ATTACK'},a.uid);bad(e,0,'ATTACK',{uid:a.uid,target:t.uid});
+// -------- Binden (0.724): passives Pflichtziel für direkte Bodenangriffe.
+const targetsOf=(e,u)=>e.legalAttackTargets(e.findInst(u.uid)).map(t=>t.inst.uid);
+const listed=(e,p,u)=>{const a=e.listActions(p).find(x=>x.type==='ATTACK'&&x.uid===u.uid);return a?(a.targets||[]).map(t=>t.uid):[];};
+const same=(a,b)=>assert.deepEqual([...a].sort(),[...b].sort());
+const SF={i:'dc_eh_moerser',ii:'dc_eh_haubitze',iii:'dc_eh_viper',iv:'dc_b_massenschlag_19',v:'dc_np_steinmark_dreischluessel_haubitze'};
+const FERN='dc_b_passlaeufer_21';
+test('Binden ist passiv: keine 1-AP-Aktion, kein tac-bind, kein Gebunden-Status, Bewegung frei',()=>{
+ const e=fresh(),b=put(e,0,CARD.bind),t=put(e,1,'tac_move');
+ assert(!e.listActions(0).some(a=>a.type==='USE_ABILITY'&&a.uid===b.uid));
+ bad(e,0,'USE_ABILITY',{uid:b.uid});assert(!e.state.pending);assert.equal(e.player(0).ap,30);
+ assert.throws(()=>e._tacActivation(0,b.uid),/Keine aktivierbare/);
+ assert(!t.flags.tacBoundUntil);assert(!e.tacticalStatus(t).some(s=>/Gebunden/.test(s)));
+ e.state.active=1;e.state.turn=11;act(e,1,'KW_MOVE',{uid:t.uid,slot:{section:'L',row:0}});assert.equal(e.findInst(t.uid).section,'L');
+ const rt=fs.readFileSync(path.join(L.WEB,'js/engine/tactical_runtime.js'),'utf8');
+ assert(!/tac-bind|tacBoundUntil|tacBindUsedTurn/.test(rt),'alte Bindungsmechanik entfernt');
+ const k=w.DC_CATALOG.cards.find(c=>c.id===CARD.bind2);assert.equal(k.ap,5);assert.equal(k.atk,3);assert.equal(k.def,5);
+ const h=w.DC_CATALOG.cards.find(c=>c.id===CARD.bind);assert.equal(h.ap,3);assert.equal(h.atk,2);assert.equal(h.def,3);
+ for(const c of [h,k]){assert(c.effects.some(x=>x.code==='TACTICAL_BIND'));assert(/passiv/.test(c.text));assert(!/1 AP/.test(c.text));}
 });
-test('Binden: falscher Besitzer/Zug, verdeckt/frisch/erschöpft und AP ungültig',()=>{
- for(const mode of ['owner','turn','hidden','fresh','exhausted','ap','noattack']){const e=fresh(),a=put(e,0,CARD.bind),t=put(e,1,'tac_inf');if(mode==='turn')e.state.active=1;if(mode==='hidden')a.facedown=true;if(mode==='fresh')a.summonedTurn=10;if(mode==='exhausted')a.flags.exhausted=true;if(mode==='ap')e.player(0).ap=0;if(mode==='noattack')a.flags.noAttack=true;bad(e,mode==='owner'?1:0,'USE_ABILITY',{uid:a.uid});assert(!t.flags.tacBoundUntil);}
+test('Binden: gegenüberliegender Abschnitt mit Binder ist Pflichtziel, kein schräges Ausweichen',()=>{
+ const e=fresh(),a=put(e,0,'tac_inf','C',0),x=put(e,1,'tac_inf','C',0),b=put(e,1,CARD.bind,'C',1),y=put(e,1,'tac_inf','L',2);
+ same(targetsOf(e,a),[b.uid]);same(listed(e,0,a),[b.uid]);
+ bad(e,0,'ATTACK',{uid:a.uid,target:x.uid});bad(e,0,'ATTACK',{uid:a.uid,target:y.uid});
+ assert(!a.attackUsed);attack(e,0,a,b);assert(a.attackUsed);
 });
-test('Binden: Ziele offen, feindlich, legal, gleicher Abschnitt und nicht eingegraben',()=>{
- for(const mode of ['hidden','protected','othersection','friendly']){const e=fresh(),a=put(e,0,CARD.bind),t=put(e,mode==='friendly'?0:1,'tac_inf',mode==='othersection'?'L':'C',mode==='friendly'?1:0);if(mode==='hidden')t.facedown=true;if(mode==='protected')e._applyDeployProtection(t);bad(e,0,'USE_ABILITY',{uid:a.uid});}
- const e=fresh(),a=put(e,0,CARD.bind),t=put(e,1,'tac_inf');ability(e,0,a);bad(e,0,'CHOOSE_TARGET',{target:a.uid});assert.equal(e.state.pending.kind,'tac-bind');choose(e,0,t.uid);
+test('Binden: Angriff ohne Zielwahl bietet nur Binder an; fremdes Ziel in der Zielwahl wird abgelehnt',()=>{
+ const e=fresh(),a=put(e,0,'tac_inf','C',0),b=put(e,1,CARD.bind2,'C',0),x=put(e,1,'tac_inf','C',1);
+ act(e,0,'ATTACK',{uid:a.uid});
+ if(e.state.pending&&e.state.pending.kind==='attack-target'){same(e.state.pending.choices.map(c=>c.target),[b.uid]);bad(e,0,'CHOOSE_TARGET',{target:x.uid});choose(e,0,b.uid);}
+ assert(a.attackUsed);assert.equal(x.def,30);assert(b.def<5||!e.findInst(b.uid));
 });
-test('Binden sperrt Stellungswechsel, beide Tauschhälften, Rücknahme/erzwungene Bewegung',()=>{
- const {e,a,t}=bindSetup('tac_swap');t.facedown=true;const other=put(e,1,'tac_swap','L',0);
- e.state.pending={kind:'kw-swap',player:1,uid:other.uid};bad(e,1,'CHOOSE_TARGET',{target:t.uid});
- assert.throws(()=>e._applyEffect(e.player(1),null,{code:'RETURN_TO_HAND'},t.uid),/darf/);
- assert.throws(()=>e._applyEffect(e.player(1),null,{code:'MOVE_SLOTS',param:{slots:1}},t.uid),/darf/);
- assert.equal(e.findInst(t.uid).zone,'front');assert.equal(e.player(1).hand.length,0);
- t.facedown=false;e.state.active=1;e.state.turn=11;bad(e,1,'KW_MOVE',{uid:t.uid,slot:{section:'L',row:0}});
- assert(!e._instantTargets || !e._instantTargets(e.player(1),w.DC_CATALOG.cards.find(c=>c.id==='tac_bounce')).some(c=>c.uid===t.uid));
+test('Binden: schräger Nachbarabschnitt mit Binder bindet nur diesen Abschnitt',()=>{
+ const e=fresh(),a=put(e,0,FERN,'C',0),x=put(e,1,'tac_inf','C',0),b=put(e,1,CARD.bind,'L',2),y=put(e,1,'tac_inf','L',1),z=put(e,1,'tac_inf','C',1);
+ const tg=targetsOf(e,a);assert(tg.includes(b.uid));assert(!tg.includes(y.uid),'Nicht-Binder im Nachbarabschnitt gesperrt');assert(tg.includes(x.uid));assert(tg.includes(z.uid));
+ same(listed(e,0,a),tg);
+ bad(e,0,'ATTACK',{uid:a.uid,target:y.uid});attack(e,0,a,x);assert(a.attackUsed);
 });
-test('Binder-Tod löst Bindung nicht; Opferung/Tod des Ziels bleibt möglich',()=>{
- const {e,a,t}=bindSetup();e._destroy(e.findInst(a.uid));e._tacAfterAction();assert.equal(t.flags.tacBoundUntil,11);e._destroy(e.findInst(t.uid));assert(!e.findInst(t.uid));assert(!t.flags.tacBoundUntil);
+test('Binden: zwei Binder im selben Abschnitt, freie Wahl zwischen beiden',()=>{
+ const e=fresh(),a=put(e,0,'tac_inf','C',0),b1=put(e,1,CARD.bind,'C',0),b2=put(e,1,CARD.bind2,'C',1),x=put(e,1,'tac_inf','L',2);
+ same(targetsOf(e,a),[b1.uid,b2.uid]);attack(e,0,a,b2);assert(a.attackUsed);
+ const f=fresh(),c=put(f,0,FERN,'C',0),n1=put(f,1,CARD.bind,'L',1),n2=put(f,1,CARD.bind2,'L',2),o=put(f,1,'tac_inf','C',0);
+ const tg=targetsOf(f,c);assert(tg.includes(n1.uid)&&tg.includes(n2.uid)&&tg.includes(o.uid));
 });
-test('gebundene Einheit darf angreifen; Bindung endet nach ihrem nächsten Zug',()=>{
- const {e,a,t}=bindSetup();a.def=a.defMax=20;end(e);assert.equal(e.state.turn,11);attack(e,1,t,a);assert.equal(t.flags.tacBoundUntil,11);end(e);assert.equal(e.state.turn,12);assert(!t.flags.tacBoundUntil);assert(e._tacMayMove(t));
+test('Binden: verdeckter oder eingegrabener Binder bindet nicht',()=>{
+ for(const mode of ['hidden','protected']){
+  const e=fresh(),a=put(e,0,'tac_inf','C',0),x=put(e,1,'tac_inf','C',0),b=put(e,1,CARD.bind,'C',1);
+  if(mode==='hidden')b.facedown=true; else e._applyDeployProtection(b);
+  const tg=targetsOf(e,a);assert(tg.includes(x.uid),mode);attack(e,0,a,x);assert(a.attackUsed,mode);
+ }
 });
-test('maximal ein Bindeneinsatz pro Besitzerzug und kein Erneuern laufender Bindung',()=>{
- const {e,t}=bindSetup();const b=put(e,0,CARD.bind2,'C',1);put(e,1,'tac_inf','C',1);bad(e,0,'USE_ABILITY',{uid:b.uid});
- e.player(0).flags.tacBindUsedTurn=null;const q=e._tacActivation(0,b.uid);assert(!q.choices.some(c=>c.target===t.uid));
+test('Binden: im Nebel wirkt Binden normal',()=>{
+ const e=fresh(),a=put(e,0,'tac_inf','C',0),x=put(e,1,'tac_inf','C',0),b=put(e,1,CARD.bind,'C',1);
+ e.placeNml(e.player(1),'C',1,'air',e._makeNmlToken('dc_tok_nebel',1));
+ assert.equal(e._nmlType(e.nmlAir(e.player(1),'C',1)),'nebel');
+ same(targetsOf(e,a),[b.uid]);bad(e,0,'ATTACK',{uid:a.uid,target:x.uid});
+});
+test('Binden: Steilfeuer I–V und Lufteinheiten umgehen Binden',()=>{
+ for(const [lv,id] of Object.entries(SF).concat([['luft','tac_air']])){
+  const e=fresh(),a=put(e,0,id,'C',0),x=put(e,1,'tac_inf','C',0),b=put(e,1,CARD.bind,'C',1);
+  const tg=targetsOf(e,a);assert(tg.includes(x.uid)&&tg.includes(b.uid),lv);
+  attack(e,0,a,x);if(e.state.pending&&/react|sam|geist/.test(e.state.pending.kind)){ /* Reaktionsfenster möglich */ }
+  assert(a.attackUsed,lv);
+ }
+});
+test('Binden: Binder der eigenen Seite und Binder außerhalb der Reichweite binden nicht',()=>{
+ const e=fresh(),a=put(e,0,'tac_inf','C',0),own=put(e,0,CARD.bind,'C',1),x=put(e,1,'tac_inf','C',0);
+ assert(targetsOf(e,a).includes(x.uid));
+ const f=fresh(),c=put(f,0,'tac_inf','L',0),y=put(f,1,'tac_inf','L',0),far=put(f,1,CARD.bind,'R',2);
+ assert(targetsOf(f,c).includes(y.uid));
 });
 
 // -------- Anmarschstörung: Kostenaufschlag nach Rabatt, kein Bewegungstoll.
@@ -215,7 +253,7 @@ test('Gefechtsabbruch: Angriffsverbot überlebt Zusatzangriff bis Ende nächsten
 });
 test('abgelehnter Gefechtsabbruch kostet nichts; keine Reaktion bei Tod, Bindung, verdeckt, vollen Nachbarn oder AP0',()=>{
  const x=breakSetup();act(x.e,1,'CANCEL_PENDING');assert.equal(x.e.player(1).ap,30);
- for(const how of ['dead','bound','hidden','blocked','ap']){const e=fresh(),a=put(e,0,'tac_inf'),t=put(e,1,CARD.break);if(how==='dead')a.atk=99;if(how==='bound')t.flags.tacBoundUntil=11;if(how==='hidden')t.facedown=true;if(how==='blocked'){put(e,1,'tac_inf','L',2);put(e,1,'tac_inf','C',1);}if(how==='ap')e.player(1).ap=0;attack(e,0,a,t);assert(!e.state.pending || e.state.pending.kind!=='tac-break',how);}
+ for(const how of ['dead','bound','hidden','blocked','ap']){const e=fresh(),a=put(e,0,'tac_inf'),t=put(e,1,CARD.break);if(how==='dead')a.atk=99;if(how==='bound')t.flags.tacNoMoveTurn=10;if(how==='hidden')t.facedown=true;if(how==='blocked'){put(e,1,'tac_inf','L',2);put(e,1,'tac_inf','C',1);}if(how==='ap')e.player(1).ap=0;attack(e,0,a,t);assert(!e.state.pending || e.state.pending.kind!=='tac-break',how);}
 });
 test('kein Abbruch bei Soforteinsatzschaden/eigenem Angriff; nur einmal pro gegnerischem Zug',()=>{
  const e=fresh(),t=put(e,1,CARD.break);e._damage(t,1,{tag:'spell'});e._tacAfterAction();assert(!e.state.pending);
@@ -294,9 +332,6 @@ test('Erstschadenschutz/Teilreduktion: positive Treffer einmalig, Überlast blei
 });
 
 
-test('Binden-Reichweite ist der Abschnitt, sobald irgendein legaler Angriff möglich wäre',()=>{
- const e=fresh(),a=put(e,0,CARD.bind,'C',0);put(e,1,'tac_inf','C',0);const t=put(e,1,'tac_inf','C',2);ability(e,0,a);assert(e.state.pending.choices.some(c=>c.target===t.uid));choose(e,0,t.uid);assert(t.flags.tacBoundUntil);
-});
 test('alle zehn Entwürfe tatsächlich über PLAY/Slot im geladenen Spiel spielbar',()=>{
  for(const card of Object.values(CARD)){const e=fresh(),c=play(e,0,card),d=e.defOf(c);assert.equal(e.findInst(c.uid).zone,d.typ==='Unterstützung'?'support':'front');assert.equal(e.player(0).ap,30-d.ap);assert.equal(c.cardId,card);}
 });
@@ -312,8 +347,9 @@ function uiInspect(h,u){h.w.dcRender();const el=h.w.document.querySelector('[dat
  * Wählt in der Test-UI eine angebotene Option.
  */
 function uiChoose(h,test){const i=h.eng.state.pending.choices.findIndex(test);assert(i>=0);h.click('#overlay .choices button[data-i="'+i+'"]');}
-test('DOM: Binden über echte Detailansicht/Fähigkeitsknopf/Zielwahl, ohne AP bei Öffnen',()=>{
- const h=uiFresh(),e=h.eng,inf=e.catalog.cards.find(c=>c.typ==='Einheit'&&!c.effects.length&&!(c.keywords||[]).length),a=put(e,0,CARD.bind),t=put(e,1,inf.id);uiInspect(h,a);assert.equal(e.player(0).ap,30);h.click('#inspect [data-act="dc-ability"]');assert.equal(e.state.pending.kind,'tac-bind');uiChoose(h,c=>c.target===t.uid);assert(t.flags.tacBoundUntil);assert.equal(e.player(0).ap,29);assert.equal(h.errors.length,0);h.dom.window.close();
+test('DOM: Binden ist passiv, Detailansicht zeigt passive Fähigkeit und Pflichtziel greift im Angriff',()=>{
+ const h=uiFresh(),e=h.eng,inf=e.catalog.cards.find(c=>c.typ==='Einheit'&&c.klasse==='Infanterie'&&!c.effects.length&&!(c.keywords||[]).length),a=put(e,0,inf.id),b=put(e,1,CARD.bind,'C',1),x=put(e,1,inf.id,'C',0);uiInspect(h,b);assert.equal(e.player(0).ap,30);assert(!h.w.document.querySelector('#inspect [data-act="dc-ability"]:not([disabled])'));assert(!e.state.pending);
+ same(e.legalAttackTargets(e.findInst(a.uid)).map(t=>t.inst.uid),[b.uid]);assert.equal(h.errors.length,0);h.dom.window.close();
 });
 test('DOM: Feuerschutz beide Wahlen und vollständige Regeln in Entwurf/Detail',()=>{
  const h=uiFresh(),e=h.eng,inf=e.catalog.cards.find(c=>c.typ==='Einheit'&&!c.effects.length&&!(c.keywords||[]).length),a=put(e,0,CARD.cover),ally=put(e,0,inf.id,'C',1),t=put(e,1,inf.id,'C',1);uiInspect(h,a);assert(h.w.document.querySelector('#inspect').textContent.includes('Feuerschutz 2'));h.click('#inspect [data-act="dc-ability"]');uiChoose(h,c=>c.target===ally.uid);uiChoose(h,c=>c.target===t.uid);assert(e.player(0).flags.tacCover);assert.equal(e.player(0).ap,29);assert.equal(h.errors.length,0);h.dom.window.close();
