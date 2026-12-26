@@ -41116,13 +41116,13 @@
    "type": "Einheit",
    "nation": "Averon",
    "rarity": "bronze",
-   "source_record_sha256": "a6a72456da1e1a2cf0e6e224e4c848b5a204c395a94dfaec2d09d86a671e8681",
+   "source_record_sha256": "9d4c8428280fa39fc53f6969d1aec418e7ee91080e11332ce7ce6428ea95d1aa",
    "kurz": "Keine Sonderfähigkeit.",
    "keywords": [],
    "printed_stats": {
     "ap": 1,
-    "atk": 2,
-    "def": 2,
+    "atk": 1,
+    "def": 3,
     "tags": [
      "einheit",
      "infanterie"
@@ -41140,7 +41140,7 @@
     "tex_seed": 1751636028
    },
    "renderer": "0f4cbe6e73eb7f5b987e4e184f650b17d5525257eb5e873ea015d1ea5eaf9ef3",
-   "output_sha256": "d68fe553d6a4aa6d4d71c1ab5be0cf011d09f8ae2d9c11e0f07717ede923df5f",
+   "output_sha256": "6a9cbd33f0c98de95086e1a9e9d9a8a6919f20c97c5f0a763c951efd29615b56",
    "thumb": "faces-v2-thumb/dc_np_averon_buergerwehr_averon.webp"
   },
   {
@@ -44008,15 +44008,15 @@
    "type": "Einheit",
    "nation": "Vesper",
    "rarity": "bronze",
-   "source_record_sha256": "da3a9d31b32f37794bd16adb6ad4db68c354fd656efc4c432b5219a6e690a2ec",
+   "source_record_sha256": "e92fa76e7b073961f85333d2e79f419ef3ba70f5674ebc1a2889c7db0c8f5260",
    "kurz": "Überfall: +1 Schaden beim Angriff; im Nebelfeld trifft ihr Gegenschlag mit +1.",
    "keywords": [
     "Stellungswechsel"
    ],
    "printed_stats": {
     "ap": 4,
-    "atk": 4,
-    "def": 5,
+    "atk": 5,
+    "def": 4,
     "tags": [
      "einheit",
      "panzer",
@@ -44036,7 +44036,7 @@
     "tex_seed": 909587764
    },
    "renderer": "0f4cbe6e73eb7f5b987e4e184f650b17d5525257eb5e873ea015d1ea5eaf9ef3",
-   "output_sha256": "6ed9bb26d2f4b767a4a1e450236fe746d5537e75f134dd3e76a9db0ef8b51d37",
+   "output_sha256": "8671fea0601908df6a03e07396250f9b6589557bb32550662bad755ce86423cb",
    "thumb": "faces-v2-thumb/dc_np_vesper_schattenkeil.webp"
   },
   {

@@ -89,43 +89,43 @@
   "mixed": {
    "Steinmark": {
     "games": 1260,
-    "rate": 0.457
+    "rate": 0.462
    },
    "Karsk": {
     "games": 1260,
-    "rate": 0.5857
+    "rate": 0.587
    },
    "Theryn": {
     "games": 1260,
-    "rate": 0.5857
+    "rate": 0.587
    },
    "Vael": {
     "games": 1260,
-    "rate": 0.559
+    "rate": 0.558
    },
    "Merovan": {
     "games": 1260,
-    "rate": 0.5087
+    "rate": 0.5077
    },
    "Lyr": {
     "games": 1260,
-    "rate": 0.4603
+    "rate": 0.46
    },
    "Ossaria": {
     "games": 1260,
-    "rate": 0.508
+    "rate": 0.509
    },
    "Caldris": {
     "games": 1260,
-    "rate": 0.468
+    "rate": 0.4667
    },
    "Orthea": {
     "games": 1260,
-    "rate": 0.4937
+    "rate": 0.496
    },
    "Namar": {
     "games": 1260,
-    "rate": 0.4327
+    "rate": 0.434
    },
    "Rothain": {
     "games": 1260,
@@ -133,23 +133,23 @@
    },
    "Sahr": {
     "games": 1260,
-    "rate": 0.5843
+    "rate": 0.5827
    },
    "Averon": {
     "games": 1260,
-    "rate": 0.424
+    "rate": 0.4183
    },
    "Vesper": {
     "games": 1260,
-    "rate": 0.4323
+    "rate": 0.4237
    },
    "Dargan": {
     "games": 1260,
-    "rate": 0.4383
+    "rate": 0.4417
    },
    "Eldran": {
     "games": 1260,
-    "rate": 0.48
+    "rate": 0.4827
    }
   }
  },
@@ -342,12 +342,12 @@
  "games": 57024,
  "errs": 0,
  "forced": 0,
- "seconds": 1238,
+ "seconds": 1151,
  "summary": {
   "fail": 0,
   "warn": 0,
   "watch": 27,
   "ok": 41,
-  "baseline": "v0.626"
+  "baseline": "v0.732"
  }
 }

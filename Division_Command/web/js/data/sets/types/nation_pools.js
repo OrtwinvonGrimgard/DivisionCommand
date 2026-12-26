@@ -4228,8 +4228,8 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-AVE-06",
   "art_status": "platzhalter",
   "klasse": "Infanterie",
-  "atk": 2,
-  "def": 2,
+  "atk": 1,
+  "def": 3,
   "verdeckt_ok": true
  },
  {
@@ -7102,8 +7102,8 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-VES-11",
   "art_status": "platzhalter",
   "klasse": "Panzer",
-  "atk": 4,
-  "def": 5,
+  "atk": 5,
+  "def": 4,
   "verdeckt_ok": true,
   "keywords": [
    "Stellungswechsel"
