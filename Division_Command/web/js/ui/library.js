@@ -219,7 +219,7 @@
     panzersperre: { name: 'Panzersperre', text: 'Boden-Hindernis mit Deckung. Bremst Fahrzeuge: +1 AP und −2 ATK.' },
     giftgas: { name: 'Giftgas', text: 'Luft-Token. Schadet offener, ungepanzerter Infanterie zu ihrem Zugbeginn.' },
     gasmaske: { name: 'Gasmaske', text: 'Der Träger ist immun gegen Giftgas.' },
-    leuchtmunition: { name: 'Leuchtmunition', text: 'Luft-Token. Deckt auf, löscht Nebel, verhindert Absetzen und Hinterhalt.' },
+    leuchtmunition: { name: 'Leuchtmunition', text: 'Luft-Token. Deckt auf, löscht Nebel, verhindert Tarnen und Hinterhalt.' },
     nebel: { name: 'Nebel', text: 'Luft-Token. Der Verteidiger schlägt zuerst; Aufklärungs-Trigger sind blockiert.' },
     rauch: { name: 'Rauch', text: 'Wie Nebel: verdeckt Linien, stört Zielerfassung.' },
     scharfschuetze: { name: 'Scharfschütze', text: 'Gezielter Einzelbeschuss. Oft gegen offene oder wichtige Ziele.' },

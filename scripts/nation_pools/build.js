@@ -48,9 +48,9 @@ const UNIT = {
    */
   scout: () => ({ fx: [{ code: 'AUFKLAERUNG', param: { n: 1, onEnter: true } }], t: 'Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. Fähigkeit (1 AP): erneut.', r: ['Beim Ausspielen (kostenlos): Hat der Gegner verdeckte Fronteinheiten, wählst du genau eine davon; sie wird aufgedeckt. Ohne verdeckte Ziele passiert nichts.', 'Fähigkeit „Aufklären“: Kostet 1 AP und erschöpft diese Einheit (nicht im Zug, in dem sie gelegt wurde). Wähle eine verdeckte gegnerische Fronteinheit und decke sie auf. Ohne verdeckte Ziele nicht nutzbar.'] }),
   /**
-   * Absetzen: nach einem eigenen Angriff wird die Einheit bis zum nächsten Zug verdeckt.
+   * Tarnen: nach einem eigenen Angriff wird die Einheit bis zum nächsten Zug verdeckt.
    */
-  hide: () => ({ fx: [{ code: 'RELOCATE_HIDE' }], t: 'Nach jedem eigenen Angriff verdeckt bis zu deinem nächsten Zug.', r: ['Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.', 'Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.'] }),
+  hide: () => ({ fx: [{ code: 'RELOCATE_HIDE' }], t: 'Nach jedem eigenen Angriff verdeckt bis zu deinem nächsten Zug.', r: ['Tarnen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.', 'Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.'] }),
   /**
    * Flankenschutz: benachbarte eigene Fronteinheiten erhalten +2 DEF.
    */
@@ -267,7 +267,7 @@ function applyT388(cards) {
     if (names[c.id]) c.name = names[c.id];
     if (c.typ === 'Einheit' && c.klasse === 'Artillerie' && /_[a-z]*moerser$/.test(c.id)) {
       c.effects = (c.effects || []).concat({ code: 'NML_ABILITY', param: { ap: 1, reach: 'section', ops: [{ op: 'lay', token: 'dc_tok_nebel', side: 'any' }] } });
-      c.text = nebel + ((c.effects || []).some((e) => e.code === 'RELOCATE_HIDE') ? ' Absetzen.' : '');
+      c.text = nebel + ((c.effects || []).some((e) => e.code === 'RELOCATE_HIDE') ? ' Tarnen.' : '');
       c.rules = [c.text];
     }
     if (c.id === 'dc_np_eldran_pioniere_der_grenzmark') {

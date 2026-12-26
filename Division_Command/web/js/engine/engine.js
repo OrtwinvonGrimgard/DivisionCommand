@@ -1206,7 +1206,7 @@
       // Ladungsliste etc.: allow 0 when explicit costReduce applied
       const floor = (def.typ === 'Ausrüstung' && (def.effects || []).some((e) => (e.code === 'EQUIP_STAT' && e.param && e.param.costReduce) || (e.code === 'CM' && e.param && e.param.k === 'cost'))) ? 0 : 1;
       if (def.typ === 'Soforteinsatz') return Math.max(0, cost);
-      // Schlüsselwort Heranführung: nächste Einheit in diesem Zug 1 AP weniger (mind. 1); verbraucht beim Auslegen.
+      // Schlüsselwort Aufmarsch: nächste Einheit in diesem Zug 1 AP weniger (mind. 1); verbraucht beim Auslegen.
       if (def.typ === 'Einheit' && player && player.flags && player.flags.kwHeran === this.state.turn && cost > 1) cost -= 1;
       return Math.max(floor, cost);
     }
@@ -1698,7 +1698,7 @@
       this._kwAtkBonus(inst, owner).why.forEach((w) => atkWhy.push(w));
       if (inst.flags && inst.flags.kwSich) defWhy.push('Sicherung: +' + inst.flags.kwSich + ' Verteidigung');
       if (inst.flags && inst.flags.kwZaeh) defWhy.push('Zähigkeit: +' + inst.flags.kwZaeh + ' Verteidigung');
-      if (inst.flags && inst.flags.kwOver) defWhy.push('Überlast: +1 Verteidigung');
+      if (inst.flags && inst.flags.kwOver) defWhy.push('Gewaltstoß: +1 Verteidigung');
       return {
         atk: now.atk,
         def: now.def,
@@ -2401,8 +2401,8 @@
       this._applyMech(this.player(pid));
       this._applyFuehrung(this.player(pid));
       this._applyFlankDef(this.player(pid));
-      if (this._kw(card, 'Heranführung')) { p.flags.kwHeran = this.state.turn; this._log('Heranführung: Die nächste Einheit in diesem Zug kostet 1 AP weniger (mind. 1).'); }
-      if (this._kw(card, 'Zuteilung')) { this._draw(p, 1); this._log('Zuteilung: ' + p.name + ' zieht 1 Karte.'); }
+      if (this._kw(card, 'Aufmarsch')) { p.flags.kwHeran = this.state.turn; this._log('Aufmarsch: Die nächste Einheit in diesem Zug kostet 1 AP weniger (mind. 1).'); }
+      if (this._kw(card, 'Nachschub')) { this._draw(p, 1); this._log('Nachschub: ' + p.name + ' zieht 1 Karte.'); }
       this._cmConsumeDiscount(this.defOf(card), p);
       if (!card.facedown) this._cmOnEnter(card, p);
       this._kwRecompute();
@@ -4957,7 +4957,7 @@
     
     // --- Reaktionen, Fallen und Kampf (Gegenschlag) ---
 /**
-     * Mögliche Reaktionen des Verteidigers auf einen Angriff (u. a. verdeckte Fallen, Gefechtsabbruch).
+     * Mögliche Reaktionen des Verteidigers auf einen Angriff (u. a. verdeckte Fallen, Absetzen).
      * @param {object} defender
      * @param {object} attacker
      * @param {object} target
@@ -5890,7 +5890,7 @@
         if (sfA && isInfantry(tDef) && this._nmlType(this.nmlGround(tLoc.player, tLoc.section, tLoc.row)) === 'krater') dmgToT -= 1;
       }
       dmgToT = Math.max(0, dmgToT + nml.atk);
-      // Feuerschutz reduziert nur Gegenschlag/Nebel-Erstschlag; Minen/Selbstschaden bleiben unberührt.
+      // Deckungsfeuer reduziert nur Gegenschlag/Nebel-Erstschlag; Minen/Selbstschaden bleiben unberührt.
       dmgToA=Math.max(0,dmgToA-tacCover);
       dmgToT=Math.max(0,dmgToT-tacDefense);
 
@@ -5949,7 +5949,7 @@
       if (this.state._guerrilla && !this._isDead(this.state._guerrilla)) {
         const g0 = this.state._guerrilla;
         const watched = this.state.players.some((pl) => pl.id !== g0.owner && (pl.support || []).some((s) => s && this._defHas(this.defOf(s), 'NO_FACE_DOWN')));
-        const lit = this._nmlLit(this.findInst(g0.uid)); // Leuchtmunition: kein Absetzen
+        const lit = this._nmlLit(this.findInst(g0.uid)); // Leuchtmunition: kein Tarnen
         if (!watched && !lit && this._defHas(this.defOf(g0), 'RELOCATE_HIDE')) {
           g0.facedown = true; g0.flags.hideUntilOwner = true;
         }
@@ -6138,12 +6138,12 @@
       }
       if (!(meta && meta.tag === 'abschirmung') && locOwn && locOwn.zone === 'front') {
         const guard = this._neighbors(locOwn.player, locOwn.section, locOwn.row).find((n) => n.inst && n.inst.uid !== inst.uid && !n.inst.facedown &&
-          this._kw(n.inst, 'Abschirmung') && !(n.inst.flags && n.inst.flags.kwShieldTurn === this.state.turn) && (n.inst.def || 0) > 1);
+          this._kw(n.inst, 'Auffangen') && !(n.inst.flags && n.inst.flags.kwShieldTurn === this.state.turn) && (n.inst.def || 0) > 1);
         if (guard) {
           guard.inst.flags = guard.inst.flags || {};
           guard.inst.flags.kwShieldTurn = this.state.turn;
           amount -= 1;
-          this._log('Abschirmung: ' + this.defOf(guard.inst).name + ' fängt 1 Schaden für ' + def.name + ' ab.');
+          this._log('Auffangen: ' + this.defOf(guard.inst).name + ' fängt 1 Schaden für ' + def.name + ' ab.');
           this._damage(guard.inst, 1, { tag: 'abschirmung' });
           if (this._isDead(guard.inst)) this._destroy(this.findInst(guard.inst.uid));
           this.state._lastDamage = 0;
@@ -6188,7 +6188,7 @@
      * @param {object} [meta]
      */
     _destroy(loc, meta) {
-      // t298: Einträge aus frontList() tragen keinen Spieler; Fundort nachschlagen statt still abzubrechen (Überlast u. a.).
+      // t298: Einträge aus frontList() tragen keinen Spieler; Fundort nachschlagen statt still abzubrechen (Gewaltstoß u. a.).
       if (loc && loc.inst && !loc.player) loc = this.findInst(loc.inst.uid);
       if (!loc || !loc.inst || !loc.player) return;
       if (loc.inst && this._isDiploImmune(loc.inst) && !(meta && meta.tag === 'schattenspiele')) {
@@ -6994,7 +6994,7 @@
       const loc = this.findInst(inst.uid);
       if (!loc || loc.zone !== 'front') return out;
       const add = (n, w) => { out.total += n; out.why.push(w); };
-      if (this._kw(inst, 'Überlast')) add(2, 'Überlast: +2 Angriff');
+      if (this._kw(inst, 'Gewaltstoß')) add(2, 'Gewaltstoß: +2 Angriff');
       if (this._kw(inst, 'Erbitterung')) { const n = Math.min(3, Number(owner.flags && owner.flags.kwFallen || 0)); if (n) add(n, 'Erbitterung: +' + n + ' Angriff'); }
       if (this._kw(inst, 'Staffelangriff') && this.state.active === owner.id && this.state.kwAtk && this.state.kwAtk.turn === this.state.turn &&
           this.state.kwAtk.uids.some((u) => u !== inst.uid)) add(1, 'Staffelangriff: +1 Angriff');
@@ -7012,7 +7012,7 @@
       return !!(m && this.state.turn <= m.until && !(p.front[section] && p.front[section][row]));
     }
     /**
-     * Stellungen, die Abschirmung/Entlastung spenden oder empfangen.
+     * Stellungen, die Auffangen/Entlastung spenden oder empfangen.
      * @param {object} p
      * @returns {object[]}
      */
@@ -7021,8 +7021,8 @@
       return Object.keys(p.flags.kwRelief).filter((k) => this._kwReliefAt(p, k[0], Number(k.slice(1))));
     }
 
-    /* Laufende Neuberechnung nach jeder Aktion: Sicherung, Zähigkeit, Überlast-DEF,
-       Ablösungs-Markierungen, Hinterhalt-/Platztausch-Erkennung beim Aufdecken. */
+    /* Laufende Neuberechnung nach jeder Aktion: Sicherung, Zähigkeit, Gewaltstoß-DEF,
+       Ablösungs-Markierungen, Hinterhalt-/Umgruppieren-Erkennung beim Aufdecken. */
     _kwRecompute() {
       if (!this.state || !this.state.players) return;
       this.state.players.forEach((p) => {
@@ -7038,7 +7038,7 @@
           if (inst.def == null) return;
           const sich = fl.filter((o) => o.inst.uid !== inst.uid && o.section === l.section && !o.inst.facedown && this._kw(o.inst, 'Sicherung')).length;
           const zaeh = this._kw(inst, 'Zähigkeit') ? fallen : 0;
-          const over = this._kw(inst, 'Überlast') ? 1 : 0;
+          const over = this._kw(inst, 'Gewaltstoß') ? 1 : 0;
           const delta = (sich - (inst.flags.kwSich || 0)) + (zaeh - (inst.flags.kwZaeh || 0)) + (over - (inst.flags.kwOver || 0));
           if (delta) {
             inst.defMax = Math.max(1, (inst.defMax == null ? inst.def : inst.defMax) + delta);
@@ -7049,11 +7049,11 @@
           else if (inst.flags.kwHidden) {
             inst.flags.kwHidden = false;
             if (this._kw(inst, 'Hinterhalt')) inst.flags.kwAmbushReady = true;
-            if (this._kw(inst, 'Platztausch')) { p.flags.kwSwap = p.flags.kwSwap || []; if (p.flags.kwSwap.indexOf(inst.uid) < 0) p.flags.kwSwap.push(inst.uid); }
+            if (this._kw(inst, 'Umgruppieren')) { p.flags.kwSwap = p.flags.kwSwap || []; if (p.flags.kwSwap.indexOf(inst.uid) < 0) p.flags.kwSwap.push(inst.uid); }
           }
         });
       });
-      // Platztausch-Angebot nur, wenn der Besitzer am Zug ist und nichts anderes offen ist.
+      // Umgruppieren-Angebot nur, wenn der Besitzer am Zug ist und nichts anderes offen ist.
       const act = this.player(this.state.active);
       if (!this.state.pending && act && act.flags && act.flags.kwSwap && act.flags.kwSwap.length) {
         while (act.flags.kwSwap.length) {
@@ -7064,7 +7064,7 @@
           if (!hid.length) continue;
           this.state.pending = this._sealPending({
             kind: 'kw-swap', player: act.id, uid: uid,
-            prompt: 'Platztausch: ' + this.defOf(loc.inst).name + ' mit einer eigenen verdeckten Einheit tauschen?',
+            prompt: 'Umgruppieren: ' + this.defOf(loc.inst).name + ' mit einer eigenen verdeckten Einheit tauschen?',
             choices: hid.map((l) => ({ target: l.inst.uid, label: 'Verdeckte Einheit auf ' + l.section + (l.row + 1) })).concat([{ target: 'kw:none', label: 'Nicht tauschen' }])
           });
           break;
@@ -7072,22 +7072,22 @@
       }
     }
     /**
-     * Löst einen Platztausch (Schlüsselwort) mit dem gewählten Ziel auf.
+     * Löst einen Umgruppieren (Schlüsselwort) mit dem gewählten Ziel auf.
      * @param {number} pid
      * @param {object} target
      */
     _resolveKwSwap(pid, target) {
       const pend = this.state.pending;
       this.state.pending = null;
-      if (target === 'kw:none' || !target) { this._log('Platztausch: kein Tausch.'); return { ok: true }; }
+      if (target === 'kw:none' || !target) { this._log('Umgruppieren: kein Tausch.'); return { ok: true }; }
       const a = this.findInst(pend.uid), b = this.findInst(target);
-      if (!a || !b || a.zone !== 'front' || b.zone !== 'front' || a.player.id !== pid || b.player.id !== pid || !b.inst.facedown) throw new Error('Platztausch nicht möglich');
+      if (!a || !b || a.zone !== 'front' || b.zone !== 'front' || a.player.id !== pid || b.player.id !== pid || !b.inst.facedown) throw new Error('Umgruppieren nicht möglich');
       if (this._tacAssertMove) { this._tacAssertMove(a.inst); this._tacAssertMove(b.inst); }
       if (this._tacDepart) { this._tacDepart(a.inst,false); this._tacDepart(b.inst,false); }
       const p = a.player;
       p.front[a.section][a.row] = b.inst;
       p.front[b.section][b.row] = a.inst;
-      this._log('Platztausch: ' + this.defOf(a.inst).name + ' tauscht mit einer verdeckten Einheit.');
+      this._log('Umgruppieren: ' + this.defOf(a.inst).name + ' tauscht mit einer verdeckten Einheit.');
       this._applyMech(p); this._applyFuehrung(p); this._applyFlankDef(p);
       return { ok: true };
     }
@@ -7209,9 +7209,9 @@
         }
       });
       this.frontList(this.player(pid)).forEach((l) => {
-        if (!this._kw(l.inst, 'Überlast') || l.inst.def == null) return;
-        l.inst.def = Math.max(0, l.inst.def - 1); // Überlast: nicht verhinderbar
-        this._log('Überlast: ' + this.defOf(l.inst).name + ' erleidet 1 Schaden → V ' + l.inst.def + '.');
+        if (!this._kw(l.inst, 'Gewaltstoß') || l.inst.def == null) return;
+        l.inst.def = Math.max(0, l.inst.def - 1); // Gewaltstoß: nicht verhinderbar
+        this._log('Gewaltstoß: ' + this.defOf(l.inst).name + ' erleidet 1 Schaden → V ' + l.inst.def + '.');
         if (this._isDead(l.inst)) this._destroy(this.findInst(l.inst.uid));
       });
       const cur = this.player(pid);

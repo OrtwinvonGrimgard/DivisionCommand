@@ -11,9 +11,9 @@
   Object.assign(g.DCEngine.PENDING_META, {
     'tac-aura-section': {title:'Glaubensbanner: eigenen Abschnitt für Infanterie +1 DEF festlegen',pick:'section',needs:true},
     'tac-interdict': {title:'Anmarschstörung: gegnerischen Abschnitt wählen (+1 AP beim nächsten Einsatz)',pick:'section',needs:true},
-    'tac-cover-ally': {title:'Feuerschutz 2: offenen unmittelbaren Nachbarn wählen',pick:'card',needs:true},
-    'tac-cover-target': {title:'Feuerschutz 2: gemeinsames legales Angriffsziel wählen',pick:'card',needs:true},
-    'tac-break': {title:'Gefechtsabbruch: 1 AP; danach Angriffsverbot bis Ende deines nächsten Zuges',pick:'slot',needs:true},
+    'tac-cover-ally': {title:'Deckungsfeuer 2: offenen unmittelbaren Nachbarn wählen',pick:'card',needs:true},
+    'tac-cover-target': {title:'Deckungsfeuer 2: gemeinsames legales Angriffsziel wählen',pick:'card',needs:true},
+    'tac-break': {title:'Absetzen: 1 AP; danach Angriffsverbot bis Ende deines nächsten Zuges',pick:'slot',needs:true},
     'tac-discard': {title:'Notdepot: 1 eigene Handkarte abwerfen (verpflichtend)',pick:'card',needs:true}
   });
   P._tacBlockedAttack = function (inst) {
@@ -91,8 +91,8 @@
     need(this._tacReady(l),'Diese Einheit könnte jetzt nicht legal angreifen');
     need(p.ap >= Number(this.rules.attack_ap || 1),'Zu wenig AP für einen legalen Angriff');
     const targets=this._tacTargets(l);
-    need(l.inst.flags.tacCoverUsedTurn !== this.state.turn,'Feuerschutz dieser Einheit schon genutzt');
-    need(!p.flags.tacCover,'Schon ein eigener Feuerschutz aktiv');
+    need(l.inst.flags.tacCoverUsedTurn !== this.state.turn,'Deckungsfeuer dieser Einheit schon genutzt');
+    need(!p.flags.tacCover,'Schon ein eigener Deckungsfeuer aktiv');
     const adj=this._tacAdjacent(l).map(s=>l.player.front[s.section][s.row]).filter(Boolean);
     const choices=adj.map(i=>this.findInst(i.uid)).filter(a=>this._tacReady(a) && this._tacTargets(a).some(t=>targets.some(x=>x.inst.uid === t.inst.uid))).map(a=>({target:a.inst.uid,label:this.defOf(a.inst).name}));
     need(choices.length,'Kein offener unmittelbarer Nachbar mit gemeinsamem legalem Ziel');
@@ -124,14 +124,14 @@
     }
     if (q.kind === 'tac-break') {
       const l=this.findInst(q.uid);
-      need(l && this._tacCanBreak(l),'Gefechtsabbruch nicht mehr zulässig');
+      need(l && this._tacCanBreak(l),'Absetzen nicht mehr zulässig');
       need(this._tacAdjacent(l,true).some(s=>s.section === chosen.slot.section && s.row === chosen.slot.row),'Kein freies unmittelbares Nachbarfeld');
       this._spend(p,1); this._tacDepart(l.inst,false);
       p.front[l.section][l.row]=null; p.front[chosen.slot.section][chosen.slot.row]=l.inst;
       l.inst.flags.tacBreakUsedTurn=this.state.turn;
       l.inst.flags.tacNoAttackUntil=this.state.turn+1;
       this.state.pending=null; this._tacOnEntry(l.inst,chosen.slot.section,l.section);
-      this._log('Gefechtsabbruch: '+this.defOf(l.inst).name+' verlegt; Angriff erst nach Ende des nächsten eigenen Zuges.');
+      this._log('Absetzen: '+this.defOf(l.inst).name+' verlegt; Angriff erst nach Ende des nächsten eigenen Zuges.');
       this._applyMech(p); this._applyFuehrung(p); this._applyFlankDef(p);
       return {ok:true};
     }
@@ -150,7 +150,7 @@
       this._spend(p,1); l.inst.flags.tacAttackSpentTurn=this.state.turn;
       l.inst.flags.tacCoverUsedTurn=this.state.turn;
       p.flags.tacCover={turn:this.state.turn,ids,positions:ids.map(id=>sig(this.findInst(id))),amount:Number((fx(this,l.inst,'TACTICAL_COVER').param || {}).amount || 2)};
-      this._log('Feuerschutz 2 bereit: nächster Angriff des gewählten Nachbarn gegen genau dieses Ziel.');
+      this._log('Deckungsfeuer 2 bereit: nächster Angriff des gewählten Nachbarn gegen genau dieses Ziel.');
     } else if (q.kind === 'tac-interdict') {
       need(fresh.choices.some(c=>c.target === a.target),'Abschnitt nicht mehr zulässig');
       this._spend(p,1); l.inst.flags.tacInterdictUsedTurn=this.state.turn;
@@ -247,10 +247,10 @@
   P.tacticalStatus = function (inst) {
     const f=inst.flags || {}, out=[];
     if (f.tacNoMoveTurn === this.state.turn) out.push('Bewegungsverbot bis Zugende (kein Angriffsverbot).');
-    if (f.tacNoAttackUntil != null && this.state.turn<=f.tacNoAttackUntil) out.push('Gefechtsabbruch: Angriffsverbot bis Ende des nächsten eigenen Zuges.');
+    if (f.tacNoAttackUntil != null && this.state.turn<=f.tacNoAttackUntil) out.push('Absetzen: Angriffsverbot bis Ende des nächsten eigenen Zuges.');
     if (f.tacAttackSpentTurn === this.state.turn) out.push('Angriff für taktische Fähigkeit verbraucht (kein tatsächlicher Angriff).');
     this.state.players.forEach(p=>{
-      const c=p.flags.tacCover; if(c && c.ids.includes(inst.uid)) out.push('Feuerschutz '+c.amount+': gebundener nächster Kampf, endet bei Feld-/Sichtbarkeitswechsel oder Zugende.');
+      const c=p.flags.tacCover; if(c && c.ids.includes(inst.uid)) out.push('Deckungsfeuer '+c.amount+': gebundener nächster Kampf, endet bei Feld-/Sichtbarkeitswechsel oder Zugende.');
       const m=p.flags.tacInterdict; if(m && m.source === inst.uid) out.push('Anmarschstörung aktiv in '+m.section+' bis nächster gegnerischer Zug endet oder erster Einheiteneinsatz.');
     }); return out;
   };

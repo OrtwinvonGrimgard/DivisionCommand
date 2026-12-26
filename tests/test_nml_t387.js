@@ -29,7 +29,7 @@ const DEFS = [
   UNIT('t_ready', 'Infanterie', ['infanterie'], { keywords: ['Gefechtsbereit'] }),
   UNIT('t_move', 'Infanterie', ['infanterie'], { keywords: ['Stellungswechsel'] }),
   UNIT('t_movetank', 'Panzer', ['panzer', 'kette'], { keywords: ['Stellungswechsel'] }),
-  UNIT('t_absetzen', 'Infanterie', ['infanterie'], { effects: [{ code: 'RELOCATE_HIDE' }], keywords: ['Absetzen'] }),
+  UNIT('t_absetzen', 'Infanterie', ['infanterie'], { effects: [{ code: 'RELOCATE_HIDE' }], keywords: ['Tarnen'] }),
 ];
 
 /** Leeres Gefecht: Spieler 0 am Zug, keine Hand, keine Unterstützung. */
@@ -306,7 +306,7 @@ for (const before of [null, 'minenfeld', 'stacheldraht', 'panzersperre']) {
   eq(eng.currentAtkDef(inf).atk, 4, 'Malus nur bis Zugende');
 }
 
-/* Leuchtmunition: überschreibt Nebel, deckt auf, kein Absetzen/Hinterhalt, eigenes Steilfeuer +1. */
+/* Leuchtmunition: überschreibt Nebel, deckt auf, kein Tarnen/Hinterhalt, eigenes Steilfeuer +1. */
 {
   const eng = game();
   const hid = L.put(eng, 1, 't_ambush', 'C', 0); hid.facedown = true; hid.flags.kwHidden = true;
@@ -324,7 +324,7 @@ for (const lit of [false, true]) {
   t.def = t.defMax = 90; a.def = a.defMax = 90;
   if (lit) lay(eng, 0, 'C', 0, 'leuchtmunition', 1);
   attack(eng, a, t);
-  eq(a.facedown, !lit, 'Absetzen ' + (lit ? 'verhindert' : 'greift'));
+  eq(a.facedown, !lit, 'Tarnen ' + (lit ? 'verhindert' : 'greift'));
 }
 
 /* Karten: Drahtverhau, Höckersperre, Gasangriff; Zielseiten und belegte Felder. */

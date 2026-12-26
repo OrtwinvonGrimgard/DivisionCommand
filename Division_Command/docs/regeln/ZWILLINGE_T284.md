@@ -32,27 +32,27 @@ Diese Karten haben gleiche Werte und gleichen Kartentext, aber verschiedene, ged
 
 | Typ / Werte | Karten (Nation: Schlüsselwörter) |
 |---|---|
-| Einheit / Infanterie 1/2/1 | Erste Welle (neutral: Staffelangriff); Sicherungstrupp (neutral: Zuteilung); Kolonne Flussrot (Rothain: Zähigkeit); Eigeninitiative-Zug (Averon: Abschirmung) |
-| Einheit / Infanterie 2/2/2 | Ablösungstrupp (Merovan: Heranführung, Stellungswechsel); Netztrupp Novaris (Averon: Gefechtsbereit); Messkette Alpha (Orthea: Staffelangriff) |
-| Einheit / Panzer 3/3/3 | Auffangkeil (Eldran: Abschirmung, Stellungswechsel); Täuschungspanzer (Vesper: Hinterhalt, Absetzen); Achsenkolonne (Merovan: Stellungswechsel) |
-| Einheit / Panzer 3/2/4 | Straßenriegel (Namar: Abschirmung, Zuteilung); Bergepanzer Caldris (Caldris: Ablösung); Fabrikpanzer Serie Neun (Vael: Zähigkeit); Talpanzer (Lyr: Hinterhalt, Absetzen) |
+| Einheit / Infanterie 1/2/1 | Erste Welle (neutral: Staffelangriff); Sicherungstrupp (neutral: Nachschub); Kolonne Flussrot (Rothain: Zähigkeit); Eigeninitiative-Zug (Averon: Auffangen) |
+| Einheit / Infanterie 2/2/2 | Ablösungstrupp (Merovan: Aufmarsch, Stellungswechsel); Netztrupp Novaris (Averon: Gefechtsbereit); Messkette Alpha (Orthea: Staffelangriff) |
+| Einheit / Panzer 3/3/3 | Auffangkeil (Eldran: Auffangen, Stellungswechsel); Täuschungspanzer (Vesper: Hinterhalt, Tarnen); Achsenkolonne (Merovan: Stellungswechsel) |
+| Einheit / Panzer 3/2/4 | Straßenriegel (Namar: Auffangen, Nachschub); Bergepanzer Caldris (Caldris: Ablösung); Fabrikpanzer Serie Neun (Vael: Zähigkeit); Talpanzer (Lyr: Hinterhalt, Tarnen) |
 | Einheit / Artillerie 3/3/2 | Dekretbatterie (Rothain: –); Maßbatterie (Karsk: Nachsetzen); Schwerpunktbatterie (Rothain: Staffelangriff); Stabsrohr Neuhoff (Rothain: Fernschuss); Lokalisierungsbatterie (Averon: Stellungswechsel) |
-| Einheit / Aufklärung 1/1/1 | Lagebild (Vael: Zuteilung); Schulrain-Läufer (Eldran: Gefechtsbereit, Zuteilung) |
-| Einheit / Aufklärung 1/1/2 | Selm-Läufer (Dargan: Heranführung); Peiltrupp (Steinmark: Zuteilung) |
-| Einheit / Aufklärung 1/1/1 | Fahrplanblick (Merovan: Stellungswechsel); Restzähler (Namar: –); Formularspäher (Caldris: Fernschuss); Namensblick (Ossaria: Zuteilung) |
-| Einheit / Aufklärung 2/2/2 | Vermessungstrupp (Steinmark: –); Frühwarntrupp (Averon: Hinterhalt, Absetzen); Glaubensmelder (Theryn: Gefechtsbereit); Zielerfasser (Vael: Heranführung) |
-| Einheit / Infanterie 2/1/2 | Kronlinie (Eldran: Sicherung); Kolonnenschützen (Merovan: Heranführung) |
-| Einheit / Infanterie 1/1/1 | Landsturm Kronfeld (Eldran: Abschirmung); Maßzug (Karsk: Nachsetzen); Vorderste Welle (Theryn: Staffelangriff); Nachfolgende Welle (Theryn: Gefechtsbereit) |
-| Einheit / Artillerie 3/2/3 | Sperrfeuerbatterie (Eldran: Zuteilung); Frühwarnbatterie (Averon: –); Schutzfeuerbatterie (Caldris: Fernschuss); Achsenfeuer (Merovan: Stellungswechsel) |
+| Einheit / Aufklärung 1/1/1 | Lagebild (Vael: Nachschub); Schulrain-Läufer (Eldran: Gefechtsbereit, Nachschub) |
+| Einheit / Aufklärung 1/1/2 | Selm-Läufer (Dargan: Aufmarsch); Peiltrupp (Steinmark: Nachschub) |
+| Einheit / Aufklärung 1/1/1 | Fahrplanblick (Merovan: Stellungswechsel); Restzähler (Namar: –); Formularspäher (Caldris: Fernschuss); Namensblick (Ossaria: Nachschub) |
+| Einheit / Aufklärung 2/2/2 | Vermessungstrupp (Steinmark: –); Frühwarntrupp (Averon: Hinterhalt, Tarnen); Glaubensmelder (Theryn: Gefechtsbereit); Zielerfasser (Vael: Aufmarsch) |
+| Einheit / Infanterie 2/1/2 | Kronlinie (Eldran: Sicherung); Kolonnenschützen (Merovan: Aufmarsch) |
+| Einheit / Infanterie 1/1/1 | Landsturm Kronfeld (Eldran: Auffangen); Maßzug (Karsk: Nachsetzen); Vorderste Welle (Theryn: Staffelangriff); Nachfolgende Welle (Theryn: Gefechtsbereit) |
+| Einheit / Artillerie 3/2/3 | Sperrfeuerbatterie (Eldran: Nachschub); Frühwarnbatterie (Averon: –); Schutzfeuerbatterie (Caldris: Fernschuss); Achsenfeuer (Merovan: Stellungswechsel) |
 | Einheit / Aufklärung 2/1/3 | Wachtturmposten (Eldran: Fernschuss); Gamsjäger (Lyr: –) |
-| Einheit / Infanterie 2/2/1 | Ablösungszug (Rothain: Heranführung); Verlegungskompanie (Merovan: Hinterhalt, Absetzen) |
-| Einheit / Aufklärung 2/2/1 | Achsenkundschafter (Rothain: Heranführung); Beobachterkette (Orthea: Zuteilung); Etappenbeobachter (Caldris: Fernschuss); Achsenbeobachter (Merovan: Platztausch, Absetzen) |
-| Einheit / Artillerie 2/2/1 | Netzmörser (Averon: Durchschlag); Schiffsmörser (Namar: Zuteilung) |
-| Einheit / Aufklärung 1/1/1 | Sensordrohne (Averon: Zuteilung); Leistungsmesser (Karsk: Gefechtsbereit); Biometrie-Melder (Caldris: –); Wegkundschafter (Merovan: Heranführung); Hafenlotse (Namar: Fernschuss); Navigator (Sahr: Stellungswechsel) |
-| Einheit / Infanterie 1/1/2 | Kreuzpeilungstrupp (Orthea: Nachsetzen); Schuldner-Kompanie (Dargan: Heranführung) |
+| Einheit / Infanterie 2/2/1 | Ablösungszug (Rothain: Aufmarsch); Verlegungskompanie (Merovan: Hinterhalt, Tarnen) |
+| Einheit / Aufklärung 2/2/1 | Achsenkundschafter (Rothain: Aufmarsch); Beobachterkette (Orthea: Nachschub); Etappenbeobachter (Caldris: Fernschuss); Achsenbeobachter (Merovan: Umgruppieren, Tarnen) |
+| Einheit / Artillerie 2/2/1 | Netzmörser (Averon: Durchschlag); Schiffsmörser (Namar: Nachschub) |
+| Einheit / Aufklärung 1/1/1 | Sensordrohne (Averon: Nachschub); Leistungsmesser (Karsk: Gefechtsbereit); Biometrie-Melder (Caldris: –); Wegkundschafter (Merovan: Aufmarsch); Hafenlotse (Namar: Fernschuss); Navigator (Sahr: Stellungswechsel) |
+| Einheit / Infanterie 1/1/2 | Kreuzpeilungstrupp (Orthea: Nachsetzen); Schuldner-Kompanie (Dargan: Aufmarsch) |
 | Einheit / Panzer 3/3/4 | Messpanzer (Orthea: Durchschlag); Handelswagen (Sahr: Stellungswechsel) |
-| Einheit / Infanterie 2/1/3 | Unsichtbare Wache (Vesper: Hinterhalt, Absetzen); Garnison Weg Sieben (Merovan: Sicherung); Handelsfrontmiliz (Sahr: Zuteilung) |
+| Einheit / Infanterie 2/1/3 | Unsichtbare Wache (Vesper: Hinterhalt, Tarnen); Garnison Weg Sieben (Merovan: Sicherung); Handelsfrontmiliz (Sahr: Nachschub) |
 | Einheit / Aufklärung 1/1/2 | Überwachungsposten (Vesper: Stellungswechsel); Buchprüfer (Dargan: –) |
-| Einheit / Infanterie 3/2/3 | Schildträger (Caldris: –); Keilhaltzug (Merovan: Heranführung) |
-| Einheit / Aufklärung 2/1/2 | Sanitätsaufklärer (Caldris: –); Konvoiaufklärer (Namar: Zuteilung) |
+| Einheit / Infanterie 3/2/3 | Schildträger (Caldris: –); Keilhaltzug (Merovan: Aufmarsch) |
+| Einheit / Aufklärung 2/1/2 | Sanitätsaufklärer (Caldris: –); Konvoiaufklärer (Namar: Nachschub) |
 | Einheit / Panzer 4/4/4 | Reliquienpanzer (Theryn: Staffelangriff); Materialkeil (Vael: Durchschlag); Felskeil (Lyr: Zähigkeit) |

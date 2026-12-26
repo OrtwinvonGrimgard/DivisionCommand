@@ -18,7 +18,7 @@
   "after": "Kann jeden Frontabschnitt angreifen.",
   "words": [
    "Gefechtsbereit",
-   "Zuteilung"
+   "Nachschub"
   ],
   "converted": [
    "+2 ATK im Zug des Ausspielens."
@@ -43,7 +43,7 @@
   "after": "Kann jeden Frontabschnitt angreifen.",
   "words": [
    "Gefechtsbereit",
-   "Überlast"
+   "Gewaltstoß"
   ],
   "converted": [
    "+2 ATK im Zug des Ausspielens; erleidet danach 1 Schaden."
@@ -67,7 +67,7 @@
   "before": "Beim Ausspielen: ziehe 1 Karte.",
   "after": "",
   "words": [
-   "Zuteilung"
+   "Nachschub"
   ],
   "converted": [
    "Beim Ausspielen: ziehe 1 Karte."
@@ -79,7 +79,7 @@
   "before": "+2 ATK. Am Zugende erleidet diese Einheit 1 Schaden.",
   "after": "+2 ATK.",
   "words": [
-   "Überlast"
+   "Gewaltstoß"
   ],
   "converted": [
    "Am Zugende erleidet diese Einheit 1 Schaden."
@@ -91,7 +91,7 @@
   "before": "Beim Ausspielen: ziehe 1. Einheiten hier +1 DEF; einmal/Zug: negiere 1 Schaden, wenn mindestens eine Einheit verdeckt liegt.",
   "after": "Einmal/Zug: negiere 1 Schaden, wenn mindestens eine Einheit verdeckt liegt.",
   "words": [
-   "Zuteilung",
+   "Nachschub",
    "Sicherung"
   ],
   "converted": [
@@ -105,7 +105,7 @@
   "before": "Beim Ausspielen: ziehe 1. Einheiten hier +1 DEF. Einmal/Zug: eine Einheit, die diesen Zug Schaden verursacht hat, +1 ATK.",
   "after": "Einmal/Zug: eine Einheit, die diesen Zug Schaden verursacht hat, +1 ATK.",
   "words": [
-   "Zuteilung",
+   "Nachschub",
    "Sicherung"
   ],
   "converted": [
@@ -132,8 +132,8 @@
   "before": "Beim Ausspielen: ziehe 1; nächste Einheit kostet 1 weniger (min. 1).",
   "after": "",
   "words": [
-   "Zuteilung",
-   "Heranführung"
+   "Nachschub",
+   "Aufmarsch"
   ],
   "converted": [
    "Beim Ausspielen: ziehe 1;",
@@ -146,7 +146,7 @@
   "before": "Beim Ausspielen: ziehe 1; Einheiten hier kosten diesen Zug 1 weniger (min. 1).",
   "after": "Einheiten hier kosten diesen Zug 1 weniger (min. 1).",
   "words": [
-   "Zuteilung",
+   "Nachschub",
    "Staffelangriff"
   ],
   "converted": [
@@ -172,7 +172,7 @@
   "before": "Beim Ausspielen: ziehe 1; Abschnitt +1 DEF; Feind kann dich nicht als Unterstützung stehlen.",
   "after": "Feind kann dich nicht als Unterstützung stehlen.",
   "words": [
-   "Zuteilung",
+   "Nachschub",
    "Sicherung"
   ],
   "converted": [
@@ -223,7 +223,7 @@
   "before": "Eigene Infanterie im Abschnitt hat +1 ATK. Am Zugende erleidet diese Einheit 1 Schaden.",
   "after": "Eigene Infanterie im Abschnitt hat +1 ATK.",
   "words": [
-   "Überlast"
+   "Gewaltstoß"
   ],
   "converted": [
    "Am Zugende erleidet diese Einheit 1 Schaden."
@@ -235,7 +235,7 @@
   "before": "+1 ATK beim Angriff. Erleidet danach 1 Schaden. Wenn dadurch zerstört: ziehe 1 (System lernt).",
   "after": "Wenn dadurch zerstört: ziehe 1 (System lernt).",
   "words": [
-   "Überlast"
+   "Gewaltstoß"
   ],
   "converted": [
    "+1 ATK beim Angriff. Erleidet danach 1 Schaden."
@@ -247,7 +247,7 @@
   "before": "Beim Ausspielen: ziehe 1.",
   "after": "",
   "words": [
-   "Zuteilung"
+   "Nachschub"
   ],
   "converted": [
    "Beim Ausspielen: ziehe 1."
@@ -271,7 +271,7 @@
   "before": "Beim Ausspielen: ziehe 1; +1 DEF bis Zugende.",
   "after": "+1 DEF bis Zugende.",
   "words": [
-   "Zuteilung"
+   "Nachschub"
   ],
   "converted": [
    "Beim Ausspielen: ziehe 1;"
@@ -332,7 +332,7 @@
   "after": "",
   "words": [
    "Gefechtsbereit",
-   "Überlast"
+   "Gewaltstoß"
   ],
   "converted": [
    "+2 ATK im Zug des Ausspielens. Erleidet danach 1 Schaden."
@@ -356,7 +356,7 @@
   "before": "Beim Ausspielen: ziehe 1. [Olivkeil]",
   "after": "",
   "words": [
-   "Zuteilung"
+   "Nachschub"
   ],
   "converted": [
    "Beim Ausspielen: ziehe 1. [Olivkeil]"
@@ -392,7 +392,7 @@
   "before": "Beim Ausspielen: ziehe 1. [Kronland-Panzer]",
   "after": "",
   "words": [
-   "Zuteilung"
+   "Nachschub"
   ],
   "converted": [
    "Beim Ausspielen: ziehe 1. [Kronland-Panzer]"
@@ -404,7 +404,7 @@
   "before": "Beim Ausspielen: ziehe 1. [Hangpanzer]",
   "after": "",
   "words": [
-   "Zuteilung"
+   "Nachschub"
   ],
   "converted": [
    "Beim Ausspielen: ziehe 1. [Hangpanzer]"
@@ -416,7 +416,7 @@
   "before": "Beim Ausspielen: ziehe 1. [Wohnblock-Riegel]",
   "after": "",
   "words": [
-   "Zuteilung"
+   "Nachschub"
   ],
   "converted": [
    "Beim Ausspielen: ziehe 1. [Wohnblock-Riegel]"

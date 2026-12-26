@@ -1,9 +1,9 @@
 /**
- * t298: Lage-DEF zählt im Kampf, Überlast zerstört, Kampftext meldet nur echten Gegenschlag.
+ * t298: Lage-DEF zählt im Kampf, Gewaltstoß zerstört, Kampftext meldet nur echten Gegenschlag.
  *
  * Vor 0.619 addierte `currentAtkDef` Doktrin-DEF (Auffangen, Verteilte Stellung, Linienkrieg …) nur auf den
  * Anzeigewert; Schaden und Tod liefen über `inst.def`. Flankenschutz (FLANK_DEF) und Satelliten-Auren standen
- * doppelt in der Anzeige. Überlast/Religiöser Eifer/Zugbeginn-Kontrolle riefen `_destroy` mit `frontList`-Einträgen
+ * doppelt in der Anzeige. Gewaltstoß/Religiöser Eifer/Zugbeginn-Kontrolle riefen `_destroy` mit `frontList`-Einträgen
  * ohne Spieler auf und brachen still ab. Szenarien direkt auf der Engine wie in test_doctrine_actives_t285.js.
  * Läuft über `npm test` von der Repo-Wurzel.
  */
@@ -18,7 +18,7 @@ const BOTE = 'dc_b_parlamentsbote_722'; // Eldran 1/2 (Playtest mwmhnwd9 Eintrag
 const GASSE = 'dc_b_gassenmelder_744';
 const PFAD = 'dc_b_pfadwaechter_226'; // Lyr 1/3
 const SCHILD = 'dc_b_passhaus_schild_72';
-const LAUERND = 'dc_np_lyr_lauernde_schuetzen'; // Lyr 3/1, Überlast (Playtest Eintrag 53/54)
+const LAUERND = 'dc_np_lyr_lauernde_schuetzen'; // Lyr 3/1, Gewaltstoß (Playtest Eintrag 53/54)
 const INF = 'dc_eh_freiwilligenzug'; // 2/2 Infanterie
 const KOMMANDO = 'dc_eh_kommando'; // FLANK_DEF: Nachbarn +2 DEF
 
@@ -190,31 +190,31 @@ const lastEvents = (eng, n) => (eng.state.events || []).slice(-(n || 6)).map((e)
   console.log('ok t300 Soforteinsatz-Schaden zerstört Einheiten mit 0 DEF sofort');
 }
 
-// 6) Überlast: Playtest Eintrag 53/54 – Lauernde Schützen mit DEF 1 fallen am eigenen Zugende (vorher blieb DEF 0).
+// 6) Gewaltstoß: Playtest Eintrag 53/54 – Lauernde Schützen mit DEF 1 fallen am eigenen Zugende (vorher blieb DEF 0).
 {
   const { eng } = boot(0);
   const u = L.put(eng, 0, LAUERND, 'C', 2); L.put(eng, 1, INF, 'L', 0);
   settle(eng);
-  assert.equal(u.def, Number(eng.defOf(u).def) + 1, 'Überlast +1 DEF');
+  assert.equal(u.def, Number(eng.defOf(u).def) + 1, 'Gewaltstoß +1 DEF');
   u.def = 1;
   const r = eng.dispatch({ type: 'END_TURN', player: 0 });
   assert.ok(r.ok, r.error);
   assert.ok(!onFront(eng, u), 'Lauernde Schützen zerstört');
   assert.ok(eng.player(0).grave.some((c) => c.uid === u.uid), 'auf dem Friedhof');
-  console.log('ok t298 Überlast zerstört bei DEF 0');
+  console.log('ok t298 Gewaltstoß zerstört bei DEF 0');
 }
 
-// 7) Alle Karten mit Überlast: +2 ATK, +1 DEF, am eigenen Zugende 1 Schaden; bei DEF 1 zerstört, sonst −1.
+// 7) Alle Karten mit Gewaltstoß: +2 ATK, +1 DEF, am eigenen Zugende 1 Schaden; bei DEF 1 zerstört, sonst −1.
 {
   const w0 = L.loadGame({ quiet: true });
-  const ids = w0.DC_CATALOG.cards.filter((c) => c.typ === 'Einheit' && JSON.stringify(c.keywords || c.schluesselwoerter || c.text || '').includes('Überlast')).map((c) => c.id);
-  assert.equal(ids.length, 18, '18 Karten mit Überlast');
+  const ids = w0.DC_CATALOG.cards.filter((c) => c.typ === 'Einheit' && JSON.stringify(c.keywords || c.schluesselwoerter || c.text || '').includes('Gewaltstoß')).map((c) => c.id);
+  assert.equal(ids.length, 18, '18 Karten mit Gewaltstoß');
   ids.forEach((id) => {
     const { eng } = boot(0);
     const u = L.put(eng, 0, id, 'L', 0); L.put(eng, 1, INF, 'R', 0);
     settle(eng);
     const d = eng.defOf(u);
-    assert.ok(eng._kwAtkBonus(u, eng.player(0)).why.some((x) => /Überlast: \+2/.test(x)), d.name + ': +2 ATK');
+    assert.ok(eng._kwAtkBonus(u, eng.player(0)).why.some((x) => /Gewaltstoß: \+2/.test(x)), d.name + ': +2 ATK');
     assert.equal(u.flags.kwOver, 1, d.name + ': +1 DEF gebucht');
     const before = u.def, cm0 = Number(u.flags.cmDefBonus || 0);
     assert.ok(eng.dispatch({ type: 'END_TURN', player: 0 }).ok);
@@ -225,7 +225,7 @@ const lastEvents = (eng, n) => (eng.state.events || []).slice(-(n || 6)).map((e)
     assert.ok(e2.dispatch({ type: 'END_TURN', player: 0 }).ok);
     assert.ok(!onFront(e2, v), d.name + ': bei DEF 1 zerstört');
   });
-  console.log('ok t298 alle 18 Überlast-Karten wie im Text');
+  console.log('ok t298 alle 18 Gewaltstoß-Karten wie im Text');
 }
 
 // 8) Religiöser Eifer (Schaden am Zugende) und Zugbeginn-Kontrolle zerstören ebenfalls.

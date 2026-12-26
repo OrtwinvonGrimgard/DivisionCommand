@@ -8524,7 +8524,7 @@ window.DC_SET_TYPES["Soforteinsatz"] = [
       "soforteinsatz",
       "leuchtmunition"
     ],
-    "text": "Vor eine Einheit (1 Zug): deckt auf, löscht Nebel, kein Absetzen/Hinterhalt, dein Steilfeuer +1 ATK.",
+    "text": "Vor eine Einheit (1 Zug): deckt auf, löscht Nebel, kein Tarnen/Hinterhalt, dein Steilfeuer +1 ATK.",
     "effects": [
       {
         "code": "LAY_NML",

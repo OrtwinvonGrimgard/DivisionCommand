@@ -24,7 +24,7 @@ Ein Hindernis wirkt auf Angriffe, die durch sein Feld gehen: das Feld vor dem An
 |---|---|---|
 | Nebel | 2 Züge | Der Verteidiger schlägt zuerst. Blockiert Aufklärungs-Trigger (Aufklärung, Vorpostenmeldung). |
 | Giftgas | 2 Züge | Zu Zugbeginn erleidet offene, ungepanzerte Infanterie 1 nicht verhinderbaren Schaden und hat −1 ATK bis Zugende. Gasmaske (Ausrüstung `gasmaske`, z. B. Maskenplatte) und Panzerung schützen. |
-| Leuchtmunition | 1 Zug | Hebt Nebel auf, deckt die verdeckte Einheit dahinter auf, verhindert Absetzen und Hinterhalt. Eigenes Steilfeuer auf das Feld +1 ATK. |
+| Leuchtmunition | 1 Zug | Hebt Nebel auf, deckt die verdeckte Einheit dahinter auf, verhindert Tarnen und Hinterhalt. Eigenes Steilfeuer auf das Feld +1 ATK. |
 
 ## Räumen und Karten
 

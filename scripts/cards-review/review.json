@@ -2016,7 +2016,7 @@
     "def": 3,
     "ap": 2,
     "keywords": [
-     "Abschirmung"
+     "Auffangen"
     ],
     "target": null
    },
@@ -2061,7 +2061,7 @@
     "def": 2,
     "ap": 3,
     "keywords": [
-     "Heranführung"
+     "Aufmarsch"
     ],
     "target": null
    },
@@ -2137,7 +2137,7 @@
     "def": 5,
     "ap": 3,
     "keywords": [
-     "Platztausch"
+     "Umgruppieren"
     ],
     "target": null
    },
@@ -2176,7 +2176,7 @@
     "def": 1,
     "ap": 1,
     "keywords": [
-     "Abschirmung"
+     "Auffangen"
     ],
     "target": null
    },
@@ -2260,7 +2260,7 @@
     "def": 2,
     "ap": 2,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -2299,7 +2299,7 @@
     "def": 2,
     "ap": 3,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -2344,7 +2344,7 @@
     "def": 3,
     "ap": 3,
     "keywords": [
-     "Heranführung"
+     "Aufmarsch"
     ],
     "target": null
    },
@@ -2422,7 +2422,7 @@
     "def": 1,
     "ap": 1,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -2504,7 +2504,7 @@
     "def": 3,
     "ap": 2,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -2904,7 +2904,7 @@
     "def": 4,
     "ap": 4,
     "keywords": [
-     "Überlast"
+     "Gewaltstoß"
     ],
     "target": null
    },
@@ -3179,8 +3179,8 @@
     "def": 1,
     "ap": 2,
     "keywords": [
-     "Überlast",
-     "Zuteilung"
+     "Gewaltstoß",
+     "Nachschub"
     ],
     "target": null
    },
@@ -3264,7 +3264,7 @@
     "def": 2,
     "ap": 2,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -3336,7 +3336,7 @@
     "def": 2,
     "ap": 3,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -3379,7 +3379,7 @@
     "def": 3,
     "ap": 3,
     "keywords": [
-     "Überlast"
+     "Gewaltstoß"
     ],
     "target": null
    },
@@ -3736,7 +3736,7 @@
     "def": 3,
     "ap": 2,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -3816,7 +3816,7 @@
     "def": 4,
     "ap": 3,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -3975,7 +3975,7 @@
     "def": 3,
     "ap": 2,
     "keywords": [
-     "Heranführung"
+     "Aufmarsch"
     ],
     "target": null
    },
@@ -4131,7 +4131,7 @@
     "def": 3,
     "ap": 1,
     "keywords": [
-     "Abschirmung"
+     "Auffangen"
     ],
     "target": null
    },
@@ -4440,7 +4440,7 @@
     "def": 2,
     "ap": 2,
     "keywords": [
-     "Heranführung",
+     "Aufmarsch",
      "Stellungswechsel"
     ],
     "target": null
@@ -4474,7 +4474,7 @@
     "def": 4,
     "ap": 2,
     "keywords": [
-     "Heranführung",
+     "Aufmarsch",
      "Stellungswechsel"
     ],
     "target": null
@@ -4676,7 +4676,7 @@
     "def": 3,
     "ap": 2,
     "keywords": [
-     "Heranführung"
+     "Aufmarsch"
     ],
     "target": null
    },
@@ -4797,7 +4797,7 @@
     "def": 4,
     "ap": 3,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -5274,7 +5274,7 @@
     "def": 3,
     "ap": 2,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -5476,7 +5476,7 @@
     "def": 2,
     "ap": 2,
     "keywords": [
-     "Abschirmung"
+     "Auffangen"
     ],
     "target": null
    },
@@ -5804,7 +5804,7 @@
     "def": 2,
     "ap": 1,
     "keywords": [
-     "Abschirmung"
+     "Auffangen"
     ],
     "target": null
    },
@@ -5921,7 +5921,7 @@
     "def": 4,
     "ap": 3,
     "keywords": [
-     "Abschirmung"
+     "Auffangen"
     ],
     "target": null
    },
@@ -6000,7 +6000,7 @@
     "def": 4,
     "ap": 2,
     "keywords": [
-     "Abschirmung"
+     "Auffangen"
     ],
     "target": null
    },
@@ -6121,7 +6121,7 @@
     "def": 3,
     "ap": 2,
     "keywords": [
-     "Heranführung"
+     "Aufmarsch"
     ],
     "target": null
    },
@@ -6615,7 +6615,7 @@
     "def": 4,
     "ap": 5,
     "keywords": [
-     "Abschirmung"
+     "Auffangen"
     ],
     "target": null
    },
@@ -6688,7 +6688,7 @@
     "ap": 5,
     "keywords": [
      "Zähigkeit",
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -7096,7 +7096,7 @@
     "def": 4,
     "ap": 3,
     "keywords": [
-     "Abschirmung"
+     "Auffangen"
     ],
     "target": null
    },
@@ -7537,7 +7537,7 @@
     "ap": 3,
     "keywords": [
      "Gefechtsbereit",
-     "Überlast"
+     "Gewaltstoß"
     ],
     "target": null
    },
@@ -7777,7 +7777,7 @@
     "def": 3,
     "ap": 3,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -8135,7 +8135,7 @@
     "def": 3,
     "ap": 3,
     "keywords": [
-     "Abschirmung"
+     "Auffangen"
     ],
     "target": null
    },
@@ -8611,7 +8611,7 @@
     "ap": 5,
     "keywords": [
      "Zähigkeit",
-     "Überlast"
+     "Gewaltstoß"
     ],
     "target": null
    },
@@ -8683,7 +8683,7 @@
     "def": 3,
     "ap": 3,
     "keywords": [
-     "Abschirmung",
+     "Auffangen",
      "Stellungswechsel"
     ],
     "target": null
@@ -8726,7 +8726,7 @@
     "def": 3,
     "ap": 3,
     "keywords": [
-     "Abschirmung"
+     "Auffangen"
     ],
     "target": null
    },
@@ -8843,7 +8843,7 @@
     "def": 4,
     "ap": 3,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -9773,7 +9773,7 @@
     "def": 4,
     "ap": 3,
     "keywords": [
-     "Abschirmung"
+     "Auffangen"
     ],
     "target": null
    },
@@ -9886,7 +9886,7 @@
     "def": 3,
     "ap": 2,
     "keywords": [
-     "Abschirmung",
+     "Auffangen",
      "Stellungswechsel"
     ],
     "target": null
@@ -10005,7 +10005,7 @@
     "def": 6,
     "ap": 3,
     "keywords": [
-     "Abschirmung"
+     "Auffangen"
     ],
     "target": null
    },
@@ -10038,8 +10038,8 @@
     "def": 7,
     "ap": 3,
     "keywords": [
-     "Abschirmung",
-     "Zuteilung"
+     "Auffangen",
+     "Nachschub"
     ],
     "target": null
    },
@@ -10118,7 +10118,7 @@
     "def": 4,
     "ap": 3,
     "keywords": [
-     "Abschirmung"
+     "Auffangen"
     ],
     "target": null
    },
@@ -10312,7 +10312,7 @@
     "def": 4,
     "ap": 3,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -10552,7 +10552,7 @@
     "def": 5,
     "ap": 3,
     "keywords": [
-     "Abschirmung"
+     "Auffangen"
     ],
     "target": null
    },
@@ -10631,7 +10631,7 @@
     "def": 5,
     "ap": 3,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -10980,8 +10980,8 @@
     "def": 3,
     "ap": 4,
     "keywords": [
-     "Abschirmung",
-     "Zuteilung"
+     "Auffangen",
+     "Nachschub"
     ],
     "target": null
    },
@@ -11473,9 +11473,9 @@
     "def": 4,
     "ap": 4,
     "keywords": [
-     "Platztausch",
+     "Umgruppieren",
      "Indirektes Feuer",
-     "Absetzen"
+     "Tarnen"
     ],
     "target": null
    },
@@ -11641,7 +11641,7 @@
     "def": 1,
     "ap": 3,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -12398,7 +12398,7 @@
     "ap": 5,
     "keywords": [
      "Gefechtsbereit",
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -12716,7 +12716,7 @@
     "ap": 5,
     "keywords": [
      "Gefechtsbereit",
-     "Überlast"
+     "Gewaltstoß"
     ],
     "target": null
    },
@@ -12798,7 +12798,7 @@
     "def": 2,
     "ap": 3,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -12832,7 +12832,7 @@
     "ap": 4,
     "keywords": [
      "Nachsetzen",
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -12913,7 +12913,7 @@
     "def": 3,
     "ap": 3,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -13002,7 +13002,7 @@
     "def": 2,
     "ap": 2,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -14051,7 +14051,7 @@
     "def": 3,
     "ap": 4,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -14459,7 +14459,7 @@
     "def": 3,
     "ap": 5,
     "keywords": [
-     "Zuteilung",
+     "Nachschub",
      "Fernschuss"
     ],
     "target": null
@@ -14820,7 +14820,7 @@
     "def": 3,
     "ap": 3,
     "keywords": [
-     "Zuteilung",
+     "Nachschub",
      "Stellungswechsel"
     ],
     "target": null
@@ -14954,7 +14954,7 @@
     "def": 2,
     "ap": 2,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -15065,7 +15065,7 @@
     "def": 4,
     "ap": 3,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -15107,7 +15107,7 @@
     "def": 3,
     "ap": 4,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -15348,7 +15348,7 @@
     "def": 3,
     "ap": 4,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -15379,7 +15379,7 @@
     "def": 4,
     "ap": 3,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -16098,7 +16098,7 @@
     "def": 2,
     "ap": 3,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -16170,7 +16170,7 @@
     "ap": 4,
     "keywords": [
      "Fernschuss",
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -16529,7 +16529,7 @@
     "def": 3,
     "ap": 3,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -16654,7 +16654,7 @@
     "def": 2,
     "ap": 2,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -16966,7 +16966,7 @@
     "def": 1,
     "ap": 2,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -17037,7 +17037,7 @@
     "def": 1,
     "ap": 1,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -17078,7 +17078,7 @@
     "def": 1,
     "ap": 1,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -17269,7 +17269,7 @@
     "def": 1,
     "ap": 2,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -17462,8 +17462,8 @@
     "def": 2,
     "ap": 1,
     "keywords": [
-     "Heranführung",
-     "Zuteilung"
+     "Aufmarsch",
+     "Nachschub"
     ],
     "target": null
    },
@@ -17497,7 +17497,7 @@
     "ap": 2,
     "keywords": [
      "Gefechtsbereit",
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -17539,7 +17539,7 @@
     "def": 2,
     "ap": 2,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -17572,7 +17572,7 @@
     "def": 2,
     "ap": 2,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -17615,7 +17615,7 @@
     "ap": 2,
     "keywords": [
      "Gefechtsbereit",
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -17905,7 +17905,7 @@
     "def": 2,
     "ap": 2,
     "keywords": [
-     "Heranführung"
+     "Aufmarsch"
     ],
     "target": null
    },
@@ -17938,7 +17938,7 @@
     "def": 3,
     "ap": 2,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -17980,7 +17980,7 @@
     "def": 1,
     "ap": 1,
     "keywords": [
-     "Heranführung"
+     "Aufmarsch"
     ],
     "target": null
    },
@@ -18054,7 +18054,7 @@
     "ap": 2,
     "keywords": [
      "Gefechtsbereit",
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -18087,7 +18087,7 @@
     "def": 3,
     "ap": 2,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -18121,7 +18121,7 @@
     "ap": 1,
     "keywords": [
      "Gefechtsbereit",
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -18163,7 +18163,7 @@
     "def": 2,
     "ap": 2,
     "keywords": [
-     "Heranführung"
+     "Aufmarsch"
     ],
     "target": null
    },
@@ -18239,7 +18239,7 @@
     "def": 3,
     "ap": 2,
     "keywords": [
-     "Heranführung"
+     "Aufmarsch"
     ],
     "target": null
    },
@@ -18567,7 +18567,7 @@
     "def": 3,
     "ap": 2,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -18609,7 +18609,7 @@
     "def": 1,
     "ap": 1,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -18651,7 +18651,7 @@
     "def": 2,
     "ap": 2,
     "keywords": [
-     "Heranführung"
+     "Aufmarsch"
     ],
     "target": null
    },
@@ -18693,7 +18693,7 @@
     "def": 2,
     "ap": 2,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -18726,8 +18726,8 @@
     "def": 3,
     "ap": 2,
     "keywords": [
-     "Heranführung",
-     "Zuteilung"
+     "Aufmarsch",
+     "Nachschub"
     ],
     "target": null
    },
@@ -18930,7 +18930,7 @@
     "def": 1,
     "ap": 1,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -19011,8 +19011,8 @@
     "def": 2,
     "ap": 2,
     "keywords": [
-     "Heranführung",
-     "Zuteilung"
+     "Aufmarsch",
+     "Nachschub"
     ],
     "target": null
    },
@@ -19207,7 +19207,7 @@
     "def": 3,
     "ap": 2,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -19249,7 +19249,7 @@
     "def": 1,
     "ap": 1,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -19364,7 +19364,7 @@
     "def": 3,
     "ap": 2,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -19593,7 +19593,7 @@
     "keywords": [
      "Hinterhalt",
      "Staffelangriff",
-     "Absetzen"
+     "Tarnen"
     ],
     "target": null
    },
@@ -19640,7 +19640,7 @@
     "def": 9,
     "ap": 5,
     "keywords": [
-     "Abschirmung"
+     "Auffangen"
     ],
     "target": null
    },
@@ -19679,7 +19679,7 @@
     "def": 3,
     "ap": 3,
     "keywords": [
-     "Heranführung"
+     "Aufmarsch"
     ],
     "target": null
    },
@@ -19835,7 +19835,7 @@
     "def": 3,
     "ap": 4,
     "keywords": [
-     "Überlast"
+     "Gewaltstoß"
     ],
     "target": null
    },
@@ -20040,7 +20040,7 @@
     "def": 3,
     "ap": 4,
     "keywords": [
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -20211,7 +20211,7 @@
     "def": 4,
     "ap": 3,
     "keywords": [
-     "Abschirmung"
+     "Auffangen"
     ],
     "target": null
    },
@@ -20254,7 +20254,7 @@
     "def": 3,
     "ap": 4,
     "keywords": [
-     "Abschirmung"
+     "Auffangen"
     ],
     "target": null
    },
@@ -20298,7 +20298,7 @@
     "ap": 3,
     "keywords": [
      "Erbitterung",
-     "Überlast"
+     "Gewaltstoß"
     ],
     "target": null
    },
@@ -20340,7 +20340,7 @@
     "def": 4,
     "ap": 3,
     "keywords": [
-     "Zuteilung",
+     "Nachschub",
      "Sicherung"
     ],
     "target": null
@@ -20383,7 +20383,7 @@
     "def": 3,
     "ap": 4,
     "keywords": [
-     "Abschirmung",
+     "Auffangen",
      "Durchschlag"
     ],
     "target": null
@@ -20470,7 +20470,7 @@
     "def": 4,
     "ap": 3,
     "keywords": [
-     "Zuteilung",
+     "Nachschub",
      "Sicherung"
     ],
     "target": null
@@ -20596,8 +20596,8 @@
     "def": 3,
     "ap": 3,
     "keywords": [
-     "Zuteilung",
-     "Heranführung"
+     "Nachschub",
+     "Aufmarsch"
     ],
     "target": null
    },
@@ -20712,7 +20712,7 @@
     "ap": 3,
     "keywords": [
      "Durchschlag",
-     "Abschirmung"
+     "Auffangen"
     ],
     "target": null
    },
@@ -20747,7 +20747,7 @@
     "ap": 4,
     "keywords": [
      "Sicherung",
-     "Heranführung"
+     "Aufmarsch"
     ],
     "target": null
    },
@@ -20823,7 +20823,7 @@
     "def": 3,
     "ap": 3,
     "keywords": [
-     "Zuteilung",
+     "Nachschub",
      "Staffelangriff"
     ],
     "target": null
@@ -21025,7 +21025,7 @@
     "def": 4,
     "ap": 3,
     "keywords": [
-     "Heranführung",
+     "Aufmarsch",
      "Nachsetzen"
     ],
     "target": null
@@ -21067,7 +21067,7 @@
     "def": 3,
     "ap": 3,
     "keywords": [
-     "Zuteilung",
+     "Nachschub",
      "Sicherung"
     ],
     "target": null
@@ -21101,7 +21101,7 @@
     "def": 4,
     "ap": 4,
     "keywords": [
-     "Heranführung",
+     "Aufmarsch",
      "Stellungswechsel"
     ],
     "target": null
@@ -21215,7 +21215,7 @@
     "ap": 4,
     "keywords": [
      "Durchschlag",
-     "Zuteilung"
+     "Nachschub"
     ],
     "target": null
    },
@@ -21379,8 +21379,8 @@
     "def": 4,
     "ap": 3,
     "keywords": [
-     "Abschirmung",
-     "Zuteilung"
+     "Auffangen",
+     "Nachschub"
     ],
     "target": null
    },
@@ -21422,7 +21422,7 @@
    "entfallen": [
     "Beim Ausspielen: Feind −1 ATK",
     "stirbt eigene: Untersuchung — ziehe 1.",
-    "Schlüsselwort Zuteilung (max. 2 Grundwörter je Karte)"
+    "Schlüsselwort Nachschub (max. 2 Grundwörter je Karte)"
    ],
    "text_geaendert": true,
    "mechanik_geaendert": false,
@@ -21583,7 +21583,7 @@
     "ap": 3,
     "keywords": [
      "Nachsetzen",
-     "Heranführung"
+     "Aufmarsch"
     ],
     "target": null
    },
@@ -70541,7 +70541,7 @@
    "modus": "generiert-geprüft",
    "flags": [],
    "vorher": {
-    "text": "Feuerschutz 2 (1 AP; verbraucht den Angriff dieser Einheit): Nur in deinem Zug, einmal pro Zug, wenn diese offene Einheit jetzt legal angreifen könnte. Wähle eine andere offene eigene Fronteinheit auf einem benachbarten Feld derselben Reihe und eine offene gegnerische Fronteinheit, die beide jetzt legal angreifen könnten. Beim nächsten Angriff der gewählten eigenen Einheit gegen genau dieses Ziel in diesem Zug verursacht dessen Gegenschlag beziehungsweise Nebel-Erstschlag 2 Schaden weniger, mindestens 0; andere Schadensquellen bleiben unverändert. Der Schutz wird bei Kampfbeginn verbraucht, auch wenn der Angreifer danach an einer Mine stirbt. Er endet vorher, wenn eine der drei Einheiten entfernt oder verdeckt wird, ihr Feld wechselt oder dein Zug endet. Kein eigener Schaden durch die Schutzhandlung. Höchstens ein Feuerschutz gleichzeitig pro Seite; nicht stapelbar.",
+    "text": "Deckungsfeuer 2 (1 AP; verbraucht den Angriff dieser Einheit): Nur in deinem Zug, einmal pro Zug, wenn diese offene Einheit jetzt legal angreifen könnte. Wähle eine andere offene eigene Fronteinheit auf einem benachbarten Feld derselben Reihe und eine offene gegnerische Fronteinheit, die beide jetzt legal angreifen könnten. Beim nächsten Angriff der gewählten eigenen Einheit gegen genau dieses Ziel in diesem Zug verursacht dessen Gegenschlag beziehungsweise Nebel-Erstschlag 2 Schaden weniger, mindestens 0; andere Schadensquellen bleiben unverändert. Der Schutz wird bei Kampfbeginn verbraucht, auch wenn der Angreifer danach an einer Mine stirbt. Er endet vorher, wenn eine der drei Einheiten entfernt oder verdeckt wird, ihr Feld wechselt oder dein Zug endet. Kein eigener Schaden durch die Schutzhandlung. Höchstens ein Deckungsfeuer gleichzeitig pro Seite; nicht stapelbar.",
     "effects": [
      {
       "code": "TACTICAL_COVER",
@@ -70552,7 +70552,7 @@
     ]
    },
    "nachher": {
-    "text": "Feuerschutz 2 (1 AP; verbraucht den Angriff dieser Einheit): Nur in deinem Zug, einmal pro Zug, wenn diese offene Einheit jetzt legal angreifen könnte. Wähle eine andere offene eigene Fronteinheit auf einem benachbarten Feld derselben Reihe und eine offene gegnerische Fronteinheit, die beide jetzt legal angreifen könnten. Beim nächsten Angriff der gewählten eigenen Einheit gegen genau dieses Ziel in diesem Zug verursacht dessen Gegenschlag beziehungsweise Nebel-Erstschlag 2 Schaden weniger, mindestens 0; andere Schadensquellen bleiben unverändert. Der Schutz wird bei Kampfbeginn verbraucht, auch wenn der Angreifer danach an einer Mine stirbt. Er endet vorher, wenn eine der drei Einheiten entfernt oder verdeckt wird, ihr Feld wechselt oder dein Zug endet. Kein eigener Schaden durch die Schutzhandlung. Höchstens ein Feuerschutz gleichzeitig pro Seite; nicht stapelbar.",
+    "text": "Deckungsfeuer 2 (1 AP; verbraucht den Angriff dieser Einheit): Nur in deinem Zug, einmal pro Zug, wenn diese offene Einheit jetzt legal angreifen könnte. Wähle eine andere offene eigene Fronteinheit auf einem benachbarten Feld derselben Reihe und eine offene gegnerische Fronteinheit, die beide jetzt legal angreifen könnten. Beim nächsten Angriff der gewählten eigenen Einheit gegen genau dieses Ziel in diesem Zug verursacht dessen Gegenschlag beziehungsweise Nebel-Erstschlag 2 Schaden weniger, mindestens 0; andere Schadensquellen bleiben unverändert. Der Schutz wird bei Kampfbeginn verbraucht, auch wenn der Angreifer danach an einer Mine stirbt. Er endet vorher, wenn eine der drei Einheiten entfernt oder verdeckt wird, ihr Feld wechselt oder dein Zug endet. Kein eigener Schaden durch die Schutzhandlung. Höchstens ein Deckungsfeuer gleichzeitig pro Seite; nicht stapelbar.",
     "effects": [
      {
       "code": "TACTICAL_COVER",
@@ -70576,7 +70576,7 @@
    "modus": "generiert-geprüft",
    "flags": [],
    "vorher": {
-    "text": "Feuerschutz 2 (1 AP; verbraucht den Angriff dieser Einheit): Nur in deinem Zug, einmal pro Zug, wenn diese offene Einheit jetzt legal angreifen könnte. Wähle eine andere offene eigene Fronteinheit auf einem benachbarten Feld derselben Reihe und eine offene gegnerische Fronteinheit, die beide jetzt legal angreifen könnten. Beim nächsten Angriff der gewählten eigenen Einheit gegen genau dieses Ziel in diesem Zug verursacht dessen Gegenschlag beziehungsweise Nebel-Erstschlag 2 Schaden weniger, mindestens 0; andere Schadensquellen bleiben unverändert. Der Schutz wird bei Kampfbeginn verbraucht, auch wenn der Angreifer danach an einer Mine stirbt. Er endet vorher, wenn eine der drei Einheiten entfernt oder verdeckt wird, ihr Feld wechselt oder dein Zug endet. Kein eigener Schaden durch die Schutzhandlung. Höchstens ein Feuerschutz gleichzeitig pro Seite; nicht stapelbar.",
+    "text": "Deckungsfeuer 2 (1 AP; verbraucht den Angriff dieser Einheit): Nur in deinem Zug, einmal pro Zug, wenn diese offene Einheit jetzt legal angreifen könnte. Wähle eine andere offene eigene Fronteinheit auf einem benachbarten Feld derselben Reihe und eine offene gegnerische Fronteinheit, die beide jetzt legal angreifen könnten. Beim nächsten Angriff der gewählten eigenen Einheit gegen genau dieses Ziel in diesem Zug verursacht dessen Gegenschlag beziehungsweise Nebel-Erstschlag 2 Schaden weniger, mindestens 0; andere Schadensquellen bleiben unverändert. Der Schutz wird bei Kampfbeginn verbraucht, auch wenn der Angreifer danach an einer Mine stirbt. Er endet vorher, wenn eine der drei Einheiten entfernt oder verdeckt wird, ihr Feld wechselt oder dein Zug endet. Kein eigener Schaden durch die Schutzhandlung. Höchstens ein Deckungsfeuer gleichzeitig pro Seite; nicht stapelbar.",
     "effects": [
      {
       "code": "TACTICAL_COVER",
@@ -70587,7 +70587,7 @@
     ]
    },
    "nachher": {
-    "text": "Feuerschutz 2 (1 AP; verbraucht den Angriff dieser Einheit): Nur in deinem Zug, einmal pro Zug, wenn diese offene Einheit jetzt legal angreifen könnte. Wähle eine andere offene eigene Fronteinheit auf einem benachbarten Feld derselben Reihe und eine offene gegnerische Fronteinheit, die beide jetzt legal angreifen könnten. Beim nächsten Angriff der gewählten eigenen Einheit gegen genau dieses Ziel in diesem Zug verursacht dessen Gegenschlag beziehungsweise Nebel-Erstschlag 2 Schaden weniger, mindestens 0; andere Schadensquellen bleiben unverändert. Der Schutz wird bei Kampfbeginn verbraucht, auch wenn der Angreifer danach an einer Mine stirbt. Er endet vorher, wenn eine der drei Einheiten entfernt oder verdeckt wird, ihr Feld wechselt oder dein Zug endet. Kein eigener Schaden durch die Schutzhandlung. Höchstens ein Feuerschutz gleichzeitig pro Seite; nicht stapelbar.",
+    "text": "Deckungsfeuer 2 (1 AP; verbraucht den Angriff dieser Einheit): Nur in deinem Zug, einmal pro Zug, wenn diese offene Einheit jetzt legal angreifen könnte. Wähle eine andere offene eigene Fronteinheit auf einem benachbarten Feld derselben Reihe und eine offene gegnerische Fronteinheit, die beide jetzt legal angreifen könnten. Beim nächsten Angriff der gewählten eigenen Einheit gegen genau dieses Ziel in diesem Zug verursacht dessen Gegenschlag beziehungsweise Nebel-Erstschlag 2 Schaden weniger, mindestens 0; andere Schadensquellen bleiben unverändert. Der Schutz wird bei Kampfbeginn verbraucht, auch wenn der Angreifer danach an einer Mine stirbt. Er endet vorher, wenn eine der drei Einheiten entfernt oder verdeckt wird, ihr Feld wechselt oder dein Zug endet. Kein eigener Schaden durch die Schutzhandlung. Höchstens ein Deckungsfeuer gleichzeitig pro Seite; nicht stapelbar.",
     "effects": [
      {
       "code": "TACTICAL_COVER",
@@ -70611,7 +70611,7 @@
    "modus": "generiert-geprüft",
    "flags": [],
    "vorher": {
-    "text": "Gefechtsabbruch (Reaktion, 1 AP; einmal pro gegnerischem Zug): Nachdem ein gegnerischer Angriff gegen diese offene Einheit vollständig abgewickelt wurde, einschließlich Gegenschlag und Zerstörungen, darfst du sie, falls sie überlebt hat, auf ein freies unmittelbar benachbartes Feld derselben eigenen Frontreihe versetzen. Kein Sprung über ein Feld. Sie behält Schaden, Ausrüstung, Token und Instanz-ID. Keine Heilung, kein Verdecken, kein neuer Einsatz und kein neues Eingraben. Bis zum Ende deines nächsten Zuges kann sie nicht angreifen, auch nicht durch Zusatzangriff. Ist sie gebunden oder gibt es kein freies legales Nachbarfeld, ist die Reaktion nicht möglich. Abgelehnte Reaktion kostet nichts. Nicht bei Soforteinsatzschaden oder eigenem Angriff; keine Wirkung für eine zerstörte Einheit.",
+    "text": "Absetzen (Reaktion, 1 AP; einmal pro gegnerischem Zug): Nachdem ein gegnerischer Angriff gegen diese offene Einheit vollständig abgewickelt wurde, einschließlich Gegenschlag und Zerstörungen, darfst du sie, falls sie überlebt hat, auf ein freies unmittelbar benachbartes Feld derselben eigenen Frontreihe versetzen. Kein Sprung über ein Feld. Sie behält Schaden, Ausrüstung, Token und Instanz-ID. Keine Heilung, kein Verdecken, kein neuer Einsatz und kein neues Eingraben. Bis zum Ende deines nächsten Zuges kann sie nicht angreifen, auch nicht durch Zusatzangriff. Ist sie gebunden oder gibt es kein freies legales Nachbarfeld, ist die Reaktion nicht möglich. Abgelehnte Reaktion kostet nichts. Nicht bei Soforteinsatzschaden oder eigenem Angriff; keine Wirkung für eine zerstörte Einheit.",
     "effects": [
      {
       "code": "TACTICAL_BREAK",
@@ -70620,7 +70620,7 @@
     ]
    },
    "nachher": {
-    "text": "Gefechtsabbruch (Reaktion, 1 AP; einmal pro gegnerischem Zug): Nachdem ein gegnerischer Angriff gegen diese offene Einheit vollständig abgewickelt wurde, einschließlich Gegenschlag und Zerstörungen, darfst du sie, falls sie überlebt hat, auf ein freies unmittelbar benachbartes Feld derselben eigenen Frontreihe versetzen. Kein Sprung über ein Feld. Sie behält Schaden, Ausrüstung, Token und Instanz-ID. Keine Heilung, kein Verdecken, kein neuer Einsatz und kein neues Eingraben. Bis zum Ende deines nächsten Zuges kann sie nicht angreifen, auch nicht durch Zusatzangriff. Ist sie gebunden oder gibt es kein freies legales Nachbarfeld, ist die Reaktion nicht möglich. Abgelehnte Reaktion kostet nichts. Nicht bei Soforteinsatzschaden oder eigenem Angriff; keine Wirkung für eine zerstörte Einheit.",
+    "text": "Absetzen (Reaktion, 1 AP; einmal pro gegnerischem Zug): Nachdem ein gegnerischer Angriff gegen diese offene Einheit vollständig abgewickelt wurde, einschließlich Gegenschlag und Zerstörungen, darfst du sie, falls sie überlebt hat, auf ein freies unmittelbar benachbartes Feld derselben eigenen Frontreihe versetzen. Kein Sprung über ein Feld. Sie behält Schaden, Ausrüstung, Token und Instanz-ID. Keine Heilung, kein Verdecken, kein neuer Einsatz und kein neues Eingraben. Bis zum Ende deines nächsten Zuges kann sie nicht angreifen, auch nicht durch Zusatzangriff. Ist sie gebunden oder gibt es kein freies legales Nachbarfeld, ist die Reaktion nicht möglich. Abgelehnte Reaktion kostet nichts. Nicht bei Soforteinsatzschaden oder eigenem Angriff; keine Wirkung für eine zerstörte Einheit.",
     "effects": [
      {
       "code": "TACTICAL_BREAK",
@@ -70642,7 +70642,7 @@
    "modus": "generiert-geprüft",
    "flags": [],
    "vorher": {
-    "text": "Gefechtsabbruch (Reaktion, 1 AP; einmal pro gegnerischem Zug): Nachdem ein gegnerischer Angriff gegen diese offene Einheit vollständig abgewickelt wurde, einschließlich Gegenschlag und Zerstörungen, darfst du sie, falls sie überlebt hat, auf ein freies unmittelbar benachbartes Feld derselben eigenen Frontreihe versetzen. Kein Sprung über ein Feld. Sie behält Schaden, Ausrüstung, Token und Instanz-ID. Keine Heilung, kein Verdecken, kein neuer Einsatz und kein neues Eingraben. Bis zum Ende deines nächsten Zuges kann sie nicht angreifen, auch nicht durch Zusatzangriff. Ist sie gebunden oder gibt es kein freies legales Nachbarfeld, ist die Reaktion nicht möglich. Abgelehnte Reaktion kostet nichts. Nicht bei Soforteinsatzschaden oder eigenem Angriff; keine Wirkung für eine zerstörte Einheit.",
+    "text": "Absetzen (Reaktion, 1 AP; einmal pro gegnerischem Zug): Nachdem ein gegnerischer Angriff gegen diese offene Einheit vollständig abgewickelt wurde, einschließlich Gegenschlag und Zerstörungen, darfst du sie, falls sie überlebt hat, auf ein freies unmittelbar benachbartes Feld derselben eigenen Frontreihe versetzen. Kein Sprung über ein Feld. Sie behält Schaden, Ausrüstung, Token und Instanz-ID. Keine Heilung, kein Verdecken, kein neuer Einsatz und kein neues Eingraben. Bis zum Ende deines nächsten Zuges kann sie nicht angreifen, auch nicht durch Zusatzangriff. Ist sie gebunden oder gibt es kein freies legales Nachbarfeld, ist die Reaktion nicht möglich. Abgelehnte Reaktion kostet nichts. Nicht bei Soforteinsatzschaden oder eigenem Angriff; keine Wirkung für eine zerstörte Einheit.",
     "effects": [
      {
       "code": "TACTICAL_BREAK",
@@ -70651,7 +70651,7 @@
     ]
    },
    "nachher": {
-    "text": "Gefechtsabbruch (Reaktion, 1 AP; einmal pro gegnerischem Zug): Nachdem ein gegnerischer Angriff gegen diese offene Einheit vollständig abgewickelt wurde, einschließlich Gegenschlag und Zerstörungen, darfst du sie, falls sie überlebt hat, auf ein freies unmittelbar benachbartes Feld derselben eigenen Frontreihe versetzen. Kein Sprung über ein Feld. Sie behält Schaden, Ausrüstung, Token und Instanz-ID. Keine Heilung, kein Verdecken, kein neuer Einsatz und kein neues Eingraben. Bis zum Ende deines nächsten Zuges kann sie nicht angreifen, auch nicht durch Zusatzangriff. Ist sie gebunden oder gibt es kein freies legales Nachbarfeld, ist die Reaktion nicht möglich. Abgelehnte Reaktion kostet nichts. Nicht bei Soforteinsatzschaden oder eigenem Angriff; keine Wirkung für eine zerstörte Einheit.",
+    "text": "Absetzen (Reaktion, 1 AP; einmal pro gegnerischem Zug): Nachdem ein gegnerischer Angriff gegen diese offene Einheit vollständig abgewickelt wurde, einschließlich Gegenschlag und Zerstörungen, darfst du sie, falls sie überlebt hat, auf ein freies unmittelbar benachbartes Feld derselben eigenen Frontreihe versetzen. Kein Sprung über ein Feld. Sie behält Schaden, Ausrüstung, Token und Instanz-ID. Keine Heilung, kein Verdecken, kein neuer Einsatz und kein neues Eingraben. Bis zum Ende deines nächsten Zuges kann sie nicht angreifen, auch nicht durch Zusatzangriff. Ist sie gebunden oder gibt es kein freies legales Nachbarfeld, ist die Reaktion nicht möglich. Abgelehnte Reaktion kostet nichts. Nicht bei Soforteinsatzschaden oder eigenem Angriff; keine Wirkung für eine zerstörte Einheit.",
     "effects": [
      {
       "code": "TACTICAL_BREAK",
@@ -70673,7 +70673,7 @@
    "modus": "generiert-geprüft",
    "flags": [],
    "vorher": {
-    "text": "Vorpostenmeldung: Solange diese Einheit offen liegt, decke in jedem Spielerzug die erste verdeckte gegnerische Fronteinheit auf, die neu in den gegenüberliegenden Abschnitt eingesetzt oder durch gewöhnliches Versetzen dorthin bewegt wird. Erst nach Platzierung und Bezahlung, vor dem nächsten Spielerbefehl; Eingraben-Schutz bleibt unverändert bestehen. Eine bereits offen eintretende Einheit verbraucht die Meldung nicht. Bereits im Abschnitt liegende Einheiten bleiben unverändert. Aufdecken, Verdecken und Platztausch zählen hierfür nicht als Eintritt. Kein Schaden, kein Bewegungsstopp, kein Beobachtet-Marker. Mehrere Vorpostenmeldungen desselben Besitzers im selben Abschnitt teilen sich eine Auslösung pro Spielerzug. Ein zerstörter oder verdeckter Melder löst nicht aus; seine spätere Rückkehr setzt das gemeinsame Auslösungslimit nicht zurück.",
+    "text": "Vorpostenmeldung: Solange diese Einheit offen liegt, decke in jedem Spielerzug die erste verdeckte gegnerische Fronteinheit auf, die neu in den gegenüberliegenden Abschnitt eingesetzt oder durch gewöhnliches Versetzen dorthin bewegt wird. Erst nach Platzierung und Bezahlung, vor dem nächsten Spielerbefehl; Eingraben-Schutz bleibt unverändert bestehen. Eine bereits offen eintretende Einheit verbraucht die Meldung nicht. Bereits im Abschnitt liegende Einheiten bleiben unverändert. Aufdecken, Verdecken und Umgruppieren zählen hierfür nicht als Eintritt. Kein Schaden, kein Bewegungsstopp, kein Beobachtet-Marker. Mehrere Vorpostenmeldungen desselben Besitzers im selben Abschnitt teilen sich eine Auslösung pro Spielerzug. Ein zerstörter oder verdeckter Melder löst nicht aus; seine spätere Rückkehr setzt das gemeinsame Auslösungslimit nicht zurück.",
     "effects": [
      {
       "code": "TACTICAL_SCREEN",
@@ -70682,7 +70682,7 @@
     ]
    },
    "nachher": {
-    "text": "Vorpostenmeldung: Solange diese Einheit offen liegt, decke in jedem Spielerzug die erste verdeckte gegnerische Fronteinheit auf, die neu in den gegenüberliegenden Abschnitt eingesetzt oder durch gewöhnliches Versetzen dorthin bewegt wird. Erst nach Platzierung und Bezahlung, vor dem nächsten Spielerbefehl; Eingraben-Schutz bleibt unverändert bestehen. Eine bereits offen eintretende Einheit verbraucht die Meldung nicht. Bereits im Abschnitt liegende Einheiten bleiben unverändert. Aufdecken, Verdecken und Platztausch zählen hierfür nicht als Eintritt. Kein Schaden, kein Bewegungsstopp, kein Beobachtet-Marker. Mehrere Vorpostenmeldungen desselben Besitzers im selben Abschnitt teilen sich eine Auslösung pro Spielerzug. Ein zerstörter oder verdeckter Melder löst nicht aus; seine spätere Rückkehr setzt das gemeinsame Auslösungslimit nicht zurück.",
+    "text": "Vorpostenmeldung: Solange diese Einheit offen liegt, decke in jedem Spielerzug die erste verdeckte gegnerische Fronteinheit auf, die neu in den gegenüberliegenden Abschnitt eingesetzt oder durch gewöhnliches Versetzen dorthin bewegt wird. Erst nach Platzierung und Bezahlung, vor dem nächsten Spielerbefehl; Eingraben-Schutz bleibt unverändert bestehen. Eine bereits offen eintretende Einheit verbraucht die Meldung nicht. Bereits im Abschnitt liegende Einheiten bleiben unverändert. Aufdecken, Verdecken und Umgruppieren zählen hierfür nicht als Eintritt. Kein Schaden, kein Bewegungsstopp, kein Beobachtet-Marker. Mehrere Vorpostenmeldungen desselben Besitzers im selben Abschnitt teilen sich eine Auslösung pro Spielerzug. Ein zerstörter oder verdeckter Melder löst nicht aus; seine spätere Rückkehr setzt das gemeinsame Auslösungslimit nicht zurück.",
     "effects": [
      {
       "code": "TACTICAL_SCREEN",
@@ -70704,7 +70704,7 @@
    "modus": "generiert-geprüft",
    "flags": [],
    "vorher": {
-    "text": "Vorpostenmeldung: Solange diese Einheit offen liegt, decke in jedem Spielerzug die erste verdeckte gegnerische Fronteinheit auf, die neu in den gegenüberliegenden Abschnitt eingesetzt oder durch gewöhnliches Versetzen dorthin bewegt wird. Erst nach Platzierung und Bezahlung, vor dem nächsten Spielerbefehl; Eingraben-Schutz bleibt unverändert bestehen. Eine bereits offen eintretende Einheit verbraucht die Meldung nicht. Bereits im Abschnitt liegende Einheiten bleiben unverändert. Aufdecken, Verdecken und Platztausch zählen hierfür nicht als Eintritt. Kein Schaden, kein Bewegungsstopp, kein Beobachtet-Marker. Mehrere Vorpostenmeldungen desselben Besitzers im selben Abschnitt teilen sich eine Auslösung pro Spielerzug. Ein zerstörter oder verdeckter Melder löst nicht aus; seine spätere Rückkehr setzt das gemeinsame Auslösungslimit nicht zurück.",
+    "text": "Vorpostenmeldung: Solange diese Einheit offen liegt, decke in jedem Spielerzug die erste verdeckte gegnerische Fronteinheit auf, die neu in den gegenüberliegenden Abschnitt eingesetzt oder durch gewöhnliches Versetzen dorthin bewegt wird. Erst nach Platzierung und Bezahlung, vor dem nächsten Spielerbefehl; Eingraben-Schutz bleibt unverändert bestehen. Eine bereits offen eintretende Einheit verbraucht die Meldung nicht. Bereits im Abschnitt liegende Einheiten bleiben unverändert. Aufdecken, Verdecken und Umgruppieren zählen hierfür nicht als Eintritt. Kein Schaden, kein Bewegungsstopp, kein Beobachtet-Marker. Mehrere Vorpostenmeldungen desselben Besitzers im selben Abschnitt teilen sich eine Auslösung pro Spielerzug. Ein zerstörter oder verdeckter Melder löst nicht aus; seine spätere Rückkehr setzt das gemeinsame Auslösungslimit nicht zurück.",
     "effects": [
      {
       "code": "TACTICAL_SCREEN",
@@ -70713,7 +70713,7 @@
     ]
    },
    "nachher": {
-    "text": "Vorpostenmeldung: Solange diese Einheit offen liegt, decke in jedem Spielerzug die erste verdeckte gegnerische Fronteinheit auf, die neu in den gegenüberliegenden Abschnitt eingesetzt oder durch gewöhnliches Versetzen dorthin bewegt wird. Erst nach Platzierung und Bezahlung, vor dem nächsten Spielerbefehl; Eingraben-Schutz bleibt unverändert bestehen. Eine bereits offen eintretende Einheit verbraucht die Meldung nicht. Bereits im Abschnitt liegende Einheiten bleiben unverändert. Aufdecken, Verdecken und Platztausch zählen hierfür nicht als Eintritt. Kein Schaden, kein Bewegungsstopp, kein Beobachtet-Marker. Mehrere Vorpostenmeldungen desselben Besitzers im selben Abschnitt teilen sich eine Auslösung pro Spielerzug. Ein zerstörter oder verdeckter Melder löst nicht aus; seine spätere Rückkehr setzt das gemeinsame Auslösungslimit nicht zurück.",
+    "text": "Vorpostenmeldung: Solange diese Einheit offen liegt, decke in jedem Spielerzug die erste verdeckte gegnerische Fronteinheit auf, die neu in den gegenüberliegenden Abschnitt eingesetzt oder durch gewöhnliches Versetzen dorthin bewegt wird. Erst nach Platzierung und Bezahlung, vor dem nächsten Spielerbefehl; Eingraben-Schutz bleibt unverändert bestehen. Eine bereits offen eintretende Einheit verbraucht die Meldung nicht. Bereits im Abschnitt liegende Einheiten bleiben unverändert. Aufdecken, Verdecken und Umgruppieren zählen hierfür nicht als Eintritt. Kein Schaden, kein Bewegungsstopp, kein Beobachtet-Marker. Mehrere Vorpostenmeldungen desselben Besitzers im selben Abschnitt teilen sich eine Auslösung pro Spielerzug. Ein zerstörter oder verdeckter Melder löst nicht aus; seine spätere Rückkehr setzt das gemeinsame Auslösungslimit nicht zurück.",
     "effects": [
      {
       "code": "TACTICAL_SCREEN",

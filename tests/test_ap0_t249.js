@@ -51,7 +51,7 @@ function unit(minDef) {
     if (['SCHADEN_MINUS', 'REDUCE_DAMAGE', 'AA_REDUCE'].some((k) => hasCode(c, k))) return false;
     if ((c.effects || []).some((e) => e.code === 'CM' && e.param && e.param.k === 'negate')) return false;
     const kw = [].concat(c.keywords || [], c.kw || []);
-    if (kw.includes('Zähigkeit') || kw.includes('Abschirmung')) return false;
+    if (kw.includes('Zähigkeit') || kw.includes('Auffangen')) return false;
     return true;
   };
   return C.find((c) => plain(c) && Number(c.atk) >= 1) || C.find(plain);

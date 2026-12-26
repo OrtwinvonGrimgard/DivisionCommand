@@ -26,7 +26,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 2,
   "verdeckt_ok": true,
   "keywords": [
-   "Heranführung"
+   "Aufmarsch"
   ]
  },
  {
@@ -92,7 +92,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 1,
   "verdeckt_ok": true,
   "keywords": [
-   "Zuteilung"
+   "Nachschub"
   ]
  },
  {
@@ -451,7 +451,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 1,
   "verdeckt_ok": true,
   "keywords": [
-   "Zuteilung"
+   "Nachschub"
   ]
  },
  {
@@ -487,7 +487,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 3,
   "verdeckt_ok": true,
   "keywords": [
-   "Zuteilung"
+   "Nachschub"
   ]
  },
  {
@@ -599,7 +599,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 3,
   "verdeckt_ok": true,
   "keywords": [
-   "Zuteilung"
+   "Nachschub"
   ]
  },
  {
@@ -619,9 +619,9 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "rules": [
    "Beim Ausspielen (kostenlos): Hat der Gegner verdeckte Fronteinheiten, wählst du genau eine davon; sie wird aufgedeckt. Ohne verdeckte Ziele passiert nichts.",
    "Fähigkeit „Aufklären“: Kostet 1 AP und erschöpft diese Einheit (nicht im Zug, in dem sie gelegt wurde). Wähle eine verdeckte gegnerische Fronteinheit und decke sie auf. Ohne verdeckte Ziele nicht nutzbar.",
-   "Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
+   "Tarnen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
    "Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.",
-   "Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
+   "Tarnen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
   ],
   "effects": [
    {
@@ -644,7 +644,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "verdeckt_ok": true,
   "keywords": [
    "Hinterhalt",
-   "Absetzen"
+   "Tarnen"
   ]
  },
  {
@@ -1342,7 +1342,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "rules": [
    "Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 ATK. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.",
    "Einmalig: Der erste Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach hat diese Ausrüstung keine Schutzwirkung mehr.",
-   "Erstschadenschutz (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)"
+   "Schutzstellung (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)"
   ],
   "effects": [
    {
@@ -1363,7 +1363,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-STM-39",
   "art_status": "platzhalter",
   "keywords": [
-   "Erstschadenschutz"
+   "Schutzstellung"
   ]
  },
  {
@@ -1500,7 +1500,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 2,
   "verdeckt_ok": true,
   "keywords": [
-   "Zuteilung"
+   "Nachschub"
   ]
  },
  {
@@ -1587,7 +1587,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 1,
   "verdeckt_ok": true,
   "keywords": [
-   "Abschirmung"
+   "Auffangen"
   ]
  },
  {
@@ -1616,7 +1616,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 1,
   "verdeckt_ok": true,
   "keywords": [
-   "Abschirmung"
+   "Auffangen"
   ]
  },
  {
@@ -1651,7 +1651,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 3,
   "verdeckt_ok": true,
   "keywords": [
-   "Abschirmung"
+   "Auffangen"
   ]
  },
  {
@@ -1741,7 +1741,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 5,
   "verdeckt_ok": true,
   "keywords": [
-   "Überlast"
+   "Gewaltstoß"
   ]
  },
  {
@@ -1772,7 +1772,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 3,
   "verdeckt_ok": true,
   "keywords": [
-   "Zuteilung"
+   "Nachschub"
   ]
  },
  {
@@ -1951,7 +1951,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 2,
   "verdeckt_ok": true,
   "keywords": [
-   "Zuteilung"
+   "Nachschub"
   ]
  },
  {
@@ -2058,7 +2058,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 5,
   "verdeckt_ok": true,
   "keywords": [
-   "Überlast"
+   "Gewaltstoß"
   ]
  },
  {
@@ -2564,7 +2564,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "rules": [
    "Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Infanterie). Solange sie angelegt ist, hat der Träger +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.",
    "Einmalig: Der erste Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach hat diese Ausrüstung keine Schutzwirkung mehr.",
-   "Erstschadenschutz (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)"
+   "Schutzstellung (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)"
   ],
   "effects": [
    {
@@ -2586,7 +2586,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-ELD-36",
   "art_status": "platzhalter",
   "keywords": [
-   "Erstschadenschutz"
+   "Schutzstellung"
   ]
  },
  {
@@ -2762,7 +2762,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 1,
   "verdeckt_ok": true,
   "keywords": [
-   "Heranführung"
+   "Aufmarsch"
   ]
  },
  {
@@ -3281,7 +3281,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 1,
   "verdeckt_ok": true,
   "keywords": [
-   "Heranführung"
+   "Aufmarsch"
   ]
  },
  {
@@ -4031,7 +4031,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "rules": [
    "Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Panzer). Solange sie angelegt ist, hat der Träger +2 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.",
    "Einmalig: Der erste Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach hat diese Ausrüstung keine Schutzwirkung mehr.",
-   "Erstschadenschutz (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)"
+   "Schutzstellung (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)"
   ],
   "effects": [
    {
@@ -4053,7 +4053,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-ROT-40",
   "art_status": "platzhalter",
   "keywords": [
-   "Erstschadenschutz"
+   "Schutzstellung"
   ]
  },
  {
@@ -4107,7 +4107,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 1,
   "verdeckt_ok": true,
   "keywords": [
-   "Abschirmung"
+   "Auffangen"
   ]
  },
  {
@@ -4185,9 +4185,9 @@ window.DC_SET_TYPES["Nationenpool"] = [
   ],
   "text": "",
   "rules": [
-   "Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
+   "Tarnen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
    "Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.",
-   "Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
+   "Tarnen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
   ],
   "effects": [
    {
@@ -4202,8 +4202,8 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 3,
   "verdeckt_ok": true,
   "keywords": [
-   "Platztausch",
-   "Absetzen"
+   "Umgruppieren",
+   "Tarnen"
   ]
  },
  {
@@ -4284,9 +4284,9 @@ window.DC_SET_TYPES["Nationenpool"] = [
   ],
   "text": "",
   "rules": [
-   "Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
+   "Tarnen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
    "Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.",
-   "Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
+   "Tarnen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
   ],
   "effects": [
    {
@@ -4301,8 +4301,8 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 2,
   "verdeckt_ok": true,
   "keywords": [
-   "Überlast",
-   "Absetzen"
+   "Gewaltstoß",
+   "Tarnen"
   ]
  },
  {
@@ -4449,9 +4449,9 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "text": "Steilfeuer III.",
   "rules": [
    "Steilfeuer III.",
-   "Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
+   "Tarnen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
    "Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.",
-   "Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)",
+   "Tarnen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)",
    "Die Einheit zählt für alle Regeln als Artillerie."
   ],
   "effects": [
@@ -4467,8 +4467,8 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 3,
   "verdeckt_ok": true,
   "keywords": [
-   "Platztausch",
-   "Absetzen"
+   "Umgruppieren",
+   "Tarnen"
   ]
  },
  {
@@ -4610,7 +4610,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 1,
   "verdeckt_ok": true,
   "keywords": [
-   "Zuteilung"
+   "Nachschub"
   ]
  },
  {
@@ -4666,9 +4666,9 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "rules": [
    "Beim Ausspielen (kostenlos): Hat der Gegner verdeckte Fronteinheiten, wählst du genau eine davon; sie wird aufgedeckt. Ohne verdeckte Ziele passiert nichts.",
    "Fähigkeit „Aufklären“: Kostet 1 AP und erschöpft diese Einheit (nicht im Zug, in dem sie gelegt wurde). Wähle eine verdeckte gegnerische Fronteinheit und decke sie auf. Ohne verdeckte Ziele nicht nutzbar.",
-   "Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
+   "Tarnen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
    "Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.",
-   "Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
+   "Tarnen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
   ],
   "effects": [
    {
@@ -4691,7 +4691,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "verdeckt_ok": true,
   "keywords": [
    "Hinterhalt",
-   "Absetzen"
+   "Tarnen"
   ]
  },
  {
@@ -4730,7 +4730,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 5,
   "verdeckt_ok": true,
   "keywords": [
-   "Heranführung",
+   "Aufmarsch",
    "Erbitterung"
   ]
  },
@@ -4750,9 +4750,9 @@ window.DC_SET_TYPES["Nationenpool"] = [
   ],
   "text": "",
   "rules": [
-   "Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
+   "Tarnen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
    "Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.",
-   "Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
+   "Tarnen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
   ],
   "effects": [
    {
@@ -4768,7 +4768,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "verdeckt_ok": true,
   "keywords": [
    "Erbitterung",
-   "Absetzen"
+   "Tarnen"
   ]
  },
  {
@@ -5321,7 +5321,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "text": "Erster Schaden am Träger wird ignoriert.",
   "rules": [
    "Einmalig: Der erste Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach hat diese Ausrüstung keine Schutzwirkung mehr.",
-   "Erstschadenschutz (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)"
+   "Schutzstellung (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)"
   ],
   "effects": [
    {
@@ -5335,7 +5335,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-AVE-39",
   "art_status": "platzhalter",
   "keywords": [
-   "Erstschadenschutz"
+   "Schutzstellung"
   ]
  },
  {
@@ -6001,7 +6001,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 1,
   "verdeckt_ok": true,
   "keywords": [
-   "Zuteilung"
+   "Nachschub"
   ]
  },
  {
@@ -6750,9 +6750,9 @@ window.DC_SET_TYPES["Nationenpool"] = [
   ],
   "text": "",
   "rules": [
-   "Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
+   "Tarnen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
    "Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.",
-   "Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
+   "Tarnen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
   ],
   "effects": [
    {
@@ -6767,8 +6767,8 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 3,
   "verdeckt_ok": true,
   "keywords": [
-   "Platztausch",
-   "Absetzen"
+   "Umgruppieren",
+   "Tarnen"
   ]
  },
  {
@@ -6912,9 +6912,9 @@ window.DC_SET_TYPES["Nationenpool"] = [
   ],
   "text": "",
   "rules": [
-   "Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
+   "Tarnen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
    "Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.",
-   "Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
+   "Tarnen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
   ],
   "effects": [
    {
@@ -6930,7 +6930,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "verdeckt_ok": true,
   "keywords": [
    "Hinterhalt",
-   "Absetzen"
+   "Tarnen"
   ]
  },
  {
@@ -6950,9 +6950,9 @@ window.DC_SET_TYPES["Nationenpool"] = [
   ],
   "text": "",
   "rules": [
-   "Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
+   "Tarnen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
    "Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.",
-   "Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
+   "Tarnen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
   ],
   "effects": [
    {
@@ -6967,8 +6967,8 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 6,
   "verdeckt_ok": true,
   "keywords": [
-   "Platztausch",
-   "Absetzen"
+   "Umgruppieren",
+   "Tarnen"
   ]
  },
  {
@@ -7017,9 +7017,9 @@ window.DC_SET_TYPES["Nationenpool"] = [
   ],
   "text": "",
   "rules": [
-   "Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
+   "Tarnen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
    "Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.",
-   "Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
+   "Tarnen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
   ],
   "effects": [
    {
@@ -7035,7 +7035,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "verdeckt_ok": true,
   "keywords": [
    "Hinterhalt",
-   "Absetzen"
+   "Tarnen"
   ]
  },
  {
@@ -7070,7 +7070,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 6,
   "verdeckt_ok": true,
   "keywords": [
-   "Abschirmung"
+   "Auffangen"
   ]
  },
  {
@@ -7157,9 +7157,9 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "text": "Steilfeuer II.",
   "rules": [
    "Steilfeuer II.",
-   "Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
+   "Tarnen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
    "Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.",
-   "Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)",
+   "Tarnen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)",
    "Die Einheit zählt für alle Regeln als Artillerie."
   ],
   "effects": [
@@ -7176,7 +7176,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "verdeckt_ok": true,
   "keywords": [
    "Hinterhalt",
-   "Absetzen"
+   "Tarnen"
   ]
  },
  {
@@ -7269,9 +7269,9 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "text": "Steilfeuer IV: ganze Front.",
   "rules": [
    "Steilfeuer IV: ganze Front.",
-   "Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
+   "Tarnen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
    "Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.",
-   "Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)",
+   "Tarnen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)",
    "Die Einheit zählt für alle Regeln als Artillerie."
   ],
   "effects": [
@@ -7290,8 +7290,8 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 5,
   "verdeckt_ok": true,
   "keywords": [
-   "Platztausch",
-   "Absetzen"
+   "Umgruppieren",
+   "Tarnen"
   ]
  },
  {
@@ -7385,9 +7385,9 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "rules": [
    "Beim Ausspielen (kostenlos): Hat der Gegner verdeckte Fronteinheiten, wählst du genau eine davon; sie wird aufgedeckt. Ohne verdeckte Ziele passiert nichts.",
    "Fähigkeit „Aufklären“: Kostet 1 AP und erschöpft diese Einheit (nicht im Zug, in dem sie gelegt wurde). Wähle eine verdeckte gegnerische Fronteinheit und decke sie auf. Ohne verdeckte Ziele nicht nutzbar.",
-   "Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
+   "Tarnen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
    "Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.",
-   "Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
+   "Tarnen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
   ],
   "effects": [
    {
@@ -7409,8 +7409,8 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 5,
   "verdeckt_ok": true,
   "keywords": [
-   "Platztausch",
-   "Absetzen"
+   "Umgruppieren",
+   "Tarnen"
   ]
  },
  {
@@ -7937,7 +7937,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "rules": [
    "Einmalig: Der erste Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach hat diese Ausrüstung keine Schutzwirkung mehr.",
    "Der erste Angriff, den der Träger nach dem Anlegen ausführt, erfolgt mit +2 ATK. Danach entfällt der Bonus.",
-   "Erstschadenschutz (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)"
+   "Schutzstellung (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)"
   ],
   "effects": [
    {
@@ -7957,7 +7957,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-VES-35",
   "art_status": "platzhalter",
   "keywords": [
-   "Erstschadenschutz"
+   "Schutzstellung"
   ]
  },
  {
@@ -8367,7 +8367,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 3,
   "verdeckt_ok": true,
   "keywords": [
-   "Überlast"
+   "Gewaltstoß"
   ]
  },
  {
@@ -8522,7 +8522,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 1,
   "verdeckt_ok": true,
   "keywords": [
-   "Zuteilung"
+   "Nachschub"
   ]
  },
  {
@@ -9611,7 +9611,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 3,
   "verdeckt_ok": true,
   "keywords": [
-   "Überlast"
+   "Gewaltstoß"
   ]
  },
  {
@@ -9675,7 +9675,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 4,
   "verdeckt_ok": true,
   "keywords": [
-   "Überlast"
+   "Gewaltstoß"
   ]
  },
  {
@@ -9713,7 +9713,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 7,
   "verdeckt_ok": true,
   "keywords": [
-   "Abschirmung"
+   "Auffangen"
   ]
  },
  {
@@ -9938,7 +9938,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 2,
   "verdeckt_ok": true,
   "keywords": [
-   "Zuteilung",
+   "Nachschub",
    "Fernschuss"
   ]
  },
@@ -10611,7 +10611,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "text": "Erster Schaden am Träger wird ignoriert.",
   "rules": [
    "Einmalig: Der erste Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach hat diese Ausrüstung keine Schutzwirkung mehr.",
-   "Erstschadenschutz (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)"
+   "Schutzstellung (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)"
   ],
   "effects": [
    {
@@ -10625,7 +10625,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-CAL-37",
   "art_status": "platzhalter",
   "keywords": [
-   "Erstschadenschutz"
+   "Schutzstellung"
   ]
  },
  {
@@ -10834,7 +10834,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 3,
   "verdeckt_ok": true,
   "keywords": [
-   "Heranführung"
+   "Aufmarsch"
   ]
  },
  {
@@ -11051,7 +11051,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "verdeckt_ok": true,
   "keywords": [
    "Gefechtsbereit",
-   "Abschirmung"
+   "Auffangen"
   ]
  },
  {
@@ -11955,7 +11955,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "rules": [
    "Einmalig: Der erste Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach hat diese Ausrüstung keine Schutzwirkung mehr.",
    "Wird der Träger zerstört, ziehst du 2 Karten.",
-   "Erstschadenschutz (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)"
+   "Schutzstellung (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)"
   ],
   "effects": [
    {
@@ -11975,7 +11975,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-THE-38",
   "art_status": "platzhalter",
   "keywords": [
-   "Erstschadenschutz"
+   "Schutzstellung"
   ]
  },
  {
@@ -12163,7 +12163,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 3,
   "verdeckt_ok": true,
   "keywords": [
-   "Heranführung"
+   "Aufmarsch"
   ]
  },
  {
@@ -12190,7 +12190,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 1,
   "verdeckt_ok": true,
   "keywords": [
-   "Zuteilung"
+   "Nachschub"
   ]
  },
  {
@@ -12478,7 +12478,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 2,
   "verdeckt_ok": true,
   "keywords": [
-   "Zuteilung",
+   "Nachschub",
    "Staffelangriff"
   ]
  },
@@ -12560,7 +12560,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 3,
   "verdeckt_ok": true,
   "keywords": [
-   "Zuteilung"
+   "Nachschub"
   ]
  },
  {
@@ -12598,7 +12598,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 2,
   "verdeckt_ok": true,
   "keywords": [
-   "Heranführung"
+   "Aufmarsch"
   ]
  },
  {
@@ -12636,7 +12636,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 2,
   "verdeckt_ok": true,
   "keywords": [
-   "Zuteilung"
+   "Nachschub"
   ]
  },
  {
@@ -12672,7 +12672,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 1,
   "verdeckt_ok": true,
   "keywords": [
-   "Zuteilung"
+   "Nachschub"
   ]
  },
  {
@@ -13338,7 +13338,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "rules": [
    "Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Infanterie). Solange sie angelegt ist, hat der Träger +1 ATK und +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.",
    "Einmalig: Der erste Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach hat diese Ausrüstung keine Schutzwirkung mehr.",
-   "Erstschadenschutz (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)"
+   "Schutzstellung (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)"
   ],
   "effects": [
    {
@@ -13360,7 +13360,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-VAE-39",
   "art_status": "platzhalter",
   "keywords": [
-   "Erstschadenschutz"
+   "Schutzstellung"
   ]
  },
  {
@@ -13450,7 +13450,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 2,
   "verdeckt_ok": true,
   "keywords": [
-   "Heranführung"
+   "Aufmarsch"
   ]
  },
  {
@@ -13477,7 +13477,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 4,
   "verdeckt_ok": true,
   "keywords": [
-   "Heranführung"
+   "Aufmarsch"
   ]
  },
  {
@@ -13510,7 +13510,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 3,
   "verdeckt_ok": true,
   "keywords": [
-   "Heranführung"
+   "Aufmarsch"
   ]
  },
  {
@@ -13528,9 +13528,9 @@ window.DC_SET_TYPES["Nationenpool"] = [
   ],
   "text": "",
   "rules": [
-   "Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
+   "Tarnen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
    "Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.",
-   "Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
+   "Tarnen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
   ],
   "effects": [
    {
@@ -13546,7 +13546,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "verdeckt_ok": true,
   "keywords": [
    "Hinterhalt",
-   "Absetzen"
+   "Tarnen"
   ]
  },
  {
@@ -13573,7 +13573,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 3,
   "verdeckt_ok": true,
   "keywords": [
-   "Heranführung"
+   "Aufmarsch"
   ]
  },
  {
@@ -13935,7 +13935,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 1,
   "verdeckt_ok": true,
   "keywords": [
-   "Heranführung"
+   "Aufmarsch"
   ]
  },
  {
@@ -13990,9 +13990,9 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "rules": [
    "Beim Ausspielen (kostenlos): Hat der Gegner verdeckte Fronteinheiten, wählst du genau eine davon; sie wird aufgedeckt. Ohne verdeckte Ziele passiert nichts.",
    "Fähigkeit „Aufklären“: Kostet 1 AP und erschöpft diese Einheit (nicht im Zug, in dem sie gelegt wurde). Wähle eine verdeckte gegnerische Fronteinheit und decke sie auf. Ohne verdeckte Ziele nicht nutzbar.",
-   "Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
+   "Tarnen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
    "Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.",
-   "Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
+   "Tarnen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
   ],
   "effects": [
    {
@@ -14014,8 +14014,8 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 1,
   "verdeckt_ok": true,
   "keywords": [
-   "Platztausch",
-   "Absetzen"
+   "Umgruppieren",
+   "Tarnen"
   ]
  },
  {
@@ -14049,7 +14049,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 6,
   "verdeckt_ok": true,
   "keywords": [
-   "Abschirmung",
+   "Auffangen",
    "Durchschlag"
   ]
  },
@@ -14614,7 +14614,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "rules": [
    "Einmalig: Der erste Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach hat diese Ausrüstung keine Schutzwirkung mehr.",
    "Jeder Angriff des Trägers verursacht 1 Schaden zusätzlich zu seinem ATK. Der Gegenschlag bleibt unverändert.",
-   "Erstschadenschutz (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)"
+   "Schutzstellung (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)"
   ],
   "effects": [
    {
@@ -14634,7 +14634,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-MER-37",
   "art_status": "platzhalter",
   "keywords": [
-   "Erstschadenschutz"
+   "Schutzstellung"
   ]
  },
  {
@@ -14872,7 +14872,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 1,
   "verdeckt_ok": true,
   "keywords": [
-   "Überlast"
+   "Gewaltstoß"
   ]
  },
  {
@@ -14917,9 +14917,9 @@ window.DC_SET_TYPES["Nationenpool"] = [
   ],
   "text": "",
   "rules": [
-   "Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
+   "Tarnen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
    "Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.",
-   "Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
+   "Tarnen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
   ],
   "effects": [
    {
@@ -14935,7 +14935,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "verdeckt_ok": true,
   "keywords": [
    "Hinterhalt",
-   "Absetzen"
+   "Tarnen"
   ]
  },
  {
@@ -15019,9 +15019,9 @@ window.DC_SET_TYPES["Nationenpool"] = [
   ],
   "text": "",
   "rules": [
-   "Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
+   "Tarnen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
    "Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.",
-   "Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
+   "Tarnen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
   ],
   "effects": [
    {
@@ -15037,7 +15037,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "verdeckt_ok": true,
   "keywords": [
    "Hinterhalt",
-   "Absetzen"
+   "Tarnen"
   ]
  },
  {
@@ -15147,9 +15147,9 @@ window.DC_SET_TYPES["Nationenpool"] = [
    "steilfeuer-i",
    "artillerie"
   ],
-  "text": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt. Absetzen.",
+  "text": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt. Tarnen.",
   "rules": [
-   "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt. Absetzen."
+   "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt. Tarnen."
   ],
   "effects": [
    {
@@ -15179,7 +15179,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "verdeckt_ok": true,
   "keywords": [
    "Hinterhalt",
-   "Absetzen"
+   "Tarnen"
   ]
  },
  {
@@ -15230,9 +15230,9 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "text": "Steilfeuer II.",
   "rules": [
    "Steilfeuer II.",
-   "Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
+   "Tarnen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
    "Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.",
-   "Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)",
+   "Tarnen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)",
    "Die Einheit zählt für alle Regeln als Artillerie."
   ],
   "effects": [
@@ -15249,7 +15249,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "verdeckt_ok": true,
   "keywords": [
    "Hinterhalt",
-   "Absetzen"
+   "Tarnen"
   ]
  },
  {
@@ -15371,9 +15371,9 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "rules": [
    "Beim Ausspielen (kostenlos): Hat der Gegner verdeckte Fronteinheiten, wählst du genau eine davon; sie wird aufgedeckt. Ohne verdeckte Ziele passiert nichts.",
    "Fähigkeit „Aufklären“: Kostet 1 AP und erschöpft diese Einheit (nicht im Zug, in dem sie gelegt wurde). Wähle eine verdeckte gegnerische Fronteinheit und decke sie auf. Ohne verdeckte Ziele nicht nutzbar.",
-   "Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
+   "Tarnen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
    "Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.",
-   "Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
+   "Tarnen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
   ],
   "effects": [
    {
@@ -15396,7 +15396,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "verdeckt_ok": true,
   "keywords": [
    "Hinterhalt",
-   "Absetzen"
+   "Tarnen"
   ]
  },
  {
@@ -15451,9 +15451,9 @@ window.DC_SET_TYPES["Nationenpool"] = [
   ],
   "text": "",
   "rules": [
-   "Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
+   "Tarnen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
    "Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.",
-   "Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
+   "Tarnen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
   ],
   "effects": [
    {
@@ -15468,9 +15468,9 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 4,
   "verdeckt_ok": true,
   "keywords": [
-   "Überlast",
-   "Abschirmung",
-   "Absetzen"
+   "Gewaltstoß",
+   "Auffangen",
+   "Tarnen"
   ]
  },
  {
@@ -15950,7 +15950,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "rules": [
    "Einmalig: Der erste Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach hat diese Ausrüstung keine Schutzwirkung mehr.",
    "Der erste Angriff, den der Träger nach dem Anlegen ausführt, erfolgt mit +1 ATK. Danach entfällt der Bonus.",
-   "Erstschadenschutz (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)"
+   "Schutzstellung (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)"
   ],
   "effects": [
    {
@@ -15970,7 +15970,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-LYR-35",
   "art_status": "platzhalter",
   "keywords": [
-   "Erstschadenschutz"
+   "Schutzstellung"
   ]
  },
  {
@@ -16239,7 +16239,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 1,
   "verdeckt_ok": true,
   "keywords": [
-   "Abschirmung"
+   "Auffangen"
   ]
  },
  {
@@ -16302,7 +16302,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 5,
   "verdeckt_ok": true,
   "keywords": [
-   "Abschirmung"
+   "Auffangen"
   ]
  },
  {
@@ -16451,7 +16451,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 6,
   "verdeckt_ok": true,
   "keywords": [
-   "Abschirmung"
+   "Auffangen"
   ]
  },
  {
@@ -16482,7 +16482,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 1,
   "verdeckt_ok": true,
   "keywords": [
-   "Zuteilung"
+   "Nachschub"
   ]
  },
  {
@@ -16792,7 +16792,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 5,
   "verdeckt_ok": true,
   "keywords": [
-   "Abschirmung",
+   "Auffangen",
    "Sicherung"
   ]
  },
@@ -17292,7 +17292,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "rules": [
    "Einmalig: Der erste Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach hat diese Ausrüstung keine Schutzwirkung mehr.",
    "Solange der Träger unter seiner maximalen DEF steht (beschädigt), hat er +1 ATK.",
-   "Erstschadenschutz (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)"
+   "Schutzstellung (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)"
   ],
   "effects": [
    {
@@ -17313,7 +17313,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-OSS-36",
   "art_status": "platzhalter",
   "keywords": [
-   "Erstschadenschutz"
+   "Schutzstellung"
   ]
  },
  {
@@ -17478,7 +17478,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 1,
   "verdeckt_ok": true,
   "keywords": [
-   "Heranführung"
+   "Aufmarsch"
   ]
  },
  {
@@ -17581,9 +17581,9 @@ window.DC_SET_TYPES["Nationenpool"] = [
   ],
   "text": "",
   "rules": [
-   "Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
+   "Tarnen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
    "Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.",
-   "Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
+   "Tarnen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
   ],
   "effects": [
    {
@@ -17598,8 +17598,8 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 2,
   "verdeckt_ok": true,
   "keywords": [
-   "Platztausch",
-   "Absetzen"
+   "Umgruppieren",
+   "Tarnen"
   ]
  },
  {
@@ -17626,7 +17626,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 4,
   "verdeckt_ok": true,
   "keywords": [
-   "Zuteilung"
+   "Nachschub"
   ]
  },
  {
@@ -17744,7 +17744,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 5,
   "verdeckt_ok": true,
   "keywords": [
-   "Abschirmung"
+   "Auffangen"
   ]
  },
  {
@@ -17852,7 +17852,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 1,
   "verdeckt_ok": true,
   "keywords": [
-   "Zuteilung"
+   "Nachschub"
   ]
  },
  {
@@ -17883,7 +17883,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 3,
   "verdeckt_ok": true,
   "keywords": [
-   "Zuteilung"
+   "Nachschub"
   ]
  },
  {
@@ -17914,7 +17914,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 6,
   "verdeckt_ok": true,
   "keywords": [
-   "Zuteilung"
+   "Nachschub"
   ]
  },
  {
@@ -17949,7 +17949,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 6,
   "verdeckt_ok": true,
   "keywords": [
-   "Zuteilung",
+   "Nachschub",
    "Staffelangriff"
   ]
  },
@@ -18026,7 +18026,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 2,
   "verdeckt_ok": true,
   "keywords": [
-   "Zuteilung"
+   "Nachschub"
   ]
  },
  {
@@ -18096,7 +18096,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 6,
   "verdeckt_ok": true,
   "keywords": [
-   "Heranführung",
+   "Aufmarsch",
    "Sicherung"
   ]
  },
@@ -18131,7 +18131,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 4,
   "verdeckt_ok": true,
   "keywords": [
-   "Abschirmung",
+   "Auffangen",
    "Sicherung"
   ]
  },
@@ -18677,7 +18677,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "rules": [
    "Ausrüsten: Lege diese Karte an eine eigene Fronteinheit. Solange sie angelegt ist, hat der Träger +1 DEF. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.",
    "Einmalig: Der erste Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach hat diese Ausrüstung keine Schutzwirkung mehr.",
-   "Erstschadenschutz (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)"
+   "Schutzstellung (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)"
   ],
   "effects": [
    {
@@ -18698,7 +18698,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-NAM-37",
   "art_status": "platzhalter",
   "keywords": [
-   "Erstschadenschutz"
+   "Schutzstellung"
   ]
  },
  {
@@ -18861,9 +18861,9 @@ window.DC_SET_TYPES["Nationenpool"] = [
   ],
   "text": "",
   "rules": [
-   "Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
+   "Tarnen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
    "Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.",
-   "Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
+   "Tarnen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
   ],
   "effects": [
    {
@@ -18878,8 +18878,8 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 4,
   "verdeckt_ok": true,
   "keywords": [
-   "Platztausch",
-   "Absetzen"
+   "Umgruppieren",
+   "Tarnen"
   ]
  },
  {
@@ -18906,7 +18906,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 3,
   "verdeckt_ok": true,
   "keywords": [
-   "Zuteilung"
+   "Nachschub"
   ]
  },
  {
@@ -18940,7 +18940,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 2,
   "verdeckt_ok": true,
   "keywords": [
-   "Heranführung"
+   "Aufmarsch"
   ]
  },
  {
@@ -18967,7 +18967,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 5,
   "verdeckt_ok": true,
   "keywords": [
-   "Heranführung"
+   "Aufmarsch"
   ]
  },
  {
@@ -19016,9 +19016,9 @@ window.DC_SET_TYPES["Nationenpool"] = [
   ],
   "text": "",
   "rules": [
-   "Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
+   "Tarnen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
    "Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.",
-   "Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
+   "Tarnen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
   ],
   "effects": [
    {
@@ -19034,7 +19034,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "verdeckt_ok": true,
   "keywords": [
    "Hinterhalt",
-   "Absetzen"
+   "Tarnen"
   ]
  },
  {
@@ -19176,9 +19176,9 @@ window.DC_SET_TYPES["Nationenpool"] = [
    "steilfeuer-i",
    "artillerie"
   ],
-  "text": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt. Absetzen.",
+  "text": "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt. Tarnen.",
   "rules": [
-   "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt. Absetzen."
+   "Steilfeuer I. Nebelgranate (1 AP, statt Angriff): Nebel vor eine Einheit in diesem Abschnitt. Tarnen."
   ],
   "effects": [
    {
@@ -19208,7 +19208,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "verdeckt_ok": true,
   "keywords": [
    "Hinterhalt",
-   "Absetzen"
+   "Tarnen"
   ]
  },
  {
@@ -19398,9 +19398,9 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "rules": [
    "Beim Ausspielen (kostenlos): Hat der Gegner verdeckte Fronteinheiten, wählst du genau eine davon; sie wird aufgedeckt. Ohne verdeckte Ziele passiert nichts.",
    "Fähigkeit „Aufklären“: Kostet 1 AP und erschöpft diese Einheit (nicht im Zug, in dem sie gelegt wurde). Wähle eine verdeckte gegnerische Fronteinheit und decke sie auf. Ohne verdeckte Ziele nicht nutzbar.",
-   "Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
+   "Tarnen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
    "Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.",
-   "Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
+   "Tarnen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
   ],
   "effects": [
    {
@@ -19423,7 +19423,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "verdeckt_ok": true,
   "keywords": [
    "Hinterhalt",
-   "Absetzen"
+   "Tarnen"
   ]
  },
  {
@@ -19458,7 +19458,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 6,
   "verdeckt_ok": true,
   "keywords": [
-   "Heranführung"
+   "Aufmarsch"
   ]
  },
  {
@@ -19477,9 +19477,9 @@ window.DC_SET_TYPES["Nationenpool"] = [
   ],
   "text": "",
   "rules": [
-   "Absetzen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
+   "Tarnen: Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Der Gegner sieht dann nur „Verdeckte Einheit“.",
    "Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.",
-   "Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
+   "Tarnen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
   ],
   "effects": [
    {
@@ -19496,7 +19496,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "keywords": [
    "Hinterhalt",
    "Sicherung",
-   "Absetzen"
+   "Tarnen"
   ]
  },
  {
@@ -19978,7 +19978,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "rules": [
    "Einmalig: Der erste Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach hat diese Ausrüstung keine Schutzwirkung mehr.",
    "Ausrüsten: Lege diese Karte an eine eigene Fronteinheit (nur Infanterie). Solange sie angelegt ist, hat der Träger +2 ATK. Wird der Träger zerstört, geht die Ausrüstung mit auf den Friedhof.",
-   "Erstschadenschutz (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)"
+   "Schutzstellung (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)"
   ],
   "effects": [
    {
@@ -20000,7 +20000,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-SAH-35",
   "art_status": "platzhalter",
   "keywords": [
-   "Erstschadenschutz"
+   "Schutzstellung"
   ]
  },
  {
@@ -20234,7 +20234,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 2,
   "verdeckt_ok": true,
   "keywords": [
-   "Heranführung"
+   "Aufmarsch"
   ]
  },
  {
@@ -20383,7 +20383,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 7,
   "verdeckt_ok": true,
   "keywords": [
-   "Überlast"
+   "Gewaltstoß"
   ]
  },
  {
@@ -20828,8 +20828,8 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "def": 5,
   "verdeckt_ok": true,
   "keywords": [
-   "Abschirmung",
-   "Überlast"
+   "Auffangen",
+   "Gewaltstoß"
   ]
  },
  {
@@ -21457,7 +21457,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "rules": [
    "Einmalig: Der erste Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach hat diese Ausrüstung keine Schutzwirkung mehr.",
    "Wird der Träger zerstört, ziehst du 1 Karte.",
-   "Erstschadenschutz (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)"
+   "Schutzstellung (Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.)"
   ],
   "effects": [
    {
@@ -21477,7 +21477,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-DAR-40",
   "art_status": "platzhalter",
   "keywords": [
-   "Erstschadenschutz"
+   "Schutzstellung"
   ]
  }
 ];

@@ -60,7 +60,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Depotwache (`dc_b_depotwache_23`, Einheit) – voll
 - vorher: Wenn du diesen Zug Ausrüstung gespielt hast: +1 DEF.
-- nachher: +1 DEF, wenn du in diesem Zug Ausrüstung gespielt hast. · Wörter: Zuteilung
+- nachher: +1 DEF, wenn du in diesem Zug Ausrüstung gespielt hast. · Wörter: Nachschub
 
 ### Schichttrupp (`dc_b_schichttrupp_24`, Einheit) – voll
 - vorher: +1 ATK, wenn du diesen Zug schon eine Einheit gespielt hast.
@@ -101,7 +101,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Heilige Front (`dc_b_heilige_front_8`, Einheit) – voll
 - vorher: Eigene Infanterie im Abschnitt hat +1 ATK.
-- nachher: Andere eigene Infanterie in ihrem Abschnitt: +1 ATK. · Wörter: Überlast
+- nachher: Andere eigene Infanterie in ihrem Abschnitt: +1 ATK. · Wörter: Gewaltstoß
 
 ### Schwurzug (`dc_b_schwurzug_601`, Einheit) – ersetzt
 - vorher: +1 DEF, solange du in diesem Zug eine Einheit ersetzt hast. Einmal: ignoriere den ersten Schaden (Schwur hält).
@@ -133,7 +133,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Stoßgruppe (`dc_b_stossgruppe_361`, Einheit) – ersetzt
 - vorher: Wenn dadurch zerstört: ziehe 1 (System lernt).
-- nachher: — · Wörter: Überlast, Zuteilung
+- nachher: — · Wörter: Gewaltstoß, Nachschub
 - entfallen/ersetzt: Wenn dadurch zerstört: ziehe 1.
 
 ### Maßtrupp (`dc_b_masstrupp_362`, Einheit) – Regelangleichung mit Kürzung
@@ -143,7 +143,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Schnittstelle (`dc_b_schnittstelle_363`, Einheit) – Regelangleichung mit Kürzung
 - vorher: Kann verdeckt gespielt werden. Aufdecken: +1 ATK bis Zugende; erleide 1 Schaden.
-- nachher: Ihr erster Angriff hat +1 ATK. · Wörter: Zuteilung
+- nachher: Ihr erster Angriff hat +1 ATK. · Wörter: Nachschub
 - entfallen/ersetzt: erleide 1 Schaden.
 
 ### Keilspitze (`dc_b_keilspitze_364`, Einheit) – Regelangleichung mit Kürzung
@@ -153,13 +153,13 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Schwere Stoßgruppe (`dc_b_schwere_stossgruppe_367`, Einheit) – Regelangleichung mit Kürzung, Rest ersetzt
 - vorher: +2 ATK. Nach dem ersten Angriff: −1 DEF und ziehe 1 (Schmerzprotokoll).
-- nachher: — · Wörter: Zuteilung
+- nachher: — · Wörter: Nachschub
 - Werte: 4/2 → 6/2
 - entfallen/ersetzt: Nach dem ersten Angriff: −1 DEF und ziehe 1.
 
 ### Maßeinheit (`dc_b_masseinheit_368`, Einheit) – Regelangleichung mit Kürzung
 - vorher: +1 ATK und +1 DEF, solange beschädigt. Heilen dieser Einheit kostet +1 AP.
-- nachher: +1 ATK und +1 DEF, solange sie beschädigt ist. · Wörter: Überlast
+- nachher: +1 ATK und +1 DEF, solange sie beschädigt ist. · Wörter: Gewaltstoß
 - entfallen/ersetzt: Heilen dieser Einheit kostet +1 AP.
 
 ### Knotenwache (`dc_b_knotenwache_781`, Einheit) – Regelangleichung mit Kürzung, Rest ersetzt
@@ -198,7 +198,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Siegelposten (`dc_b_siegelposten_843`, Einheit) – ersetzt
 - vorher: —
-- nachher: Der erste Schaden je Zug sinkt um 1. · Wörter: Zuteilung
+- nachher: Der erste Schaden je Zug sinkt um 1. · Wörter: Nachschub
 
 ### Grenzspieler (`dc_b_grenzspieler_844`, Einheit) – voll
 - vorher: Kostet 1 weniger bei Infanterie im Abschnitt (min. 1). [Grenzspieler]
@@ -206,7 +206,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Doppelrede-Linie (`dc_b_doppelrede_linie_845`, Einheit) – voll
 - vorher: +1 ATK, wenn du diesen Zug Sofort spielst.
-- nachher: +1 ATK, wenn du in diesem Zug einen Soforteinsatz gespielt hast. · Wörter: Zuteilung
+- nachher: +1 ATK, wenn du in diesem Zug einen Soforteinsatz gespielt hast. · Wörter: Nachschub
 
 ### Stillheim-Wache (`dc_b_stillheim_wache_846`, Einheit) – voll
 - vorher: +1 DEF, wenn Unterstützung im Abschnitt.
@@ -222,7 +222,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Vorleser Kalden (`dc_b_vorleser_kalden_903`, Einheit) – voll
 - vorher: +1 ATK/+1 DEF, wenn Infanterie und Unterstützung angrenzen.
-- nachher: +1 ATK und +1 DEF, solange eigene Infanterie benachbart ist und du eine offene Unterstützung hast. · Wörter: Heranführung
+- nachher: +1 ATK und +1 DEF, solange eigene Infanterie benachbart ist und du eine offene Unterstützung hast. · Wörter: Aufmarsch
 
 ### Auenheim-Hof (`dc_b_auenheim_hof_904`, Einheit) – voll
 - vorher: +1 DEF gegen den ersten Angriff/Zug. [Auenheim-Hof]
@@ -238,7 +238,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Kronenwache (`dc_b_kronenwache_721`, Einheit) – voll
 - vorher: +1 DEF gegen den ersten Angriff/Zug. [Kronenwache]
-- nachher: Der erste Schaden, den sie in jedem Zug erleidet, sinkt um 1. · Wörter: Abschirmung
+- nachher: Der erste Schaden, den sie in jedem Zug erleidet, sinkt um 1. · Wörter: Auffangen
 
 ### Parlamentsbote (`dc_b_parlamentsbote_722`, Einheit) – voll
 - vorher: +1 ATK/+1 DEF, wenn Infanterie und Unterstützung angrenzen. [Parlamentsbote]
@@ -275,12 +275,12 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Ablösungstrupp (`dc_b_abloesungstrupp_45`, Einheit) – ersetzt
 - vorher: Beim Ausspielen: schiebe eine eigene Einheit um 1 Slot.
-- nachher: — · Wörter: Heranführung, Stellungswechsel
+- nachher: — · Wörter: Aufmarsch, Stellungswechsel
 - entfallen/ersetzt: Beim Ausspielen: schiebe eine eigene Einheit um 1 Slot.
 
 ### Wartebach-Wache (`dc_b_wartebach_wache_46`, Einheit) – ersetzt
 - vorher: +1 DEF nach Schieben diesen Zug.
-- nachher: — · Wörter: Heranführung, Stellungswechsel
+- nachher: — · Wörter: Aufmarsch, Stellungswechsel
 - entfallen/ersetzt: +1 DEF nach Schieben diesen Zug.
 
 ### Südmark-Fuß (`dc_b_suedmark_fuss_47`, Einheit) – ersetzt
@@ -302,7 +302,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Straßenmeister (`dc_b_strassenmeister_663`, Einheit) – ersetzt
 - vorher: +1 DEF an Straßen-/Lager-Abschnitten.
-- nachher: Der erste Schaden je Zug sinkt um 1. · Wörter: Heranführung
+- nachher: Der erste Schaden je Zug sinkt um 1. · Wörter: Aufmarsch
 - entfallen/ersetzt: +1 DEF an Straßen-/Lager-Abschnitten.
 
 ### Karawanenzug (`dc_b_karawanenzug_664`, Einheit) – voll
@@ -315,7 +315,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Straßenbataillon (`dc_b_strassenbataillon_666`, Einheit) – ersetzt
 - vorher: +1 DEF bis Zugende.
-- nachher: Der erste Schaden je Zug sinkt um 1. · Wörter: Zuteilung
+- nachher: Der erste Schaden je Zug sinkt um 1. · Wörter: Nachschub
 - entfallen/ersetzt: +1 DEF bis Zugende.
 
 ### Normzug (`dc_b_normzug_541`, Einheit) – voll
@@ -368,7 +368,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Wegtruppe (`dc_b_wegtruppe_486`, Einheit) – ersetzt
 - vorher: +1 DEF an Straße/Bahn-Abschnitten; +1 ATK nach Entsatz-Zug.
-- nachher: Ihr erster Angriff nach dem Ausspielen hat +1 ATK. · Wörter: Zuteilung
+- nachher: Ihr erster Angriff nach dem Ausspielen hat +1 ATK. · Wörter: Nachschub
 - entfallen/ersetzt: +1 DEF an Straße/Bahn-Abschnitten | +1 ATK nach Entsatz-Zug.
 
 ### Talwache (`dc_b_talwache_64`, Einheit) – voll
@@ -390,7 +390,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Hochweide-Zug (`dc_b_hochweide_zug_68`, Einheit) – ersetzt
 - vorher: Kostet 1 weniger, wenn allein im Abschnitt.
-- nachher: Kostet 1 AP weniger (mind. 1), solange du eine offene Unterstützung hast. · Wörter: Abschirmung
+- nachher: Kostet 1 AP weniger (mind. 1), solange du eine offene Unterstützung hast. · Wörter: Auffangen
 - entfallen/ersetzt: Kostet 1 weniger, wenn allein im Abschnitt.
 
 ### Schieferjacke (`dc_b_schieferjacke_69`, Einheit) – voll
@@ -426,7 +426,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Namenszug (`dc_b_namenszug_85`, Einheit) – voll
 - vorher: +1 DEF, wenn sie eine Ausrüstung trägt.
-- nachher: +1 DEF, solange sie Ausrüstung trägt. · Wörter: Abschirmung
+- nachher: +1 DEF, solange sie Ausrüstung trägt. · Wörter: Auffangen
 
 ### Totenwache (`dc_b_totenwache_86`, Einheit) – voll
 - vorher: +1 ATK, wenn im Abschnitt eine Einheit mit Ausrüstung steht.
@@ -438,7 +438,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Plattenzug (`dc_b_plattenzug_88`, Einheit) – voll
 - vorher: +1 ATK, wenn eigene Infanterie angrenzt. [Plattenzug]
-- nachher: +1 ATK, solange eigene Infanterie benachbart ist. · Wörter: Abschirmung
+- nachher: +1 ATK, solange eigene Infanterie benachbart ist. · Wörter: Auffangen
 
 ### Grenzhof-Fuß (`dc_b_grenzhof_fuss_89`, Einheit) – ersetzt
 - vorher: —
@@ -446,7 +446,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Steinbrunn-Lehrling (`dc_b_steinbrunn_lehrling_90`, Einheit) – ersetzt
 - vorher: Ausrüstung an dieser Einheit kostet 1 weniger (min. 1).
-- nachher: Kostet 1 AP weniger (mind. 1), solange du eine offene Unterstützung hast. · Wörter: Abschirmung
+- nachher: Kostet 1 AP weniger (mind. 1), solange du eine offene Unterstützung hast. · Wörter: Auffangen
 - entfallen/ersetzt: Ausrüstung an dieser Einheit kostet 1 weniger (min. 1).
 
 ### Probenzug (`dc_b_probenzug_421`, Einheit) – voll
@@ -459,7 +459,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Unterschriftswache (`dc_b_unterschriftswache_423`, Einheit) – voll
 - vorher: +1 DEF, wenn ein Feind im Abschnitt aufgeklärt ist.
-- nachher: +1 DEF, solange eine gegnerische Einheit beobachtet ist. · Wörter: Heranführung
+- nachher: +1 DEF, solange eine gegnerische Einheit beobachtet ist. · Wörter: Aufmarsch
 
 ### Abweich-Zug (`dc_b_abweich_zug_424`, Einheit) – ersetzt
 - vorher: +1 ATK/+1 DEF gegen aufgeklärte; ziehe 1 wenn Modell scheitert (Feind überlebt Angriff).
@@ -508,7 +508,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Schwere Lieferung (`dc_b_schwere_lieferung_33`, Einheit) – voll
 - vorher: Beim Ausspielen: heile 1 an eigener Artillerie oder Panzer.
-- nachher: Beim Ausspielen: heile 1 DEF an deiner am stärksten beschädigten Einheit. · Wörter: Abschirmung
+- nachher: Beim Ausspielen: heile 1 DEF an deiner am stärksten beschädigten Einheit. · Wörter: Auffangen
 
 ### Industriewalze (`dc_b_industriewalze_34`, Einheit) – ersetzt
 - vorher: Kann nicht angreifen, wenn du diesen Zug keine Artillerie gespielt hast.
@@ -517,7 +517,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Volltreffer (`dc_b_volltreffer_35`, Einheit) – ersetzt
 - vorher: Beim Angriff: +2 Schaden. Wenn Ziel stirbt: ziehe 1.
-- nachher: — · Wörter: Zähigkeit, Zuteilung
+- nachher: — · Wörter: Zähigkeit, Nachschub
 - entfallen/ersetzt: Beim Angriff: +2 Schaden. | Wenn Ziel stirbt: ziehe 1.
 
 ### Pflichtpanzer (`dc_b_pflichtpanzer_3`, Einheit) – Regelangleichung mit Kürzung
@@ -564,7 +564,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Erlasswagen (`dc_b_erlasswagen_608`, Einheit) – ersetzt
 - vorher: Gegnerische Soforteinsätze gegen diesen Abschnitt kosten den Gegner +1 AP. Einmal/Zug: wenn du eine Einheit ersetzt hast → +1 ATK.
-- nachher: Kostet 1 AP weniger (mind. 1), solange du eine offene Unterstützung hast. · Wörter: Abschirmung
+- nachher: Kostet 1 AP weniger (mind. 1), solange du eine offene Unterstützung hast. · Wörter: Auffangen
 - entfallen/ersetzt: Gegnerische Soforteinsätze gegen diesen Abschnitt kosten den Gegner +1 AP. | Einmal/Zug: wenn du eine Einheit ersetzt hast → +1 ATK.
 
 ### Kronpanzer (`dc_b_kronpanzer_609`, Einheit) – ersetzt
@@ -622,7 +622,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Stoßkeil (`dc_b_stosskeil_371`, Einheit) – ersetzt
 - vorher: —
-- nachher: Der erste Schaden je Zug sinkt um 1. · Wörter: Gefechtsbereit, Überlast
+- nachher: Der erste Schaden je Zug sinkt um 1. · Wörter: Gefechtsbereit, Gewaltstoß
 
 ### Wartungskolonne (`dc_b_wartungskolonne_372`, Einheit) – Regelangleichung mit Kürzung, Rest ersetzt
 - vorher: +1 DEF. Einmal pro Zug: heile 1 DEF an sich selbst, wenn beschädigt; dann erleidet eine eigene Infanterie im Abschnitt 1 Schaden.
@@ -649,7 +649,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Olivkeil (`dc_b_olivkeil_789`, Einheit) – ersetzt
 - vorher: —
-- nachher: Der erste Schaden je Zug sinkt um 1. · Wörter: Zuteilung
+- nachher: Der erste Schaden je Zug sinkt um 1. · Wörter: Nachschub
 
 ### Kurzkrieg-Wagen (`dc_b_kurzkrieg_wagen_790`, Einheit) – voll
 - vorher: +1 ATK, wenn du diesen Zug Sofort spielst. [Kurzkrieg-Wagen]
@@ -690,7 +690,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Lagepanzer (`dc_b_lagepanzer_850`, Einheit) – voll
 - vorher: +1 ATK/+1 DEF, wenn du diesen Zug nicht bewegt hast.
-- nachher: +1 ATK und +1 DEF, wenn sie seit deinem letzten Zug nicht versetzt wurde. · Wörter: Abschirmung
+- nachher: +1 ATK und +1 DEF, wenn sie seit deinem letzten Zug nicht versetzt wurde. · Wörter: Auffangen
 
 ### Archive-Keil (`dc_b_archive_keil_851`, Einheit) – voll
 - vorher: Kostet 1 weniger bei Infanterie im Abschnitt (min. 1). [Archive-Keil]
@@ -742,7 +742,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Zielangriff-Keil (`dc_b_zielangriff_keil_914`, Einheit) – Regelangleichung mit Kürzung
 - vorher: +2 ATK gegen ein gewähltes Ziel; Träger +1 DEF. Bei Kill am genannten Ziel: +1 ATK bis Zugende.
-- nachher: Ihr erster Angriff nach dem Ausspielen hat +2 ATK. · Wörter: Zähigkeit, Überlast
+- nachher: Ihr erster Angriff nach dem Ausspielen hat +2 ATK. · Wörter: Zähigkeit, Gewaltstoß
 - Werte: 5/4 → 5/5
 - entfallen/ersetzt: Bei Kill am genannten Ziel: +1 ATK bis Zugende.
 
@@ -752,12 +752,12 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Auffangkeil (`dc_b_auffangkeil_728`, Einheit) – ersetzt
 - vorher: +1 DEF gegen Feinde, die diesen Zug bewegt wurden.
-- nachher: — · Wörter: Abschirmung, Stellungswechsel
+- nachher: — · Wörter: Auffangen, Stellungswechsel
 - entfallen/ersetzt: +1 DEF gegen Feinde, die diesen Zug bewegt wurden.
 
 ### Markenwagen (`dc_b_markenwagen_729`, Einheit) – voll
 - vorher: +1 ATK, wenn du diesen Zug Sofort spielst. [Markenwagen]
-- nachher: +1 ATK, wenn du in diesem Zug einen Soforteinsatz gespielt hast. · Wörter: Abschirmung
+- nachher: +1 ATK, wenn du in diesem Zug einen Soforteinsatz gespielt hast. · Wörter: Auffangen
 
 ### Gegenstoßwagen (`dc_b_gegenstosswagen_730`, Einheit) – voll
 - vorher: +1 ATK, wenn du diesen Zug Schaden erlitten hast.
@@ -769,7 +769,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Kronland-Panzer (`dc_b_kronland_panzer_732`, Einheit) – ersetzt
 - vorher: —
-- nachher: Der erste Schaden je Zug sinkt um 1. · Wörter: Zuteilung
+- nachher: Der erste Schaden je Zug sinkt um 1. · Wörter: Nachschub
 
 ### Doppelstellung (`dc_b_doppelstellung_733`, Einheit) – voll
 - vorher: +1 DEF; einmal/Zug: negiere 1 Schaden. [Doppelstellung]
@@ -874,7 +874,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Normpanzer (`dc_b_normpanzer_552`, Einheit) – Regelangleichung mit Kürzung
 - vorher: +1 ATK/+1 DEF gegen beobachtete; bei Kill decke 1 auf.
-- nachher: Zerstört sie im Angriff eine Einheit: decke 1 verdeckte gegnerische Fronteinheit auf. · Wörter: Abschirmung
+- nachher: Zerstört sie im Angriff eine Einheit: decke 1 verdeckte gegnerische Fronteinheit auf. · Wörter: Auffangen
 - entfallen/ersetzt: +1 ATK/+1 DEF gegen beobachtete
 
 ### Vollverband-Keil (`dc_b_vollverband_keil_553`, Einheit) – voll
@@ -889,7 +889,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Entsatzkolonne (`dc_b_entsatzkolonne_487`, Einheit) – ersetzt
 - vorher: +1 ATK/+1 DEF, wenn sie in einen zuletzt angegriffenen Abschnitt rückt.
-- nachher: — · Wörter: Abschirmung, Stellungswechsel
+- nachher: — · Wörter: Auffangen, Stellungswechsel
 - entfallen/ersetzt: +1 ATK/+1 DEF, wenn sie in einen zuletzt angegriffenen Abschnitt rückt.
 
 ### Volle Kolonne (`dc_b_volle_kolonne_488`, Einheit) – voll
@@ -902,12 +902,12 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Solkai-Träger (`dc_b_solkai_traeger_490`, Einheit) – voll
 - vorher: +2 ATK gegen ein gewähltes Ziel; Träger +1 DEF. [Solkai-Träger]
-- nachher: Ihr erster Angriff nach dem Ausspielen hat +2 ATK. · Wörter: Abschirmung
+- nachher: Ihr erster Angriff nach dem Ausspielen hat +2 ATK. · Wörter: Auffangen
 - Werte: 2/5 → 2/6
 
 ### Straßenriegel (`dc_b_strassenriegel_491`, Einheit) – Regelangleichung mit Kürzung, Rest ersetzt
 - vorher: +2 DEF; ziehe 1 wenn Entsatz diesen Zug.
-- nachher: — · Wörter: Abschirmung, Zuteilung
+- nachher: — · Wörter: Auffangen, Nachschub
 - Werte: 2/5 → 2/7
 - entfallen/ersetzt: ziehe 1 wenn Entsatz diesen Zug.
 - Hinweis: Werte 9 weit über Median 6 bei 3 AP
@@ -918,7 +918,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Entsatzbataillon (`dc_b_entsatzbataillon_493`, Einheit) – ersetzt
 - vorher: +1 ATK/+1 DEF, wenn Abschnitt zuletzt angegriffen.
-- nachher: Ihr erster Angriff nach dem Ausspielen hat +1 ATK. · Wörter: Abschirmung
+- nachher: Ihr erster Angriff nach dem Ausspielen hat +1 ATK. · Wörter: Auffangen
 - entfallen/ersetzt: +1 ATK/+1 DEF, wenn Abschnitt zuletzt angegriffen.
 
 ### Entsatzschlag (`dc_b_entsatzschlag_494`, Einheit) – ersetzt
@@ -942,7 +942,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Hangpanzer (`dc_b_hangpanzer_73`, Einheit) – ersetzt
 - vorher: —
-- nachher: Der erste Schaden je Zug sinkt um 1. · Wörter: Zuteilung
+- nachher: Der erste Schaden je Zug sinkt um 1. · Wörter: Nachschub
 
 ### Leserbach-Keil (`dc_b_leserbach_keil_74`, Einheit) – voll
 - vorher: Kostet 1 weniger bei 2+ Abschnitten mit eigenen Einheiten.
@@ -969,7 +969,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Etappenwagen (`dc_b_etappenwagen_308`, Einheit) – voll
 - vorher: Negiere 1 Schaden einmal/Zug, wenn Unterstützung im Abschnitt.
-- nachher: Der erste Schaden je Zug sinkt um 1, solange du eine offene Unterstützung hast. · Wörter: Abschirmung
+- nachher: Der erste Schaden je Zug sinkt um 1, solange du eine offene Unterstützung hast. · Wörter: Auffangen
 
 ### Klinikschild (`dc_b_klinikschild_309`, Einheit) – Regelangleichung mit Kürzung, Rest ersetzt
 - vorher: +1 DEF; Einheiten im Abschnitt heilen 1 nach Ruhezug.
@@ -979,7 +979,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Wohnblock-Riegel (`dc_b_wohnblock_riegel_310`, Einheit) – ersetzt
 - vorher: —
-- nachher: Der erste Schaden je Zug sinkt um 1. · Wörter: Zuteilung
+- nachher: Der erste Schaden je Zug sinkt um 1. · Wörter: Nachschub
 
 ### Notfallträger (`dc_b_notfalltraeger_311`, Einheit) – voll
 - vorher: Beim Ausspielen: heile 2 an eigener Einheit.
@@ -1017,7 +1017,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Linsenpanzer (`dc_b_linsenpanzer_95`, Einheit) – ersetzt
 - vorher: Beim Ausspielen: ziehe 1 Ausrüstung.
-- nachher: — · Wörter: Abschirmung, Zuteilung
+- nachher: — · Wörter: Auffangen, Nachschub
 - entfallen/ersetzt: Beim Ausspielen: ziehe 1 Ausrüstung.
 
 ### Altenfeld-Riegel (`dc_b_altenfeld_riegel_96`, Einheit) – ersetzt
@@ -1082,7 +1082,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Dauerfeuer (`dc_b_dauerfeuer_37`, Einheit) – ersetzt
 - vorher: Zweimal angreifen nach Soforteinsatz; danach 1 Selbstschaden.
-- nachher: Der erste Schaden je Zug sinkt um 1. · Wörter: Zuteilung
+- nachher: Der erste Schaden je Zug sinkt um 1. · Wörter: Nachschub
 - entfallen/ersetzt: Zweimal angreifen nach Soforteinsatz | danach 1 Selbstschaden.
 
 ### Kaliberzeile (`dc_b_kaliberzeile_38`, Einheit) – ersetzt
@@ -1169,7 +1169,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Kronsalve (`dc_b_kronsalve_619`, Einheit) – voll
 - vorher: Kann jeden Frontabschnitt angreifen.
-- nachher: Indirektes Feuer: darf jede gegnerische Fronteinheit angreifen. · Wörter: Gefechtsbereit, Zuteilung
+- nachher: Indirektes Feuer: darf jede gegnerische Fronteinheit angreifen. · Wörter: Gefechtsbereit, Nachschub
 
 ### Erlassbatterie (`dc_b_erlassbatterie_636`, Einheit) – ersetzt
 - vorher: Einmal/Zug: wähle ein Ziel; Angriffe eigener Einheiten dagegen ignorieren den ersten Schaden-Negierer des Gegners. Danach: wirf 1 ab (Preis der Unfehlbarkeit).
@@ -1208,7 +1208,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Massenschlag (`dc_b_massenschlag_379`, Einheit) – voll
 - vorher: Kann jeden Frontabschnitt angreifen.
-- nachher: Indirektes Feuer: darf jede gegnerische Fronteinheit angreifen. · Wörter: Gefechtsbereit, Überlast
+- nachher: Indirektes Feuer: darf jede gegnerische Fronteinheit angreifen. · Wörter: Gefechtsbereit, Gewaltstoß
 
 ### Filterwerk-Rohr (`dc_b_filterwerk_rohr_392`, Einheit) – ersetzt
 - vorher: Eigene Infanterie +1 DEF gegen den ersten Angriff/Zug. Beim Angriff: erleide 1 Schaden → Ziel −1 DEF bis Zugende.
@@ -1217,12 +1217,12 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Implantatrohr (`dc_b_implantatrohr_408`, Einheit) – Regelangleichung mit Kürzung
 - vorher: +1 ATK, solange beschädigt. Einmal/Zug: opfere 1 DEF am Rohr → ziehe 1.
-- nachher: +1 ATK, solange sie beschädigt ist. · Wörter: Zuteilung
+- nachher: +1 ATK, solange sie beschädigt ist. · Wörter: Nachschub
 - entfallen/ersetzt: Einmal/Zug: opfere 1 DEF am Rohr → ziehe 1.
 
 ### Knochenbatterie (`dc_b_knochenbatterie_411`, Einheit) – Regelangleichung mit Kürzung, Rest ersetzt
 - vorher: +1 DEF. Bei Zerstörung: ziehe 1 und eine eigene Einheit erleidet 1 Schaden (Optimierungsrest).
-- nachher: — · Wörter: Nachsetzen, Zuteilung
+- nachher: — · Wörter: Nachsetzen, Nachschub
 - Werte: 4/2 → 4/3
 - entfallen/ersetzt: Bei Zerstörung: ziehe 1 und eine eigene Einheit erleidet 1 Schaden.
 
@@ -1233,7 +1233,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Lagefeuer (`dc_b_lagefeuer_796`, Einheit) – ersetzt
 - vorher: Beim Angriff: decke Ziel auf; +1 ATK wenn schon aufgeklärt.
-- nachher: +1 ATK gegen beobachtete Ziele. · Wörter: Zuteilung
+- nachher: +1 ATK gegen beobachtete Ziele. · Wörter: Nachschub
 - entfallen/ersetzt: Beim Angriff: decke Ziel auf | +1 ATK wenn schon aufgeklärt.
 
 ### Lokalisierbatterie (`dc_b_lokalisierbatterie_797`, Einheit) – voll
@@ -1242,7 +1242,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Werkhofgeschütz (`dc_b_werkhofgeschuetz_798`, Einheit) – voll
 - vorher: +1 ATK, wenn eigene Infanterie angrenzt. [Werkhofgeschütz]
-- nachher: +1 ATK, solange eigene Infanterie benachbart ist. · Wörter: Zuteilung
+- nachher: +1 ATK, solange eigene Infanterie benachbart ist. · Wörter: Nachschub
 
 ### Nordmark-Rohr (`dc_b_nordmark_rohr_799`, Einheit) – Regelangleichung mit Kürzung, Rest ersetzt
 - vorher: +1 ATK; einmal/Zug: wenn Infanterie im Abschnitt → decke 1 auf.
@@ -1360,7 +1360,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Brückenau-Batterie (`dc_b_brueckenau_batterie_740`, Einheit) – voll
 - vorher: Kostet 1 weniger wenn Unterstützung im Spiel (min. 1). [Brückenau-Batterie]
-- nachher: Kostet 1 AP weniger (mind. 1), solange du eine offene Unterstützung hast. · Wörter: Zuteilung
+- nachher: Kostet 1 AP weniger (mind. 1), solange du eine offene Unterstützung hast. · Wörter: Nachschub
 
 ### Dauerrohr (`dc_b_dauerrohr_741`, Einheit) – voll
 - vorher: +1 ATK; einmal/Zug: wenn Infanterie im Abschnitt → +1 DEF. [Dauerrohr]
@@ -1406,7 +1406,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Wegschlag (`dc_b_wegschlag_184`, Einheit) – ersetzt
 - vorher: Allen Feinden 1 Schaden; dann schiebe eine eigene Einheit um 1.
-- nachher: — · Wörter: Zuteilung, Fernschuss
+- nachher: — · Wörter: Nachschub, Fernschuss
 - entfallen/ersetzt: Allen Feinden 1 Schaden | dann schiebe eine eigene Einheit um 1. | Schlüsselwort Stellungswechsel (max. 2 Grundwörter je Karte)
 
 ### Linienrohr (`dc_b_linienrohr_675`, Einheit) – voll
@@ -1448,7 +1448,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Normgeschütz (`dc_b_normgeschuetz_555`, Einheit) – Regelangleichung mit Kürzung, Rest ersetzt
 - vorher: +1 DEF; ziehe 1 wenn du diesen Zug nicht bewegt hast. [Normgeschütz]
-- nachher: — · Wörter: Zuteilung, Stellungswechsel
+- nachher: — · Wörter: Nachschub, Stellungswechsel
 - Werte: 3/2 → 3/3
 - entfallen/ersetzt: ziehe 1 wenn du diesen Zug nicht bewegt hast.
 
@@ -1463,7 +1463,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Messwurf (`dc_b_messwurf_558`, Einheit) – voll
 - vorher: Einheiten im Abschnitt +1 DEF, wenn du diesen Zug Sofort spielst. [Messwurf]
-- nachher: Andere eigene Einheiten in ihrem Abschnitt: +1 DEF, wenn du in diesem Zug einen Soforteinsatz gespielt hast. · Wörter: Zuteilung
+- nachher: Andere eigene Einheiten in ihrem Abschnitt: +1 DEF, wenn du in diesem Zug einen Soforteinsatz gespielt hast. · Wörter: Nachschub
 
 ### Synchronrohr (`dc_b_synchronrohr_559`, Einheit) – voll
 - vorher: +1 ATK; einmal/Zug: wenn Infanterie im Abschnitt → +1 ATK.
@@ -1477,13 +1477,13 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Albensee-Batterie (`dc_b_albensee_batterie_561`, Einheit) – Regelangleichung mit Kürzung, Rest ersetzt
 - vorher: +1 DEF; ziehe 1 wenn Freigabe-/Sofort diesen Zug.
-- nachher: — · Wörter: Zuteilung
+- nachher: — · Wörter: Nachschub
 - Werte: 3/3 → 3/4
 - entfallen/ersetzt: ziehe 1 wenn Freigabe-/Sofort diesen Zug.
 
 ### Großfeuer (`dc_b_grossfeuer_562`, Einheit) – Regelangleichung mit Kürzung
 - vorher: +1 ATK wenn Ziel beobachtet; bei Kill weitere aufdecken.
-- nachher: +1 ATK gegen beobachtete Ziele. · Wörter: Zuteilung
+- nachher: +1 ATK gegen beobachtete Ziele. · Wörter: Nachschub
 - entfallen/ersetzt: bei Kill weitere aufdecken.
 
 ### Kai-Batterie (`dc_b_kai_batterie_495`, Einheit) – voll
@@ -1512,11 +1512,11 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Kleinkai-Salve (`dc_b_kleinkai_salve_500`, Einheit) – voll
 - vorher: Einheiten im Abschnitt +1 ATK, wenn Unterstützung liegt.
-- nachher: Andere eigene Einheiten in ihrem Abschnitt: +1 ATK, solange du eine offene Unterstützung hast. · Wörter: Zuteilung
+- nachher: Andere eigene Einheiten in ihrem Abschnitt: +1 ATK, solange du eine offene Unterstützung hast. · Wörter: Nachschub
 
 ### Hintermark-Rohr (`dc_b_hintermark_rohr_501`, Einheit) – Regelangleichung mit Kürzung, Rest ersetzt
 - vorher: +1 DEF; ziehe 1 wenn Entsatz diesen Zug.
-- nachher: — · Wörter: Zuteilung
+- nachher: — · Wörter: Nachschub
 - Werte: 3/3 → 3/4
 - entfallen/ersetzt: ziehe 1 wenn Entsatz diesen Zug.
 
@@ -1603,7 +1603,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Schmiedefeuer-Rohr (`dc_b_schmiedefeuer_rohr_99`, Einheit) – voll
 - vorher: +1 ATK gegen Ziele ohne Ausrüstung.
-- nachher: +1 ATK gegen Ziele ohne Ausrüstung. · Wörter: Zuteilung
+- nachher: +1 ATK gegen Ziele ohne Ausrüstung. · Wörter: Nachschub
 
 ### Bergungsbatterie (`dc_b_bergungsbatterie_100`, Einheit) – voll
 - vorher: Zerstörst du Feind: heile 1 an eigener Einheit.
@@ -1611,7 +1611,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Untersuchungsalve (`dc_b_untersuchungsalve_101`, Einheit) – ersetzt
 - vorher: Beim Ausspielen: Feind −1 ATK; ziehe 1 wenn er stirbt.
-- nachher: — · Wörter: Fernschuss, Zuteilung
+- nachher: — · Wörter: Fernschuss, Nachschub
 - entfallen/ersetzt: Beim Ausspielen: Feind −1 ATK | ziehe 1 wenn er stirbt.
 
 ### Kareth-Kaliber (`dc_b_kareth_kaliber_102`, Einheit) – ersetzt
@@ -1655,7 +1655,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Randmess-Kaliber (`dc_b_randmess_kaliber_438`, Einheit) – ersetzt
 - vorher: Wenn Angriff scheitert: Feind −1 ATK; ziehe 1.
-- nachher: — · Wörter: Zuteilung
+- nachher: — · Wörter: Nachschub
 - entfallen/ersetzt: Wenn Angriff scheitert: Feind −1 ATK | ziehe 1.
 
 ### Feuerleit (`dc_b_feuerleit_439`, Einheit) – Regelangleichung mit Kürzung
@@ -1670,7 +1670,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Probenheim-Rohr (`dc_b_probenheim_rohr_441`, Einheit) – voll
 - vorher: Kostet 1 weniger wenn Feind aufgeklärt.
-- nachher: Kostet 1 AP weniger (mind. 1), solange eine gegnerische Einheit beobachtet ist. · Wörter: Zuteilung
+- nachher: Kostet 1 AP weniger (mind. 1), solange eine gegnerische Einheit beobachtet ist. · Wörter: Nachschub
 
 ### Abbruchsalve (`dc_b_abbruchsalve_442`, Einheit) – Regelangleichung mit Kürzung, Rest ersetzt
 - vorher: +1 ATK; bei Miss (kein Kill): Abschnitt +1 DEF.
@@ -1685,7 +1685,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Verbrauchsspäher (`dc_b_verbrauchsspaeher_147`, Einheit) – voll
 - vorher: Eigene Einheit stirbt: ziehe 1 (einmal/Zug).
-- nachher: Einmal pro Zug, wenn eine andere eigene Einheit zerstört wird: ziehe 1 Karte. · Wörter: Zuteilung
+- nachher: Einmal pro Zug, wenn eine andere eigene Einheit zerstört wird: ziehe 1 Karte. · Wörter: Nachschub
 
 ### Depotläufer (`dc_b_depotlaeufer_148`, Einheit) – ersetzt
 - vorher: Zerstörst du aufgeklärte Unterstützung/Ausrüstung: ziehe 1.
@@ -1694,12 +1694,12 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Lagebild (`dc_b_lagebild_149`, Einheit) – Regelangleichung mit Kürzung
 - vorher: Schaue oberste Karte; behalte oder lege unten.
-- nachher: — · Wörter: Zuteilung
+- nachher: — · Wörter: Nachschub
 - entfallen/ersetzt: behalte oder lege unten.
 
 ### Wellenmelder (`dc_b_wellenmelder_20`, Einheit) – ersetzt
 - vorher: —
-- nachher: Der erste Schaden je Zug sinkt um 1. · Wörter: Zuteilung
+- nachher: Der erste Schaden je Zug sinkt um 1. · Wörter: Nachschub
 
 ### Passläufer (`dc_b_passlaeufer_21`, Einheit) – ersetzt
 - vorher: +1 ATK gegen Einheiten mit 3 oder weniger DEF.
@@ -1722,7 +1722,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Erbe-Späher (`dc_b_erbe_spaeher_621`, Einheit) – Regelangleichung mit Kürzung
 - vorher: Schaue oberste 3; behalte 1 Sofort-/Unterstützung. [Erbe-Späher]
-- nachher: — · Wörter: Zuteilung
+- nachher: — · Wörter: Nachschub
 - entfallen/ersetzt: behalte 1 Sofort-/Unterstützung.
 
 ### Stillnarbe-Melder (`dc_b_stillnarbe_melder_622`, Einheit) – voll
@@ -1746,27 +1746,27 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Leistungszähler (`dc_b_leistungszaehler_382`, Einheit) – ersetzt
 - vorher: Wenn eine eigene Einheit im selben Abschnitt Schaden nimmt: ziehe 1.
-- nachher: — · Wörter: Heranführung, Zuteilung
+- nachher: — · Wörter: Aufmarsch, Nachschub
 - entfallen/ersetzt: Wenn eine eigene Einheit im selben Abschnitt Schaden nimmt: ziehe 1.
 
 ### Schnitt-Melder (`dc_b_schnitt_melder_383`, Einheit) – ersetzt
 - vorher: Wenn eine eigene Einheit zerstört wird: ziehe 1 und füge einer eigenen Einheit 1 Schaden zu.
-- nachher: — · Wörter: Gefechtsbereit, Zuteilung
+- nachher: — · Wörter: Gefechtsbereit, Nachschub
 - entfallen/ersetzt: Wenn eine eigene Einheit zerstört wird: ziehe 1 und füge einer eigenen Einheit 1 Schaden zu.
 
 ### Lina-Melder (`dc_b_lina_melder_803`, Einheit) – Regelangleichung mit Kürzung
 - vorher: Einmal/Zug: decke auf; eine eigene Einheit +1 ATK.
-- nachher: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. · Wörter: Zuteilung
+- nachher: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. · Wörter: Nachschub
 - entfallen/ersetzt: eine eigene Einheit +1 ATK.
 
 ### Ed-Ruh-Pfad (`dc_b_ed_ruh_pfad_804`, Einheit) – Regelangleichung mit Kürzung
 - vorher: Schaue oberste 3; behalte 1 Sofort-/Unterstützung.
-- nachher: — · Wörter: Zuteilung
+- nachher: — · Wörter: Nachschub
 - entfallen/ersetzt: behalte 1 Sofort-/Unterstützung.
 
 ### Lage-Offen (`dc_b_lage_offen_805`, Einheit) – Regelangleichung mit Kürzung
 - vorher: Schaue oberste 3; behalte 1 Sofort-/Unterstützung; decke 1 auf.
-- nachher: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. · Wörter: Gefechtsbereit, Zuteilung
+- nachher: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. · Wörter: Gefechtsbereit, Nachschub
 - entfallen/ersetzt: behalte 1 Sofort-/Unterstützung
 
 ### Quellenläufer (`dc_b_quellenlaeufer_806`, Einheit) – Regelangleichung mit Kürzung
@@ -1801,17 +1801,17 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Datums-Melder (`dc_b_datums_melder_924`, Einheit) – Regelangleichung mit Kürzung
 - vorher: Decke auf; ziehe 1. [Datums-Melder]
-- nachher: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. · Wörter: Heranführung
+- nachher: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. · Wörter: Aufmarsch
 - entfallen/ersetzt: ziehe 1.
 
 ### Gegenrechnung (`dc_b_gegenrechnung_925`, Einheit) – Regelangleichung mit Kürzung
 - vorher: Schaue oberste 3; behalte 1 Sofort-/Unterstützung. (Gegenrechnung)
-- nachher: — · Wörter: Zuteilung
+- nachher: — · Wörter: Nachschub
 - entfallen/ersetzt: behalte 1 Sofort-/Unterstützung.
 
 ### Selm-Läufer (`dc_b_selm_laeufer_926`, Einheit) – Regelangleichung mit Kürzung
 - vorher: Decke auf; ziehe 1 wenn Feind angrenzt. [Selm-Läufer]
-- nachher: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. · Wörter: Heranführung
+- nachher: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. · Wörter: Aufmarsch
 - entfallen/ersetzt: ziehe 1 wenn Feind angrenzt.
 
 ### Markenspäher (`dc_b_markenspaeher_743`, Einheit) – Regelangleichung mit Kürzung
@@ -1821,22 +1821,22 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Gassenmelder (`dc_b_gassenmelder_744`, Einheit) – Regelangleichung mit Kürzung
 - vorher: Schaue oberste 3; behalte 1 Sofort-/Unterstützung. [Gassenmelder]
-- nachher: — · Wörter: Gefechtsbereit, Zuteilung
+- nachher: — · Wörter: Gefechtsbereit, Nachschub
 - entfallen/ersetzt: behalte 1 Sofort-/Unterstützung.
 
 ### Grenzlese (`dc_b_grenzlese_745`, Einheit) – Regelangleichung mit Kürzung
 - vorher: Schaue oberste 3; behalte 1 Sofort-/Unterstützung. [Grenzlese]
-- nachher: — · Wörter: Zuteilung
+- nachher: — · Wörter: Nachschub
 - entfallen/ersetzt: behalte 1 Sofort-/Unterstützung.
 
 ### Schulrain-Läufer (`dc_b_schulrain_laeufer_746`, Einheit) – Regelangleichung mit Kürzung
 - vorher: Schaue oberste 3; behalte 1 Sofort-/Unterstützung. [Schulrain-Läufer]
-- nachher: — · Wörter: Gefechtsbereit, Zuteilung
+- nachher: — · Wörter: Gefechtsbereit, Nachschub
 - entfallen/ersetzt: behalte 1 Sofort-/Unterstützung.
 
 ### Wegspäher (`dc_b_wegspaeher_185`, Einheit) – Regelangleichung mit Kürzung
 - vorher: Feind aufgeklärt; nächstes Schieben kostet 0 zusätzlich.
-- nachher: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. · Wörter: Heranführung
+- nachher: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. · Wörter: Aufmarsch
 - entfallen/ersetzt: nächstes Schieben kostet 0 zusätzlich.
 
 ### Warteblatt-Läufer (`dc_b_warteblatt_laeufer_186`, Einheit) – ersetzt
@@ -1846,7 +1846,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Lizenzmelder (`dc_b_lizenzmelder_187`, Einheit) – ersetzt
 - vorher: Zerstörst du aufgeklärte Unterstützung: ziehe 1.
-- nachher: +1 ATK gegen beobachtete Ziele. · Wörter: Heranführung
+- nachher: +1 ATK gegen beobachtete Ziele. · Wörter: Aufmarsch
 - entfallen/ersetzt: Zerstörst du aufgeklärte Unterstützung: ziehe 1.
 
 ### Fahrplanblick (`dc_b_fahrplanblick_188`, Einheit) – Regelangleichung mit Kürzung
@@ -1886,27 +1886,27 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Meldekette (`dc_b_meldekette_565`, Einheit) – Regelangleichung mit Kürzung
 - vorher: Decke auf; ziehe 1. [Meldekette]
-- nachher: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. · Wörter: Zuteilung
+- nachher: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. · Wörter: Nachschub
 - entfallen/ersetzt: ziehe 1.
 
 ### Peiltrupp (`dc_b_peiltrupp_566`, Einheit) – Regelangleichung mit Kürzung
 - vorher: Decke auf; ziehe 1 wenn Feind beobachtet angrenzt.
-- nachher: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. · Wörter: Zuteilung
+- nachher: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. · Wörter: Nachschub
 - entfallen/ersetzt: ziehe 1 wenn Feind beobachtet angrenzt.
 
 ### Zollspäher (`dc_b_zollspaeher_503`, Einheit) – Regelangleichung mit Kürzung
 - vorher: Einmal/Zug: decke auf; wenn Unterstützung im Abschnitt, ziehe 1.
-- nachher: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. · Wörter: Heranführung
+- nachher: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. · Wörter: Aufmarsch
 - entfallen/ersetzt: wenn Unterstützung im Abschnitt, ziehe 1.
 
 ### Wegmelder (`dc_b_wegmelder_504`, Einheit) – Regelangleichung mit Kürzung
 - vorher: Decke auf; +1 DEF wenn Abschnitt zuletzt angegriffen.
-- nachher: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. · Wörter: Zuteilung
+- nachher: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. · Wörter: Nachschub
 - entfallen/ersetzt: +1 DEF wenn Abschnitt zuletzt angegriffen.
 
 ### Kaihof-Auge (`dc_b_kaihof_auge_505`, Einheit) – Regelangleichung mit Kürzung
 - vorher: Schaue oberste 3; behalte 1 Unterstützungs-/Einsatzkarte.
-- nachher: — · Wörter: Heranführung, Zuteilung
+- nachher: — · Wörter: Aufmarsch, Nachschub
 - entfallen/ersetzt: behalte 1 Unterstützungs-/Einsatzkarte.
 
 ### Restzähler (`dc_b_restzaehler_506`, Einheit) – Regelangleichung mit Kürzung
@@ -1930,7 +1930,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Abschriftblick (`dc_b_abschriftblick_227`, Einheit) – Regelangleichung mit Kürzung
 - vorher: Schaue oberste 2; behalte 1, lege 1 unten.
-- nachher: — · Wörter: Zuteilung
+- nachher: — · Wörter: Nachschub
 - entfallen/ersetzt: behalte 1, lege 1 unten.
 
 ### Meldeläufer (`dc_b_meldelaeufer_323`, Einheit) – voll
@@ -1939,7 +1939,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Aktenblick (`dc_b_aktenblick_324`, Einheit) – Regelangleichung mit Kürzung
 - vorher: Schaue oberste 2; behalte 1 Heilungs-/Unterstützungs-Karte.
-- nachher: — · Wörter: Heranführung, Zuteilung
+- nachher: — · Wörter: Aufmarsch, Nachschub
 - entfallen/ersetzt: behalte 1 Heilungs-/Unterstützungs-Karte.
 
 ### Ringwächter (`dc_b_ringwaechter_325`, Einheit) – Regelangleichung mit Kürzung, Rest ersetzt
@@ -1964,12 +1964,12 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Hofspäher (`dc_b_hofspaeher_265`, Einheit) – Regelangleichung mit Kürzung
 - vorher: Schaue oberste 2 Ausrüstungen/Einheiten; behalte 1.
-- nachher: — · Wörter: Zuteilung
+- nachher: — · Wörter: Nachschub
 - entfallen/ersetzt: behalte 1.
 
 ### Namensblick (`dc_b_namensblick_266`, Einheit) – Regelangleichung mit Kürzung
 - vorher: Decke Feind auf; wenn er stirbt diesen Zug, heile 1.
-- nachher: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. · Wörter: Zuteilung
+- nachher: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. · Wörter: Nachschub
 - entfallen/ersetzt: wenn er stirbt diesen Zug, heile 1.
 
 ### Beobachter (`dc_b_beobachter_443`, Einheit) – voll
@@ -1983,7 +1983,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Methodenspäher (`dc_b_methodenspaeher_445`, Einheit) – Regelangleichung mit Kürzung
 - vorher: Schaue oberste 3; behalte 1 Aufklärungs-/Einsatzkarte.
-- nachher: — · Wörter: Zuteilung
+- nachher: — · Wörter: Nachschub
 - entfallen/ersetzt: behalte 1 Aufklärungs-/Einsatzkarte.
 
 ### Trotzmelder (`dc_b_trotzmelder_446`, Einheit) – Regelangleichung mit Kürzung
@@ -2002,11 +2002,11 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Scharfschütze (`dc_eh_sniper`, Einheit) – abkürzung
 - vorher: +2 A gegen Infanterie.
-- nachher: +2 ATK gegen Infanterie. · Wörter: Hinterhalt, Staffelangriff, Absetzen
+- nachher: +2 ATK gegen Infanterie. · Wörter: Hinterhalt, Staffelangriff, Tarnen
 
 ### Konzernsekundant (`dc_b_konzernsekundant_150`, Einheit) – ersetzt
 - vorher: Einmal/Zug: eigener Panzer oder Artillerie +1 ATK.
-- nachher: Ihr erster Angriff nach dem Ausspielen hat +1 ATK. · Wörter: Heranführung
+- nachher: Ihr erster Angriff nach dem Ausspielen hat +1 ATK. · Wörter: Aufmarsch
 - entfallen/ersetzt: Einmal/Zug: eigener Panzer oder Artillerie +1 ATK.
 
 ### Werkmeister Front (`dc_b_werkmeister_front_151`, Einheit) – voll
@@ -2025,7 +2025,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Eifererzug (`dc_b_eifererzug_109`, Einheit) – voll
 - vorher: +2 ATK.
-- nachher: — · Wörter: Überlast
+- nachher: — · Wörter: Gewaltstoß
 - Werte: 4/3 → 6/3
 
 ### Maßkommandant (`dc_b_masskommandant_110`, Einheit) – ersetzt
@@ -2050,7 +2050,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Optimat (`dc_b_optimat_384`, Einheit) – ersetzt
 - vorher: Einmal/Zug: wähle eine eigene Einheit; +2 ATK bis Zugende, sie erleidet 1 Schaden. Wenn sie überlebt: ziehe 1.
-- nachher: — · Wörter: Zuteilung
+- nachher: — · Wörter: Nachschub
 - entfallen/ersetzt: Einmal/Zug: wähle eine eigene Einheit | +2 ATK bis Zugende, sie erleidet 1 Schaden. | Wenn sie überlebt: ziehe 1.
 
 ### Chirurgenrat (`dc_b_chirurgenrat_385`, Einheit) – ersetzt
@@ -2070,27 +2070,27 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Ed Ruh (`dc_b_ed_ruh_808`, Einheit) – ersetzt
 - vorher: Beim Ausspielen: decke 1 auf und ziehe 1. Einheiten hier +1 DEF, wenn du diesen Zug keine Sofort spielst.
-- nachher: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. · Wörter: Abschirmung
+- nachher: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. · Wörter: Auffangen
 - entfallen/ersetzt: Beim Ausspielen: decke 1 auf und ziehe 1. | Einheiten hier +1 DEF, wenn du diesen Zug keine Sofort spielst.
 
 ### Werkhof-Nov (`dc_b_werkhof_nov_809`, Einheit) – ersetzt
 - vorher: Einmal/Zug: ziehe 1 ODER heile 1 an aufgeklärtem Abschnitt. Nächste Ausrüstung kostet 1 weniger (min. 1).
-- nachher: +1 ATK gegen beobachtete Ziele. · Wörter: Abschirmung
+- nachher: +1 ATK gegen beobachtete Ziele. · Wörter: Auffangen
 - entfallen/ersetzt: Einmal/Zug: ziehe 1 ODER heile 1 an aufgeklärtem Abschnitt. | Nächste Ausrüstung kostet 1 weniger (min. 1).
 
 ### Ivo Vel (`dc_b_ivo_vel_867`, Einheit) – Regelangleichung mit Kürzung
 - vorher: Einmal/Zug: decke 1 auf ODER wirf 1 ab und ziehe 2. Einheiten hier +1 ATK, wenn du diesen Zug eine Sofort mit „Scheinschwerpunkt“/Lage-Effekt gespielt hast oder spielst.
-- nachher: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. · Wörter: Erbitterung, Überlast
+- nachher: Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf. · Wörter: Erbitterung, Gewaltstoß
 - entfallen/ersetzt: ODER wirf 1 ab und ziehe 2. | Einheiten hier +1 ATK, wenn du diesen Zug eine Sofort mit „Scheinschwerpunkt“/Lage-Effekt gespielt hast oder spielst.
 
 ### Nila Still (`dc_b_nila_still_868`, Einheit) – ersetzt
 - vorher: Einmal/Zug: negiere 1 Schaden, wenn mindestens eine Einheit verdeckt liegt.
-- nachher: Der erste Schaden je Zug sinkt um 1. · Wörter: Zuteilung, Sicherung
+- nachher: Der erste Schaden je Zug sinkt um 1. · Wörter: Nachschub, Sicherung
 - entfallen/ersetzt: Einmal/Zug: negiere 1 Schaden, wenn mindestens eine Einheit verdeckt liegt.
 
 ### Siegelmeister (`dc_b_siegelmeister_869`, Einheit) – ersetzt
 - vorher: Einmal/Zug: spiele Ausrüstung 1 billiger (min. 1) ODER heile 1. Wenn du diesen Zug Sofort spielst: Einheiten hier +1 ATK.
-- nachher: Beim Ausspielen: heile 1 DEF an deiner am stärksten beschädigten Einheit. · Wörter: Abschirmung, Durchschlag
+- nachher: Beim Ausspielen: heile 1 DEF an deiner am stärksten beschädigten Einheit. · Wörter: Auffangen, Durchschlag
 - entfallen/ersetzt: Einmal/Zug: spiele Ausrüstung 1 billiger (min. 1) ODER heile 1. | Wenn du diesen Zug Sofort spielst: Einheiten hier +1 ATK.
 
 ### Schreiberin Kal (`dc_b_schreiberin_kal_927`, Einheit) – ersetzt
@@ -2100,7 +2100,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Hauptmann Kader (`dc_b_hauptmann_kader_928`, Einheit) – ersetzt
 - vorher: Einmal/Zug: eine Einheit, die diesen Zug Schaden verursacht hat, +1 ATK.
-- nachher: Ihr erster Angriff nach dem Ausspielen hat +1 ATK. · Wörter: Zuteilung, Sicherung
+- nachher: Ihr erster Angriff nach dem Ausspielen hat +1 ATK. · Wörter: Nachschub, Sicherung
 - entfallen/ersetzt: Einmal/Zug: eine Einheit, die diesen Zug Schaden verursacht hat, +1 ATK.
 
 ### Haus Still (`dc_b_haus_still_929`, Einheit) – ersetzt
@@ -2115,7 +2115,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Tomas Lenn (`dc_b_tomas_lenn_748`, Einheit) – ersetzt
 - vorher: —
-- nachher: Der erste Schaden je Zug sinkt um 1. · Wörter: Zuteilung, Heranführung
+- nachher: Der erste Schaden je Zug sinkt um 1. · Wörter: Nachschub, Aufmarsch
 
 ### Zeughausmeister (`dc_b_zeughausmeister_749`, Einheit) – ersetzt
 - vorher: Einmal/Zug: spiele Ausrüstung/Unterstützung 1 billiger (min. 1) ODER heile 1.
@@ -2129,12 +2129,12 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Lucs Sitz (`dc_b_lucs_sitz_190`, Einheit) – ersetzt
 - vorher: Beim Ausspielen: heile 2 verteilt; keine Garnison befehligen.
-- nachher: Beim Ausspielen: heile 1 DEF an deiner am stärksten beschädigten Einheit. · Wörter: Durchschlag, Abschirmung
+- nachher: Beim Ausspielen: heile 1 DEF an deiner am stärksten beschädigten Einheit. · Wörter: Durchschlag, Auffangen
 - entfallen/ersetzt: Beim Ausspielen: heile 2 verteilt | keine Garnison befehligen.
 
 ### Offener Weg (`dc_b_offener_weg_191`, Einheit) – ersetzt
 - vorher: Soforteinsatz zum Schieben kostet 1 weniger (min. 1).
-- nachher: — · Wörter: Sicherung, Heranführung
+- nachher: — · Wörter: Sicherung, Aufmarsch
 - entfallen/ersetzt: Soforteinsatz zum Schieben kostet 1 weniger (min. 1). | Schlüsselwort Stellungswechsel (max. 2 Grundwörter je Karte)
 
 ### Lotte Knoten (`dc_b_lotte_knoten_687`, Einheit) – ersetzt
@@ -2144,7 +2144,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Hesse Sar (`dc_b_hesse_sar_688`, Einheit) – ersetzt
 - vorher: Einheiten hier kosten diesen Zug 1 weniger (min. 1).
-- nachher: Kostet 1 AP weniger (mind. 1), solange du eine offene Unterstützung hast. · Wörter: Zuteilung, Staffelangriff
+- nachher: Kostet 1 AP weniger (mind. 1), solange du eine offene Unterstützung hast. · Wörter: Nachschub, Staffelangriff
 - entfallen/ersetzt: Einheiten hier kosten diesen Zug 1 weniger (min. 1).
 
 ### Karawanenmeister (`dc_b_karawanenmeister_689`, Einheit) – ersetzt
@@ -2168,17 +2168,17 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Ada Mar (`dc_b_ada_mar_507`, Einheit) – ersetzt
 - vorher: Einmal/Zug: Einheit im Abschnitt +1 ATK ODER Entsatz: heile 1.
-- nachher: Beim Ausspielen: heile 1 DEF an deiner am stärksten beschädigten Einheit. · Wörter: Heranführung, Nachsetzen
+- nachher: Beim Ausspielen: heile 1 DEF an deiner am stärksten beschädigten Einheit. · Wörter: Aufmarsch, Nachsetzen
 - entfallen/ersetzt: Einmal/Zug: Einheit im Abschnitt +1 ATK ODER Entsatz: heile 1.
 
 ### Ren Zoll (`dc_b_ren_zoll_508`, Einheit) – ersetzt
 - vorher: Feind kann dich nicht als Unterstützung stehlen.
-- nachher: Der erste Schaden je Zug sinkt um 1. · Wörter: Zuteilung, Sicherung
+- nachher: Der erste Schaden je Zug sinkt um 1. · Wörter: Nachschub, Sicherung
 - entfallen/ersetzt: Feind kann dich nicht als Unterstützung stehlen.
 
 ### Hafenmeister (`dc_b_hafenmeister_509`, Einheit) – ersetzt
 - vorher: Einmal/Zug: Einheit, die in diesen Abschnitt rückt, +1 ATK.
-- nachher: — · Wörter: Heranführung, Stellungswechsel
+- nachher: — · Wörter: Aufmarsch, Stellungswechsel
 - entfallen/ersetzt: Einmal/Zug: Einheit, die in diesen Abschnitt rückt, +1 ATK.
 
 ### Jona Leserbach (`dc_b_jona_leserbach_228`, Einheit) – ersetzt
@@ -2193,7 +2193,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Talruf (`dc_b_talruf_230`, Einheit) – ersetzt
 - vorher: Beim Ausspielen: ziehe eine Infanterie; sie +1 DEF wenn allein.
-- nachher: — · Wörter: Durchschlag, Zuteilung
+- nachher: — · Wörter: Durchschlag, Nachschub
 - entfallen/ersetzt: Beim Ausspielen: ziehe eine Infanterie | sie +1 DEF wenn allein.
 
 ### Alm Ser (`dc_b_alm_ser_327`, Einheit) – ersetzt
@@ -2212,13 +2212,13 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Ina Oss (`dc_b_ina_oss_267`, Einheit) – ersetzt
 - vorher: Einmal/Zug: Ausrüstung kostet 1 weniger; ziehe 1 wenn keine neue Zerstörung.
-- nachher: — · Wörter: Abschirmung, Zuteilung
+- nachher: — · Wörter: Auffangen, Nachschub
 - entfallen/ersetzt: Einmal/Zug: Ausrüstung kostet 1 weniger | ziehe 1 wenn keine neue Zerstörung.
 
 ### Retter Grenz (`dc_b_retter_grenz_268`, Einheit) – ersetzt
 - vorher: Beim Ausspielen: Feind −1 ATK; stirbt eigene: Untersuchung — ziehe 1.
 - nachher: — · Wörter: Zähigkeit, Durchschlag
-- entfallen/ersetzt: Beim Ausspielen: Feind −1 ATK | stirbt eigene: Untersuchung — ziehe 1. | Schlüsselwort Zuteilung (max. 2 Grundwörter je Karte)
+- entfallen/ersetzt: Beim Ausspielen: Feind −1 ATK | stirbt eigene: Untersuchung — ziehe 1. | Schlüsselwort Nachschub (max. 2 Grundwörter je Karte)
 
 ### Ahnenschmied (`dc_b_ahnenschmied_269`, Einheit) – ersetzt
 - vorher: Einmal/Zug: rüste Infanterie aus der Hand aus (−1 Kosten). Sie +1 DEF.
@@ -2237,7 +2237,7 @@ Alle 1746 Karten-IDs wurden gegen die Engine geprüft. Grundsatz: **Kartentext =
 
 ### Fachoffizier (`dc_b_fachoffizier_449`, Einheit) – Regelangleichung mit Kürzung
 - vorher: +1 ATK gegen aufgeklärte; melde abweichend: ziehe 1 bei Miss.
-- nachher: +1 ATK gegen beobachtete Ziele. · Wörter: Nachsetzen, Heranführung
+- nachher: +1 ATK gegen beobachtete Ziele. · Wörter: Nachsetzen, Aufmarsch
 - entfallen/ersetzt: melde abweichend: ziehe 1 bei Miss.
 
 ### Sammelpunkt (`dc_su_sammelpunkt`, Unterstützung) – manuell

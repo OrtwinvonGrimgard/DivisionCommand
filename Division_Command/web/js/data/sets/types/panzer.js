@@ -315,7 +315,7 @@ window.DC_SET_TYPES["Panzer"] = [
     "collector": "B033",
     "rarity": "silver",
     "keywords": [
-      "Abschirmung"
+      "Auffangen"
     ]
   },
   {
@@ -376,7 +376,7 @@ window.DC_SET_TYPES["Panzer"] = [
     "rarity": "gold",
     "keywords": [
       "Zähigkeit",
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -724,7 +724,7 @@ window.DC_SET_TYPES["Panzer"] = [
     "collector": "B608",
     "rarity": "bronze",
     "keywords": [
-      "Abschirmung"
+      "Auffangen"
     ]
   },
   {
@@ -1098,7 +1098,7 @@ window.DC_SET_TYPES["Panzer"] = [
     "rarity": "bronze",
     "keywords": [
       "Gefechtsbereit",
-      "Überlast"
+      "Gewaltstoß"
     ]
   },
   {
@@ -1307,7 +1307,7 @@ window.DC_SET_TYPES["Panzer"] = [
     "collector": "B789",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -1612,7 +1612,7 @@ window.DC_SET_TYPES["Panzer"] = [
     "collector": "B850",
     "rarity": "bronze",
     "keywords": [
-      "Abschirmung"
+      "Auffangen"
     ]
   },
   {
@@ -2020,7 +2020,7 @@ window.DC_SET_TYPES["Panzer"] = [
     "rarity": "gold",
     "keywords": [
       "Zähigkeit",
-      "Überlast"
+      "Gewaltstoß"
     ]
   },
   {
@@ -2079,7 +2079,7 @@ window.DC_SET_TYPES["Panzer"] = [
     "collector": "B728",
     "rarity": "bronze",
     "keywords": [
-      "Abschirmung",
+      "Auffangen",
       "Stellungswechsel"
     ]
   },
@@ -2115,7 +2115,7 @@ window.DC_SET_TYPES["Panzer"] = [
     "collector": "B729",
     "rarity": "bronze",
     "keywords": [
-      "Abschirmung"
+      "Auffangen"
     ]
   },
   {
@@ -2216,7 +2216,7 @@ window.DC_SET_TYPES["Panzer"] = [
     "collector": "B732",
     "rarity": "silver",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -3005,7 +3005,7 @@ window.DC_SET_TYPES["Panzer"] = [
     "collector": "B552",
     "rarity": "silver",
     "keywords": [
-      "Abschirmung"
+      "Auffangen"
     ]
   },
   {
@@ -3098,7 +3098,7 @@ window.DC_SET_TYPES["Panzer"] = [
     "collector": "B487",
     "rarity": "bronze",
     "keywords": [
-      "Abschirmung",
+      "Auffangen",
       "Stellungswechsel"
     ]
   },
@@ -3198,7 +3198,7 @@ window.DC_SET_TYPES["Panzer"] = [
     "collector": "B490",
     "rarity": "bronze",
     "keywords": [
-      "Abschirmung"
+      "Auffangen"
     ]
   },
   {
@@ -3224,8 +3224,8 @@ window.DC_SET_TYPES["Panzer"] = [
     "collector": "B491",
     "rarity": "bronze",
     "keywords": [
-      "Abschirmung",
-      "Zuteilung"
+      "Auffangen",
+      "Nachschub"
     ]
   },
   {
@@ -3291,7 +3291,7 @@ window.DC_SET_TYPES["Panzer"] = [
     "collector": "B493",
     "rarity": "silver",
     "keywords": [
-      "Abschirmung"
+      "Auffangen"
     ]
   },
   {
@@ -3449,7 +3449,7 @@ window.DC_SET_TYPES["Panzer"] = [
     "collector": "B073",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -3653,7 +3653,7 @@ window.DC_SET_TYPES["Panzer"] = [
     "collector": "B308",
     "rarity": "bronze",
     "keywords": [
-      "Abschirmung"
+      "Auffangen"
     ]
   },
   {
@@ -3719,7 +3719,7 @@ window.DC_SET_TYPES["Panzer"] = [
     "collector": "B310",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -4013,8 +4013,8 @@ window.DC_SET_TYPES["Panzer"] = [
     "collector": "B095",
     "rarity": "bronze",
     "keywords": [
-      "Abschirmung",
-      "Zuteilung"
+      "Auffangen",
+      "Nachschub"
     ]
   },
   {

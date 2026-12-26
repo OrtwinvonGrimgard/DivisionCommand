@@ -129,7 +129,7 @@ def clause(c, card, out):
     # Schlüsselwörter (allgemeines Vokabular)
     if re.fullmatch(r'(?:einmal/zug: )?schiebe diese einheit um 1 slot|darf einmal/zug um 1 slot geschoben werden(?: \(zusätzlich\))?', s):
         out['kw'].append('Stellungswechsel'); return ''
-    if re.fullmatch(r'beim ausspielen: ziehe 1(?: karte)?', s): out['kw'].append('Zuteilung'); return ''
+    if re.fullmatch(r'beim ausspielen: ziehe 1(?: karte)?', s): out['kw'].append('Nachschub'); return ''
     if re.fullmatch(r'(?:kann verdeckt gespielt werden|verdeckt spielbar)', s): return ''
     m = re.fullmatch(r'(?:aufdecken|aufgedeckt): \+(\d) atk(?: bis zugende| diesen zug)?(?:; erleide 1 schaden)?', s)
     if m: E(k='first', atk=int(m.group(1))); return f'Ihr erster Angriff hat +{m.group(1)} ATK.'
@@ -206,7 +206,7 @@ def clause(c, card, out):
         if re.fullmatch(r'ziehe 1', s) and out.get('ctx') == 'enter':
             E(k='enter', do='draw', n=1); return 'Beim Ausspielen: ziehe 1 Karte.'
         if re.fullmatch(r'schaue oberste (?:\d|karte).*', s):
-            out['kw'].append('Zuteilung'); return ''
+            out['kw'].append('Nachschub'); return ''
         if re.fullmatch(r'träger \+(\d) def', s): out['print'][1] += int(re.findall(r'\d', s)[0]); return ''
         if re.fullmatch(r'\+(\d) atk gegen ein gewähltes ziel', s):
             n = re.findall(r'\d', s)[0]; E(k='first', atk=int(n)); return 'Ihr erster Angriff nach dem Ausspielen hat +' + n + ' ATK.'
@@ -348,7 +348,7 @@ def fallback(card):
     if re.search(r'schieb|beweg|rückt|versetz|umgeh', t): return [], ['Stellungswechsel'], ''
     if re.search(r'heil', t): return P(k='enter', do='heal', n=1), [], 'Beim Ausspielen: heile 1 DEF an deiner am stärksten beschädigten Einheit.'
     if re.search(r'aufdeck|decke', t): return P(k='enter', do='reveal', n=1), [], 'Beim Ausspielen: decke 1 verdeckte gegnerische Fronteinheit auf.'
-    if re.search(r'ziehe', t): return [], ['Zuteilung'], ''
+    if re.search(r'ziehe', t): return [], ['Nachschub'], ''
     if re.search(r'kost|billiger', t): return P(k='cost', delta=-1, when='support'), [], 'Kostet 1 AP weniger (mind. 1), solange du eine offene Unterstützung hast.'
     if re.search(r'schaden', t) and re.search(r'erleid|nimmt|ignorier|negier', t): return P(k='negate', n=1), [], 'Der erste Schaden je Zug sinkt um 1.'
     if re.search(r'[+]\d atk', t): return P(k='first', atk=1), [], 'Ihr erster Angriff nach dem Ausspielen hat +1 ATK.'

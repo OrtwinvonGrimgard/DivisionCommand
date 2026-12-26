@@ -94,7 +94,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "max_copies": 2,
     "collector": "A040",
     "keywords": [
-      "Abschirmung"
+      "Auffangen"
     ],
     "rarity": "bronze"
   },
@@ -127,7 +127,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "max_copies": 2,
     "collector": "A041",
     "keywords": [
-      "Heranführung"
+      "Aufmarsch"
     ],
     "rarity": "bronze"
   },
@@ -186,7 +186,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "max_copies": 2,
     "collector": "A049",
     "keywords": [
-      "Platztausch"
+      "Umgruppieren"
     ],
     "rarity": "bronze"
   },
@@ -217,7 +217,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "max_copies": 2,
     "collector": "A050",
     "keywords": [
-      "Abschirmung"
+      "Auffangen"
     ],
     "rarity": "bronze"
   },
@@ -284,7 +284,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "max_copies": 2,
     "collector": "A054",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ],
     "rarity": "bronze"
   },
@@ -317,7 +317,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "max_copies": 2,
     "collector": "A056",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ],
     "rarity": "bronze"
   },
@@ -357,7 +357,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "max_copies": 2,
     "collector": "A058",
     "keywords": [
-      "Heranführung"
+      "Aufmarsch"
     ],
     "rarity": "bronze"
   },
@@ -421,7 +421,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "max_copies": 2,
     "collector": "A067",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ],
     "rarity": "bronze"
   },
@@ -494,7 +494,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "collector": "B023",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -845,7 +845,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "collector": "B008",
     "rarity": "gold",
     "keywords": [
-      "Überlast"
+      "Gewaltstoß"
     ]
   },
   {
@@ -1079,8 +1079,8 @@ window.DC_SET_TYPES["Infanterie"] = [
     "collector": "B361",
     "rarity": "bronze",
     "keywords": [
-      "Überlast",
-      "Zuteilung"
+      "Gewaltstoß",
+      "Nachschub"
     ]
   },
   {
@@ -1152,7 +1152,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "collector": "B363",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -1211,7 +1211,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "collector": "B367",
     "rarity": "silver",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -1248,7 +1248,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "collector": "B368",
     "rarity": "silver",
     "keywords": [
-      "Überlast"
+      "Gewaltstoß"
     ]
   },
   {
@@ -1552,7 +1552,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "collector": "B843",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -1622,7 +1622,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "collector": "B845",
     "rarity": "silver",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -1760,7 +1760,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "collector": "B903",
     "rarity": "bronze",
     "keywords": [
-      "Heranführung"
+      "Aufmarsch"
     ]
   },
   {
@@ -1894,7 +1894,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "collector": "B721",
     "rarity": "bronze",
     "keywords": [
-      "Abschirmung"
+      "Auffangen"
     ]
   },
   {
@@ -2152,7 +2152,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "collector": "B045",
     "rarity": "bronze",
     "keywords": [
-      "Heranführung",
+      "Aufmarsch",
       "Stellungswechsel"
     ]
   },
@@ -2179,7 +2179,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "collector": "B046",
     "rarity": "silver",
     "keywords": [
-      "Heranführung",
+      "Aufmarsch",
       "Stellungswechsel"
     ]
   },
@@ -2350,7 +2350,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "collector": "B663",
     "rarity": "bronze",
     "keywords": [
-      "Heranführung"
+      "Aufmarsch"
     ]
   },
   {
@@ -2454,7 +2454,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "collector": "B666",
     "rarity": "silver",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -2855,7 +2855,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "collector": "B486",
     "rarity": "silver",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -3025,7 +3025,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "collector": "B068",
     "rarity": "bronze",
     "keywords": [
-      "Abschirmung"
+      "Auffangen"
     ]
   },
   {
@@ -3305,7 +3305,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "collector": "B085",
     "rarity": "bronze",
     "keywords": [
-      "Abschirmung"
+      "Auffangen"
     ]
   },
   {
@@ -3406,7 +3406,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "collector": "B088",
     "rarity": "silver",
     "keywords": [
-      "Abschirmung"
+      "Auffangen"
     ]
   },
   {
@@ -3475,7 +3475,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "collector": "B090",
     "rarity": "silver",
     "keywords": [
-      "Abschirmung"
+      "Auffangen"
     ]
   },
   {
@@ -3578,7 +3578,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "collector": "B423",
     "rarity": "bronze",
     "keywords": [
-      "Heranführung"
+      "Aufmarsch"
     ]
   },
   {

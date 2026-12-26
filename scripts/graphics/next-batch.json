@@ -28,7 +28,7 @@
       "def": 3,
       "verdeckt_ok": true,
       "keywords": [
-        "Heranführung"
+        "Aufmarsch"
       ],
       "max_copies": 4
     },
@@ -96,7 +96,7 @@
       "def": 2,
       "verdeckt_ok": true,
       "keywords": [
-        "Zuteilung"
+        "Nachschub"
       ],
       "max_copies": 4
     },
@@ -474,7 +474,7 @@
       "def": 1,
       "verdeckt_ok": true,
       "keywords": [
-        "Zuteilung",
+        "Nachschub",
         "Indirektes Feuer"
       ],
       "max_copies": 4
@@ -515,7 +515,7 @@
       "def": 3,
       "verdeckt_ok": true,
       "keywords": [
-        "Zuteilung",
+        "Nachschub",
         "Indirektes Feuer"
       ],
       "max_copies": 4

@@ -8,7 +8,7 @@
 const assert=require('node:assert/strict'),fs=require('fs'),path=require('path'),cp=require('child_process');
 const L=require('../scripts/nation_pools/load_game');
 const plain={set:'test',status:'live',name:'Prüfeinheit',verdeckt_ok:true,typ:'Einheit',klasse:'Infanterie',tags:['einheit','infanterie'],ap:2,atk:2,def:30,effects:[],rarity:'bronze',text:'Prüfeinheit.'};
-const fixtures=[{id:'tac_air',klasse:'Flugzeug',tags:['einheit','luft']},{id:'tac_sam',typ:'Soforteinsatz',effects:[{code:'CANCEL_AIR_DAMAGE'}]}, {id:'tac_inf'}, {id:'tac_move',keywords:['Stellungswechsel']}, {id:'tac_swap',keywords:['Platztausch'],effects:[{code:'RELOCATE_HIDE'}]}, {id:'tac_hide',keywords:['Hinterhalt','Platztausch'],effects:[{code:'RELOCATE_HIDE'}]}, {id:'tac_bounce',typ:'Soforteinsatz',text:'Nimm eine eigene Einheit auf die Hand.',effects:[{code:'RETURN_TO_HAND'}]}].map(c=>Object.assign({},plain,c));
+const fixtures=[{id:'tac_air',klasse:'Flugzeug',tags:['einheit','luft']},{id:'tac_sam',typ:'Soforteinsatz',effects:[{code:'CANCEL_AIR_DAMAGE'}]}, {id:'tac_inf'}, {id:'tac_move',keywords:['Stellungswechsel']}, {id:'tac_swap',keywords:['Umgruppieren'],effects:[{code:'RELOCATE_HIDE'}]}, {id:'tac_hide',keywords:['Hinterhalt','Umgruppieren'],effects:[{code:'RELOCATE_HIDE'}]}, {id:'tac_bounce',typ:'Soforteinsatz',text:'Nimm eine eigene Einheit auf die Hand.',effects:[{code:'RETURN_TO_HAND'}]}].map(c=>Object.assign({},plain,c));
 const w=L.loadGame({quiet:true,inject:w=>w.DC_SET_TYPES.TaktischePruefung=fixtures});
 assert(w.DC_TACTICAL_RUNTIME);
 /**
@@ -93,9 +93,9 @@ test('10 zusätzliche allgemeine Entwürfe, 1772 IDs, kein stiller Austausch',()
 test('nur identische bestehende Kerne migriert; Parameter/Abgrenzungen bleiben',()=>{
  const C=w.DC_CATALOG.cards.filter(c=>c.set!=='test'),count=k=>C.filter(c=>(c.keywords||[]).includes(k)).length;
  assert.equal(count('Indirektes Feuer'),0); // ersetzt durch Steilfeuer-Tags I–V
- assert.equal(count('Absetzen'),29);
- assert.equal(count('Erstschadenschutz'),14);
- for(const i of ['dc_b_feldaltar_138','dc_b_kettengebet_141','dc_b_wachsiegel_647'])assert(!(C.find(c=>c.id===i).keywords||[]).includes('Erstschadenschutz'));
+ assert.equal(count('Tarnen'),29);
+ assert.equal(count('Schutzstellung'),14);
+ for(const i of ['dc_b_feldaltar_138','dc_b_kettengebet_141','dc_b_wachsiegel_647'])assert(!(C.find(c=>c.id===i).keywords||[]).includes('Schutzstellung'));
  assert.equal(C.filter(c=>c.effects.some(e=>e.code==='EQUIP_NEGATE_DAMAGE')).length,8);
  assert(C.find(c=>c.id==='dc_b_kronplakette_652').text.includes('+1 DEF'));
  assert(!C.some(c=>c.set==='set_nation_pool' && /Träger 0 (?:ATK|DEF)|und 0 (?:ATK|DEF)/.test(c.text)),'0-Stat ist keine Setzung auf null');
@@ -188,7 +188,7 @@ test('Anmarschstörung: 1 AP, freie Abschnittswahl, ein Marker und einmal pro Qu
 test('Anmarschstörung: falscher Zug/Besitzer, verdeckte Quelle, keine AP',()=>{
  for(const mode of ['turn','owner','hidden','ap']){const e=fresh(),s=support(e,0,CARD.interdict);if(mode==='turn')e.state.active=1;if(mode==='hidden')s.facedown=true;if(mode==='ap')e.player(0).ap=0;bad(e,mode==='owner'?1:0,'USE_ABILITY',{uid:s.uid});}
 });
-test('Einsatzaufschlag nach Heranführung/Ablösung; nur erfolgreicher Einsatz verbraucht',()=>{
+test('Einsatzaufschlag nach Aufmarsch/Ablösung; nur erfolgreicher Einsatz verbraucht',()=>{
  const {e}=interdiction();end(e);const p=e.player(1);p.ap=1;p.flags.kwHeran=11;p.flags.kwRelief={C0:{until:12}};const c=e.instFromId('tac_inf',1);p.hand.push(c);act(e,1,'PLAY',{uid:c.uid});
  bad(e,1,'CHOOSE_SLOT',{slot:{section:'C',row:0}});assert(p.hand.includes(c));assert(e.player(0).flags.tacInterdict);assert(p.flags.kwRelief.C0);
  p.ap=2;act(e,1,'CHOOSE_SLOT',{slot:{section:'C',row:0}});assert.equal(p.ap,0);assert(!e.player(0).flags.tacInterdict);assert.equal(e.findInst(c.uid).zone,'front');
@@ -213,24 +213,24 @@ test('Verkehrsleitstelle gibt AP nur am eigenen Zugbeginn und nur offen',()=>{
  for(const hidden of [false,true]){const e=fresh();support(e,0,CARD.traffic).facedown=hidden;end(e);end(e);assert.equal(e.player(0).ap,e.rules.ap_per_turn+(hidden?0:1));}
 });
 
-// -------- Feuerschutz: drei konkrete Instanzen; keine ATK- oder Stroboskop-Kosmetik.
-test('Feuerschutz wählt echte unmittelbar benachbarte sichtbare Slots (auch Abschnittsgrenze)',()=>{
+// -------- Deckungsfeuer: drei konkrete Instanzen; keine ATK- oder Stroboskop-Kosmetik.
+test('Deckungsfeuer wählt echte unmittelbar benachbarte sichtbare Slots (auch Abschnittsgrenze)',()=>{
  const {e,a,ally,t}=coverSetup();assert.equal(e.player(0).ap,29);assert.deepEqual(Array.from(e.player(0).flags.tacCover.ids),[a.uid,ally.uid,t.uid]);assert.equal(a.flags.tacAttackSpentTurn,10);assert(!a.attackUsed);
  const l=e.findInst(a.uid),nb=e._tacAdjacent(l);assert(nb.some(s=>s.section==='L'&&s.row===2));assert(nb.some(s=>s.section==='C'&&s.row===1));assert(!nb.some(s=>s.section==='L'&&s.row===0));
 });
-test('Feuerschutz-Zielwahl bleibt bis zur letzten gültigen Wahl kostenlos und atomar',()=>{
+test('Deckungsfeuer-Zielwahl bleibt bis zur letzten gültigen Wahl kostenlos und atomar',()=>{
  const e=fresh(),a=put(e,0,CARD.cover),ally=put(e,0,'tac_inf','C',1),t=put(e,1,'tac_inf','C',1);ability(e,0,a);bad(e,0,'CHOOSE_TARGET',{target:t.uid});choose(e,0,ally.uid);assert.equal(e.player(0).ap,30);bad(e,0,'CHOOSE_TARGET',{target:a.uid});assert(!e.player(0).flags.tacCover);act(e,0,'CANCEL_PENDING');assert.equal(e.player(0).ap,30);assert(!a.flags.tacAttackSpentTurn);
 });
-test('Feuerschutz: verdeckte/eingegrabene/fremde/entfernte Ziele und unbereite Quellen ungültig',()=>{
+test('Deckungsfeuer: verdeckte/eingegrabene/fremde/entfernte Ziele und unbereite Quellen ungültig',()=>{
  for(const mode of ['sourcehidden','allyhidden','allyfar','targethidden','protected','sourcefresh','owner','ap']){const e=fresh(),a=put(e,0,CARD.cover),ally=put(e,0,'tac_inf',mode==='allyfar'?'R':'C',1),t=put(e,1,'tac_inf','C',1);if(mode==='sourcehidden')a.facedown=true;if(mode==='allyhidden')ally.facedown=true;if(mode==='targethidden')t.facedown=true;if(mode==='protected')e._applyDeployProtection(t);if(mode==='sourcefresh')a.summonedTurn=10;if(mode==='ap')e.player(0).ap=0;bad(e,mode==='owner'?1:0,'USE_ABILITY',{uid:a.uid});}
 });
-test('Feuerschutz reduziert genau Gegenschlag/Nebel-Erstschlag um 2, nicht Zielschaden',()=>{
+test('Deckungsfeuer reduziert genau Gegenschlag/Nebel-Erstschlag um 2, nicht Zielschaden',()=>{
  for(const fog of [false,true]){const {e,ally,t}=coverSetup();ally.def=ally.defMax=30;t.def=t.defMax=30;if(fog)t.tokens.push({type:'nebelfeld'});const old=ally.def,td=t.def;attack(e,0,ally,t);assert.equal(old-ally.def,3);assert.equal(td-t.def,2);assert(!e.player(0).flags.tacCover);}
 });
-test('Feuerschutz-Marke bleibt bei anderem Angriff, verbraucht beim passenden Kampf vor Minentod',()=>{
+test('Deckungsfeuer-Marke bleibt bei anderem Angriff, verbraucht beim passenden Kampf vor Minentod',()=>{
  const {e,ally,t}=coverSetup(),other=put(e,1,'tac_inf','C',0);other.atk=0;attack(e,0,ally,other);assert(e.player(0).flags.tacCover);e._applyEffect(e.player(0),null,{code:'EXTRA_ATTACK'},ally.uid);ally.def=1;t.tokens.push({type:'minenfeld',charges:2});attack(e,0,ally,t);assert(!e.player(0).flags.tacCover);assert(!e.findInst(ally.uid));
 });
-test('Feuerschutz endet bei Feldwechsel, Verdecken, Tod jeder beteiligten Instanz und Zugende',()=>{
+test('Deckungsfeuer endet bei Feldwechsel, Verdecken, Tod jeder beteiligten Instanz und Zugende',()=>{
  for(const role of ['a','ally','t'])for(const how of ['hide','die','move']){const x=coverSetup(),u=x[role];if(how==='hide')u.facedown=true;if(how==='die')x.e._destroy(x.e.findInst(u.uid));if(how==='move'){const l=x.e.findInst(u.uid);x.e._tacDepart(u,false);l.player.front[l.section][l.row]=null;l.player.front.R[2]=u;}x.e._tacAfterAction();assert(!x.e.player(0).flags.tacCover,role+' '+how);}
  const x=coverSetup();end(x.e);assert(!x.e.player(0).flags.tacCover);
 });
@@ -238,20 +238,20 @@ test('keine Stapelung oder Reaktivierung durch Zusatzangriff/Aufdecken',()=>{
  const {e,a}=coverSetup();bad(e,0,'USE_ABILITY',{uid:a.uid});delete e.player(0).flags.tacCover;e._applyEffect(e.player(0),null,{code:'EXTRA_ATTACK'},a.uid);a.facedown=true;e._revealInst(a);bad(e,0,'USE_ABILITY',{uid:a.uid});
 });
 
-// -------- Gefechtsabbruch: Nachkampfreaktion vor dem nächsten Befehl.
+// -------- Absetzen: Nachkampfreaktion vor dem nächsten Befehl.
 function breakSetup(){const e=fresh(),a=put(e,0,'tac_inf'),t=put(e,1,CARD.break);a.atk=1;t.def=t.defMax=20;attack(e,0,a,t);return {e,a,t};}
 test('Nachkampfreaktion erscheint erst nach Schaden/Gegenschlag und sperrt nächste Befehle',()=>{
  const {e,a,t}=breakSetup();assert.equal(t.def,19);assert.equal(a.def,28);assert.equal(e.state.pending.kind,'tac-break');assert.equal(e.state.pending.player,1);bad(e,0,'END_TURN');bad(e,0,'PLAY',{uid:'unbekannt'});
 });
-test('Gefechtsabbruch erhält ID, Schaden, Ausrüstung, Token; kein neues Eingraben',()=>{
+test('Absetzen erhält ID, Schaden, Ausrüstung, Token; kein neues Eingraben',()=>{
  const {e,t}=breakSetup();const eq=e.instFromId('dc_b_filterpatrone_410',1);t.attachments.push(eq);t.tokens.push({type:'test'});const hp=t.def,uid=t.uid;
  bad(e,1,'CHOOSE_SLOT',{slot:{section:'R',row:0}});act(e,1,'CHOOSE_SLOT',{slot:{section:'C',row:1}});
  assert.equal(e.findInst(uid).row,1);assert.equal(t.def,hp);assert.equal(t.attachments[0].uid,eq.uid);assert.equal(t.tokens[0].type,'test');assert(!t.facedown);assert(!t.flags.digInBonus);assert.equal(t.flags.tacNoAttackUntil,11);assert.equal(e.player(1).ap,29);
 });
-test('Gefechtsabbruch: Angriffsverbot überlebt Zusatzangriff bis Ende nächsten eigenen Zuges',()=>{
+test('Absetzen: Angriffsverbot überlebt Zusatzangriff bis Ende nächsten eigenen Zuges',()=>{
  const {e,a,t}=breakSetup();act(e,1,'CHOOSE_SLOT',{slot:{section:'C',row:1}});end(e);e._applyEffect(e.player(1),null,{code:'EXTRA_ATTACK'},t.uid);bad(e,1,'ATTACK',{uid:t.uid,target:a.uid});end(e);assert(!t.flags.tacNoAttackUntil);assert(e._canAct(t,1));
 });
-test('abgelehnter Gefechtsabbruch kostet nichts; keine Reaktion bei Tod, Bindung, verdeckt, vollen Nachbarn oder AP0',()=>{
+test('abgelehntes Absetzen kostet nichts; keine Reaktion bei Tod, Bindung, verdeckt, vollen Nachbarn oder AP0',()=>{
  const x=breakSetup();act(x.e,1,'CANCEL_PENDING');assert.equal(x.e.player(1).ap,30);
  for(const how of ['dead','bound','hidden','blocked','ap']){const e=fresh(),a=put(e,0,'tac_inf'),t=put(e,1,CARD.break);if(how==='dead')a.atk=99;if(how==='bound')t.flags.tacNoMoveTurn=10;if(how==='hidden')t.facedown=true;if(how==='blocked'){put(e,1,'tac_inf','L',2);put(e,1,'tac_inf','C',1);}if(how==='ap')e.player(1).ap=0;attack(e,0,a,t);assert(!e.state.pending || e.state.pending.kind!=='tac-break',how);}
 });
@@ -265,7 +265,7 @@ test('Nachkampfqueue wartet auf bestehende andere Auswahl; kein vorzeitiger Slot
 });
 
 // -------- Vorpostenmeldung: Eintritt ist nicht Aufdecken/Verdecken/Tausch.
-test('Gefechtsabbruch wartet bei Luftangriff auf SAM-Pass oder Block',()=>{
+test('Absetzen wartet bei Luftangriff auf SAM-Pass oder Block',()=>{
  for(const block of [false,true]){const e=fresh(),a=put(e,0,'tac_air'),t=put(e,1,CARD.break);t.def=t.defMax=30;e.player(1).hand.push(e.instFromId('tac_sam',1));attack(e,0,a,t);if(e.state.pending.kind==='react-window')act(e,1,'REACT_PASS');assert.equal(e.state.pending.kind,'sam');assert.equal(e.findInst(t.uid).row,0);act(e,1,block?'SAM_BLOCK':'SAM_PASS');assert.equal(t.def,block?30:28);assert.equal(e.state.pending.kind,'tac-break');act(e,1,'CANCEL_PENDING');assert(!e.state.pending);}
 });
 test('Vorpostenmeldung deckt nach bezahltem verdecktem Einsatz auf, ohne Eingraben zu löschen',()=>{
@@ -280,7 +280,7 @@ test('mehrere Melder teilen Limit pro Besitzer/Abschnitt/Spielerzug; Quellenwech
  const e=fresh();e.rules.deploy_protection=false;const s=put(e,1,CARD.screen,'C',0);put(e,1,CARD.screen2,'C',1);const a=play(e,0,'tac_inf','C',0,true),b=play(e,0,'tac_inf','C',1,true);assert(!a.facedown);assert(b.facedown);e._destroy(e.findInst(s.uid));put(e,1,CARD.screen,'C',0);const c=play(e,0,'tac_inf','C',2,true);assert(c.facedown);end(e);const d=put(e,0,'tac_inf','L',2);d.facedown=true;e._applyEffect(e.player(0),null,{code:'MOVE_SLOTS',param:{slots:1}},d.uid); // move to C2 occupied -> may offer R2, no false trigger
  assert.equal(e.player(1).flags.tacScreen.C,10);
 });
-test('gewöhnlicher Abschnittseintritt löst aus, innerer Wechsel und Platztausch nicht',()=>{
+test('gewöhnlicher Abschnittseintritt löst aus, innerer Wechsel und Umgruppieren nicht',()=>{
  const e=fresh();put(e,1,CARD.screen);const u=put(e,0,'tac_inf','L',0);u.facedown=true;e._applyEffect(e.player(0),null,{code:'MOVE_SLOTS',param:{slots:1}},u.uid);assert(!u.facedown);assert.equal(e.player(1).flags.tacScreen.C,10);
  const q=fresh();put(q,1,CARD.screen);const a=put(q,0,'tac_swap','L',0),b=put(q,0,'tac_inf','C',0);b.facedown=true;q.state.pending={kind:'kw-swap',player:0,uid:a.uid};choose(q,0,b.uid);assert(b.facedown);assert(!q.player(1).flags.tacScreen);
  const r=fresh();put(r,1,CARD.screen);const c=put(r,0,'tac_inf','C',0);c.facedown=true;r._tacOnEntry(c,'C','C');assert(c.facedown);
@@ -326,9 +326,9 @@ test('Wachsiegel: erst beim Schutzverbrauch −1 ATK und nur bis Ende dieses Spi
 test('Glaubensbanner: explizite Abschnittswahl, Infanterie +1, kein globales +2',()=>{
  const e=fresh(),p=e.player(0),near=put(e,0,'tac_inf'),away=put(e,0,'tac_inf','L',0),vehicle=put(e,0,CARD.cover2,'C',1);const vhp=vehicle.def;const s=play(e,0,'dc_b_glaubensbanner_113');assert.equal(e.state.pending.kind,'tac-aura-section');bad(e,0,'CANCEL_PENDING');choose(e,0,'sec:C');assert.equal(near.def,31);assert.equal(away.def,30);assert.equal(vehicle.def,vhp);e._destroy(e.findInst(s.uid));e._tacAfterAction();assert.equal(near.def,30);
 });
-test('Erstschadenschutz/Teilreduktion: positive Treffer einmalig, Überlast bleibt unverhinderbar',()=>{
+test('Schutzstellung/Teilreduktion: positive Treffer einmalig, Gewaltstoß bleibt unverhinderbar',()=>{
  const e=fresh(),host=put(e,0,'tac_inf');const a=equip(e,0,'dc_np_averon_tarnnetz_averon',host),b=equip(e,0,'dc_np_eldran_sperrdraht_kit',host);e._damage(host,0,{});assert(!a.flags.usedIgnore);e._damage(host,4,{});assert(a.flags.usedIgnore);assert(!b.flags.usedNegate);assert.equal(host.def,30);e._damage(host,4,{});assert(b.flags.usedNegate);assert.equal(host.def,28);
- const q=fresh(),over=w.DC_CATALOG.cards.find(c=>c.set!=='test'&&(c.keywords||[]).includes('Überlast'));const u=put(q,0,over.id),shield=equip(q,0,'dc_np_averon_tarnnetz_averon',u);q._kwRecompute();const hp=u.def;end(q);assert.equal(u.def,hp-1);assert(!shield.flags.usedIgnore);
+ const q=fresh(),over=w.DC_CATALOG.cards.find(c=>c.set!=='test'&&(c.keywords||[]).includes('Gewaltstoß'));const u=put(q,0,over.id),shield=equip(q,0,'dc_np_averon_tarnnetz_averon',u);q._kwRecompute();const hp=u.def;end(q);assert.equal(u.def,hp-1);assert(!shield.flags.usedIgnore);
 });
 
 
@@ -351,10 +351,10 @@ test('DOM: Binden ist passiv, Detailansicht zeigt passive Fähigkeit und Pflicht
  const h=uiFresh(),e=h.eng,inf=e.catalog.cards.find(c=>c.typ==='Einheit'&&c.klasse==='Infanterie'&&!c.effects.length&&!(c.keywords||[]).length),a=put(e,0,inf.id),b=put(e,1,CARD.bind,'C',1),x=put(e,1,inf.id,'C',0);uiInspect(h,b);assert.equal(e.player(0).ap,30);assert(!h.w.document.querySelector('#inspect [data-act="dc-ability"]:not([disabled])'));assert(!e.state.pending);
  same(e.legalAttackTargets(e.findInst(a.uid)).map(t=>t.inst.uid),[b.uid]);assert.equal(h.errors.length,0);h.dom.window.close();
 });
-test('DOM: Feuerschutz beide Wahlen und vollständige Regeln in Entwurf/Detail',()=>{
- const h=uiFresh(),e=h.eng,inf=e.catalog.cards.find(c=>c.typ==='Einheit'&&!c.effects.length&&!(c.keywords||[]).length),a=put(e,0,CARD.cover),ally=put(e,0,inf.id,'C',1),t=put(e,1,inf.id,'C',1);uiInspect(h,a);assert(h.w.document.querySelector('#inspect').textContent.includes('Feuerschutz 2'));h.click('#inspect [data-act="dc-ability"]');uiChoose(h,c=>c.target===ally.uid);uiChoose(h,c=>c.target===t.uid);assert(e.player(0).flags.tacCover);assert.equal(e.player(0).ap,29);assert.equal(h.errors.length,0);h.dom.window.close();
+test('DOM: Deckungsfeuer beide Wahlen und vollständige Regeln in Entwurf/Detail',()=>{
+ const h=uiFresh(),e=h.eng,inf=e.catalog.cards.find(c=>c.typ==='Einheit'&&!c.effects.length&&!(c.keywords||[]).length),a=put(e,0,CARD.cover),ally=put(e,0,inf.id,'C',1),t=put(e,1,inf.id,'C',1);uiInspect(h,a);assert(h.w.document.querySelector('#inspect').textContent.includes('Deckungsfeuer 2'));h.click('#inspect [data-act="dc-ability"]');uiChoose(h,c=>c.target===ally.uid);uiChoose(h,c=>c.target===t.uid);assert(e.player(0).flags.tacCover);assert.equal(e.player(0).ap,29);assert.equal(h.errors.length,0);h.dom.window.close();
 });
-test('DOM: Gefechtsabbruch im Gegenzug per echtem Slot-Auswahldialog',()=>{
+test('DOM: Absetzen im Gegenzug per echtem Slot-Auswahldialog',()=>{
  const h=uiFresh(),e=h.eng,inf=e.catalog.cards.find(c=>c.typ==='Einheit'&&!c.effects.length&&!(c.keywords||[]).length),a=put(e,0,inf.id),t=put(e,1,CARD.break);a.atk=1;t.def=t.defMax=20;attack(e,0,a,t);h.w.dcRender();assert.equal(e.state.pending.kind,'tac-break');uiChoose(h,c=>c.slot&&c.slot.section==='C'&&c.slot.row===1);assert.equal(e.findInst(t.uid).row,1);assert.equal(e.player(1).ap,29);assert.equal(h.errors.length,0);h.dom.window.close();
 });
 console.log('PASS tactical keywords: '+passed+' Szenarien; 5 Mechaniken, 10 Entwürfe, Bestandsmigrationen, Textkonflikte und Build-Reproduzierbarkeit');

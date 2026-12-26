@@ -6,43 +6,43 @@
 /* Schlüsselwort-Zuordnung für alle spielbaren Einheiten (alte Sets + Nationenpools).
    1) Texte, die einem Wort entsprechen, werden auf das Wort umgestellt (Satzteil entfernt).
    2) Sonst: passende Wörter nach Klasse/Effekten, Nationen mit Tendenzen (kein Monopol), deterministisch per ID. */
-const WORDS = ['Gefechtsbereit', 'Ablösung', 'Staffelangriff', 'Fernschuss', 'Durchschlag', 'Platztausch', 'Überlast', 'Abschirmung',
-  'Erbitterung', 'Heranführung', 'Stellungswechsel', 'Zuteilung', 'Sicherung', 'Nachsetzen', 'Hinterhalt', 'Zähigkeit'];
+const WORDS = ['Gefechtsbereit', 'Ablösung', 'Staffelangriff', 'Fernschuss', 'Durchschlag', 'Umgruppieren', 'Gewaltstoß', 'Auffangen',
+  'Erbitterung', 'Aufmarsch', 'Stellungswechsel', 'Nachschub', 'Sicherung', 'Nachsetzen', 'Hinterhalt', 'Zähigkeit'];
 
 const CONVERT = [
-  [/Beim Ausspielen: ziehe 1( Karte)?\.?\s*(\[[^\]]+\])?\s*$/i, ['Zuteilung']],
-  [/Beim Ausspielen: ziehe 1[.;]\s*/i, ['Zuteilung']],
+  [/Beim Ausspielen: ziehe 1( Karte)?\.?\s*(\[[^\]]+\])?\s*$/i, ['Nachschub']],
+  [/Beim Ausspielen: ziehe 1[.;]\s*/i, ['Nachschub']],
   [/\+[12] ATK,? wenn in diesem Zug (bereits |schon )?eine eigene (Infanterie|Einheit) (angegriffen hat|angrifft)\.?/i, ['Staffelangriff']],
   [/\+1 ATK für jede eigene Infanterie, die in diesem Zug zerstört wurde \(max\. \+2\)\.?/i, ['Erbitterung']],
   [/\+[12] ATK,? wenn in diesem Zug (eine )?eigene Einheit zerstört( wurde)?\.?/i, ['Erbitterung']],
   [/\+[12] DEF,? wenn in diesem Zug (eine )?eigene Einheit zerstört( wurde)?\.?/i, ['Zähigkeit']],
   [/\+2 ATK im Zug, in dem du bereits eine Einheit beschädigt hast\.?/i, ['Nachsetzen']],
   [/\+2 ATK gegen ein Ziel, das in diesem Zug (bereits )?(Schaden erlitten hat|beschädigt wurde)\.?/i, ['Nachsetzen']],
-  [/\+2 ATK im Zug des Ausspielens[.;] [Ee]rleidet danach 1 Schaden\.?/i, ['Gefechtsbereit', 'Überlast']],
+  [/\+2 ATK im Zug des Ausspielens[.;] [Ee]rleidet danach 1 Schaden\.?/i, ['Gefechtsbereit', 'Gewaltstoß']],
   [/\+2 ATK im Zug des Ausspielens\.?/i, ['Gefechtsbereit']],
-  [/\+1 ATK beim Angriff\. Erleidet danach 1 Schaden\.?/i, ['Überlast']],
-  [/Am Zugende erleidet diese Einheit 1 Schaden\.?/i, ['Überlast']],
+  [/\+1 ATK beim Angriff\. Erleidet danach 1 Schaden\.?/i, ['Gewaltstoß']],
+  [/Am Zugende erleidet diese Einheit 1 Schaden\.?/i, ['Gewaltstoß']],
   [/\+1 ATK, wenn sie in einen angrenzenden Abschnitt rückt\.?/i, ['Stellungswechsel']],
   [/(?<=^|[.;]\s)(Einheiten hier|Abschnitt) \+1 DEF([.;]\s*|$)/i, ['Sicherung']],
-  [/nächste Einheit kostet 1 weniger \(min\. 1\)\.?/i, ['Heranführung']],
+  [/nächste Einheit kostet 1 weniger \(min\. 1\)\.?/i, ['Aufmarsch']],
 ];
 
 const PREF = {
-  Steinmark: ['Sicherung', 'Ablösung', 'Zuteilung'], Eldran: ['Ablösung', 'Sicherung', 'Abschirmung'],
-  Rothain: ['Staffelangriff', 'Ablösung', 'Durchschlag'], Averon: ['Gefechtsbereit', 'Zuteilung', 'Stellungswechsel'],
-  Orthea: ['Durchschlag', 'Fernschuss', 'Nachsetzen'], Vesper: ['Platztausch', 'Hinterhalt', 'Stellungswechsel'],
-  Karsk: ['Überlast', 'Gefechtsbereit', 'Nachsetzen'], Caldris: ['Abschirmung', 'Sicherung', 'Zähigkeit'],
-  Theryn: ['Erbitterung', 'Staffelangriff', 'Gefechtsbereit'], Vael: ['Heranführung', 'Zuteilung', 'Durchschlag'],
-  Sahr: ['Stellungswechsel', 'Hinterhalt', 'Heranführung'], Namar: ['Zuteilung', 'Heranführung', 'Abschirmung'],
-  Merovan: ['Stellungswechsel', 'Sicherung', 'Heranführung'], Dargan: ['Nachsetzen', 'Erbitterung', 'Staffelangriff'],
-  Lyr: ['Hinterhalt', 'Stellungswechsel', 'Zähigkeit'], Ossaria: ['Zähigkeit', 'Abschirmung', 'Erbitterung'],
+  Steinmark: ['Sicherung', 'Ablösung', 'Nachschub'], Eldran: ['Ablösung', 'Sicherung', 'Auffangen'],
+  Rothain: ['Staffelangriff', 'Ablösung', 'Durchschlag'], Averon: ['Gefechtsbereit', 'Nachschub', 'Stellungswechsel'],
+  Orthea: ['Durchschlag', 'Fernschuss', 'Nachsetzen'], Vesper: ['Umgruppieren', 'Hinterhalt', 'Stellungswechsel'],
+  Karsk: ['Gewaltstoß', 'Gefechtsbereit', 'Nachsetzen'], Caldris: ['Auffangen', 'Sicherung', 'Zähigkeit'],
+  Theryn: ['Erbitterung', 'Staffelangriff', 'Gefechtsbereit'], Vael: ['Aufmarsch', 'Nachschub', 'Durchschlag'],
+  Sahr: ['Stellungswechsel', 'Hinterhalt', 'Aufmarsch'], Namar: ['Nachschub', 'Aufmarsch', 'Auffangen'],
+  Merovan: ['Stellungswechsel', 'Sicherung', 'Aufmarsch'], Dargan: ['Nachsetzen', 'Erbitterung', 'Staffelangriff'],
+  Lyr: ['Hinterhalt', 'Stellungswechsel', 'Zähigkeit'], Ossaria: ['Zähigkeit', 'Auffangen', 'Erbitterung'],
 };
 const CLASS = {
-  inf: ['Sicherung', 'Abschirmung', 'Ablösung', 'Staffelangriff', 'Zähigkeit', 'Erbitterung', 'Zuteilung', 'Heranführung', 'Gefechtsbereit', 'Nachsetzen', 'Überlast'],
-  pz: ['Durchschlag', 'Gefechtsbereit', 'Nachsetzen', 'Staffelangriff', 'Überlast', 'Abschirmung', 'Stellungswechsel', 'Zähigkeit', 'Ablösung'],
-  art: ['Fernschuss', 'Durchschlag', 'Stellungswechsel', 'Nachsetzen', 'Staffelangriff', 'Zuteilung'],
-  scout: ['Zuteilung', 'Heranführung', 'Stellungswechsel', 'Fernschuss', 'Gefechtsbereit'],
-  elite: ['Überlast', 'Abschirmung', 'Sicherung', 'Erbitterung', 'Zähigkeit', 'Durchschlag', 'Nachsetzen', 'Staffelangriff', 'Heranführung'],
+  inf: ['Sicherung', 'Auffangen', 'Ablösung', 'Staffelangriff', 'Zähigkeit', 'Erbitterung', 'Nachschub', 'Aufmarsch', 'Gefechtsbereit', 'Nachsetzen', 'Gewaltstoß'],
+  pz: ['Durchschlag', 'Gefechtsbereit', 'Nachsetzen', 'Staffelangriff', 'Gewaltstoß', 'Auffangen', 'Stellungswechsel', 'Zähigkeit', 'Ablösung'],
+  art: ['Fernschuss', 'Durchschlag', 'Stellungswechsel', 'Nachsetzen', 'Staffelangriff', 'Nachschub'],
+  scout: ['Nachschub', 'Aufmarsch', 'Stellungswechsel', 'Fernschuss', 'Gefechtsbereit'],
+  elite: ['Gewaltstoß', 'Auffangen', 'Sicherung', 'Erbitterung', 'Zähigkeit', 'Durchschlag', 'Nachsetzen', 'Staffelangriff', 'Aufmarsch'],
 };
 /**
  * Deterministischer Zahlenhash eines Strings (für Mischdeck oder Zuordnung).
@@ -79,8 +79,8 @@ function assign(c) {
   const k = klass(c), h = hash(c.id);
   if (!kws.length) {
     let pool = CLASS[k].slice();
-    if (hides(c) && (h >>> 12) % 100 < 85) pool = (h >>> 3) % 3 ? ['Hinterhalt'] : ['Platztausch'];
-    const pref = (PREF[c.nation] || []).filter((w) => pool.includes(w) || (hides(c) && ['Hinterhalt', 'Platztausch'].includes(w)));
+    if (hides(c) && (h >>> 12) % 100 < 85) pool = (h >>> 3) % 3 ? ['Hinterhalt'] : ['Umgruppieren'];
+    const pref = (PREF[c.nation] || []).filter((w) => pool.includes(w) || (hides(c) && ['Hinterhalt', 'Umgruppieren'].includes(w)));
     const roll = h % 100;
     const share = hides(c) ? 100 : (c.nation ? 62 : 70);          // nicht jede Karte braucht ein Wort
     if (roll < share) {
@@ -93,8 +93,8 @@ function assign(c) {
     const pool = CLASS[k].filter((w) => w !== kws[0] && !(kws[0] === 'Erbitterung' && w === 'Zähigkeit'));
     kws.push(pool[(h >>> 20) % pool.length]);
   }
-  // Hinterhalt/Platztausch nur auf Karten, die verdeckt werden können (sonst wirkungslos)
-  const final = kws.filter((w) => !['Hinterhalt', 'Platztausch'].includes(w) || hides(c) || converted.some((x) => x.words.includes(w)));
+  // Hinterhalt/Umgruppieren nur auf Karten, die verdeckt werden können (sonst wirkungslos)
+  const final = kws.filter((w) => !['Hinterhalt', 'Umgruppieren'].includes(w) || hides(c) || converted.some((x) => x.words.includes(w)));
   return { keywords: final, text, converted };
 }
 /* Effektcodes, die durch ein Wort ersetzt werden (sonst doppelte Wirkung). */

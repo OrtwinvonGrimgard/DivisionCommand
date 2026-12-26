@@ -722,7 +722,7 @@
       eventPlaying = false; eventFlying = false;
       var ov = $('#overlay');
       if (ov) ov.style.display = 'none';
-      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.732 Alpha');
+      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.734 Alpha');
       window.dcTimerHold = true;
       render();
       // t256: Münzwurf erst nach dem Einblend-Countdown zeigen. Vorher lag er unter dem
@@ -1348,7 +1348,7 @@
     }
     /**
      * t259: Schließt einen verwaisten Warte-Dialog. Ursache des Hängers aus ui-play (t258):
-     * Der Bot erledigte seine Wahl, ohne dass eine Live-Meldung folgte (z. B. Gefechtsabbruch
+     * Der Bot erledigte seine Wahl, ohne dass eine Live-Meldung folgte (z. B. Absetzen
      * verworfen, „Angriff fällt aus“). Danach rief niemand das Overlay zurück; der Dialog lag
      * über dem Tisch, der eigene Zug ließ sich nicht mehr bedienen.
      * Zeigt anschließend eine eigene offene Wahl an, falls vorhanden.

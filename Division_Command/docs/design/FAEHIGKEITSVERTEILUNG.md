@@ -80,8 +80,8 @@ Zusammenfassung, geprüft an den Daten von 0.720:
 |---|---|
 | Vorpostenmeldung | Averon, Orthea |
 | Binden | Dargan, Karsk |
-| Feuerschutz | Caldris, Ossaria, Namar |
-| Gefechtsabbruch | Lyr, Sahr |
+| Deckungsfeuer | Caldris, Ossaria, Namar |
+| Absetzen | Lyr, Sahr |
 | Anmarschstörung | Vesper, Eldran |
 
 Steinmark, Theryn, Vael, Merovan und Rothain sind in Stufe 2 keiner taktischen Fähigkeit zugeordnet.
@@ -96,11 +96,11 @@ Diese Tausche sind der **Vorschlag**; umgesetzt ist davon nichts.
 | Vorpostenmeldung | Orthea | `dc_b_fachlauf_425` Fachtrupp (Infanterie, 2 AP) | `dc_tac_vorgeschobener_meldetrupp` Vorgeschobener Meldetrupp (Aufklärung, 2 AP) |
 | Binden | Dargan | `dc_b_brunn_keil_911` Brunn-Keil (Panzer, 3 AP) | `dc_tac_haltezug_am_knotenpunkt` Haltezug am Knotenpunkt (Infanterie, 3 AP) |
 | Binden | Karsk | `dc_b_filterpanzer_365` Filterpanzer (Panzer, 3 AP) | `dc_tac_haltezug_am_knotenpunkt` Haltezug am Knotenpunkt (Infanterie, 3 AP) |
-| Feuerschutz | Caldris | `dc_b_etappenwagen_308` Etappenwagen (Panzer, 3 AP) | `dc_tac_unterstutzungsgruppe_am_flugel` Unterstützungsgruppe am Flügel (Infanterie, 3 AP) |
-| Feuerschutz | Ossaria | `dc_b_trauerzug_87` Trauerzug (Infanterie, 3 AP) | `dc_tac_unterstutzungsgruppe_am_flugel` Unterstützungsgruppe am Flügel (Infanterie, 3 AP) |
-| Feuerschutz | Namar | `dc_b_bahnstadt_keil_489` Bahnstadt-Keil (Panzer, 3 AP) | `dc_tac_unterstutzungsgruppe_am_flugel` Unterstützungsgruppe am Flügel (Infanterie, 3 AP) |
-| Gefechtsabbruch | Lyr | `dc_b_engenwalze_71` Engenwalze (Panzer, 3 AP) | `dc_tac_nachhutkompanie` Nachhutkompanie (Infanterie, 3 AP) |
-| Gefechtsabbruch | Sahr | `dc_b_lagerkeil_669` Lagerkeil (Panzer, 3 AP) | `dc_tac_nachhutkompanie` Nachhutkompanie (Infanterie, 3 AP) |
+| Deckungsfeuer | Caldris | `dc_b_etappenwagen_308` Etappenwagen (Panzer, 3 AP) | `dc_tac_unterstutzungsgruppe_am_flugel` Unterstützungsgruppe am Flügel (Infanterie, 3 AP) |
+| Deckungsfeuer | Ossaria | `dc_b_trauerzug_87` Trauerzug (Infanterie, 3 AP) | `dc_tac_unterstutzungsgruppe_am_flugel` Unterstützungsgruppe am Flügel (Infanterie, 3 AP) |
+| Deckungsfeuer | Namar | `dc_b_bahnstadt_keil_489` Bahnstadt-Keil (Panzer, 3 AP) | `dc_tac_unterstutzungsgruppe_am_flugel` Unterstützungsgruppe am Flügel (Infanterie, 3 AP) |
+| Absetzen | Lyr | `dc_b_engenwalze_71` Engenwalze (Panzer, 3 AP) | `dc_tac_nachhutkompanie` Nachhutkompanie (Infanterie, 3 AP) |
+| Absetzen | Sahr | `dc_b_lagerkeil_669` Lagerkeil (Panzer, 3 AP) | `dc_tac_nachhutkompanie` Nachhutkompanie (Infanterie, 3 AP) |
 | Anmarschstörung | Vesper | `dc_b_hinterraum_878` Hinterraum (Unterstützung, 3 AP) | `dc_tac_anmarschbeobachtung` Anmarschbeobachtung (Unterstützung, 3 AP) |
 | Anmarschstörung | Eldran | `dc_b_parlamentsgasse_752` Parlamentsgasse (Unterstützung, 3 AP) | `dc_tac_anmarschbeobachtung` Anmarschbeobachtung (Unterstützung, 3 AP) |
 

@@ -564,7 +564,7 @@ Quelle: `scripts/cards-review/review.json` (vorher/nachher, `entfallen`). Aktuel
 
 - Bei Zerstörung: ziehe 1 und eine eigene Einheit erleidet 1 Schaden.
 
-**Hinweis:** Regelangleichung mit Kürzung, Rest durch eine allgemeine Mechanik ersetzt (Schlüsselwort Nachsetzen, Zuteilung; ATK/DEF 4/2 → 4/3). Der entfallene Teil ist bewusst nicht in der Engine.
+**Hinweis:** Regelangleichung mit Kürzung, Rest durch eine allgemeine Mechanik ersetzt (Schlüsselwort Nachsetzen, Nachschub; ATK/DEF 4/2 → 4/3). Der entfallene Teil ist bewusst nicht in der Engine.
 
 ### Knochenkette (`dc_b_knochenkette_370`, Einheit, Karsk) – Regelangleichung mit Kürzung, Rest ersetzt
 
@@ -636,7 +636,7 @@ Quelle: `scripts/cards-review/review.json` (vorher/nachher, `entfallen`). Aktuel
 
 - Nach dem ersten Angriff: −1 DEF und ziehe 1.
 
-**Hinweis:** Regelangleichung mit Kürzung, Rest durch eine allgemeine Mechanik ersetzt (Schlüsselwort Zuteilung; ATK/DEF 4/2 → 6/2). Der entfallene Teil ist bewusst nicht in der Engine.
+**Hinweis:** Regelangleichung mit Kürzung, Rest durch eine allgemeine Mechanik ersetzt (Schlüsselwort Nachschub; ATK/DEF 4/2 → 6/2). Der entfallene Teil ist bewusst nicht in der Engine.
 
 ### Systemstoß (`dc_b_systemstoss_374`, Einheit, Karsk) – Regelangleichung mit Kürzung
 
@@ -781,7 +781,7 @@ Quelle: `scripts/cards-review/review.json` (vorher/nachher, `entfallen`). Aktuel
 
 - ziehe 1 wenn Entsatz diesen Zug.
 
-**Hinweis:** Regelangleichung mit Kürzung, Rest durch eine allgemeine Mechanik ersetzt (Schlüsselwort Zuteilung; ATK/DEF 3/3 → 3/4). Der entfallene Teil ist bewusst nicht in der Engine.
+**Hinweis:** Regelangleichung mit Kürzung, Rest durch eine allgemeine Mechanik ersetzt (Schlüsselwort Nachschub; ATK/DEF 3/3 → 3/4). Der entfallene Teil ist bewusst nicht in der Engine.
 
 ### Kaihof-Auge (`dc_b_kaihof_auge_505`, Einheit, Namar) – Regelangleichung mit Kürzung
 
@@ -829,7 +829,7 @@ Quelle: `scripts/cards-review/review.json` (vorher/nachher, `entfallen`). Aktuel
 
 - ziehe 1 wenn Entsatz diesen Zug.
 
-**Hinweis:** Regelangleichung mit Kürzung, Rest durch eine allgemeine Mechanik ersetzt (Schlüsselwort Abschirmung, Zuteilung; ATK/DEF 2/5 → 2/7). Der entfallene Teil ist bewusst nicht in der Engine.
+**Hinweis:** Regelangleichung mit Kürzung, Rest durch eine allgemeine Mechanik ersetzt (Schlüsselwort Auffangen, Nachschub; ATK/DEF 2/5 → 2/7). Der entfallene Teil ist bewusst nicht in der Engine.
 
 ### Wegmelder (`dc_b_wegmelder_504`, Einheit, Namar) – Regelangleichung mit Kürzung
 
@@ -1393,7 +1393,7 @@ Quelle: `scripts/cards-review/review.json` (vorher/nachher, `entfallen`). Aktuel
 
 - ziehe 1 wenn Freigabe-/Sofort diesen Zug.
 
-**Hinweis:** Regelangleichung mit Kürzung, Rest durch eine allgemeine Mechanik ersetzt (Schlüsselwort Zuteilung; ATK/DEF 3/3 → 3/4). Der entfallene Teil ist bewusst nicht in der Engine.
+**Hinweis:** Regelangleichung mit Kürzung, Rest durch eine allgemeine Mechanik ersetzt (Schlüsselwort Nachschub; ATK/DEF 3/3 → 3/4). Der entfallene Teil ist bewusst nicht in der Engine.
 
 ### Beobachtungsposten (`dc_b_beobachtungsposten_563`, Einheit, Steinmark) – Regelangleichung mit Kürzung
 
@@ -1489,7 +1489,7 @@ Quelle: `scripts/cards-review/review.json` (vorher/nachher, `entfallen`). Aktuel
 
 - ziehe 1 wenn du diesen Zug nicht bewegt hast.
 
-**Hinweis:** Regelangleichung mit Kürzung, Rest durch eine allgemeine Mechanik ersetzt (Schlüsselwort Zuteilung, Stellungswechsel; ATK/DEF 3/2 → 3/3). Der entfallene Teil ist bewusst nicht in der Engine.
+**Hinweis:** Regelangleichung mit Kürzung, Rest durch eine allgemeine Mechanik ersetzt (Schlüsselwort Nachschub, Stellungswechsel; ATK/DEF 3/2 → 3/3). Der entfallene Teil ist bewusst nicht in der Engine.
 
 ### Normpanzer (`dc_b_normpanzer_552`, Einheit, Steinmark) – Regelangleichung mit Kürzung
 

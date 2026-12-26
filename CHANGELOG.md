@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+## 0.734 Alpha – 26.12.2026
+
+Neun Schlüsselwörter umbenannt. Wirkung, Kartenwerte, Karten-IDs und Doktrin-IDs sind unverändert; nur die Namen in Kartendaten, Engine-Anzeigen, Hilfe, Regeln und auf den Kartenflächen ändern sich.
+
+- **Umbenennungen** (in dieser Reihenfolge umgesetzt, damit die beiden „Absetzen“-Bedeutungen nicht verwechselt werden):
+  - Absetzen (nach dem eigenen Angriff wieder verdeckt) → **Tarnen**
+  - Gefechtsabbruch (Reaktion, 1 AP: nach überlebtem Angriff auf ein freies Nachbarfeld) → **Absetzen**
+  - Platztausch → **Umgruppieren**
+  - Erstschadenschutz → **Schutzstellung**
+  - Zuteilung → **Nachschub**
+  - Überlast → **Gewaltstoß**
+  - Feuerschutz → **Deckungsfeuer**
+  - Heranführung → **Aufmarsch**
+  - Abschirmung → **Auffangen**
+- Die Umbenennungen stehen auch in den Generatorquellen (`scripts/tactics/`, `scripts/nation_pools/`, `scripts/keywords/`, `scripts/cards-review/`), damit `npm test` und die Builds sie nicht zurücksetzen. Der Kartenname „Zuteilung“ (`dc_b_zuteilung_347`) und die Doktrin „Auffangen“ (`dc_dok_auffangen`) bleiben unverändert.
+- Kurztexte und Kartengrafiken der betroffenen Karten sind neu gerendert (`verify.py` PASS).
+- Offline-Cache `divcmd-alpha49w`, Karten-Caches `divcmd-cards-3` und `divcmd-thumbs-3`.
+
 ## 0.732 Alpha – 26.12.2026
 
 Gefechts-Balance-Gate auf Grün (t406). Das volle Balance-Gate (57.024 Partien) ist mit 0 Fehlern grün: alle 16 Starter-Decks, alle 16 Mischdecks und alle 36 Doktrinen liegen im Band 40–60 %.

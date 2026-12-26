@@ -146,10 +146,10 @@ window.DC_SET_TYPES["Elite"] = [
     "keywords": [
       "Hinterhalt",
       "Staffelangriff",
-      "Absetzen"
+      "Tarnen"
     ],
     "rules": [
-      "Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
+      "Tarnen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
     ],
     "rarity": "bronze"
   },
@@ -187,7 +187,7 @@ window.DC_SET_TYPES["Elite"] = [
     "max_copies": 2,
     "collector": "A065",
     "keywords": [
-      "Abschirmung"
+      "Auffangen"
     ],
     "rarity": "bronze"
   },
@@ -222,7 +222,7 @@ window.DC_SET_TYPES["Elite"] = [
     "collector": "B150",
     "rarity": "silver",
     "keywords": [
-      "Heranführung"
+      "Aufmarsch"
     ]
   },
   {
@@ -353,7 +353,7 @@ window.DC_SET_TYPES["Elite"] = [
     "collector": "B109",
     "rarity": "silver",
     "keywords": [
-      "Überlast"
+      "Gewaltstoß"
     ]
   },
   {
@@ -531,7 +531,7 @@ window.DC_SET_TYPES["Elite"] = [
     "collector": "B384",
     "rarity": "silver",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -671,7 +671,7 @@ window.DC_SET_TYPES["Elite"] = [
     "collector": "B808",
     "rarity": "silver",
     "keywords": [
-      "Abschirmung"
+      "Auffangen"
     ]
   },
   {
@@ -706,7 +706,7 @@ window.DC_SET_TYPES["Elite"] = [
     "collector": "B809",
     "rarity": "silver",
     "keywords": [
-      "Abschirmung"
+      "Auffangen"
     ]
   },
   {
@@ -742,7 +742,7 @@ window.DC_SET_TYPES["Elite"] = [
     "rarity": "silver",
     "keywords": [
       "Erbitterung",
-      "Überlast"
+      "Gewaltstoß"
     ]
   },
   {
@@ -776,7 +776,7 @@ window.DC_SET_TYPES["Elite"] = [
     "collector": "B868",
     "rarity": "silver",
     "keywords": [
-      "Zuteilung",
+      "Nachschub",
       "Sicherung"
     ]
   },
@@ -812,7 +812,7 @@ window.DC_SET_TYPES["Elite"] = [
     "collector": "B869",
     "rarity": "bronze",
     "keywords": [
-      "Abschirmung",
+      "Auffangen",
       "Durchschlag"
     ]
   },
@@ -882,7 +882,7 @@ window.DC_SET_TYPES["Elite"] = [
     "collector": "B928",
     "rarity": "silver",
     "keywords": [
-      "Zuteilung",
+      "Nachschub",
       "Sicherung"
     ]
   },
@@ -985,8 +985,8 @@ window.DC_SET_TYPES["Elite"] = [
     "collector": "B748",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung",
-      "Heranführung"
+      "Nachschub",
+      "Aufmarsch"
     ]
   },
   {
@@ -1081,7 +1081,7 @@ window.DC_SET_TYPES["Elite"] = [
     "rarity": "bronze",
     "keywords": [
       "Durchschlag",
-      "Abschirmung"
+      "Auffangen"
     ]
   },
   {
@@ -1108,7 +1108,7 @@ window.DC_SET_TYPES["Elite"] = [
     "rarity": "gold",
     "keywords": [
       "Sicherung",
-      "Heranführung"
+      "Aufmarsch"
     ]
   },
   {
@@ -1169,7 +1169,7 @@ window.DC_SET_TYPES["Elite"] = [
     "collector": "B688",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung",
+      "Nachschub",
       "Staffelangriff"
     ]
   },
@@ -1338,7 +1338,7 @@ window.DC_SET_TYPES["Elite"] = [
     "collector": "B507",
     "rarity": "silver",
     "keywords": [
-      "Heranführung",
+      "Aufmarsch",
       "Nachsetzen"
     ]
   },
@@ -1373,7 +1373,7 @@ window.DC_SET_TYPES["Elite"] = [
     "collector": "B508",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung",
+      "Nachschub",
       "Sicherung"
     ]
   },
@@ -1400,7 +1400,7 @@ window.DC_SET_TYPES["Elite"] = [
     "collector": "B509",
     "rarity": "gold",
     "keywords": [
-      "Heranführung",
+      "Aufmarsch",
       "Stellungswechsel"
     ]
   },
@@ -1491,7 +1491,7 @@ window.DC_SET_TYPES["Elite"] = [
     "rarity": "gold",
     "keywords": [
       "Durchschlag",
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -1625,8 +1625,8 @@ window.DC_SET_TYPES["Elite"] = [
     "collector": "B267",
     "rarity": "silver",
     "keywords": [
-      "Abschirmung",
-      "Zuteilung"
+      "Auffangen",
+      "Nachschub"
     ]
   },
   {
@@ -1788,7 +1788,7 @@ window.DC_SET_TYPES["Elite"] = [
     "rarity": "bronze",
     "keywords": [
       "Nachsetzen",
-      "Heranführung"
+      "Aufmarsch"
     ]
   }
 ];

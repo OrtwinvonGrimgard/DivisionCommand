@@ -178,7 +178,7 @@ window.DC_SET_TYPES["Token"] = [
       "leuchtmunition",
       "token"
     ],
-    "text": "Kein Nebel, Absetzen oder Hinterhalt; deckt auf. Steilfeuer des Schützen +1 ATK. Nicht in Giftgas. 1 Zug.",
+    "text": "Kein Nebel, Tarnen oder Hinterhalt; deckt auf. Steilfeuer des Schützen +1 ATK. Nicht in Giftgas. 1 Zug.",
     "effects": [],
     "layer": "air",
     "nml": {

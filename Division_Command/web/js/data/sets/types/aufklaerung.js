@@ -226,7 +226,7 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "collector": "B147",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -284,7 +284,7 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "collector": "B149",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -319,7 +319,7 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "collector": "B020",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -482,7 +482,7 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "collector": "B621",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -644,8 +644,8 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "collector": "B382",
     "rarity": "bronze",
     "keywords": [
-      "Heranführung",
-      "Zuteilung"
+      "Aufmarsch",
+      "Nachschub"
     ]
   },
   {
@@ -673,7 +673,7 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "rarity": "silver",
     "keywords": [
       "Gefechtsbereit",
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -708,7 +708,7 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "collector": "B803",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -743,7 +743,7 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "collector": "B804",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -779,7 +779,7 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "rarity": "silver",
     "keywords": [
       "Gefechtsbereit",
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -1018,7 +1018,7 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "collector": "B924",
     "rarity": "bronze",
     "keywords": [
-      "Heranführung"
+      "Aufmarsch"
     ]
   },
   {
@@ -1044,7 +1044,7 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "collector": "B925",
     "rarity": "silver",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -1079,7 +1079,7 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "collector": "B926",
     "rarity": "bronze",
     "keywords": [
-      "Heranführung"
+      "Aufmarsch"
     ]
   },
   {
@@ -1147,7 +1147,7 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "rarity": "bronze",
     "keywords": [
       "Gefechtsbereit",
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -1173,7 +1173,7 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "collector": "B745",
     "rarity": "silver",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -1200,7 +1200,7 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "rarity": "bronze",
     "keywords": [
       "Gefechtsbereit",
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -1243,7 +1243,7 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "collector": "B185",
     "rarity": "bronze",
     "keywords": [
-      "Heranführung"
+      "Aufmarsch"
     ]
   },
   {
@@ -1305,7 +1305,7 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "collector": "B187",
     "rarity": "silver",
     "keywords": [
-      "Heranführung"
+      "Aufmarsch"
     ]
   },
   {
@@ -1581,7 +1581,7 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "collector": "B565",
     "rarity": "silver",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -1616,7 +1616,7 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "collector": "B566",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -1651,7 +1651,7 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "collector": "B503",
     "rarity": "bronze",
     "keywords": [
-      "Heranführung"
+      "Aufmarsch"
     ]
   },
   {
@@ -1686,7 +1686,7 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "collector": "B504",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -1712,8 +1712,8 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "collector": "B505",
     "rarity": "silver",
     "keywords": [
-      "Heranführung",
-      "Zuteilung"
+      "Aufmarsch",
+      "Nachschub"
     ]
   },
   {
@@ -1881,7 +1881,7 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "collector": "B227",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -1949,8 +1949,8 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "collector": "B324",
     "rarity": "bronze",
     "keywords": [
-      "Heranführung",
-      "Zuteilung"
+      "Aufmarsch",
+      "Nachschub"
     ]
   },
   {
@@ -2110,7 +2110,7 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "collector": "B265",
     "rarity": "silver",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -2145,7 +2145,7 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "collector": "B266",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -2241,7 +2241,7 @@ window.DC_SET_TYPES["Aufklärung"] = [
     "collector": "B445",
     "rarity": "silver",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {

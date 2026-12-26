@@ -38,12 +38,12 @@ window.DC_SET_TYPES["Artillerie"] = [
     "max_copies": 2,
     "collector": "A051",
     "keywords": [
-      "Platztausch",
-      "Absetzen"
+      "Umgruppieren",
+      "Tarnen"
     ],
     "rules": [
       "Steilfeuer II.",
-      "Absetzen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
+      "Tarnen (Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.)"
     ],
     "rarity": "bronze"
   },
@@ -198,7 +198,7 @@ window.DC_SET_TYPES["Artillerie"] = [
     "collector": "B037",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -867,7 +867,7 @@ window.DC_SET_TYPES["Artillerie"] = [
     "rarity": "gold",
     "keywords": [
       "Gefechtsbereit",
-      "Zuteilung"
+      "Nachschub"
     ],
     "rules": [
       "Steilfeuer IV: ganze Front."
@@ -1146,7 +1146,7 @@ window.DC_SET_TYPES["Artillerie"] = [
     "rarity": "gold",
     "keywords": [
       "Gefechtsbereit",
-      "Überlast"
+      "Gewaltstoß"
     ],
     "rules": [
       "Steilfeuer IV: ganze Front."
@@ -1220,7 +1220,7 @@ window.DC_SET_TYPES["Artillerie"] = [
     "collector": "B408",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -1248,7 +1248,7 @@ window.DC_SET_TYPES["Artillerie"] = [
     "rarity": "bronze",
     "keywords": [
       "Nachsetzen",
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -1318,7 +1318,7 @@ window.DC_SET_TYPES["Artillerie"] = [
     "collector": "B796",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -1395,7 +1395,7 @@ window.DC_SET_TYPES["Artillerie"] = [
     "collector": "B798",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -2315,7 +2315,7 @@ window.DC_SET_TYPES["Artillerie"] = [
     "collector": "B740",
     "rarity": "silver",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -2671,7 +2671,7 @@ window.DC_SET_TYPES["Artillerie"] = [
     "collector": "B184",
     "rarity": "gold",
     "keywords": [
-      "Zuteilung",
+      "Nachschub",
       "Fernschuss"
     ]
   },
@@ -2982,7 +2982,7 @@ window.DC_SET_TYPES["Artillerie"] = [
     "collector": "B555",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung",
+      "Nachschub",
       "Stellungswechsel"
     ]
   },
@@ -3099,7 +3099,7 @@ window.DC_SET_TYPES["Artillerie"] = [
     "collector": "B558",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -3195,7 +3195,7 @@ window.DC_SET_TYPES["Artillerie"] = [
     "collector": "B561",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -3231,7 +3231,7 @@ window.DC_SET_TYPES["Artillerie"] = [
     "collector": "B562",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -3437,7 +3437,7 @@ window.DC_SET_TYPES["Artillerie"] = [
     "collector": "B500",
     "rarity": "silver",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -3464,7 +3464,7 @@ window.DC_SET_TYPES["Artillerie"] = [
     "collector": "B501",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -4079,7 +4079,7 @@ window.DC_SET_TYPES["Artillerie"] = [
     "collector": "B099",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -4143,7 +4143,7 @@ window.DC_SET_TYPES["Artillerie"] = [
     "rarity": "silver",
     "keywords": [
       "Fernschuss",
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -4445,7 +4445,7 @@ window.DC_SET_TYPES["Artillerie"] = [
     "collector": "B438",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {
@@ -4550,7 +4550,7 @@ window.DC_SET_TYPES["Artillerie"] = [
     "collector": "B441",
     "rarity": "bronze",
     "keywords": [
-      "Zuteilung"
+      "Nachschub"
     ]
   },
   {

@@ -60,7 +60,7 @@ function botWindow() {
 }
 
 /**
- * Bot-Einheit mit Gefechtsabbruch nach einem Angriff: tac-break gehört dem Bot.
+ * Bot-Einheit mit Absetzen nach einem Angriff: tac-break gehört dem Bot.
  * @param {object} eng
  * @returns {object} Pending
  */

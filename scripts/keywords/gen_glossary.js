@@ -25,10 +25,10 @@ o += '\nDie Umsetzung t203 mit zehn additiven neutralen Erprobungskarten, Abgren
 o += '\n## Umgestellte alte Kartentexte (' + log.length + ')\n\nDiese Texte entsprachen einem Wort. Der Satzteil wurde durch das Wort ersetzt, ein Resttext bleibt als eigener Effekt stehen.\n\n| Karte | Nation | alter Satzteil | Wort | Resttext |\n|---|---|---|---|---|\n';
 log.forEach((x) => { const c = w.DC_CATALOG.cards.find((y) => y.id === x.id); o += '| ' + c.name + ' | ' + (x.nation || 'neutral') + ' | ' + x.converted.join(' / ') + ' | ' + x.words.join(', ') + ' | ' + (x.after || '—') + ' |\n'; });
 o += '\n## Umsetzungsdetails und Grenzen\n\n';
-o += '- **Neuberechnung:** Sicherung, Zähigkeit und die DEF aus Überlast werden nach jeder Aktion neu berechnet. Fällt ein Bonus weg, sinkt die DEF höchstens auf 1; der Wegfall allein zerstört keine Einheit.\n';
-o += '- **Hinterhalt/Platztausch:** Diese Wörter stehen nur auf Einheiten, die verdeckt werden können (Absetzen/Verdecken nach dem Angriff). Mit Eingraben werden neue Einheiten offen gelegt, deshalb wären die Wörter sonst wirkungslos.\n';
-o += '- **Platztausch:** Die Wahl erscheint, sobald der Besitzer am Zug ist und keine andere Auswahl offen ist. Die Auswahl zeigt nur Felder, keine Namen.\n';
-o += '- **Abschirmung:** Wird automatisch genutzt, wenn die abschirmende Einheit offen liegt und den umgeleiteten Schaden überlebt.\n';
+o += '- **Neuberechnung:** Sicherung, Zähigkeit und die DEF aus Gewaltstoß werden nach jeder Aktion neu berechnet. Fällt ein Bonus weg, sinkt die DEF höchstens auf 1; der Wegfall allein zerstört keine Einheit.\n';
+o += '- **Hinterhalt/Umgruppieren:** Diese Wörter stehen nur auf Einheiten, die verdeckt werden können (Tarnen/Verdecken nach dem Angriff). Mit Eingraben werden neue Einheiten offen gelegt, deshalb wären die Wörter sonst wirkungslos.\n';
+o += '- **Umgruppieren:** Die Wahl erscheint, sobald der Besitzer am Zug ist und keine andere Auswahl offen ist. Die Auswahl zeigt nur Felder, keine Namen.\n';
+o += '- **Auffangen:** Wird automatisch genutzt, wenn die abschirmende Einheit offen liegt und den umgeleiteten Schaden überlebt.\n';
 o += '- **Stellungswechsel:** Bedienung über die Detailansicht der eigenen Einheit, Aktion `KW_MOVE`. Der Bot nutzt das Versetzen nicht.\n';
 o += '- **Bestehende Engine-Eigenheiten wurden nicht geändert:** die doppelt gezählte Front-DEF, Niederhalten, die Rabatt-Typen und Soforteinsätze zu 0 AP.\n';
 o += '- **Balance ist ungetestet.** Der Bot-Smoke-Test prüft nur, dass nichts abstürzt.\n';

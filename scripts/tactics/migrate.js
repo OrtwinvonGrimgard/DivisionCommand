@@ -7,8 +7,8 @@
 /* Idempotente, eng gefasste Redaktion: ein Wort = ein bestehender Effektcode.
    Keine Zuordnung nach bloßen Namen oder militärisch ähnlichen Texten. */
 const REMINDERS = {
-  'Absetzen': 'Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.',
-  'Erstschadenschutz': 'Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.'
+  'Tarnen': 'Nachdem diese Einheit angegriffen hat, wird sie verdeckt und bleibt verdeckt, bis dein nächster Zug beginnt. Liegt beim Gegner eine Unterstützung, die verdeckte Karten verbietet, entfällt das Verdecken.',
+  'Schutzstellung': 'Einmalig: Der erste verhinderbare positive Schaden, den der Träger erleidet, wird vollständig ignoriert. Danach ist dieser Schutz verbraucht. Nicht verhinderbarer Schaden bleibt nicht verhinderbar.'
 };
 const EXCLUDED = new Set(['dc_b_feldaltar_138', 'dc_b_kettengebet_141', 'dc_b_wachsiegel_647']);
 /**
@@ -22,9 +22,9 @@ function migrate(c) {
     const r = word + ' (' + REMINDERS[word] + ')';
     c.rules = c.rules || []; if (!c.rules.includes(r)) c.rules.push(r);
   };
-  if (has('RELOCATE_HIDE')) add('Absetzen', /Nach (?:jedem eigenen Angriff verdeckt bis zu deinem nächsten Zug|dem Angriff bis zum nächsten eigenen Zug verdeckt|Angriff verdeckt bis zum nächsten eigenen Zug)\./g);
+  if (has('RELOCATE_HIDE')) add('Tarnen', /Nach (?:jedem eigenen Angriff verdeckt bis zu deinem nächsten Zug|dem Angriff bis zum nächsten eigenen Zug verdeckt|Angriff verdeckt bis zum nächsten eigenen Zug)\./g);
   if (has('EQUIP_IGNORE_FIRST_DAMAGE') && !EXCLUDED.has(c.id)) {
-    add('Erstschadenschutz', /Der erste Schaden am Träger wird ignoriert \(einmalig\)\./g);
+    add('Schutzstellung', /Der erste Schaden am Träger wird ignoriert \(einmalig\)\./g);
     // t283: Die Wirkung steht wieder im Kartentext (vorher nur als Schlüsselwort-Chip; 12 Karten ohne Text, 2 leer).
     const ESS = 'Erster Schaden am Träger wird ignoriert.';
     if (!(c.text || '').includes(ESS)) c.text = (ESS + ' ' + (c.text || '')).trim();

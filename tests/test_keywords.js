@@ -5,7 +5,7 @@
  */
 'use strict';
 /* Die 16 allgemeinen Schlüsselwörter: Daten (alle spielbaren Karten), Darstellung und Engine-Wirkung je Wort
-   inkl. Limits, Eingraben und keine Preisgabe verdeckter Informationen (Platztausch/Hinterhalt). */
+   inkl. Limits, Eingraben und keine Preisgabe verdeckter Informationen (Umgruppieren/Hinterhalt). */
 const assert = require('node:assert/strict');
 const fs = require('fs'), path = require('path');
 const L = require('../scripts/nation_pools/load_game.js');
@@ -17,7 +17,7 @@ const base = { set: 'test', status: 'live', rarity: 'bronze', typ: 'Einheit', ap
 const mk = (id, o) => Object.assign({ id, name: id }, base, o);
 const TEST = [mk('t_inf'), mk('t_cheap', { ap: 1 }), mk('t_wall', { atk: 0, def: 30 }), mk('t_sup', { typ: 'Unterstützung', ap: 1, tags: ['unterstuetzung'], effects: [{ code: 'REDUCE_DAMAGE', param: { n: 1 } }] }),
   mk('t_hide', { effects: [{ code: 'RELOCATE_HIDE' }] })];
-WORDS.forEach((k, i) => TEST.push(mk('k_' + i, { name: 'KW ' + k, keywords: [k], effects: ['Hinterhalt', 'Platztausch'].includes(k) ? [{ code: 'RELOCATE_HIDE' }] : [] })));
+WORDS.forEach((k, i) => TEST.push(mk('k_' + i, { name: 'KW ' + k, keywords: [k], effects: ['Hinterhalt', 'Umgruppieren'].includes(k) ? [{ code: 'RELOCATE_HIDE' }] : [] })));
 const w = L.loadGame({ quiet: true, inject: (win) => { win.DC_SET_TYPES.__KwTest = TEST; } });
 const C = w.DC_CATALOG.cards, K = w.DC_KEYWORDS;
 /**
@@ -40,8 +40,8 @@ real.forEach((c) => {
   assert(old.length <= 2,c.id+' höchstens 2 ursprüngliche Wörter');
   assert.equal(new Set(ks).size, ks.length, c.id + ' doppelt');
   ks.forEach((k) => { assert(K[k], c.id + ' unbekannt ' + k); count[k] = (count[k] || 0) + 1; (byNat[k] = byNat[k] || {})[c.nation || 'neutral'] = (byNat[k][c.nation || 'neutral'] || 0) + 1; });
-  if (ks.includes('Hinterhalt') || ks.includes('Platztausch')) assert((c.effects || []).some((e) => ['RELOCATE_HIDE', 'GUERRILLA_HIDE', 'SET_FACEDOWN'].includes(e.code)), c.id + ' kann verdeckt werden');
-  if (c.set !== 'set_tactical_review') assert(!/\b(Gefechtsbereit|Staffelangriff|Fernschuss|Durchschlag|Platztausch|Überlast|Abschirmung|Erbitterung|Heranführung|Zuteilung|Sicherung|Nachsetzen|Zähigkeit)\b/.test(c.text || ''), c.id + ' kein paralleler Sondertext: ' + c.text);
+  if (ks.includes('Hinterhalt') || ks.includes('Umgruppieren')) assert((c.effects || []).some((e) => ['RELOCATE_HIDE', 'GUERRILLA_HIDE', 'SET_FACEDOWN'].includes(e.code)), c.id + ' kann verdeckt werden');
+  if (c.set !== 'set_tactical_review') assert(!/\b(Gefechtsbereit|Staffelangriff|Fernschuss|Durchschlag|Umgruppieren|Gewaltstoß|Auffangen|Erbitterung|Aufmarsch|Nachschub|Sicherung|Nachsetzen|Zähigkeit)\b/.test(c.text || ''), c.id + ' kein paralleler Sondertext: ' + c.text);
 });
 WORDS.forEach((k) => {
   const nats = Object.keys(byNat[k] || {});
@@ -126,8 +126,8 @@ const tick = (e) => e.dispatch({ type: 'NOOP', player: 0 }); // löst die Neuber
   const dug = put(e, 1, 't_wall', 'C', 1); dug.flags.noCombatUntil = e.state.turn + 1;
   assert(!e.legalAttackTargets(e.findInst(d.uid)).some((x) => x.inst.uid === dug.uid), 'eingegrabene Ziele tabu');
 }
-{ // Platztausch (kein Leak)
-  const e = fresh(); const pz = put(e, 0, kid('Platztausch'), 'C', 0), other = put(e, 0, 't_hide', 'L', 0);
+{ // Umgruppieren (kein Leak)
+  const e = fresh(); const pz = put(e, 0, kid('Umgruppieren'), 'C', 0), other = put(e, 0, 't_hide', 'L', 0);
   pz.facedown = true; other.facedown = true; tick(e);
   const r = e.dispatch({ type: 'REVEAL_UNIT', player: 0, uid: pz.uid }); assert(r.ok, r.error);
   const pend = e.state.pending; assert(pend && pend.kind === 'kw-swap', 'Wahl existiert');
@@ -140,14 +140,14 @@ const tick = (e) => e.dispatch({ type: 'NOOP', player: 0 }); // löst die Neuber
   const logTxt = JSON.stringify(e.state.log || []) + JSON.stringify(e.state.events || []);
   assert(!logTxt.includes('t_hide'), 'Protokoll nennt die andere Karte nicht');
 }
-{ // Überlast (nicht verhinderbar)
-  const e = fresh(); e.player(0).support[0] = e.instFromId('t_sup', 0); const { inst } = play(e, kid('Überlast'), 'C', 0);
+{ // Gewaltstoß (nicht verhinderbar)
+  const e = fresh(); e.player(0).support[0] = e.instFromId('t_sup', 0); const { inst } = play(e, kid('Gewaltstoß'), 'C', 0);
   assert.equal(e.currentAtkDef(inst).atk, 4, '+2 ATK'); assert.equal(inst.def, 5 + 1 + 1, '+1 DEF (+1 Eingraben)');
   const d0 = inst.def; e.dispatch({ type: 'END_TURN', player: 0 }); assert.equal(inst.def, d0 - 1, '1 Schaden trotz Eingraben und Schadensreduktion');
   e.dispatch({ type: 'END_TURN', player: 1 }); const d1 = inst.def; e.dispatch({ type: 'END_TURN', player: 0 }); assert.equal(inst.def, d1 - 1);
 }
-{ // Abschirmung (1×/Zug, nur benachbart)
-  const e = fresh(); const s = put(e, 0, kid('Abschirmung'), 'C', 0), n = put(e, 0, 't_inf', 'L', 0), far = put(e, 0, 't_inf', 'R', 2);
+{ // Auffangen (1×/Zug, nur benachbart)
+  const e = fresh(); const s = put(e, 0, kid('Auffangen'), 'C', 0), n = put(e, 0, 't_inf', 'L', 0), far = put(e, 0, 't_inf', 'R', 2);
   e._damage(n, 3, {}); assert.equal(n.def, 3); assert.equal(s.def, 4, 'leitet 1 um');
   e._damage(n, 1, {}); assert.equal(n.def, 2, 'nur einmal pro Zug'); assert.equal(s.def, 4);
   e.state.turn += 2; e._damage(far, 2, {}); assert.equal(far.def, 3, 'nicht benachbart'); assert.equal(s.def, 4);
@@ -157,11 +157,11 @@ const tick = (e) => e.dispatch({ type: 'NOOP', player: 0 }); // löst die Neuber
   for (let i = 0; i < 5; i++) { const x = put(e, 0, 't_inf', 'R', 0); e._destroy(e.findInst(x.uid)); tick(e);
     assert.equal(e.currentAtkDef(er).atk, 2 + Math.min(3, i + 1)); assert.equal(z.def, 5 + Math.min(3, i + 1)); }
 }
-{ // Heranführung
-  const e = fresh(); play(e, kid('Heranführung'), 'C', 0);
+{ // Aufmarsch
+  const e = fresh(); play(e, kid('Aufmarsch'), 'C', 0);
   assert.equal(play(e, 't_inf', 'L', 0).spent, 1, 'nächste Einheit −1'); assert.equal(play(e, 't_inf', 'R', 0).spent, 2, 'nur die nächste');
-  const e2 = fresh(); play(e2, kid('Heranführung'), 'C', 0); assert.equal(play(e2, 't_cheap', 'L', 0).spent, 1, 'mindestens 1');
-  const e3 = fresh(); play(e3, kid('Heranführung'), 'C', 0); e3.state.turn += 2; assert.equal(play(e3, 't_inf', 'L', 0).spent, 2, 'nur in diesem Zug');
+  const e2 = fresh(); play(e2, kid('Aufmarsch'), 'C', 0); assert.equal(play(e2, 't_cheap', 'L', 0).spent, 1, 'mindestens 1');
+  const e3 = fresh(); play(e3, kid('Aufmarsch'), 'C', 0); e3.state.turn += 2; assert.equal(play(e3, 't_inf', 'L', 0).spent, 2, 'nur in diesem Zug');
 }
 { // Stellungswechsel
   const e = fresh(); const s = put(e, 0, kid('Stellungswechsel'), 'C', 1); put(e, 1, 't_wall', 'C', 1); const until0 = s.flags.noCombatUntil;
@@ -173,8 +173,8 @@ const tick = (e) => e.dispatch({ type: 'NOOP', player: 0 }); // löst die Neuber
   assert(!e.dispatch({ type: 'KW_MOVE', player: 0, uid: s.uid, slot: { section: 'C', row: 1 } }).ok, 'einmal pro Zug');
   e.state.active = 1; assert(!e.dispatch({ type: 'KW_MOVE', player: 0, uid: s.uid, slot: { section: 'C', row: 1 } }).ok, 'nur im eigenen Zug');
 }
-{ // Zuteilung
-  const e = fresh(); const h0 = e.player(0).hand.length; play(e, kid('Zuteilung'), 'C', 0); assert.equal(e.player(0).hand.length, h0 + 1);
+{ // Nachschub
+  const e = fresh(); const h0 = e.player(0).hand.length; play(e, kid('Nachschub'), 'C', 0); assert.equal(e.player(0).hand.length, h0 + 1);
 }
 { // Sicherung (laufende Neuberechnung bei Einsatz, Verdecken, Verlust, Versetzen)
   const e = fresh(); const a = put(e, 0, 't_inf', 'C', 0), far = put(e, 0, 't_inf', 'L', 0); tick(e);
