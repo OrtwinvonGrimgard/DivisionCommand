@@ -248,10 +248,11 @@
         if (lauerOk && p.fresh_def && inst.summonedTurn === this.state.turn) dv += Number(p.fresh_def || 0);
       }
 
-      // t283 BOLLWERK_FRONT_DEF: Bollwerk gibt allen eigenen Einheiten +DEF (Befestigungen allein trugen die Doktrin nicht).
+      // t283 BOLLWERK_FRONT_DEF: Bollwerk gibt eigenen Einheiten +DEF (Befestigungen allein trugen die Doktrin nicht).
+      // t406 (0.732): +DEF nur für Infanterie (vorher alle Einheiten, 67,8 %); sturdy_atk ab 6 DEF bleibt.
       p = dokParam(this, owner, 'BOLLWERK_FRONT_DEF');
       if (p) {
-        dv += Number(p.def != null ? p.def : 1);
+        if (isInfantry(def)) dv += Number(p.def != null ? p.def : 1);
         // t285 sturdy_atk: Einheiten mit aktueller DEF ≥ sturdy_min_def (Bollwerk-Bonus eingerechnet) zusätzlich +ATK.
         if (p.sturdy_atk && dv >= Number(p.sturdy_min_def || 5)) atk += Number(p.sturdy_atk);
       }

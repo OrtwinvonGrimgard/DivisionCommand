@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Division Command 0.730 Alpha</title>
+  <title>Division Command 0.732 Alpha</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#12140f">
   <link rel="stylesheet" href="css/app.css?v=t265">
@@ -48,7 +48,7 @@
   <template id="match-tpl">
   <div id="app">
     <header class="topbar">
-      <h1>DIVISION COMMAND <span class="ver">0.730 α</span></h1>
+      <h1>DIVISION COMMAND <span class="ver">0.732 α</span></h1>
       <div class="hud-center">
         <div class="hud-scn"><span id="hud-scn">Gefecht</span><span class="nowplay" id="nowplay"></span></div>
         <div class="meta" id="turnmeta">Lobby</div>
@@ -188,7 +188,7 @@
   <audio id="bgm" autoplay preload="auto" src="assets/audio/menue/Division%20Command%20(Remastered).wav"></audio>
   <audio id="bgm-battle" preload="auto"></audio>
   <div id="kick-veil"><p id="kick-msg">Viel Glück</p></div>
-  <div id="dc-version">Alpha 0.730</div>
+  <div id="dc-version">Alpha 0.732</div>
 
   <div id="title-root" class="boot-intro">
       <div class="title-world" id="title-world" aria-hidden="true">
@@ -201,7 +201,7 @@
       </div>
       <div class="title-brand">
         <img class="title-logo" src="assets/title-logo.png?v=6" alt="Division Command" width="1381" height="507">
-        <p class="sub ver-big" hidden>Alpha 0.730</p>
+        <p class="sub ver-big" hidden>Alpha 0.732</p>
       </div>
     <div class="title-panel" id="menu-panel">
       <div id="scr-boot" class="screen on splash">
@@ -301,7 +301,7 @@
 
       <div id="scr-library" class="screen">
         <h1 class="page-title">BIBLIOTHEK</h1>
-        <p class="tiny" id="lib-build">Stand 0.730</p>
+        <p class="tiny" id="lib-build">Stand 0.732</p>
         <p class="tiny lib-hint">Klick = große Ansicht · Doppelklick = eine Kopie ins Deck · im Deck: Doppelklick legt zurück. Kopien: Gold 1× · Silber 2× · Bronze 4× · 2 verschiedene Doktrinen.</p>
         <div class="lib-wrap">
           <div class="lib-main">
@@ -557,7 +557,7 @@
             </div>
 <button type="button" data-hilfe="stand">Entwicklungsstand</button>
             <div class="hilfe-sub" data-for="stand">
-              <button type="button" data-jump="version">Version 0.730</button>
+              <button type="button" data-jump="version">Version 0.732</button>
               <button type="button" data-jump="stand-engine">Regeln & Engine</button>
               <button type="button" data-jump="karten">Karten & Grafik</button>
               <button type="button" data-jump="stand-bot">Bot & Balance</button>
@@ -805,7 +805,8 @@
 
             <article class="hilfe-page dossier" id="hilfe-stand">
               <p class="tiny">Stand 12.&nbsp;November&nbsp;2026, nachgezählt im Code auf <code>main</code> nach t270 (Analyse t265, Kartenreparatur t267, Balance und Eindeutigkeit t268, einheitliche Schrift t270, Analyse t271). Alle Zahlen stammen aus Katalog, Tests und Messdateien im Repo.</p>
-              <h2 id="version">Version 0.730 Alpha</h2>
+              <h2 id="version">Version 0.732 Alpha</h2>
+              <p>Gesetzte Version 0.732 (t406 vom 26.&nbsp;12.&nbsp;2026). Gegenüber 0.730: <b>Gefechts-Balance-Gate grün.</b> Die drei Doktrinen außerhalb des Bands sind angepasst: Blitzkrieg gibt Panzern +2 ATK im Einsatzzug und im Folgezug (vorher +1 nur im Einsatzzug), Bollwerk gibt +1 DEF nur noch der Infanterie (vorher allen Einheiten), Scheinschwerpunkt gibt in dünn besetzten Abschnitten nur noch +1 DEF (vorher +1 ATK/+1 DEF). Dazu geänderte Kartenwerte: Merovan und Orthea gestärkt, Averon im Nationenpool gestärkt, Sahr und Karsk im Nationenpool abgeschwächt, Vesper im Nationenpool nach dem Wegfall des Scheinschwerpunkt-Angriffsbonus nachjustiert, einzelne Randkorrekturen bei Dargan, Namar, Rothain, Theryn und Ossaria. Das volle Balance-Gate (57.024 Partien) ist mit 0 Fehlern grün: alle 16 Starter-Decks, alle 16 Mischdecks und alle 36 Doktrinen liegen im Band 40–60&nbsp;%; die drei bisherigen Ausnahmen sind aus der Ausnahmeliste entfernt. Offline-Cache: <code>divcmd-alpha49v</code>, Karten-Caches: <code>divcmd-cards-2</code> / <code>divcmd-thumbs-2</code>.</p>
               <p>Gesetzte Version 0.730 (t404 vom 26.&nbsp;12.&nbsp;2026). Gegenüber 0.728: <b>Kampagnen-Schwierigkeitskurve.</b> Die Gegnerdecks der Kampagne werden mit dem Rang stärker: als Fähnrich abgeschwächte Bronze, ab Major stärkere Decks, auf den höchsten Rängen der volle Pool. Einzelne Fähnrich-Auto-Decks (Rothain, Karsk, Namar, Averon, Vael, Theryn, Orthea, Ossaria) nehmen stärkere Karten des Startbestands. Die Nationswahl zeigt die Schwierigkeit der Nation (Einstieg, Mittel, Anspruchsvoll). Gefechts-Starterdecks, Kartenwerte und Regeln unverändert. Offline-Cache: <code>divcmd-alpha49u</code>.</p>
               <p>Gesetzte Version 0.728 (t402 vom 26.&nbsp;12.&nbsp;2026). Gegenüber 0.726: <b>Kampagnen-Auto-Deck und Kampagnen-Balance.</b> Das Auto-Deck wählt die stärksten Karten des Bestands und baut freigeschaltete Silber- und Goldkarten ein (bisher nur billige Bronze). Die Gegnerdecks der Kampagne richten sich nach dem Rang: Fähnrich und Oberfähnrich nur Bronze, mittlere Ränge Bronze und Silber, hohe Ränge mit Gold; zusätzlich werden je Rang die stärksten Gegnerkarten durch schwächere Bronze ersetzt. Fähnrich-Startbestände von Dargan entschärft, Eldran im Startbestand umgebaut, von Karsk, Orthea und Ossaria gestärkt. Gefechts-Starterdecks, Kartenwerte und Regeln unverändert. Offline-Cache: <code>divcmd-alpha49t</code>.</p>
               <p>Gesetzte Version 0.726 (t400 vom 25.&nbsp;12.&nbsp;2026). Gegenüber 0.724: <b>Kampagne Etappe K2.</b> Die Freischaltpläne der 14 bisher nur nach Vorlage erzeugten Nationen (alle außer Rothain und Steinmark) sind handgeprüft, thematisch kuratiert und festgeschrieben; alle 16 Nationen haben damit einen eigenen Plan. Die Nationswahl ist alphabetisch sortiert. Ältere Kampagnenstände bekommen fehlende Karten des neuen Plans nachgetragen. Gefecht, Starterdecks und Kartenwerte unverändert. Offline-Cache: <code>divcmd-alpha49t</code>.</p>
@@ -950,6 +951,7 @@
                   <tr><td>23.&nbsp;12.</td><td>t389 / Version 0.716: Bildmarken für alle Niemandsland-Wirkmittel und Statusmarken Gasschutz und Luftlandung.</td></tr>
                   <tr><td>23.&nbsp;12.</td><td>t390 / Version 0.718: Niemandsland-Regelkorrekturen (Minen, Stacheldraht, Gas/Leuchtmunition) und Niemandsland-Karten in allen Starterdecks.</td></tr>
                   <tr><td>24.&nbsp;12.</td><td>t391 / Version 0.720: 14 Kartentausche in den Starterdecks (mehr Nebel und Leuchtmunition, eigene Mörser).</td></tr>
+                  <tr><td>26.&nbsp;12.</td><td>t406 / Version 0.732: Gefechts-Balance-Gate grün – drei Doktrinen und Nationen-Kartenwerte angepasst.</td></tr>
                   <tr><td>26.&nbsp;12.</td><td>t404 / Version 0.730: Kampagnen-Schwierigkeitskurve geschärft, Fähnrich-Auto-Decks einzelner Nationen, Schwierigkeit der Nation in der Nationswahl.</td></tr>
                   <tr><td>26.&nbsp;12.</td><td>t402 / Version 0.728: Kampagnen-Auto-Deck mit Silber/Gold, Gegnerdecks nach Rang, Fähnrich-Balance.</td></tr>
                   <tr><td>25.&nbsp;12.</td><td>t400 / Version 0.726: Kampagne Etappe K2 – Freischaltpläne der übrigen 14 Nationen handgeprüft und kuratiert, Nationswahl alphabetisch.</td></tr>
@@ -1136,7 +1138,7 @@
       });
     }
     (function () {
-      document.title = window.DC_BUILD_LABEL || 'Division Command 0.730 Alpha';
+      document.title = window.DC_BUILD_LABEL || 'Division Command 0.732 Alpha';
       var dcVer = document.getElementById('dc-version');
       if (dcVer) dcVer.textContent = 'Alpha ' + (window.DC_VERSION || '0.624');
       var bgm = document.getElementById('bgm');

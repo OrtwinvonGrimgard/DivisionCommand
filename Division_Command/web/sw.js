@@ -1,8 +1,8 @@
 /**
- * Service Worker: legt das Offline-Cache (`divcmd-alpha49u`) für App-Shell
+ * Service Worker: legt das Offline-Cache (`divcmd-alpha49v`) für App-Shell
  * und Kern-Assets an. Bei geänderten Karten/Assets die Cache-Version erhöhen.
  */
-const CACHE = 'divcmd-alpha49u';
+const CACHE = 'divcmd-alpha49v';
 const ASSETS = [
   './',
   './index.html',
@@ -1891,8 +1891,8 @@ const THUMBS = [
 ];
 /* t373 (0.698): Kleinbilder und Kartenbilder liegen in versionsfesten Caches. Ein neuer Cache-Name (Update)
    lädt sie deshalb nicht erneut; geprüft wird über die genaue URL (inklusive ?v=), damit geänderte Bilder neu kommen. */
-const THUMB_CACHE = 'divcmd-thumbs-1';
-const CARD_CACHE = 'divcmd-cards-1';
+const THUMB_CACHE = 'divcmd-thumbs-2';
+const CARD_CACHE = 'divcmd-cards-2';
 const CARD_CACHE_MAX = 400;
 const KEEP = [CACHE, THUMB_CACHE, CARD_CACHE];
 

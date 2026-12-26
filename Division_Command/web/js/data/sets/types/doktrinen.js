@@ -316,7 +316,7 @@ window.DC_SET_TYPES["Doktrin"] = [
       "doktrin"
     ],
     "klasse_tags": [],
-    "text": "Panzertruppen erhalten +1 Angriff in dem Zug, in dem sie in die Frontlinie gespielt werden. Sonderfähigkeiten gegnerischer Unterstützungskarten können in der ersten Runde nach Ausspielung einer Panzerkarte nicht aktiviert werden.",
+    "text": "Panzertruppen erhalten +2 Angriff in dem Zug, in dem sie in die Frontlinie gespielt werden, und im folgenden Zug. Sonderfähigkeiten gegnerischer Unterstützungskarten können in der ersten Runde nach Ausspielung einer Panzerkarte nicht aktiviert werden.",
     "effects": [
       {
         "code": "BLITZ_SUMMON_ATK",
@@ -324,7 +324,7 @@ window.DC_SET_TYPES["Doktrin"] = [
           "tags": [
             "panzer"
           ],
-          "atk": 1
+          "atk": 2
         }
       },
       {
@@ -353,7 +353,7 @@ window.DC_SET_TYPES["Doktrin"] = [
       "doktrin"
     ],
     "klasse_tags": [],
-    "text": "Eigene Einheiten +1 DEF; Einheiten mit mindestens 6 DEF zusätzlich +1 ATK. Befestigungsanlagen +1 auf ihre Effekte. Einheiten hinter einer Befestigung +1 Angriff. Schutzwall (2 AP, 1× pro Zug): eine Befestigung aus dem Ablagestapel auf die Hand.",
+    "text": "Eigene Infanterie +1 DEF; Einheiten mit mindestens 6 DEF zusätzlich +1 ATK. Befestigungsanlagen +1 auf ihre Effekte. Einheiten hinter einer Befestigung +1 Angriff. Schutzwall (2 AP, 1× pro Zug): eine Befestigung aus dem Ablagestapel auf die Hand.",
     "effects": [
       {
         "code": "BOLLWERK_TOKEN_PLUS",
@@ -977,11 +977,11 @@ window.DC_SET_TYPES["Doktrin"] = [
       "doktrin"
     ],
     "klasse_tags": [],
-    "text": "Eigene Einheiten in Abschnitten mit höchstens zwei eigenen Einheiten haben +1 DEF und +1 ATK. Das System täuscht Stärke vor.",
+    "text": "Eigene Einheiten in Abschnitten mit höchstens zwei eigenen Einheiten haben +1 DEF. Das System täuscht Stärke vor.",
     "clauses": [
       {
         "title": "",
-        "body": "Eigene Einheiten in Abschnitten mit höchstens zwei eigenen Einheiten haben +1 DEF und +1 ATK. Das System täuscht Stärke vor."
+        "body": "Eigene Einheiten in Abschnitten mit höchstens zwei eigenen Einheiten haben +1 DEF. Das System täuscht Stärke vor."
       }
     ],
     "effects": [
@@ -989,7 +989,7 @@ window.DC_SET_TYPES["Doktrin"] = [
         "code": "SCHEINSCHWERPUNKT",
         "param": {
           "thin_def": 1,
-          "thin_atk": 1,
+          "thin_atk": 0,
           "thin_max": 2
         }
       }

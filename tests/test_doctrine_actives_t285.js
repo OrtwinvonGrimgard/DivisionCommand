@@ -86,21 +86,23 @@ const listed = (eng, type) => eng.listActions(0).filter((a) => a.type === type);
   assert.equal(eng.dispatch({ type: 'HEAL_ARMORED', player: 0, uid: pz.uid }).ok, false);
 }
 
-// 1b) Bollwerk: +1 DEF für alle eigenen Einheiten, +1 ATK ab 6 DEF (Bollwerk-Bonus eingerechnet).
+// 1b) Bollwerk: seit 0.732 (t406) +1 DEF nur für eigene Infanterie, +1 ATK ab 6 DEF (Bollwerk-Bonus eingerechnet) für alle.
 {
   const { eng } = boot();
-  const pz = L.put(eng, 0, PANZER, 'C', 0);
-  const before = eng.currentAtkDef(pz);
+  const inf = L.put(eng, 0, INF, 'C', 0);
+  const pz = L.put(eng, 0, PANZER, 'C', 1);
+  const before = eng.currentAtkDef(inf), pzBefore = eng.currentAtkDef(pz);
   doctrine(eng, 0, BOLLWERK);
-  const after = eng.currentAtkDef(pz);
-  assert.equal(after.def, before.def + 1, 'Bollwerk +1 DEF');
+  const after = eng.currentAtkDef(inf);
+  assert.equal(after.def, before.def + 1, 'Bollwerk +1 DEF für Infanterie');
   assert.equal(after.atk, before.atk + (before.def + 1 >= 6 ? 1 : 0), '+1 ATK nur ab 6 DEF');
-  pz.defMax = 5; pz.def = 5;
-  const big = eng.currentAtkDef(pz);
+  assert.equal(eng.currentAtkDef(pz).def, pzBefore.def, 'Panzer ohne DEF-Bonus (seit 0.732)');
+  inf.defMax = 5; inf.def = 5;
+  const big = eng.currentAtkDef(inf);
   assert.ok(big.def >= 6 && big.atk === before.atk + 1, 'mit 6 DEF +1 ATK');
-  pz.def = 3;
-  assert.equal(eng.currentAtkDef(pz).atk, before.atk, 'beschädigt unter 6 DEF: kein ATK-Bonus');
-  console.log('ok t285 Bollwerk: +1 ATK ab 6 DEF');
+  inf.def = 3;
+  assert.equal(eng.currentAtkDef(inf).atk, before.atk, 'beschädigt unter 6 DEF: kein ATK-Bonus');
+  console.log('ok t285 Bollwerk: Infanterie +1 DEF, +1 ATK ab 6 DEF');
 }
 
 // 2) Schutzwall: Befestigung aus dem Ablagestapel für 2 AP; Bot nutzt übrige AP dafür, 1× pro Zug.

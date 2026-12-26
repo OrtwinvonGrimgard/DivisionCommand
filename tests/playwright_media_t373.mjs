@@ -185,7 +185,7 @@ try {
     ok('B1 (erstes Laden nach dem Update, noch alter SW): Menümusik bereit nach ' + tB1.toFixed(1) + ' s');
     // Der alte SW streamt Titelvideo und Musik selbst; solange diese Seite offen ist, wartet der neue SW (installed).
     // Wie beim Nutzer: Spiel schließen und neu öffnen – dann übernimmt der neue SW.
-    for (let i = 0; i < 60; i++) { const s = await swState(p); if (s.waiting || s.keys.includes('divcmd-alpha49u') && !s.keys.includes('divcmd-alpha49b')) break; await sleep(1000); }
+    for (let i = 0; i < 60; i++) { const s = await swState(p); if (s.waiting || s.keys.includes('divcmd-alpha49v') && !s.keys.includes('divcmd-alpha49b')) break; await sleep(1000); }
     if (w.errors.length) fail('B1: Fehler ' + w.errors.slice(0, 3).join(' | '));
     await p.close();
     p = await ctx.newPage();
@@ -197,8 +197,8 @@ try {
     const tB2 = await bgmReady(p, 60);
     if (tB2 < 0 || tB2 > 10) fail('B2: Menümusik nach dem Update nicht innerhalb 10 s bereit (' + tB2 + ')'); else ok('B2: Menümusik nach dem Update bereit nach ' + tB2.toFixed(1) + ' s');
     const b = await swState(p);
-    const stale = b.keys.filter((k) => !['divcmd-alpha49u', 'divcmd-thumbs-1', 'divcmd-cards-1'].includes(k));
-    if (!b.ctrl || !b.keys.includes('divcmd-alpha49u') || stale.length) fail('B2: Caches nach dem Update ' + JSON.stringify(b)); else ok('B2 (Spiel neu geöffnet): neuer SW aktiv, alte Caches gelöscht ' + JSON.stringify(b.keys));
+    const stale = b.keys.filter((k) => !['divcmd-alpha49v', 'divcmd-thumbs-2', 'divcmd-cards-2'].includes(k));
+    if (!b.ctrl || !b.keys.includes('divcmd-alpha49v') || stale.length) fail('B2: Caches nach dem Update ' + JSON.stringify(b)); else ok('B2 (Spiel neu geöffnet): neuer SW aktiv, alte Caches gelöscht ' + JSON.stringify(b.keys));
     await tour(p, 'B2', process.env.DC_MEDIA_LIB !== '0');
     await music(p, 'B2');
     const viaSw = w.media.filter((m) => m.startsWith('SW '));
@@ -217,7 +217,7 @@ try {
   const tC1 = await bgmReady(p, 60);
   if (tC1 < 0) fail('C1: Menümusik lädt nicht (' + tC1 + ')'); else ok('C1: Menümusik bereit nach ' + tC1.toFixed(1) + ' s');
   await tour(p, 'C1', false);
-  for (let i = 0; i < 30; i++) { const s = await swState(p); if (s.ctrl && s.keys.includes('divcmd-alpha49u')) break; await sleep(1000); }
+  for (let i = 0; i < 30; i++) { const s = await swState(p); if (s.ctrl && s.keys.includes('divcmd-alpha49v')) break; await sleep(1000); }
   await p.reload({ waitUntil: 'commit', timeout: 120000 });
   const tC2 = await bgmReady(p, 60);
   if (tC2 < 0 || tC2 > 10) fail('C2: Menümusik mit SW nicht innerhalb 10 s bereit (' + tC2 + ')'); else ok('C2: Menümusik mit SW bereit nach ' + tC2.toFixed(1) + ' s');

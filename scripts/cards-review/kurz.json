@@ -40,12 +40,12 @@
   "keywords": []
  },
  "dc_dok_blitzkrieg": {
-  "kurz": "Panzer +1 ATK im Einsatzzug. Nach deinem Panzereinsatz: gegnerische Unterstützungsfähigkeiten 1 Runde gesperrt.",
+  "kurz": "Panzer +2 ATK im Einsatz- und Folgezug. Nach Panzereinsatz: gegnerische Unterstützungsfähigkeiten 1 Runde gesperrt.",
   "gekuerzt": true,
   "keywords": []
  },
  "dc_dok_bollwerk": {
-  "kurz": "Einheiten +1 DEF, ab 6 DEF +1 ATK. Befestigungen +1, dahinter +1 ATK. Schutzwall (2 AP): Befestigung aus Ablage holen.",
+  "kurz": "Infanterie +1 DEF, ab 6 DEF +1 ATK. Befestigungen +1, dahinter +1 ATK. Schutzwall (2 AP): Befestigung aus Ablage holen.",
   "gekuerzt": true,
   "keywords": []
  },
@@ -125,7 +125,7 @@
   "keywords": []
  },
  "dc_dok_scheinschwerpunkt": {
-  "kurz": "Eigene Einheiten in Abschnitten mit höchstens 2 eigenen Einheiten +1 ATK/+1 DEF.",
+  "kurz": "Eigene Einheiten in Abschnitten mit höchstens 2 eigenen Einheiten +1 DEF.",
   "gekuerzt": true,
   "keywords": []
  },

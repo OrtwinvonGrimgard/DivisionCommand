@@ -748,7 +748,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "name": "Folgewelle",
     "ap": 2,
     "atk": 3,
-    "def": 3,
+    "def": 2,
     "verdeckt_ok": false,
     "tags": [
       "einheit",
@@ -996,7 +996,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "name": "Regiment Erbe",
     "ap": 3,
     "atk": 3,
-    "def": 3,
+    "def": 2,
     "verdeckt_ok": false,
     "tags": [
       "einheit",
@@ -1840,7 +1840,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "name": "Schuldnerzug",
     "ap": 3,
     "atk": 4,
-    "def": 3,
+    "def": 4,
     "verdeckt_ok": false,
     "tags": [
       "infanterie"
@@ -2138,7 +2138,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "klasse": "Infanterie",
     "name": "Ablösungstrupp",
     "ap": 2,
-    "atk": 2,
+    "atk": 3,
     "def": 2,
     "verdeckt_ok": false,
     "tags": [
@@ -3350,7 +3350,7 @@ window.DC_SET_TYPES["Infanterie"] = [
     "name": "Trauerzug",
     "ap": 3,
     "atk": 3,
-    "def": 3,
+    "def": 2,
     "verdeckt_ok": false,
     "tags": [
       "infanterie"
@@ -3622,8 +3622,8 @@ window.DC_SET_TYPES["Infanterie"] = [
     "klasse": "Infanterie",
     "name": "Fachtrupp",
     "ap": 2,
-    "atk": 2,
-    "def": 2,
+    "atk": 3,
+    "def": 3,
     "verdeckt_ok": false,
     "tags": [
       "infanterie"

@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+## 0.732 Alpha – 26.12.2026
+
+Gefechts-Balance-Gate auf Grün (t406). Das volle Balance-Gate (57.024 Partien) ist mit 0 Fehlern grün: alle 16 Starter-Decks, alle 16 Mischdecks und alle 36 Doktrinen liegen im Band 40–60 %.
+
+- **Doktrinen:**
+  - Blitzkrieg: Panzer erhalten +2 ATK im Einsatzzug und im folgenden Zug (vorher +1 ATK nur im Einsatzzug). Spiegelmatch 38,9 % → 45,8 %.
+  - Bollwerk: +1 DEF nur noch für eigene Infanterie (vorher für alle eigenen Einheiten); +1 ATK ab 6 DEF bleibt. Spiegelmatch 67,8 % → 48,9 %.
+  - Scheinschwerpunkt: eigene Einheiten in Abschnitten mit höchstens zwei eigenen Einheiten erhalten nur noch +1 DEF (vorher +1 ATK/+1 DEF). Spiegelmatch 67,6 % → 52,0 %.
+- **Merovan (Starter) gestärkt:** Kai-Leutnant ATK 3 → 4, Offener Weg ATK 4 → 5, Ablösungstrupp ATK 2 → 3, Etappenkeil ATK 4 → 5 / DEF 2 → 3. Starter 38,2 % → 41,0 %.
+- **Orthea (Starter) gestärkt:** Fachtrupp ATK 2 → 3 / DEF 2 → 3, Sensorkeil DEF 2 → 3, Modellträger ATK 2 → 3, Messwagen ATK 3 → 4 / DEF 3 → 4. Starter 38,4 % → 42,9 %.
+- **Averon (Nationenpool) gestärkt:** Schnelle Hand DEF 1 → 3, Bürgerwehr Averon ATK 1 → 2, Leichter Netzwagen DEF 1 → 2. Mischdeck 38,1 % → 42,4 %.
+- **Sahr (Nationenpool) abgeschwächt:** Flussläufer, Linienzug Sahr, Flankenstoß-Kompanie und Flusskette je ATK 4 → 3. Mischdeck 61,3 % → 58,4 %.
+- **Karsk (Nationenpool) abgeschwächt:** Implantatkompanie ATK 4 → 3, Stoßleitpanzer ATK 6 → 5, Durchbruchwagen DEF 5 → 4, Maßpanzer ATK 4 → 3. Mischdeck 61,0 % → 58,6 %.
+- **Vesper (Nationenpool) nachjustiert** nach dem Wegfall des Angriffsbonus von Scheinschwerpunkt: Scheinkompanie ATK 1 → 2, Systemtreue Linie DEF 2 → 3, Desinformanten ATK 3 → 4, Hinterhaltszug Velis ATK 2 → 3, Abriegelungstrupp ATK 2 → 3, Unsichtbare Wache DEF 3 → 4, Attrappenwagen ATK 1 → 2, Täuschungspanzer ATK 3 → 4 / DEF 3 → 4, Riegelwagen DEF 5 → 6, Schattenkeil DEF 4 → 5, Abriegelungsbatterie ATK 3 → 4, Systemmörser DEF 1 → 2, Doppelagent ATK 3 → 4, Schattenmelder ATK 1 → 2. Starter 59,9 % → 41,7 %, Mischdeck 58,5 % → 43,2 %.
+- **Randkorrekturen:** Dargan Kalden-Batterie DEF 2 → 3 und Schuldnerzug DEF 3 → 4, Namar Ren Zoll DEF 2 → 3, Rothain Regiment Erbe DEF 3 → 2, Theryn Folgewelle DEF 3 → 2, Ossaria Trauerzug DEF 3 → 2.
+- **Ausnahmeliste:** Die drei bisherigen Ausnahmen (Merovan Mischdeck, Bollwerk, Scheinschwerpunkt) liegen wieder im Band und sind aus `scripts/balance/balance_allowlist.json` entfernt (`entries: []`). Vergleichsstand `scripts/balance/baseline/balance_gate_full.json` auf v0.732 aktualisiert.
+- Kartentexte der drei Doktrinen und die Kartenbilder aller geänderten Karten sind angepasst (`verify.py` PASS).
+- Offline-Cache `divcmd-alpha49v`, Karten-Caches `divcmd-cards-2` und `divcmd-thumbs-2`.
+
 ## 0.730 Alpha – 26.12.2026
 
 Kampagnen-Schwierigkeitskurve (t404, VS-15) und Schwierigkeit der Nationen (t405). Gefechts-Starterdecks, Kartenwerte und Regeln unverändert.

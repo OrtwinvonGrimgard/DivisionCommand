@@ -2297,8 +2297,8 @@ window.DC_SET_TYPES["Panzer"] = [
     "klasse": "Panzer",
     "name": "Etappenkeil",
     "ap": 3,
-    "atk": 4,
-    "def": 2,
+    "atk": 5,
+    "def": 3,
     "verdeckt_ok": false,
     "tags": [
       "panzer"
@@ -4123,7 +4123,7 @@ window.DC_SET_TYPES["Panzer"] = [
     "name": "Sensorkeil",
     "ap": 3,
     "atk": 4,
-    "def": 2,
+    "def": 3,
     "verdeckt_ok": false,
     "tags": [
       "panzer"
@@ -4154,7 +4154,7 @@ window.DC_SET_TYPES["Panzer"] = [
     "klasse": "Panzer",
     "name": "Modellträger",
     "ap": 3,
-    "atk": 2,
+    "atk": 3,
     "def": 5,
     "verdeckt_ok": false,
     "tags": [
@@ -4320,8 +4320,8 @@ window.DC_SET_TYPES["Panzer"] = [
     "klasse": "Panzer",
     "name": "Messwagen",
     "ap": 3,
-    "atk": 3,
-    "def": 3,
+    "atk": 4,
+    "def": 4,
     "verdeckt_ok": false,
     "tags": [
       "panzer"

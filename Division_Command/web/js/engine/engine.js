@@ -1570,8 +1570,9 @@
       });
       // buffAtk already counted once above from flags — do not double
       if (inst.flags.buffDef) dv += inst.flags.buffDef;
-      if (!inst.facedown && inst.summonedTurn === this.state.turn && owner && this._hasDoctrine(owner, 'BLITZ_SUMMON_ATK')) {
-        if (hasTag(def, 'panzer')) atk += 1;
+      // t406 (0.732): Blitzkrieg +2 ATK im Einsatzzug und im direkten Folgezug (vorher +1 nur im Einsatzzug, 38,9 %).
+      if (!inst.facedown && inst.summonedTurn >= this.state.turn - 2 && owner && this._hasDoctrine(owner, 'BLITZ_SUMMON_ATK')) {
+        if (hasTag(def, 'panzer')) atk += 2;
       }
       if (inst.flags && inst.flags.kavUntil === this.state.turn) atk += 2;
       if (inst.flags && inst.flags.lageUntil === this.state.turn) atk += 1;

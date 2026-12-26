@@ -2014,7 +2014,7 @@ window.DC_SET_TYPES["Artillerie"] = [
     "name": "Kalden-Batterie",
     "ap": 4,
     "atk": 5,
-    "def": 2,
+    "def": 3,
     "verdeckt_ok": false,
     "tags": [
       "steilfeuer-ii",

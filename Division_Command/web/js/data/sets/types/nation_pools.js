@@ -4199,7 +4199,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "art_status": "platzhalter",
   "klasse": "Infanterie",
   "atk": 5,
-  "def": 1,
+  "def": 3,
   "verdeckt_ok": true,
   "keywords": [
    "Platztausch",
@@ -4228,7 +4228,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-AVE-06",
   "art_status": "platzhalter",
   "klasse": "Infanterie",
-  "atk": 1,
+  "atk": 2,
   "def": 2,
   "verdeckt_ok": true
  },
@@ -4298,7 +4298,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "art_status": "platzhalter",
   "klasse": "Panzer",
   "atk": 5,
-  "def": 1,
+  "def": 2,
   "verdeckt_ok": true,
   "keywords": [
    "Überlast",
@@ -6763,7 +6763,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-VES-01",
   "art_status": "platzhalter",
   "klasse": "Infanterie",
-  "atk": 1,
+  "atk": 2,
   "def": 3,
   "verdeckt_ok": true,
   "keywords": [
@@ -6794,7 +6794,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "art_status": "platzhalter",
   "klasse": "Infanterie",
   "atk": 5,
-  "def": 2,
+  "def": 3,
   "verdeckt_ok": true
  },
  {
@@ -6826,7 +6826,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-VES-03",
   "art_status": "platzhalter",
   "klasse": "Infanterie",
-  "atk": 3,
+  "atk": 4,
   "def": 2,
   "verdeckt_ok": true
  },
@@ -6857,7 +6857,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-VES-04",
   "art_status": "platzhalter",
   "klasse": "Infanterie",
-  "atk": 2,
+  "atk": 3,
   "def": 3,
   "verdeckt_ok": true,
   "keywords": [
@@ -6890,7 +6890,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-VES-05",
   "art_status": "platzhalter",
   "klasse": "Infanterie",
-  "atk": 2,
+  "atk": 3,
   "def": 5,
   "verdeckt_ok": true,
   "keywords": [
@@ -6926,7 +6926,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "art_status": "platzhalter",
   "klasse": "Infanterie",
   "atk": 1,
-  "def": 3,
+  "def": 4,
   "verdeckt_ok": true,
   "keywords": [
    "Hinterhalt",
@@ -6993,7 +6993,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-VES-08",
   "art_status": "platzhalter",
   "klasse": "Panzer",
-  "atk": 1,
+  "atk": 2,
   "def": 3,
   "verdeckt_ok": true,
   "keywords": [
@@ -7030,8 +7030,8 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-VES-09",
   "art_status": "platzhalter",
   "klasse": "Panzer",
-  "atk": 3,
-  "def": 3,
+  "atk": 4,
+  "def": 4,
   "verdeckt_ok": true,
   "keywords": [
    "Hinterhalt",
@@ -7067,7 +7067,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "art_status": "platzhalter",
   "klasse": "Panzer",
   "atk": 3,
-  "def": 5,
+  "def": 6,
   "verdeckt_ok": true,
   "keywords": [
    "Abschirmung"
@@ -7103,7 +7103,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "art_status": "platzhalter",
   "klasse": "Panzer",
   "atk": 4,
-  "def": 4,
+  "def": 5,
   "verdeckt_ok": true,
   "keywords": [
    "Stellungswechsel"
@@ -7133,7 +7133,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-VES-12",
   "art_status": "platzhalter",
   "klasse": "Artillerie",
-  "atk": 3,
+  "atk": 4,
   "def": 4,
   "verdeckt_ok": true,
   "keywords": [
@@ -7218,7 +7218,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "art_status": "platzhalter",
   "klasse": "Artillerie",
   "atk": 3,
-  "def": 1,
+  "def": 2,
   "verdeckt_ok": true,
   "keywords": [
    "Durchschlag"
@@ -7361,7 +7361,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-VES-18",
   "art_status": "platzhalter",
   "klasse": "Aufklärung",
-  "atk": 3,
+  "atk": 4,
   "def": 3,
   "verdeckt_ok": true,
   "keywords": [
@@ -7405,7 +7405,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-VES-19",
   "art_status": "platzhalter",
   "klasse": "Aufklärung",
-  "atk": 1,
+  "atk": 2,
   "def": 5,
   "verdeckt_ok": true,
   "keywords": [
@@ -8250,7 +8250,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-KAR-04",
   "art_status": "platzhalter",
   "klasse": "Infanterie",
-  "atk": 4,
+  "atk": 3,
   "def": 3,
   "verdeckt_ok": true
  },
@@ -8337,7 +8337,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-KAR-07",
   "art_status": "platzhalter",
   "klasse": "Panzer",
-  "atk": 6,
+  "atk": 5,
   "def": 4,
   "verdeckt_ok": true
  },
@@ -8402,7 +8402,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "art_status": "platzhalter",
   "klasse": "Panzer",
   "atk": 4,
-  "def": 5,
+  "def": 4,
   "verdeckt_ok": true,
   "keywords": [
    "Nachsetzen"
@@ -8430,7 +8430,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-KAR-10",
   "art_status": "platzhalter",
   "klasse": "Panzer",
-  "atk": 4,
+  "atk": 3,
   "def": 3,
   "verdeckt_ok": true,
   "keywords": [
@@ -18816,7 +18816,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-SAH-01",
   "art_status": "platzhalter",
   "klasse": "Infanterie",
-  "atk": 4,
+  "atk": 3,
   "def": 2,
   "verdeckt_ok": true
  },
@@ -18842,7 +18842,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-SAH-02",
   "art_status": "platzhalter",
   "klasse": "Infanterie",
-  "atk": 4,
+  "atk": 3,
   "def": 1,
   "verdeckt_ok": true
  },
@@ -18936,7 +18936,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-SAH-05",
   "art_status": "platzhalter",
   "klasse": "Infanterie",
-  "atk": 4,
+  "atk": 3,
   "def": 2,
   "verdeckt_ok": true,
   "keywords": [
@@ -18992,7 +18992,7 @@ window.DC_SET_TYPES["Nationenpool"] = [
   "collector": "NP-SAH-07",
   "art_status": "platzhalter",
   "klasse": "Panzer",
-  "atk": 4,
+  "atk": 3,
   "def": 1,
   "verdeckt_ok": true,
   "keywords": [

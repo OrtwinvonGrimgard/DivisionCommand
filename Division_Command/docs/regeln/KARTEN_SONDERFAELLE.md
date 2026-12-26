@@ -476,19 +476,19 @@ Auf der Kartenfläche steht ein knapper Text (höchstens 120 Zeichen) plus Schl�
 
 ## `dc_dok_blitzkrieg` – Blitzkrieg (Doktrin)
 
-**Fläche:** Panzer +1 ATK im Einsatzzug. Nach deinem Panzereinsatz: gegnerische Unterstützungsfähigkeiten 1 Runde gesperrt.
+**Fläche:** Panzer +2 ATK im Einsatz- und Folgezug. Nach Panzereinsatz: gegnerische Unterstützungsfähigkeiten 1 Runde gesperrt.
 
 **Volltext:**
 
-> Panzertruppen erhalten +1 Angriff in dem Zug, in dem sie in die Frontlinie gespielt werden. Sonderfähigkeiten gegnerischer Unterstützungskarten können in der ersten Runde nach Ausspielung einer Panzerkarte nicht aktiviert werden.
+> Panzertruppen erhalten +2 Angriff in dem Zug, in dem sie in die Frontlinie gespielt werden, und im folgenden Zug. Sonderfähigkeiten gegnerischer Unterstützungskarten können in der ersten Runde nach Ausspielung einer Panzerkarte nicht aktiviert werden.
 
 ## `dc_dok_bollwerk` – Bollwerk (Doktrin)
 
-**Fläche:** Einheiten +1 DEF, ab 6 DEF +1 ATK. Befestigungen +1, dahinter +1 ATK. Schutzwall (2 AP): Befestigung aus Ablage holen.
+**Fläche:** Infanterie +1 DEF, ab 6 DEF +1 ATK. Befestigungen +1, dahinter +1 ATK. Schutzwall (2 AP): Befestigung aus Ablage holen.
 
 **Volltext:**
 
-> Eigene Einheiten +1 DEF; Einheiten mit mindestens 6 DEF zusätzlich +1 ATK. Befestigungsanlagen +1 auf ihre Effekte. Einheiten hinter einer Befestigung +1 Angriff. Schutzwall (2 AP, 1× pro Zug): eine Befestigung aus dem Ablagestapel auf die Hand.
+> Eigene Infanterie +1 DEF; Einheiten mit mindestens 6 DEF zusätzlich +1 ATK. Befestigungsanlagen +1 auf ihre Effekte. Einheiten hinter einer Befestigung +1 Angriff. Schutzwall (2 AP, 1× pro Zug): eine Befestigung aus dem Ablagestapel auf die Hand.
 
 ## `dc_dok_entsatz` – Entsatz (Doktrin)
 
@@ -548,11 +548,11 @@ Auf der Kartenfläche steht ein knapper Text (höchstens 120 Zeichen) plus Schl�
 
 ## `dc_dok_scheinschwerpunkt` – Scheinschwerpunkt (Doktrin)
 
-**Fläche:** Eigene Einheiten in Abschnitten mit höchstens 2 eigenen Einheiten +1 ATK/+1 DEF.
+**Fläche:** Eigene Einheiten in Abschnitten mit höchstens 2 eigenen Einheiten +1 DEF.
 
 **Volltext:**
 
-> Eigene Einheiten in Abschnitten mit höchstens zwei eigenen Einheiten haben +1 DEF und +1 ATK. Das System täuscht Stärke vor.
+> Eigene Einheiten in Abschnitten mit höchstens zwei eigenen Einheiten haben +1 DEF. Das System täuscht Stärke vor.
 
 ## `dc_dok_sicherer_nachschub` – Sicherer Nachschub (Doktrin)
 

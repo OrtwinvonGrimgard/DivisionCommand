@@ -1030,7 +1030,7 @@ window.DC_SET_TYPES["Elite"] = [
     "klasse": "Elite",
     "name": "Kai-Leutnant",
     "ap": 3,
-    "atk": 3,
+    "atk": 4,
     "def": 4,
     "verdeckt_ok": false,
     "tags": [
@@ -1093,7 +1093,7 @@ window.DC_SET_TYPES["Elite"] = [
     "klasse": "Elite",
     "name": "Offener Weg",
     "ap": 4,
-    "atk": 4,
+    "atk": 5,
     "def": 4,
     "verdeckt_ok": false,
     "tags": [
@@ -1352,7 +1352,7 @@ window.DC_SET_TYPES["Elite"] = [
     "name": "Ren Zoll",
     "ap": 3,
     "atk": 4,
-    "def": 2,
+    "def": 3,
     "verdeckt_ok": false,
     "tags": [
       "elite"
