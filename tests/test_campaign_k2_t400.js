@@ -150,3 +150,65 @@ console.log('test_campaign_k2_t400: ' + checks + ' Prüfungen OK');
   }
   console.log('t402: Auto-Deck mit Silber/Gold und Gegnerdeck-Skalierung für alle 16 Nationen OK');
 }
+
+// t404/t405 (0.730): monotone Gegnerdeck-Stärkeskalierung und Nationen-Schwierigkeit.
+{
+  const M = w.DCWorldMap || (() => { vm.runInNewContext(fs.readFileSync(path.join(L.WEB, 'js/data/worldmap.js'), 'utf8'), G); return w.DCWorldMap; })();
+  const val = (id) => {
+    const c = byId[id];
+    if (!c) return 0;
+    const rar = RAR[R.rarityOf(c)] || 0;
+    if (c.typ === 'Einheit') return ((Number(c.atk) || 0) + (Number(c.def) || 0)) / ((Number(c.ap) || 0) + 1) + rar * 0.35;
+    return 1.6 + rar * 0.3 - (Number(c.ap) || 0) * 0.08;
+  };
+  const avg = [];
+  const silverGold = [];
+  const tiers = [];
+  for (let r = 0; r < 16; r++) {
+    let sum = 0, n = 0, sg = 0;
+    for (const nat of nations) {
+      const prof = K.emptyProfile();
+      const st = K.begin(C, prof, nat);
+      st.rank = r;
+      st.unlocked = K.unlockedUpTo(C, nat, r);
+      st.deck = null;
+      const target = M.neighbors(nat)[0];
+      let sumN = 0;
+      const nb = M.neighbors(nat);
+      for (let k = 0; k < nb.length; k++) {
+      const run = K.startCampaign(C, prof, 7300 + r * 19 + k * 101, nb[k]);
+      let maxTier = 0;
+      for (const nd of run.nodes) {
+        if (!nd.enemy) continue;
+        sum += nd.enemy.cards.reduce((s, id) => s + val(id), 0) / nd.enemy.cards.length;
+        sg += nd.enemy.cards.filter((id) => byId[id] && R.rarityOf(byId[id]) !== 'bronze').length / nd.enemy.cards.length;
+        n++;
+        maxTier = Math.max(maxTier, nd.tier || 0);
+      }
+      st.run = null;
+      }
+    }
+    avg.push(sum / n);
+    silverGold.push(sg / n);
+    tiers.push(K.tierCap(r));
+  }
+  for (let r = 1; r < 16; r++) {
+    ok(avg[r] + 1e-9 >= avg[r - 1] - 0.015, 'Gegnerdeck-Wert steigt mit dem Rang (Rang ' + r + ': ' + avg[r].toFixed(3) + ' nach ' + avg[r - 1].toFixed(3) + ')');
+    ok(tiers[r] >= tiers[r - 1], 'Bot-Stufe steigt nicht mit dem Rang (Rang ' + r + ')');
+  }
+  ok(avg[15] > avg[0] + 0.25, 'Generalfeldmarschall: Gegnerdecks deutlich stärker als als Fähnrich (' + avg[15].toFixed(3) + ' vs ' + avg[0].toFixed(3) + ')');
+  ok(avg[6] > avg[0] + 0.08, 'Major: Gegnerdecks stärker als als Fähnrich (' + avg[6].toFixed(3) + ' vs ' + avg[0].toFixed(3) + ')');
+  ok(silverGold[15] > silverGold[6] && silverGold[6] > silverGold[0], 'Silber-/Goldanteil der Gegnerdecks steigt vom Fähnrich über Major zum Generalfeldmarschall');
+  ok(tiers[0] < tiers[6] && tiers[6] < tiers[15], 'Bot-Stufe steigt vom Fähnrich über Major zum Generalfeldmarschall');
+  ok(K.enemyRarity(0).downgrade > K.enemyRarity(6).downgrade, 'Fähnrich: Gegnerdecks stärker abgeschwächt als als Major');
+
+  const diffs = nations.map((n) => K.nationDifficulty(n));
+  ok(diffs.every((d) => d && [1, 2, 3].includes(d.difficulty)), 'alle 16 Nationen haben eine Schwierigkeit 1–3');
+  ok([1, 2, 3].every((k) => diffs.some((d) => d.difficulty === k)), 'alle drei Schwierigkeitsstufen sind besetzt');
+  ok(diffs.every((d) => d.label && d.hint), 'jede Nation hat Schwierigkeitslabel und Hinweis zur Kriegsführung');
+  ok(K.nationDifficulty('Rothain').difficulty === 3, 'Rothain ist Anspruchsvoll');
+  const uiSrc = fs.readFileSync(path.join(L.WEB, 'js/ui/campaign-ui.js'), 'utf8');
+  ok(/km-difficulty/.test(uiSrc) && /nationDifficulty/.test(uiSrc), 'Nationswahl zeigt die Schwierigkeit an');
+  console.log('t404: Gegnerdeck-Wert je Rang ' + avg.map((v) => v.toFixed(3)).join(' '));
+  console.log('t405: Schwierigkeit ' + nations.map((n) => n + ' ' + K.nationDifficulty(n).difficulty).join(', '));
+}

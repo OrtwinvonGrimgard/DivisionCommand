@@ -445,7 +445,50 @@
    * Vorher (bis 0.726): günstigste Karten zuerst, dadurch auf allen Rängen nur Bronze.
    * @returns {string[]}
    */
+  /**
+   * t404 (0.730): Fähnrich-Auto-Deck einzelner Nationen. Das allgemeine Auto-Deck wählt nach Kampfwert und
+   * Typ-Mischung und nahm dabei schwache Heil-/Bedingungskarten, während stärkere Karten des Startbestands
+   * liegen blieben (Rothain, Karsk, Namar, Averon, Vael, Theryn, Ossaria). Nur der Startbestand (10 Karten),
+   * nur wenn alle Karten zum Startbestand der Nation gehören. Kopien bis 3 wie bisher als Fähnrich.
+   */
+  var START_AUTO = {
+    Rothain: ['dc_b_kronwache_602', 'dc_np_rothain_kolonne_flussrot', 'dc_b_schwurzug_601', 'dc_b_abloesungskette_604', 'dc_b_kronreiter_620', 'dc_np_rothain_frische_kraefte', 'dc_b_notdepot_643', 'dc_b_depot_erbe_628', 'dc_b_kronplakette_652'],
+    Karsk: ['dc_b_masstrupp_362', 'dc_np_karsk_filtergrenadiere', 'dc_b_keilspitze_364', 'dc_np_karsk_optimierter_stosstrupp', 'dc_b_kunstauge_380', 'dc_b_durchbruch_401', 'dc_np_karsk_kampfimplantat'],
+    Namar: ['dc_b_entsatzposten_483', 'dc_b_entsatztrupp_482', 'dc_b_kaiwache_481', 'dc_b_hafenposten_484', 'dc_b_restzaehler_506', 'dc_b_anteil_lassen_527', 'dc_b_kaikiste_531', 'dc_b_bahnstadt_lager_518'],
+    Averon: ['dc_b_knotenwache_781', 'dc_b_reservisten_zug_782', 'dc_np_averon_buergerwehr_averon', 'dc_np_averon_eigeninitiative_zug', 'dc_b_quellenlaeufer_806', 'dc_b_stille_woche_824', 'dc_b_netzlampe_837'],
+    Vael: ['dc_b_werkschutz_22', 'dc_b_schichttrupp_24', 'dc_b_depotwache_23', 'dc_b_kontingentlinie_26', 'dc_b_lagebild_149', 'dc_b_liefermarke_180', 'dc_b_kettentausch_164'],
+    Orthea: ['dc_b_messau_fuss_422', 'dc_np_orthea_messkette_alpha', 'dc_np_orthea_probentraeger', 'dc_b_fachlauf_425', 'dc_b_trotzmelder_446', 'dc_b_quelle_nennen_466', 'dc_b_messgeraet_471', 'dc_b_messau_bank_456'],
+    Theryn: ['dc_b_erste_welle_2', 'dc_b_pflichtzug_1', 'dc_np_theryn_nachfolgende_welle', 'dc_b_wellenmelder_20', 'dc_b_marschbefehl_121', 'dc_b_feldzeichen_135', 'dc_b_feldprediger_112'],
+    Ossaria: ['dc_np_ossaria_namenstraeger', 'dc_b_totenwache_86', 'dc_np_ossaria_erbzug_der_toten', 'dc_np_ossaria_grabwacht', 'dc_b_namensblick_266', 'dc_np_ossaria_verlust_wird_deckung', 'dc_np_ossaria_namensplatte', 'dc_b_bergungspunkt_276']
+  };
+  var START_AUTO_COPIES = {
+    Rothain: { dc_b_abloesungskette_604: 2, dc_b_kronreiter_620: 1, dc_np_rothain_frische_kraefte: 2, dc_b_notdepot_643: 2, dc_b_kronplakette_652: 1 },
+    Karsk: { dc_b_kunstauge_380: 3, dc_b_durchbruch_401: 3, dc_np_karsk_kampfimplantat: 2 },
+    Namar: { dc_b_hafenposten_484: 1, dc_b_restzaehler_506: 1, dc_b_kaikiste_531: 3 },
+    Averon: { dc_np_averon_buergerwehr_averon: 3, dc_np_averon_eigeninitiative_zug: 3, dc_b_quellenlaeufer_806: 3, dc_b_netzlampe_837: 2 },
+    Vael: { dc_b_kontingentlinie_26: 3, dc_b_lagebild_149: 2 },
+    Orthea: { dc_np_orthea_messkette_alpha: 2, dc_b_fachlauf_425: 3, dc_b_trotzmelder_446: 2, dc_b_quelle_nennen_466: 2, dc_b_messgeraet_471: 2 },
+    Ossaria: { dc_np_ossaria_namenstraeger: 2, dc_np_ossaria_grabwacht: 2, dc_b_namensblick_266: 1 }
+  };
+  function startAutoDeck(catalog, ids, size) {
+    var byId = byIdMap(catalog), nation = null;
+    var uniq = ids.filter(function (id, i) { return ids.indexOf(id) === i && byId[id]; });
+    if (uniq.length !== START_CARDS || size !== deckSize(0)) return null;
+    nation = byId[uniq[0]].nation;
+    var list = START_AUTO[nation];
+    if (!list || !uniq.every(function (id) { return byId[id].nation === nation; })) return null;
+    var deck = [], copies = START_AUTO_COPIES[nation] || {};
+    list.forEach(function (id) {
+      if (uniq.indexOf(id) < 0) return;
+      var n = copies[id] || 3;
+      for (var k = 0; k < n && deck.length < size; k++) deck.push(id);
+    });
+    return deck.length === size ? deck : null;
+  }
+
   function autoDeck(catalog, ids, size) {
+    var fixed = startAutoDeck(catalog, ids, size);
+    if (fixed) return fixed;
     var byId = byIdMap(catalog);
     // Fähnrich (nur die 10 Startkarten): bis zu 3 Kopien; danach höchstens 2, damit einzelne starke Karten
     // das Deck nicht dominieren.
@@ -771,6 +814,36 @@
   function state(profile) { return profile && profile.active ? profile.nations[profile.active] || null : null; }
   function rankOf(st) { return RANKS[Math.max(0, Math.min(MAX_RANK, st ? st.rank : 0))]; }
   function isFree(st) { return st.rank >= MAX_RANK; }
+  /**
+   * t405 (0.730): Schwierigkeit der Nation in der Kampagne nach Kriegsführung und Fähigkeitskomplexität,
+   * nicht nach Deckstärke. 1 Einstieg = direkte Front, Sturm, Panzerung; 2 Mittel = kombinierte Doktrin;
+   * 3 Anspruchsvoll = Timing, Flanken, Zermürbung und Spezialmechaniken.
+   */
+  var DIFFICULTY_LABEL = { 1: 'Einstieg', 2: 'Mittel', 3: 'Anspruchsvoll' };
+  var NATION_DIFFICULTY = {
+    Karsk: { difficulty: 1, hint: 'Direkte Front und Körper als Waffe' },
+    Namar: { difficulty: 1, hint: 'Vormarsch mit Nachschub und Entsatz' },
+    Dargan: { difficulty: 1, hint: 'Zielangriff und Abschluss' },
+    Vael: { difficulty: 1, hint: 'Feuerwalze und Nachlieferung' },
+    Eldran: { difficulty: 1, hint: 'Auffangen und Gegenstoß' },
+    Steinmark: { difficulty: 2, hint: 'Feuerplan und Normverband' },
+    Caldris: { difficulty: 2, hint: 'Schild, Akte und Etappensicherung' },
+    Theryn: { difficulty: 2, hint: 'Wellen und Pflichtglaube' },
+    Averon: { difficulty: 2, hint: 'Aufklärungsschlag und Auswertung' },
+    Vesper: { difficulty: 2, hint: 'Scheinschwerpunkt und Abriegeln' },
+    Rothain: { difficulty: 3, hint: 'Ablösung, Schwur und Last' },
+    Lyr: { difficulty: 3, hint: 'Lauer und verteilte Stellung' },
+    Merovan: { difficulty: 3, hint: 'Verlegung, Nachschub und Ausharren' },
+    Orthea: { difficulty: 3, hint: 'Messung, Punktfeuer und Lokalisierung' },
+    Sahr: { difficulty: 3, hint: 'Fließen, Umgehen und Flanken' },
+    Ossaria: { difficulty: 3, hint: 'Abnutzung und Erinnerung als Schutz' }
+  };
+  function nationDifficulty(nation) {
+    var d = NATION_DIFFICULTY[nation];
+    if (!d) return null;
+    return { nation: nation, difficulty: d.difficulty, label: DIFFICULTY_LABEL[d.difficulty], hint: d.hint };
+  }
+
   /** Gegnerstärke nach Rang: Fähnrich bis Tier 2, ab Major bis Tier 4, ab Generalmajor voll. */
   function tierCap(rank) { return rank < 3 ? 2 : rank < 6 ? 3 : rank < 10 ? 4 : 5; }
   /**
@@ -779,24 +852,24 @@
    * hohe Ränge auf den vollen Pool inklusive Gold (bisheriges Verhalten).
    */
   /* Zusätzliche Abschwächung der Gegnerdecks je Spielernation und Rang (t402). */
-  var NATION_EASE = { Rothain: [0.30] };
+  var NATION_EASE = { Rothain: [0.30], Orthea: [0.45], Eldran: [-0.08], Steinmark: [-0.04] };
   var ENEMY_RARITY = [
-    { silver: 0.00, gold: 0.00, downgrade: 0.60 }, // 0 Fähnrich
-    { silver: 0.00, gold: 0.00, downgrade: 0.34 }, // 1 Oberfähnrich
-    { silver: 0.08, gold: 0.00, downgrade: 0.28 }, // 2 Leutnant
-    { silver: 0.12, gold: 0.00, downgrade: 0.24 }, // 3 Oberleutnant
-    { silver: 0.16, gold: 0.00, downgrade: 0.18 }, // 4 Hauptmann
-    { silver: 0.20, gold: 0.00, downgrade: 0.15 }, // 5 Stabshauptmann
-    { silver: 0.25, gold: 0.00, downgrade: 0.38 }, // 6 Major
-    { silver: 0.25, gold: 0.03, downgrade: 0.24 }, // 7 Oberstleutnant
-    { silver: 0.28, gold: 0.05, downgrade: 0.20 }, // 8 Oberst
-    { silver: 0.28, gold: 0.06, downgrade: 0.20 }, // 9 Brigadegeneral
-    { silver: 0.28, gold: 0.08, downgrade: 0.24 }, // 10 Generalmajor
-    { silver: 0.28, gold: 0.09, downgrade: 0.28 }, // 11 Generalleutnant
-    { silver: 1.00, gold: 1.00, downgrade: 0.30 }, // 12 General
-    { silver: 1.00, gold: 1.00, downgrade: 0.32 }, // 13 Generaloberst
-    { silver: 1.00, gold: 1.00, downgrade: 0.34 }, // 14 Feldmarschall
-    { silver: 1.00, gold: 1.00, downgrade: 0.36 }  // 15 Generalfeldmarschall
+    {silver: 0, gold: 0, downgrade: 0.72}, // 0 Fähnrich
+    {silver: 0, gold: 0, downgrade: 0.55}, // 1 Oberfähnrich
+    {silver: 0.08, gold: 0, downgrade: 0.4}, // 2 Leutnant
+    {silver: 0.12, gold: 0, downgrade: 0.4}, // 3 Oberleutnant
+    {silver: 0.16, gold: 0, downgrade: 0.38}, // 4 Hauptmann
+    {silver: 0.2, gold: 0, downgrade: 0.32}, // 5 Stabshauptmann
+    {silver: 0.25, gold: 0, downgrade: 0.24}, // 6 Major
+    {silver: 0.25, gold: 0.03, downgrade: 0.18}, // 7 Oberstleutnant
+    {silver: 0.28, gold: 0.05, downgrade: 0.12}, // 8 Oberst
+    {silver: 0.28, gold: 0.06, downgrade: 0.08}, // 9 Brigadegeneral
+    {silver: 0.28, gold: 0.08, downgrade: 0.04}, // 10 Generalmajor
+    {silver: 0.28, gold: 0.09, downgrade: 0}, // 11 Generalleutnant
+    {silver: 1, gold: 1, downgrade: 0}, // 12 General
+    {silver: 1, gold: 1, downgrade: 0}, // 13 Generaloberst
+    {silver: 1, gold: 1, downgrade: 0}, // 14 Feldmarschall
+    {silver: 1, gold: 1, downgrade: 0}, // 15 Generalfeldmarschall
   ];
   function enemyRarity(rank) { return ENEMY_RARITY[Math.max(0, Math.min(MAX_RANK, rank | 0))]; }
   /**
@@ -809,8 +882,9 @@
   function scaleEnemyDecks(catalog, run, rank, nation) {
     var lim = enemyRarity(rank);
     var extra = (NATION_EASE[nation] || [])[Math.max(0, Math.min(MAX_RANK, rank | 0))] || 0;
-    if (extra > 0) lim = { silver: lim.silver, gold: lim.gold, downgrade: Math.min(0.9, (lim.downgrade || 0) + extra) };
-    if (!run || !Array.isArray(run.nodes) || (lim.silver >= 1 && lim.gold >= 1 && !(lim.downgrade > 0))) return run;
+    if (extra > 0) lim = Object.assign({}, lim, { downgrade: Math.min(0.9, (lim.downgrade || 0) + extra) });
+    if (extra < 0) lim = Object.assign({}, lim, { downgrade: Math.max(0, (lim.downgrade || 0) + extra), upgrade: (lim.upgrade || 0) + (-extra) });
+    if (!run || !Array.isArray(run.nodes) || (lim.silver >= 1 && lim.gold >= 1 && !(lim.downgrade > 0) && !(lim.upgrade > 0))) return run;
     var byId = byIdMap(catalog);
     var nm = function (c) { return String((c && c.name) || (c && c.id) || '').trim().toLowerCase(); };
     var weakness = function (c) {
@@ -853,6 +927,35 @@
           var rp = pool.filter(function (c) { return rarity(c) === 'bronze' && c.typ === oldc.typ && fits(c) && weakness(c) < weakness(oldc); })[0] ||
             pool.filter(function (c) { return rarity(c) === 'bronze' && fits(c) && weakness(c) < weakness(oldc); })[0];
           deck[kk] = rp ? rp.id : oldc.id;
+        }
+      }
+      var upgrade = lim.upgrade || 0;
+      if (upgrade > 0) {
+        var strong = pool.slice().sort(function (a, b) { return (weakness(b) - weakness(a)) || String(a.id).localeCompare(String(b.id)); });
+        var allowedRar = function (c) {
+          var rr = rarity(c);
+          if (rr === 'gold') return deck.filter(function (id) { return byId[id] && rarity(byId[id]) === 'gold'; }).length < allow.gold;
+          if (rr === 'silver') return deck.filter(function (id) { return byId[id] && rarity(byId[id]) === 'silver'; }).length < allow.silver;
+          return true;
+        };
+        var orderW = deck.map(function (id, k) { return k; }).filter(function (k) { return byId[deck[k]]; })
+          .sort(function (a, b) { return (weakness(byId[deck[a]]) - weakness(byId[deck[b]])) || a - b; });
+        var nUp = Math.round(size * upgrade);
+        for (var u = 0; u < nUp && u < orderW.length; u++) {
+          var ku = orderW[u], oldU = byId[deck[ku]];
+          deck[ku] = '__removed__';
+          var best = strong.filter(function (c) { return fits(c) && allowedRar(c) && weakness(c) > weakness(oldU); })[0];
+          deck[ku] = best ? best.id : oldU.id;
+        }
+      }
+      var trim = lim.trim || 0;
+      if (trim > 0) {
+        var keep = Math.max(15, size - Math.round(size * trim));
+        while (deck.length > keep) {
+          var bi = -1;
+          for (var t2 = 0; t2 < deck.length; t2++) if (byId[deck[t2]] && (bi < 0 || weakness(byId[deck[t2]]) > weakness(byId[deck[bi]]))) bi = t2;
+          if (bi < 0) break;
+          deck.splice(bi, 1);
         }
       }
       ['gold', 'silver'].forEach(function (rar) {
@@ -1038,7 +1141,7 @@
     PER_RANK: PER_RANK, DECK: DECK, PLANS: PLANS,
     planFor: planFor, plan: plan, unlockedUpTo: unlockedUpTo, deckSize: deckSize, autoDeck: autoDeck, checkDeck: checkDeck,
     ENEMY_RARITY: ENEMY_RARITY, enemyRarity: enemyRarity, scaleEnemyDecks: scaleEnemyDecks,
-    emptyProfile: emptyProfile, begin: begin, state: state, rankOf: rankOf, isFree: isFree, tierCap: tierCap, deckFor: deckFor,
+    emptyProfile: emptyProfile, NATION_DIFFICULTY: NATION_DIFFICULTY, nationDifficulty: nationDifficulty, begin: begin, state: state, rankOf: rankOf, isFree: isFree, tierCap: tierCap, deckFor: deckFor,
     startCampaign: startCampaign, recordResult: recordResult, chooseBooster: chooseBooster, closeRun: closeRun, abandon: abandon,
     setDeck: setDeck, bestRank: bestRank, territoryStatus: territoryStatus, canAttack: canAttack, attackable: attackable,
     targetOf: targetOf, setTarget: setTarget, territoryInfo: territoryInfo, migrateTerritories: migrateTerritories,

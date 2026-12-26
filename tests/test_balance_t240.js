@@ -23,5 +23,5 @@ const d = w.DC_NATION_DECKS.Caldris;
 const fs = require('fs'); const path = require('path');
 const R = path.join(__dirname, '..', 'Division_Command');
 assert(/DC_VERSION = '0\.728'/.test(fs.readFileSync(path.join(R, 'web/js/version.js'), 'utf8')));
-assert.strictEqual(fs.readFileSync(path.join(R, 'VERSION'), 'utf8').trim().split(/\s/)[0].replace(/^v/, ''), '0.728'); // t392: Version 0.728
-console.log('PASS balance t240: 5 Caldris-Poolkarten −1 DEF, Starterdeck unberührt, Version (aktuell 0.728)');
+assert.strictEqual(fs.readFileSync(path.join(R, 'VERSION'), 'utf8').trim().split(/\s/)[0].replace(/^v/, ''), '0.730'); // t392: Version 0.730
+console.log('PASS balance t240: 5 Caldris-Poolkarten −1 DEF, Starterdeck unberührt, Version (aktuell 0.730)');

@@ -1,4 +1,4 @@
-# Kampagnen-Modus – Konzept (Stand v0.728, Etappe K2, Freischaltpläne aller 16 Nationen handgeprüft und festgeschrieben; Kampagnen-Auto-Deck und Kampagnen-Balance t402)
+# Kampagnen-Modus – Konzept (Stand v0.730, Etappe K2, Freischaltpläne aller 16 Nationen handgeprüft und festgeschrieben; Kampagnen-Auto-Deck und Kampagnen-Balance t402)
 
 Überarbeitet nach den zehn Entscheidungen des Nutzers vom 10.12.2026 (t370). Die Fassung v0.692 (3 Akte × 3 Feldzüge, Truppengattungs-Zweige, frei wählbarer Rang) ist damit ersetzt.
 

@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## 0.730 Alpha – 26.12.2026
+
+Kampagnen-Schwierigkeitskurve (t404, VS-15) und Schwierigkeit der Nationen (t405). Gefechts-Starterdecks, Kartenwerte und Regeln unverändert.
+
+- **Gegnerdecks nach Rang:** Die Abschwächung der Gegnerdecks sinkt mit dem Rang und endet vor den höchsten Rängen. Als Fähnrich bleiben die Gegner bei abgeschwächter Bronze, ab Major sind die Gegnerdecks stärker, auf den höchsten Rängen bleibt der volle Pool inklusive Gold. Die Bot-Stufe steigt weiter mit dem Rang (Fähnrich bis Stufe 2, ab Major bis 4, ab Generalmajor 5).
+- **Fähnrich-Auto-Deck:** Für Rothain, Karsk, Namar, Averon, Vael, Theryn, Orthea und Ossaria nimmt das automatische Startdeck stärkere Karten des 10-Karten-Startbestands, die bisher wegen der Typ-Mischung liegen blieben. Rothain steigt als Fähnrich von 11,1 % auf etwa ein Drittel Feldzug-Siege. Die Freischaltpläne bleiben unverändert (je 100 verschiedene Karten).
+- **Nationsausgleich:** Orthea erhält als Fähnrich etwas schwächere Gegnerdecks, Eldran und Steinmark etwas stärkere, damit der Einstieg nicht an einzelnen Nationen hängt.
+- **Schwierigkeit der Nation:** Jede Nation hat eine Stufe 1–3 nach Kriegsführung und Fähigkeitskomplexität: Einstieg (Karsk, Namar, Dargan, Vael, Eldran), Mittel (Steinmark, Caldris, Theryn, Averon, Vesper), Anspruchsvoll (Rothain, Lyr, Merovan, Orthea, Sahr, Ossaria). Die Kampagnen-Nationswahl zeigt Stufe, Sterne und einen kurzen Hinweis.
+- **Test:** `tests/test_campaign_k2_t400.js` prüft die steigende Gegnerdeck-Stärke, den Silber-/Goldanteil und die Bot-Stufe über die Ränge sowie die drei Schwierigkeitsstufen.
+- **Messung** (Bot-Feldzüge, 18 Läufe × 2 Doktrinen je Nation und Rang, gleiche Seeds wie 0.726/0.728): Feldzug-Siege Fähnrich 32,8 % → 44,3 %, Leutnant 31,4 %, Major 37,8 % → 29,2 %, Oberst 23,4 %, GFM 32,8 % → 12,8 %. Gefecht 1 als Fähnrich 75,0 % → 83,0 %. Rothain als Fähnrich 11,1 % → 33,3 %. Als Fähnrich niedrigste Nation Ossaria 25,0 %, höchste Caldris und Vael 64 %. Nach Schwierigkeit als Fähnrich: Einstieg 51,1 %, Mittel 52,2 %, Anspruchsvoll 31,9 %.
+- Offline-Cache `divcmd-alpha49u`.
+
 ## 0.728 Alpha – 26.12.2026
 
 Kampagnen-Auto-Deck und Kampagnen-Balance (t402, VS-15). Gefechts-Starterdecks, Kartenwerte und Regeln unverändert.

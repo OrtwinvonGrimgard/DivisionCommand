@@ -401,6 +401,13 @@
     sel.addEventListener('change', function () { ui.nation = sel.value; ui.doctrine = null; paint(); });
     lab.appendChild(sel);
     root.appendChild(lab);
+    var diff = K.nationDifficulty ? K.nationDifficulty(ui.nation) : null;
+    if (diff) {
+      var stars = diff.difficulty === 1 ? '★☆☆' : diff.difficulty === 2 ? '★★☆' : '★★★';
+      var dp = el('p', 'tiny km-difficulty', 'Schwierigkeit: ' + stars + ' ' + diff.label + ' – ' + diff.hint);
+      dp.id = 'km-difficulty';
+      root.appendChild(dp);
+    }
     var bar = el('div', 'menu');
     bar.appendChild(btn('km-begin', have ? 'Kampagne fortsetzen (' + K.rankOf(have).title + ')' : 'Kampagne beginnen (als Fähnrich)', 'primary', function () {
       act(function (prof) {
