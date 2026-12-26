@@ -100,3 +100,53 @@ for (const n of nations) {
 }
 console.log(report.join('\n'));
 console.log('test_campaign_k2_t400: ' + checks + ' Prüfungen OK');
+
+// t402 (0.728): Kampagnen-Auto-Deck und Gegnerdecks nach Rang.
+{
+  const M = (() => { vm.runInNewContext(fs.readFileSync(path.join(L.WEB, 'js/data/worldmap.js'), 'utf8'), G); return w.DCWorldMap; })();
+  const rarCount = (deck, rar) => deck.filter((id) => R.rarityOf(byId[id]) === rar).length;
+  for (const n of nations) {
+    const prof = K.emptyProfile();
+    const st = K.begin(C, prof, n);
+    for (let r = 0; r < 16; r++) {
+      st.rank = r;
+      st.unlocked = K.unlockedUpTo(C, n, r);
+      const deck = K.autoDeck(C, st.unlocked, K.deckSize(r));
+      const silverFree = st.unlocked.some((id) => R.rarityOf(byId[id]) === 'silver');
+      const goldFree = st.unlocked.some((id) => R.rarityOf(byId[id]) === 'gold');
+      if (silverFree) ok(rarCount(deck, 'silver') >= 1, n + ': Auto-Deck Rang ' + r + ' baut freigeschaltetes Silber ein');
+      if (goldFree) ok(rarCount(deck, 'gold') >= 1, n + ': Auto-Deck Rang ' + r + ' baut freigeschaltetes Gold ein');
+      if (r >= 13) ok(rarCount(deck, 'silver') + rarCount(deck, 'gold') >= 3, n + ': Auto-Deck Rang ' + r + ' mit mehreren Silber-/Goldkarten');
+      const cheap = deck.filter((id) => (Number(byId[id].ap) || 0) <= 2).length;
+      ok(cheap >= Math.ceil(deck.length / 3), n + ': Auto-Deck Rang ' + r + ' Kurve: mindestens ein Drittel höchstens 2 AP');
+      if (r > 0 && st.unlocked.length >= deck.length) {
+        const cnt = {};
+        deck.forEach((id) => { cnt[id] = (cnt[id] || 0) + 1; });
+        ok(Object.values(cnt).every((k) => k <= 1), n + ': Auto-Deck Rang ' + r + ' höchstens 1 Kopie je Karte');
+      }
+      // Gegnerdecks des Feldzugs
+      const target = M.neighbors(n)[0];
+      const run = K.startCampaign(C, prof, 4000 + r * 17, target);
+      const foes = run.nodes.filter((x) => x.enemy);
+      ok(foes.length === 5, n + ': Feldzug Rang ' + r + ' mit 5 Gefechten');
+      for (const nd of foes) {
+        const chk = w.DC_checkDeckForMatch(nd.enemy.cards, nd.enemy.doctrines, C, 'roguelite');
+        ok(chk.ok, n + ': Gegnerdeck Rang ' + r + ' gültig ' + JSON.stringify(chk.notices));
+        ok(nd.enemy.cards.every((id) => !byId[id] || !byId[id].nation || byId[id].nation === target), n + ': Gegnerdeck Rang ' + r + ' nur Karten der Zielnation (plus Sonderkarten wie Leuchtmunition)');
+        if (r <= 1) ok(nd.enemy.cards.every((id) => R.rarityOf(byId[id]) === 'bronze'), n + ': Fähnrich/Oberfähnrich: Gegnerdeck nur Bronze');
+        if (r <= 6) ok(rarCount(nd.enemy.cards, 'gold') === 0, n + ': bis Major kein Gold im Gegnerdeck (Rang ' + r + ')');
+        if (r >= 2 && r <= 11) ok(rarCount(nd.enemy.cards, 'silver') <= Math.floor(nd.enemy.cards.length * K.enemyRarity(r).silver + 1e-9), n + ': Gegnerdeck Rang ' + r + ' Silber höchstens nach Rangvorgabe');
+      }
+      if (r >= 12) ok(foes.some((nd) => rarCount(nd.enemy.cards, 'gold') >= 1), n + ': hohe Ränge: Gegnerdecks enthalten Gold (Rang ' + r + ')');
+      st.run = null;
+    }
+    // Angepasstes Deck darf weiterhin bis zu 3 Bronze-Kopien enthalten (Deckregel unverändert).
+    st.rank = 6;
+    st.unlocked = K.unlockedUpTo(C, n, 6);
+    const three = [];
+    const bronzeIds = st.unlocked.filter((id) => R.rarityOf(byId[id]) === 'bronze');
+    for (const id of bronzeIds.slice(0, 6)) three.push(id, id, id);
+    ok(K.checkDeck(C, st, three.slice(0, 18)).ok, n + ': angepasstes Deck mit 3 Bronze-Kopien bleibt erlaubt');
+  }
+  console.log('t402: Auto-Deck mit Silber/Gold und Gegnerdeck-Skalierung für alle 16 Nationen OK');
+}

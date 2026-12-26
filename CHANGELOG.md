@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## 0.728 Alpha – 26.12.2026
+
+Kampagnen-Auto-Deck und Kampagnen-Balance (t402, VS-15). Gefechts-Starterdecks, Kartenwerte und Regeln unverändert.
+
+- **Auto-Deck:** Bisher wurden die günstigsten Karten zuerst genommen, dadurch bestand das Kampagnen-Deck auf allen Rängen nur aus Bronze. Jetzt zählen Kampfwert je Kosten und Seltenheit; freigeschaltete Silber- und Goldkarten erhalten feste Plätze (etwa 10 % Silber, 5 % Gold), der Rest bleibt Bronze, damit die Kurve spielbar bleibt (mindestens ein Drittel höchstens 2 AP). Als Fähnrich bis zu 3 Kopien, danach höchstens 1 Kopie je Karte (mehr nur, wenn der Bestand sonst nicht für die Deckgröße reicht). Angepasste Decks behalten die bisherigen Kopienregeln.
+- **Aufklärung:** Ist ein Aufklärer freigeschaltet und fehlt im Auto-Deck, ersetzt einer die schwächste Bronze-Einheit.
+- **Rothain:** Als Fähnrich werden die Gegnerdecks zusätzlich abgeschwächt; der festgeschriebene Plan bleibt unverändert.
+- **Gegnerdecks nach Rang:** Fähnrich und Oberfähnrich treffen nur auf Bronze, mittlere Ränge auf Bronze mit begrenztem Silber, hohe Ränge auf den vollen Pool inklusive Gold. Da billige Bronze die Gegner nicht schwächer machte, wird zusätzlich je Rang ein Anteil der stärksten Gegnerkarten durch schwächere Bronze derselben Gegnernation ersetzt.
+- **Fähnrich-Startbestände:** Dargan entschärft, Eldran im Startbestand umgebaut, Karsk, Orthea und Ossaria gestärkt (Tausch gleichartiger Karten innerhalb der Bronze-Ränge). Alle 16 Nationen behalten 100 verschiedene Karten; Rothain und Steinmark bleiben unverändert.
+- **Messung** (Bot-Feldzüge, 18 Läufe × 2 Doktrinen je Nation und Rang, wie auf 0.726): Feldzug-Siege Fähnrich 12,2 % → 32,8 %, Major 6,3 % → 37,8 %, GFM 10,9 % → 32,8 %; Gefecht 1 als Fähnrich 49,0 % → 75,0 %. Keine Nation mehr bei 0 %, höchste Nation 75,0 %. Niedrigste Nation als Fähnrich: Rothain 11,1 %.
+- **Test:** `tests/test_campaign_k2_t400.js` prüft zusätzlich Silber/Gold im Auto-Deck und die Gegnerdeck-Skalierung aller 16 Nationen.
+- **Offline-Cache:** divcmd-alpha49t.
+
 ## 0.726 Alpha – 25.12.2026
 
 Kampagne Etappe K2 (t400). Gefecht, Starterdecks, Kartenwerte und Regeln unverändert.

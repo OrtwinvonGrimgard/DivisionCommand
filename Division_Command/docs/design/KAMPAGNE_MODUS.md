@@ -1,4 +1,4 @@
-# Kampagnen-Modus – Konzept (Stand v0.726, Etappe K2, Freischaltpläne aller 16 Nationen handgeprüft und festgeschrieben)
+# Kampagnen-Modus – Konzept (Stand v0.728, Etappe K2, Freischaltpläne aller 16 Nationen handgeprüft und festgeschrieben; Kampagnen-Auto-Deck und Kampagnen-Balance t402)
 
 Überarbeitet nach den zehn Entscheidungen des Nutzers vom 10.12.2026 (t370). Die Fassung v0.692 (3 Akte × 3 Feldzüge, Truppengattungs-Zweige, frei wählbarer Rang) ist damit ersetzt.
 
@@ -520,7 +520,7 @@ Diplomatie meint **neue Soforteinsätze mit staatlichem Bezug**, z. B. „Nichta
 | K3 | Fähigkeiten und Medaillen (Belohnungen außerhalb der Karten), Kartenfreischaltung sichtbar in der Bibliothek | offen |
 | K4 | Diplomatie-Soforteinsätze (neue Karten und Effekte) | offen |
 | K5 | Feldzug-Karte mit Verzweigungen, Missions-Modifikatoren je Rang | offen |
-| K6 | Balance-Läufe der Kampagne (Bot gegen Bot je Rang) | offen |
+| K6 | Balance-Läufe der Kampagne (Bot gegen Bot je Rang) | **v0.728 gemessen und nachgebessert** (t402): Auto-Deck mit Silber/Gold, Gegnerdecks nach Rang; Feldzug-Siege Fähnrich 12,2 % → 32,8 %, Major 6,3 % → 37,8 %, GFM 10,9 % → 32,8 % |
 
 ## 11. Technik
 

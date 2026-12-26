@@ -120,10 +120,10 @@
       ['dc_b_schildwall_314', 'dc_np_caldris_panzerschild_caldris', 'dc_np_caldris_oberste_fuersorge', 'dc_np_caldris_wall_aus_schilden', 'dc_b_vollstaendige_ruhe_338', 'dc_np_caldris_unantastbare_etappe']
     ],
     Dargan: [
-      ['dc_b_hauswaechter_brunn_902', 'dc_b_zeilentraeger_901', 'dc_np_dargan_schuldner_kompanie', 'dc_b_auenheim_hof_904', 'dc_b_selm_laeufer_926', 'dc_np_dargan_aufruf_der_pflicht', 'dc_b_kurzer_strich_950', 'dc_np_dargan_registerpanzer', 'dc_np_dargan_kaderabzeichen', 'dc_b_abschrift_931'],
-      ['dc_np_dargan_buchpruefer', 'dc_b_vorleser_kalden_903', 'dc_np_dargan_kaderzug', 'dc_b_stundung_944', 'dc_np_dargan_haftung_uebernehmen', 'dc_np_dargan_kader_nachfuehren'],
-      ['dc_np_dargan_zielbatterie', 'dc_np_dargan_zeilenvollstrecker', 'dc_b_abschriftleser_923', 'dc_b_nussrock_953', 'dc_np_dargan_schuldmarke', 'dc_np_dargan_zinseszins'],
-      ['dc_b_haftwagen_907', 'dc_b_datums_melder_924', 'dc_np_dargan_feldregistrator', 'dc_b_faellige_zeile_939', 'dc_b_faelligkeitsmarke_957', 'dc_b_halle_kalden_930'],
+      ['dc_np_dargan_zeilenvollstrecker', 'dc_b_zeilentraeger_901', 'dc_np_dargan_schuldner_kompanie', 'dc_b_auenheim_hof_904', 'dc_b_selm_laeufer_926', 'dc_b_stundung_944', 'dc_b_kurzer_strich_950', 'dc_np_dargan_schuldmarke', 'dc_b_nussrock_953', 'dc_b_halle_kalden_930'],
+      ['dc_np_dargan_buchpruefer', 'dc_b_vorleser_kalden_903', 'dc_np_dargan_kaderzug', 'dc_np_dargan_aufruf_der_pflicht', 'dc_np_dargan_haftung_uebernehmen', 'dc_np_dargan_kader_nachfuehren'],
+      ['dc_np_dargan_zielbatterie', 'dc_b_hauswaechter_brunn_902', 'dc_b_abschriftleser_923', 'dc_np_dargan_kaderabzeichen', 'dc_np_dargan_registerpanzer', 'dc_np_dargan_zinseszins'],
+      ['dc_b_haftwagen_907', 'dc_b_datums_melder_924', 'dc_np_dargan_feldregistrator', 'dc_b_faellige_zeile_939', 'dc_b_faelligkeitsmarke_957', 'dc_b_abschrift_931'],
       ['dc_np_dargan_registerwache', 'dc_b_faelligkeitsfeuer_919', 'dc_b_manschettenrohr_921', 'dc_b_hausblatt_947', 'dc_b_kai_brunn_936', 'dc_b_kein_streichen_948'],
       ['dc_b_vorlesefeuer_916', 'dc_b_zeilenrohr_915', 'dc_np_dargan_registermoerser', 'dc_b_lehrbach_937', 'dc_b_stillmanschette_955', 'dc_b_tausch_945'],
       ['dc_b_mahr_geschuetz_918', 'dc_np_dargan_zinsbatterie', 'dc_b_brunn_keil_911', 'dc_np_dargan_haftungsschild', 'dc_np_dargan_registerpruefung', 'dc_np_dargan_zeile_setzen'],
@@ -138,8 +138,8 @@
       ['dc_b_zielangriff_keil_914', 'dc_np_dargan_buchkrieg', 'dc_np_dargan_kaderkolonne', 'dc_b_schuldblatt_935', 'dc_np_dargan_endabrechnung', 'dc_np_dargan_das_grosse_buch']
     ],
     Eldran: [
-      ['dc_b_kronenwache_721', 'dc_b_parlamentsbote_722', 'dc_np_eldran_sperrzug_weissdorn', 'dc_b_auffangposten_723', 'dc_b_schulrain_laeufer_746', 'dc_b_aktenbefehl_767', 'dc_b_auffangbefehl_759', 'dc_b_kronenspiegel_771', 'dc_np_eldran_kronhelm', 'dc_b_zeughaus_brueckenau_751'],
-      ['dc_b_markenlaeufer_724', 'dc_np_eldran_kronlinie', 'dc_np_eldran_landsturm_kronfeld', 'dc_b_zwei_haende_768', 'dc_np_eldran_halten_und_warten', 'dc_np_eldran_kronsiegel_der_wacht'],
+      ['dc_np_eldran_kronlinie', 'dc_b_parlamentsbote_722', 'dc_np_eldran_sperrzug_weissdorn', 'dc_np_eldran_landsturm_kronfeld', 'dc_b_schulrain_laeufer_746', 'dc_b_aktenbefehl_767', 'dc_b_auffangbefehl_759', 'dc_b_kronenspiegel_771', 'dc_np_eldran_kronsiegel_der_wacht', 'dc_b_zeughaus_brueckenau_751'],
+      ['dc_b_markenlaeufer_724', 'dc_b_kronenwache_721', 'dc_b_auffangposten_723', 'dc_b_zwei_haende_768', 'dc_np_eldran_halten_und_warten', 'dc_np_eldran_kronhelm'],
       ['dc_b_auffangbatterie_736', 'dc_b_gassenmelder_744', 'dc_b_markenspaeher_743', 'dc_np_eldran_pionierschaufel', 'dc_np_eldran_sperrdraht_kit', 'dc_b_aktenmappe_780'],
       ['dc_b_stellungspanzer_727', 'dc_np_eldran_wachtturmposten', 'dc_np_eldran_pioniere_der_grenzmark', 'dc_b_doppelhaus_750', 'dc_b_flusshof_757', 'dc_b_haushaltsfrage_764'],
       ['dc_np_eldran_gegenstossreserve', 'dc_np_eldran_grenzreiter', 'dc_b_lafettenwacht_738', 'dc_b_markenkragen_775', 'dc_b_oelflasche_777', 'dc_b_steingruen_halt_770'],
@@ -156,10 +156,10 @@
       ['dc_b_gegenstosskeil_734', 'dc_np_eldran_koenigliche_antwort', 'dc_np_eldran_marschall_des_hauses', 'dc_b_dauerstellung_755', 'dc_np_eldran_antwort_der_krone', 'dc_np_eldran_gebundene_front']
     ],
     Karsk: [
-      ['dc_b_masstrupp_362', 'dc_np_karsk_masszug', 'dc_b_keilspitze_364', 'dc_b_schnittstelle_363', 'dc_b_kunstauge_380', 'dc_np_karsk_wundverschluss', 'dc_b_durchbruch_401', 'dc_b_blutbeutel_414', 'dc_b_feldverband_407', 'dc_b_implantatlager_388'],
+      ['dc_b_masstrupp_362', 'dc_np_karsk_filtergrenadiere', 'dc_b_keilspitze_364', 'dc_np_karsk_optimierter_stosstrupp', 'dc_b_kunstauge_380', 'dc_np_karsk_wundverschluss', 'dc_b_durchbruch_401', 'dc_np_karsk_kampfimplantat', 'dc_b_feldverband_407', 'dc_b_implantatlager_388'],
       ['dc_b_leistungszaehler_382', 'dc_np_karsk_leistungsmesser', 'dc_b_stossgruppe_361', 'dc_b_blutstiller_400', 'dc_b_filterpatrone_410', 'dc_b_massplakette_416'],
-      ['dc_np_karsk_durchbruchsfeuer', 'dc_np_karsk_ausfallreserve', 'dc_np_karsk_filtergrenadiere', 'dc_b_nervenklemme_409', 'dc_b_notimplantat_402', 'dc_b_schmerzstoss_398'],
-      ['dc_b_stosskeil_371', 'dc_np_karsk_optimierter_stosstrupp', 'dc_b_nervenspaeher_381', 'dc_b_schnittkabel_415', 'dc_b_sezierstation_391', 'dc_np_karsk_kampfimplantat'],
+      ['dc_np_karsk_durchbruchsfeuer', 'dc_np_karsk_ausfallreserve', 'dc_np_karsk_masszug', 'dc_b_nervenklemme_409', 'dc_b_notimplantat_402', 'dc_b_schmerzstoss_398'],
+      ['dc_b_stosskeil_371', 'dc_b_schnittstelle_363', 'dc_b_nervenspaeher_381', 'dc_b_schnittkabel_415', 'dc_b_sezierstation_391', 'dc_b_blutbeutel_414'],
       ['dc_np_karsk_kurzfeuerwerfer', 'dc_b_filterstellung_377', 'dc_b_filterwerk_rohr_392', 'dc_np_karsk_nachlieferung_koerperteile', 'dc_np_karsk_stimulans', 'dc_np_karsk_stossbajonett'],
       ['dc_b_implantatrohr_408', 'dc_b_massbatterie_375', 'dc_b_schmerzfeuer_376', 'dc_b_ausfallquote_403', 'dc_b_durchbruchspunkt_387', 'dc_b_prioritaetsmedizin_393'],
       ['dc_np_karsk_oeffnungsbatterie', 'dc_b_ersatzkeil_366', 'dc_b_filterpanzer_365', 'dc_b_schmerzchip_412', 'dc_b_servogurt_413', 'dc_b_weiter_397'],
@@ -228,13 +228,13 @@
       ['dc_b_hafenmeister_509', 'dc_np_namar_herr_der_kais', 'dc_np_namar_lieferung_trotz_allem', 'dc_b_offener_kai_515', 'dc_np_namar_die_grosse_flotte', 'dc_np_namar_kai_ohne_schloss']
     ],
     Orthea: [
-      ['dc_b_messau_fuss_422', 'dc_b_probenzug_421', 'dc_np_orthea_kreuzpeilungstrupp', 'dc_b_fachlauf_425', 'dc_b_trotzmelder_446', 'dc_b_quelle_nennen_466', 'dc_b_trotz_465', 'dc_b_messgeraet_471', 'dc_b_zielmarkierer_472', 'dc_b_messau_bank_456'],
-      ['dc_b_unterschriftswache_423', 'dc_np_orthea_messkette_alpha', 'dc_np_orthea_probentraeger', 'dc_np_orthea_nachmessen', 'dc_b_aufdecken_459', 'dc_b_irrtum_sagen_469'],
+      ['dc_b_messau_fuss_422', 'dc_np_orthea_messkette_alpha', 'dc_np_orthea_probentraeger', 'dc_b_fachlauf_425', 'dc_b_trotzmelder_446', 'dc_b_quelle_nennen_466', 'dc_b_trotz_465', 'dc_b_messgeraet_471', 'dc_np_orthea_feldlaborkoffer', 'dc_b_messau_bank_456'],
+      ['dc_b_unterschriftswache_423', 'dc_b_probenzug_421', 'dc_np_orthea_kreuzpeilungstrupp', 'dc_np_orthea_nachmessen', 'dc_b_aufdecken_459', 'dc_b_irrtum_sagen_469'],
       ['dc_np_orthea_punktfeuerbatterie', 'dc_b_lokalisierer_444', 'dc_np_orthea_klinikwache', 'dc_b_zielmarkierung_462', 'dc_b_abbruchregel_458', 'dc_b_fachpruefung_470'],
       ['dc_np_orthea_messpanzer', 'dc_np_orthea_nachmessbatterie', 'dc_b_probenheim_rohr_441', 'dc_b_feldprotokoll_478', 'dc_b_institutsguertel_451', 'dc_b_lokalisierung_480'],
       ['dc_b_beobachter_443', 'dc_np_orthea_peilstation_mobil', 'dc_b_abbruchsalve_442', 'dc_b_probenkoffer_475', 'dc_b_sensorbrille_474', 'dc_b_technische_linie_473'],
       ['dc_b_punktrohr_437', 'dc_b_randmess_kaliber_438', 'dc_np_orthea_praezisionsmoerser', 'dc_b_unterschreiben_468', 'dc_b_zahlenhof_455', 'dc_b_zweite_messung_464'],
-      ['dc_b_messwagen_433', 'dc_b_modelltraeger_428', 'dc_b_sensorkeil_427', 'dc_np_orthea_einzelziel_salve', 'dc_np_orthea_feldlaborkoffer', 'dc_np_orthea_klarstellung'],
+      ['dc_b_messwagen_433', 'dc_b_modelltraeger_428', 'dc_b_sensorkeil_427', 'dc_np_orthea_einzelziel_salve', 'dc_b_zielmarkierer_472', 'dc_np_orthea_klarstellung'],
       ['dc_b_werkbach_riegel_430', 'dc_np_orthea_feldversuch_kette', 'dc_np_orthea_leichter_probenwagen', 'dc_np_orthea_laborversorgung', 'dc_np_orthea_messgewehr', 'dc_np_orthea_messung'],
       ['dc_b_colin_abweich_448', 'dc_b_fachoffizier_449', 'dc_b_probenpanzer_431', 'dc_np_orthea_nachbesetzung_nach_mass', 'dc_np_orthea_optik_feinmessung', 'dc_np_orthea_peilantenne'],
       ['dc_b_linieninfanterie_426', 'dc_np_orthea_modellpruefer', 'dc_b_methodenspaeher_445', 'dc_np_orthea_zielkorrektur', 'dc_b_laborzelt_450', 'dc_b_methodenblatt_454'],
@@ -246,14 +246,14 @@
       ['dc_np_orthea_zentrale_feuerleitung', 'dc_b_einzelschuss_434', 'dc_np_orthea_einzelschusspanzer', 'dc_b_punktfeuer_460', 'dc_np_orthea_volltreffer_berechnet', 'dc_np_orthea_rechenzentrum_orthea']
     ],
     Ossaria: [
-      ['dc_b_namenszug_85', 'dc_b_totenwache_86', 'dc_np_ossaria_erbzug_der_toten', 'dc_np_ossaria_grabwacht', 'dc_b_namensblick_266', 'dc_np_ossaria_verlust_wird_deckung', 'dc_b_absetzung_289', 'dc_b_erinnerungsmarke_293', 'dc_b_namensschild_292', 'dc_b_bergungspunkt_276'],
-      ['dc_np_ossaria_grabsucher', 'dc_np_ossaria_namenstraeger', 'dc_np_ossaria_wallbauer', 'dc_b_korrigieren_283', 'dc_b_schmiedehammer_295', 'dc_b_schutzblatt_285'],
-      ['dc_np_ossaria_abnutzungsbatterie', 'dc_b_grenzmelder_264', 'dc_b_linsenlaeufer_263', 'dc_np_ossaria_gedenkmarke', 'dc_b_bergung_281', 'dc_b_feldschmied_270'],
+      ['dc_np_ossaria_namenstraeger', 'dc_b_totenwache_86', 'dc_np_ossaria_erbzug_der_toten', 'dc_np_ossaria_grabwacht', 'dc_b_namensblick_266', 'dc_np_ossaria_verlust_wird_deckung', 'dc_b_absetzung_289', 'dc_np_ossaria_gedenkmarke', 'dc_np_ossaria_namensplatte', 'dc_b_bergungspunkt_276'],
+      ['dc_np_ossaria_grabsucher', 'dc_b_namenszug_85', 'dc_np_ossaria_wallbauer', 'dc_b_korrigieren_283', 'dc_b_schmiedehammer_295', 'dc_b_schutzblatt_285'],
+      ['dc_np_ossaria_abnutzungsbatterie', 'dc_b_grenzmelder_264', 'dc_b_linsenlaeufer_263', 'dc_b_erinnerungsmarke_293', 'dc_b_bergung_281', 'dc_b_feldschmied_270'],
       ['dc_np_ossaria_plattenwagen', 'dc_b_grenzhof_fuss_89', 'dc_b_trauerzug_87', 'dc_b_grenze_halten_288', 'dc_b_helles_amt_275', 'dc_b_hof_der_namen_274'],
       ['dc_b_kareth_kaliber_102', 'dc_np_ossaria_nahdruckmoerser', 'dc_np_ossaria_totenglocke', 'dc_b_knochenplatte_291', 'dc_b_linse_298', 'dc_b_maskenplatte_300'],
       ['dc_b_bergungsbatterie_100', 'dc_b_marenfeld_geschuetz_105', 'dc_b_schmiedefeuer_rohr_99', 'dc_b_personalregel_286', 'dc_b_plattenfreigabe_282', 'dc_b_reihenfolge_287'],
       ['dc_b_grenzplatte_94', 'dc_b_knochenkeil_91', 'dc_b_werkhof_schild_92', 'dc_b_schmiedefeuer_271', 'dc_np_ossaria_ahnen_rufen', 'dc_np_ossaria_grabklinge'],
-      ['dc_b_eron_traeger_97', 'dc_np_ossaria_stellungsbeobachter', 'dc_b_valeris_rohr_103', 'dc_np_ossaria_namensplatte', 'dc_np_ossaria_prozession_der_namen', 'dc_np_ossaria_ruestung_flicken'],
+      ['dc_b_eron_traeger_97', 'dc_np_ossaria_stellungsbeobachter', 'dc_b_valeris_rohr_103', 'dc_b_namensschild_292', 'dc_np_ossaria_prozession_der_namen', 'dc_np_ossaria_ruestung_flicken'],
       ['dc_b_linsenpanzer_95', 'dc_b_retter_grenz_268', 'dc_np_ossaria_abnutzungskette', 'dc_np_ossaria_teurer_meter', 'dc_np_ossaria_totenehre', 'dc_np_ossaria_totenschild'],
       ['dc_np_ossaria_ahnenschmiedwagen', 'dc_b_steinbrunn_lehrling_90', 'dc_b_hofspaeher_265', 'dc_b_plattenruestung_294', 'dc_b_werkvertrag_277', 'dc_np_ossaria_gepanzerter_vorstoss'],
       ['dc_b_totenwall_keil_98', 'dc_b_plattenzug_88', 'dc_np_ossaria_ahnenkompanie', 'dc_b_kein_schrein_284', 'dc_b_knochennagel_297', 'dc_b_untersuchung_280'],
@@ -410,35 +410,115 @@
     for (var i = 0; i <= Math.min(r, MAX_RANK); i++) out = out.concat(p[i]);
     return out;
   }
+  var autoCopyCap = DECK.maxCopies;
   function copyLimit(c) {
     var lim = root.DC_deckCopyLimit ? root.DC_deckCopyLimit(c) : ({ gold: 1, silver: 2 }[rarity(c)] || 4);
     return Math.min(lim, DECK.maxCopies);
   }
+  /** Kopienlimit des Auto-Decks (kann strenger sein als die Deckregel). */
+  function autoCopyLimit(c) { return Math.min(copyLimit(c), autoCopyCap); }
   /** Deckgröße je Rang: 20 als Fähnrich, +2 je 3 Ränge, höchstens 30. */
   function deckSize(rank) { return Math.min(30, 20 + 2 * Math.floor(rank / 3)); }
 
   /**
-   * Ausgewogenes Deck aus dem Bestand: Typ-Mischung nach DECK.mix, günstige Karten zuerst, Kopien reihum
-   * bis zum Limit (Gold 1, Silber 2, Bronze 3).
+   * Kartenwert für das Auto-Deck (t402, 0.728): Einheiten nach Kampfwerten je Kosten, Nicht-Einheiten nach
+   * Grundwert; Silber und Gold erhalten einen Seltenheitsbonus. Höher = besser.
+   */
+  function deckValue(c) {
+    var rar = RAR[rarity(c)] || 0;
+    var ap = Number(c.ap) || 0;
+    if (c.typ === 'Einheit') return ((Number(c.atk) || 0) + (Number(c.def) || 0)) / (ap + 1) + rar * 0.35;
+    return 1.6 + rar * 0.3 - ap * 0.08;
+  }
+  function pool0(ids, byId) { var seen = {}, n = 0; ids.forEach(function (id) { if (byId[id] && !seen[id]) { seen[id] = 1; n++; } }); return n; }
+  function byValue(a, b) { return (deckValue(b) - deckValue(a)) || String(a.id).localeCompare(String(b.id)); }
+  /** Anteil Silber/Gold im Auto-Deck, sobald solche Karten freigeschaltet sind. */
+  var AUTO_MAX_COPIES = 1;
+  var AUTO_SHARE = { silver: 0.10, gold: 0.05 };
+
+  /**
+   * Ausgewogenes Deck aus dem Bestand (t402, 0.728): Typ-Mischung nach DECK.mix, innerhalb eines Typs die
+   * stärksten Karten zuerst (Kartenwert), beste Karten bis zum Kopienlimit (als Fähnrich Bronze bis 3,
+   * danach höchstens 1 Kopie je Karte, damit das Deck breiter wird).
+   * Freigeschaltete Silber- und Goldkarten bekommen feste Plätze (AUTO_SHARE), damit sie nicht von billigen
+   * Bronze-Karten verdrängt werden. Mindestens ein Drittel des Decks kostet höchstens 2 AP (Kurve).
+   * Vorher (bis 0.726): günstigste Karten zuerst, dadurch auf allen Rängen nur Bronze.
    * @returns {string[]}
    */
   function autoDeck(catalog, ids, size) {
     var byId = byIdMap(catalog);
-    var pool = ids.map(function (id) { return byId[id]; }).filter(Boolean).sort(byScore);
+    // Fähnrich (nur die 10 Startkarten): bis zu 3 Kopien; danach höchstens 2, damit einzelne starke Karten
+    // das Deck nicht dominieren.
+    autoCopyCap = ids.length <= START_CARDS ? DECK.maxCopies : AUTO_MAX_COPIES;
+    // Reicht der Bestand mit dieser Kopienzahl nicht für die Deckgröße (Oberfähnrich: 16 Karten, Deck 20),
+    // sind mehr Kopien erlaubt, bis zu den Deckregeln.
+    while (autoCopyCap < DECK.maxCopies && pool0(ids, byId) * autoCopyCap < size) autoCopyCap++;
+    var pool = ids.map(function (id) { return byId[id]; }).filter(Boolean).sort(byValue);
     var deck = [], cnt = {};
-    function fill(list, want) {
-      var added = 0, progress = true;
-      while (added < want && deck.length < size && progress) {
-        progress = false;
-        for (var i = 0; i < list.length && added < want && deck.length < size; i++) {
-          var c = list[i];
-          if ((cnt[c.id] || 0) >= copyLimit(c)) continue;
-          cnt[c.id] = (cnt[c.id] || 0) + 1; deck.push(c.id); added++; progress = true;
-        }
+    function add(c) { cnt[c.id] = (cnt[c.id] || 0) + 1; deck.push(c.id); }
+    function copiesOf(c) {
+      var nm = String(c.name || c.id).trim().toLowerCase(), n = 0;
+      deck.forEach(function (id) { var o = byId[id]; if (id === c.id || (o && String(o.name || o.id).trim().toLowerCase() === nm)) n++; });
+      return n;
+    }
+    function canTake(c) { return copiesOf(c) < autoCopyLimit(c); }
+    /** Beste Karten der Liste auffüllen: je Karte bis zum Limit, dann die nächste. */
+    function fillBest(list, want) {
+      var added = 0;
+      for (var i = 0; i < list.length && added < want && deck.length < size; i++) {
+        while (added < want && deck.length < size && canTake(list[i])) { add(list[i]); added++; }
+      }
+      return added;
+    }
+    function typeCount(t) { return deck.filter(function (id) { return byId[id].typ === t; }).length; }
+    // 1) Silber/Gold-Plätze, verteilt nach Typ-Mischung
+    ['gold', 'silver'].forEach(function (rar) {
+      var avail = pool.filter(function (c) { return rarity(c) === rar; });
+      if (!avail.length) return;
+      var want = Math.max(1, Math.round(size * AUTO_SHARE[rar]));
+      TYPES.forEach(function (t) {
+        var list = avail.filter(function (c) { return c.typ === t; });
+        if (list.length) fillBest(list, Math.round(want * DECK.mix[t]));
+      });
+      var have = deck.filter(function (id) { return rarity(byId[id]) === rar; }).length;
+      if (have < want) fillBest(avail, want - have);
+    });
+    // 2) Typ-Mischung mit den stärksten übrigen Karten; Silber/Gold nur bis zu ihrem Anteil, Rest Bronze
+    var rest = pool.filter(function (c) { return rarity(c) === 'bronze'; });
+    if (!rest.length) rest = pool;
+    TYPES.forEach(function (t) {
+      var want = Math.round(size * DECK.mix[t]) - typeCount(t);
+      if (want > 0) fillBest(rest.filter(function (c) { return c.typ === t; }), want);
+    });
+    fillBest(rest, size - deck.length);
+    fillBest(pool, size - deck.length);
+    // 3) Kurve: mindestens ein Drittel kostet höchstens 2 AP
+    var cheap = function () { return deck.filter(function (id) { return (Number(byId[id].ap) || 0) <= 2; }).length; };
+    var need = Math.ceil(size / 3), guard = 0;
+    while (cheap() < need && guard++ < size) {
+      var worst = -1;
+      deck.forEach(function (id, i) {
+        var c = byId[id];
+        if ((Number(c.ap) || 0) <= 2) return;
+        if (worst < 0 || deckValue(c) < deckValue(byId[deck[worst]])) worst = i;
+      });
+      if (worst < 0) break;
+      var out = byId[deck[worst]];
+      deck.splice(worst, 1); cnt[out.id]--;
+      var repl = pool.filter(function (c) { return (Number(c.ap) || 0) <= 2 && c.typ === out.typ && canTake(c); })[0] ||
+        pool.filter(function (c) { return (Number(c.ap) || 0) <= 2 && canTake(c); })[0];
+      if (!repl) { add(out); break; }
+      add(repl);
+    }
+    // 1b) Aufklärung: ist ein Aufklärer freigeschaltet, kommt er ins Deck (Startbestände haben genau einen).
+    var scouts = pool.filter(function (c) { return c.typ === 'Einheit' && /Aufkl/.test(String(c.klasse || '')); });
+    if (scouts.length && !deck.some(function (id) { return byId[id].typ === 'Einheit' && /Aufkl/.test(String(byId[id].klasse || '')); })) {
+      var units = deck.map(function (id, i) { return i; }).filter(function (i) { return byId[deck[i]].typ === 'Einheit' && rarity(byId[deck[i]]) === 'bronze'; });
+      if (units.length && canTake(scouts[0])) {
+        var wi = units.sort(function (a, b) { return deckValue(byId[deck[a]]) - deckValue(byId[deck[b]]); })[0];
+        cnt[deck[wi]]--; deck.splice(wi, 1); add(scouts[0]);
       }
     }
-    TYPES.forEach(function (t) { fill(pool.filter(function (c) { return c.typ === t; }), Math.round(size * DECK.mix[t])); });
-    fill(pool, size - deck.length);
     return deck;
   }
   /** Prüft ein angepasstes Feldzug-Deck gegen Bestand und Grenzen. */
@@ -693,6 +773,104 @@
   function isFree(st) { return st.rank >= MAX_RANK; }
   /** Gegnerstärke nach Rang: Fähnrich bis Tier 2, ab Major bis Tier 4, ab Generalmajor voll. */
   function tierCap(rank) { return rank < 3 ? 2 : rank < 6 ? 3 : rank < 10 ? 4 : 5; }
+  /**
+   * Gegnerdeck-Seltenheit nach Kampagnen-Rang (t402, 0.728): Anteil Silber und Gold im Gegnerdeck.
+   * Niedrige Ränge (Bronze-Bestand) treffen überwiegend auf Bronze, mittlere auf Bronze + Silber,
+   * hohe Ränge auf den vollen Pool inklusive Gold (bisheriges Verhalten).
+   */
+  /* Zusätzliche Abschwächung der Gegnerdecks je Spielernation und Rang (t402). */
+  var NATION_EASE = { Rothain: [0.30] };
+  var ENEMY_RARITY = [
+    { silver: 0.00, gold: 0.00, downgrade: 0.60 }, // 0 Fähnrich
+    { silver: 0.00, gold: 0.00, downgrade: 0.34 }, // 1 Oberfähnrich
+    { silver: 0.08, gold: 0.00, downgrade: 0.28 }, // 2 Leutnant
+    { silver: 0.12, gold: 0.00, downgrade: 0.24 }, // 3 Oberleutnant
+    { silver: 0.16, gold: 0.00, downgrade: 0.18 }, // 4 Hauptmann
+    { silver: 0.20, gold: 0.00, downgrade: 0.15 }, // 5 Stabshauptmann
+    { silver: 0.25, gold: 0.00, downgrade: 0.38 }, // 6 Major
+    { silver: 0.25, gold: 0.03, downgrade: 0.24 }, // 7 Oberstleutnant
+    { silver: 0.28, gold: 0.05, downgrade: 0.20 }, // 8 Oberst
+    { silver: 0.28, gold: 0.06, downgrade: 0.20 }, // 9 Brigadegeneral
+    { silver: 0.28, gold: 0.08, downgrade: 0.24 }, // 10 Generalmajor
+    { silver: 0.28, gold: 0.09, downgrade: 0.28 }, // 11 Generalleutnant
+    { silver: 1.00, gold: 1.00, downgrade: 0.30 }, // 12 General
+    { silver: 1.00, gold: 1.00, downgrade: 0.32 }, // 13 Generaloberst
+    { silver: 1.00, gold: 1.00, downgrade: 0.34 }, // 14 Feldmarschall
+    { silver: 1.00, gold: 1.00, downgrade: 0.36 }  // 15 Generalfeldmarschall
+  ];
+  function enemyRarity(rank) { return ENEMY_RARITY[Math.max(0, Math.min(MAX_RANK, rank | 0))]; }
+  /**
+   * Gegnerdecks eines Kampagnenlaufs an den Rang anpassen: zuerst wird ein rangabhängiger Anteil der
+   * stärksten Gegnerkarten durch schwächere Bronze derselben Gegnernation ersetzt (downgrade), danach werden
+   * Silber-/Goldkarten über dem erlaubten Anteil durch Bronze (bzw. Silber, wenn Bronze fehlt) ersetzt,
+   * möglichst gleichen Typs. Nur die Seltenheit zu senken reichte nicht: billige, effiziente Bronze machte
+   * die Gegner eher stärker. Deckgröße und Kopienlimits (auch namensgleich) bleiben erhalten.
+   */
+  function scaleEnemyDecks(catalog, run, rank, nation) {
+    var lim = enemyRarity(rank);
+    var extra = (NATION_EASE[nation] || [])[Math.max(0, Math.min(MAX_RANK, rank | 0))] || 0;
+    if (extra > 0) lim = { silver: lim.silver, gold: lim.gold, downgrade: Math.min(0.9, (lim.downgrade || 0) + extra) };
+    if (!run || !Array.isArray(run.nodes) || (lim.silver >= 1 && lim.gold >= 1 && !(lim.downgrade > 0))) return run;
+    var byId = byIdMap(catalog);
+    var nm = function (c) { return String((c && c.name) || (c && c.id) || '').trim().toLowerCase(); };
+    var weakness = function (c) {
+      if (c.typ === 'Einheit') return (Number(c.atk) || 0) + (Number(c.def) || 0) - 0.5 * (Number(c.ap) || 0);
+      return 2.5 - 0.3 * (Number(c.ap) || 0);
+    };
+    run.nodes.forEach(function (node) {
+      if (!node.enemy || !Array.isArray(node.enemy.cards)) return;
+      var deck = node.enemy.cards;
+      var size = deck.length;
+      var allow = { silver: Math.floor(size * lim.silver + 1e-9), gold: Math.floor(size * lim.gold + 1e-9) };
+      var pool = nationCards(catalog, node.enemy.nation).slice().sort(function (a, b) { return String(a.id).localeCompare(String(b.id)); });
+      // Ersatz: schwächere Bronze zuerst (Kampfwert, günstige Karten), damit das Gegnerdeck nicht durch billige,
+      // effiziente Bronze sogar stärker wird; Gleichstand über die ID.
+      pool.sort(function (a, b) { return (weakness(a) - weakness(b)) || String(a.id).localeCompare(String(b.id)); });
+      var fits = function (c) {
+        var nId = 0, nName = 0;
+        deck.forEach(function (id) { if (id === c.id) nId++; var o = byId[id]; if (o && nm(o) === nm(c)) nName++; });
+        var l = root.DC_deckCopyLimit ? root.DC_deckCopyLimit(c) : ({ gold: 1, silver: 2 }[rarity(c)] || 4);
+        return nId < l && nName < l;
+      };
+      var pick = function (typ, rars) {
+        for (var a = 0; a < rars.length; a++) {
+          var same = pool.filter(function (c) { return rarity(c) === rars[a] && c.typ === typ && fits(c); });
+          if (same.length) return same[0];
+          var any = pool.filter(function (c) { return rarity(c) === rars[a] && fits(c); });
+          if (any.length) return any[0];
+        }
+        return null;
+      };
+      var downgrade = lim.downgrade || 0;
+      if (downgrade > 0) {
+        // stärkste verbliebene Karten des Gegnerdecks durch schwächere Bronze ersetzen
+        var order = deck.map(function (id, k) { return k; }).filter(function (k) { return byId[deck[k]]; })
+          .sort(function (a, b) { return (weakness(byId[deck[b]]) - weakness(byId[deck[a]])) || a - b; });
+        var nDown = Math.round(size * downgrade);
+        for (var q = 0; q < nDown && q < order.length; q++) {
+          var kk = order[q], oldc = byId[deck[kk]];
+          deck[kk] = '__removed__';
+          var rp = pool.filter(function (c) { return rarity(c) === 'bronze' && c.typ === oldc.typ && fits(c) && weakness(c) < weakness(oldc); })[0] ||
+            pool.filter(function (c) { return rarity(c) === 'bronze' && fits(c) && weakness(c) < weakness(oldc); })[0];
+          deck[kk] = rp ? rp.id : oldc.id;
+        }
+      }
+      ['gold', 'silver'].forEach(function (rar) {
+        var idx = [];
+        deck.forEach(function (id, k) { if (byId[id] && rarity(byId[id]) === rar) idx.push(k); });
+        var extra = idx.length - allow[rar];
+        for (var e = 0; e < extra; e++) {
+          var k = idx[idx.length - 1 - e];
+          var old = byId[deck[k]];
+          deck[k] = '__removed__';
+          var rep = rar === 'gold' && allow.silver > deck.filter(function (id) { return byId[id] && rarity(byId[id]) === 'silver'; }).length
+            ? pick(old.typ, ['silver', 'bronze']) : pick(old.typ, ['bronze', 'silver']);
+          if (rep) deck[k] = rep.id; else deck[k] = old.id;
+        }
+      });
+    });
+    return run;
+  }
   /** Aktuelles Feldzug-Deck (angepasst, sonst automatisch). */
   function deckFor(catalog, st) {
     if (st.deck && checkDeck(catalog, st, st.deck).ok) return st.deck.slice();
@@ -713,6 +891,7 @@
     run.provinces = null;
     ensureRunProvinces(st);
     run.campaign = { rank: st.rank, rankId: rankOf(st).id, free: isFree(st) };
+    scaleEnemyDecks(catalog, run, st.rank, st.nation);
     st.run = run;
     st.booster = null;
     return run;
@@ -858,6 +1037,7 @@
     KEY: KEY, LEGACY_KEY: LEGACY_KEY, SAVE_VERSION: SAVE_VERSION, RANKS: RANKS, MAX_RANK: MAX_RANK, START_CARDS: START_CARDS,
     PER_RANK: PER_RANK, DECK: DECK, PLANS: PLANS,
     planFor: planFor, plan: plan, unlockedUpTo: unlockedUpTo, deckSize: deckSize, autoDeck: autoDeck, checkDeck: checkDeck,
+    ENEMY_RARITY: ENEMY_RARITY, enemyRarity: enemyRarity, scaleEnemyDecks: scaleEnemyDecks,
     emptyProfile: emptyProfile, begin: begin, state: state, rankOf: rankOf, isFree: isFree, tierCap: tierCap, deckFor: deckFor,
     startCampaign: startCampaign, recordResult: recordResult, chooseBooster: chooseBooster, closeRun: closeRun, abandon: abandon,
     setDeck: setDeck, bestRank: bestRank, territoryStatus: territoryStatus, canAttack: canAttack, attackable: attackable,
