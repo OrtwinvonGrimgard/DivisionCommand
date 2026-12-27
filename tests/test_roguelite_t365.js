@@ -230,7 +230,7 @@ function play(e, seed) {
   const eng = new w.DCEngine.Engine(C, { seed, rules: e.rules });
   eng.createMatch({ seed, mode: 'bot', name0: 'Spieler', name1: e.enemyName, deck0: e.deck0, deck1: e.deck1, doctrine0: e.doctrine0, doctrine1: e.doctrine1 });
   const fail = {}; let steps = 0, stuck = 0;
-  while (eng.state.winner == null && steps < 6000 && eng.state.turn <= 40) {
+  while (eng.state.winner == null && steps < 6000 && eng.state.turn <= 60) {
     const pend = eng.state.pending, pid = pend && typeof pend.player === 'number' ? pend.player : eng.state.active;
     Bot.useDefaults(); Bot.applyCfg(pid === 1 ? e.botCfg : { model: 'test' });
     let act; try { act = Bot.step(eng, pid, fail) || { type: 'END_TURN', player: pid }; } catch (x) { act = { type: 'END_TURN', player: pid }; }

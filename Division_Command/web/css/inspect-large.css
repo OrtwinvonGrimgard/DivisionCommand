@@ -19,3 +19,28 @@
 }
 /* Hover-Vorschau größer, blockiert nie Eingaben */
 #hoverzoom { width: min(600px, 70vh) !important; pointer-events: none !important; }
+
+/* v0.738: Niemandsland-Token anklickbar + Detailansicht (Werte, Effekte, Beziehungen) */
+#app .nml-row .slot.nml-cell { cursor: pointer; }
+#app .nml-row .slot.nml-cell:hover { outline: 2px solid rgba(226, 211, 162, .75); outline-offset: -2px; }
+#app .nml-row .slot.nml-cell:focus-visible { outline: 2px solid #f0d98a; outline-offset: -2px; }
+#inspect > .inspect-modal.nml-inspect {
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-areas: "info" "acts"; width: min(640px, 96vw); max-height: 92vh;
+  background: #14160f; border: 1px solid #5a5236; border-radius: 8px; overflow: hidden;
+}
+#inspect .nml-inspect-body { grid-area: info; overflow: auto; min-height: 0; padding: 14px 18px; }
+#inspect > .inspect-modal.nml-inspect > .acts { grid-area: acts; display: flex; justify-content: flex-end; padding: 8px 12px; }
+#inspect .nml-inspect-kicker { text-transform: uppercase; letter-spacing: .08em; color: #c9b98a; }
+#inspect .nml-inspect-token + .nml-inspect-token { border-top: 1px solid #3d3a28; margin-top: 14px; padding-top: 12px; }
+#inspect .nml-inspect-head { display: flex; gap: 14px; align-items: center; }
+#inspect .nml-inspect-art { width: 84px; height: 84px; object-fit: contain; flex: 0 0 auto; }
+#inspect .nml-inspect-hidden { display: flex; align-items: center; justify-content: center; font-size: 40px; color: #c9b98a; background: #0c0c0c; border-radius: 6px; }
+#inspect .nml-inspect-head h3 { margin: 0 0 4px; font-size: 22px; }
+#inspect .nml-inspect h4 { margin: 12px 0 4px; font-size: 15px; color: #e2d3a2; }
+#inspect .nml-inspect-values { display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; margin: 0; }
+#inspect .nml-inspect-values dt { color: #b9b39a; }
+#inspect .nml-inspect-values dd { margin: 0; }
+#inspect .nml-inspect ul { margin: 0; padding-left: 18px; }
+#inspect .nml-inspect li { margin: 2px 0; }
+@media (max-width: 520px) { #inspect .nml-inspect-art { width: 60px; height: 60px; } #inspect .nml-inspect-values { grid-template-columns: 1fr; } }

@@ -26,7 +26,7 @@ for (let g = 0; g < games; g++) {
   eng.createMatch({ seed: 1000 + g, mode: 'bot', name0: a, name1: b, deck0: d0.cards, deck1: d1.cards, doctrine0: d0.doctrines, doctrine1: d1.doctrines });
   const orig = eng.dispatch.bind(eng);
   let steps = 0, stuck = 0; const fail = {};
-  while (eng.state.winner == null && steps < 4000 && eng.state.turn <= 30) {
+  while (eng.state.winner == null && steps < 4000 && eng.state.turn <= 52) {
     const pend = eng.state.pending, pid = pend && typeof pend.player === 'number' ? pend.player : eng.state.active;
     let act; try { act = Bot.step(eng, pid, fail) || { type: 'END_TURN', player: pid }; } catch (e) { act = { type: 'END_TURN', player: pid }; }
     if (act.player == null) act.player = pid;

@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 0.738 Alpha – 27.12.2026
+
+Zuglimit von Zug 28 auf Zug 50 angehoben; Token im Niemandsland sind anklickbar und zeigen eine Detailansicht.
+
+- **Zuglimit 50:** `trophy_safety_vp_cap` 28 → 50 (`Division_Command/web/js/data/catalog.js`, `SAFETY_VP_CAP_TURN` in `Division_Command/web/js/engine/victory_trophy.js`). Ab Zug 50 entscheidet die Wertung (meiste SP, dann Brettanteil, sonst unentschieden). Das Sicherheitsnetz „keine Front“ ab Zug 26 bleibt unverändert. Hilfe und Regeln nennen jetzt Zug 50.
+- **Simulationsgrenzen angepasst:** Schleifen in `smoke_sim.js`, `fuzz_engine_invariants.mjs` (TURN_CAP 30 → 52), `test_botseq_t291.js`, `test_reskins_t255.js`, `test_doctrine_def_t298.js` (30 → 52) sowie `sim_nations_t298.js`, `sim_doctrines_t298.js`, `test_roguelite_t365.js` (40 → 60) laufen bis über das neue Zuglimit, damit Partien regulär enden.
+- **Token im Niemandsland anklicken:** Jedes belegte Niemandsland-Feld ist anklickbar (Zeiger-Cursor, Hover-/Fokus-Rahmen, Tastatur mit Enter/Leertaste). Die Detailansicht im Stil der großen Kartenansicht zeigt Bildmarke, Name, Seite (eigener/gegnerischer Token, von wem gelegt), Niemandsland-Seite und Feld, die aktuellen Werte (Ladungen, Restzüge, Schaden, Deckung, Lage offen/verdeckt, Token der anderen Schicht), die Effekte und die Beziehungen zu anderen Token, Einheitenarten, Schlüsselwörtern und Karten. Verdeckte gegnerische Hindernisse bleiben verborgen („Verdeckter Token“). Schließen per Klick außerhalb, Escape oder „Schließen“.
+- **Daten:** `DC_TOKEN_INSPECT` in `Division_Command/web/js/data/sets/types/tokens.js` beschreibt Effekte und Beziehungen aller zehn Token nach den Engine-Regeln.
+- **Tests:** neu `tests/test_turncap_tokeninspect_v0738.js` in `npm test` (Zuglimit 50, Detailangaben aller Token, UI-Anbindung); `tests/playwright_funcs_t283.mjs` prüft Klick, Inhalt und Schließen der Token-Detailansicht. Trophy-Test erwartet Zuglimit 50.
+- Offline-Cache `divcmd-alpha49x` → `divcmd-alpha49y` (Karten-Caches `divcmd-cards-3` und `divcmd-thumbs-3` unverändert).
+
 ## 0.736 Alpha – 27.12.2026
 
 Bot-KI auf 1.0-Gefechtsreife gehoben (Flügelspiel, Stellungswechsel, Reaktionsfenster, drei Schwierigkeitsstufen).

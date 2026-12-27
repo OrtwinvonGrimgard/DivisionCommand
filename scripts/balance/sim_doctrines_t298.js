@@ -47,7 +47,7 @@ for (const d of docs) {
       const eng = new w.DCEngine.Engine(w.DC_CATALOG, { seed });
       eng.createMatch({ seed, mode: 'bot', name0: n, name1: n, deck0: decks[0].slice(), deck1: decks[1].slice(), doctrine0: dd[0].slice(), doctrine1: dd[1].slice(), startPlayer: sp });
       let steps = 0, stuck = 0; const fail = {};
-      while (eng.state.winner == null && steps < 5000 && eng.state.turn <= 40) {
+      while (eng.state.winner == null && steps < 5000 && eng.state.turn <= 60) {
         const pend = eng.state.pending, pid = pend && typeof pend.player === 'number' ? pend.player : eng.state.active;
         let act; try { act = Bot.step(eng, pid, fail) || { type: 'END_TURN', player: pid }; } catch (e) { act = { type: 'END_TURN', player: pid }; }
         if (act.player == null) act.player = pid;

@@ -152,7 +152,7 @@ const lastEvents = (eng, n) => (eng.state.events || []).slice(-(n || 6)).map((e)
     const eng = new w.DCEngine.Engine(w.DC_CATALOG, { seed: 29800 + g });
     eng.createMatch({ seed: 29800 + g, mode: 'bot', name0: a, name1: b, deck0: d0.cards.slice(), deck1: d1.cards.slice(), doctrine0: d0.doktrinen.slice(), doctrine1: d1.doktrinen.slice() });
     let steps = 0, stuck = 0; const fail = {};
-    while (eng.state.winner == null && steps < 3000 && eng.state.turn <= 30) {
+    while (eng.state.winner == null && steps < 3000 && eng.state.turn <= 52) {
       const pend = eng.state.pending, pid = pend && typeof pend.player === 'number' ? pend.player : eng.state.active;
       let act; try { act = Bot.step(eng, pid, fail) || { type: 'END_TURN', player: pid }; } catch (e) { act = { type: 'END_TURN', player: pid }; }
       if (act.player == null) act.player = pid;

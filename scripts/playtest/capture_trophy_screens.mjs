@@ -183,7 +183,7 @@ function reasonLabel(raw) {
   const reasonRaw = String(raw || '');
   if (/Siegpunkte|Trophy/i.test(reasonRaw)) return 'Siegpunkte';
   if (/Keine Front/i.test(reasonRaw)) return 'Sicherheitsnetz — keine Front';
-  if (/Zuglimit/i.test(reasonRaw)) return 'Zug 28 Wertung';
+  if (/Zuglimit/i.test(reasonRaw)) return 'Zuglimit Wertung';
   if (/Aufgabe/i.test(reasonRaw)) return 'Aufgabe';
   if (/Frieden|unentschieden/i.test(reasonRaw)) return 'Weißer Frieden';
   if (/timeout-SP/i.test(reasonRaw)) return 'Zeitlimit (SP)';

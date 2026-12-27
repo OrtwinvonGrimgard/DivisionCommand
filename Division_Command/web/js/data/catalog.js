@@ -117,7 +117,7 @@ window.DC_CATALOG = window.DC_CATALOG || {
     "trophy_vp_to_win": 10,
     "trophy_elite_vp": 2,
     "trophy_safety_empty_from": 26,
-    "trophy_safety_vp_cap": 28,
+    "trophy_safety_vp_cap": 50,
     "trophy_durchbruch_max_claims": 3,
     "trophy_durchbruch_cooldown": 2,
     "trophy_doctrine_need_scale": 0.65

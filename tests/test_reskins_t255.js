@@ -151,7 +151,7 @@ const ok = (m) => { n += 1; console.log('  ok ' + m); };
     const eng = new w.DCEngine.Engine(w.DC_CATALOG, { seed: 40 + k });
     eng.createMatch({ seed: 40 + k, mode: 'hotseat', startPlayer: 0, deck0: D[a].cards.slice(), deck1: D[b].cards.slice(), doctrine0: D[a].doktrinen.slice(), doctrine1: D[b].doktrinen.slice(), name0: a, name1: b });
     let steps = 0;
-    while (eng.state.winner == null && steps < 6000 && eng.state.turn <= 30) {
+    while (eng.state.winner == null && steps < 6000 && eng.state.turn <= 52) {
       const pid = eng.state.pending ? eng.state.pending.player : eng.state.active;
       const act = Bot.step(eng, pid, {});
       const r = eng.dispatch(act);

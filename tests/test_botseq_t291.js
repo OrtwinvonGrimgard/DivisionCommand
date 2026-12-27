@@ -68,7 +68,7 @@ function playStepwise(g) {
   eng.createMatch({ seed: 7100 + g, mode: 'bot', name0: a, name1: b, deck0: d0.cards, deck1: d1.cards, doctrine0: d0.doctrines, doctrine1: d1.doctrines });
   rs = 4000 + g;
   const h = crypto.createHash('sha1'); const fail = {}; let steps = 0;
-  while (eng.state.winner == null && steps < 4000 && eng.state.turn <= 30) {
+  while (eng.state.winner == null && steps < 4000 && eng.state.turn <= 52) {
     const pend = eng.state.pending, pid = pend && typeof pend.player === 'number' ? pend.player : eng.state.active;
     const act = S.nextAction(eng, pid, Bot, fail);
     assert.equal(typeof act, 'object'); assert.equal(act.player, pid, 'Aktion trägt den Sitz');

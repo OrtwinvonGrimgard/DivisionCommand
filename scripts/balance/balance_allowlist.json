@@ -1,4 +1,17 @@
 {
  "_doc": "t300: Bekannte Ausreißer des Balance-Gates (docs/balance/BALANCE_GATE.md). Ein Eintrag macht aus einem Fehler eine Warnung, solange der Wert in min–max bleibt (Quote 0..1; im Modus quick um 2 SE erweitert). Befristete Duldung mit Grund und Ziel, keine Lösung.",
- "entries": []
+ "entries": [
+  {
+   "kind": "nation",
+   "id": "Merovan",
+   "modes": [
+    "starter"
+   ],
+   "min": 0.32,
+   "max": 0.6,
+   "reason": "v0.738: Zuglimit 28 → 50. Mit dem längeren Zuglimit fallen die ohnehin schwachen Starterdecks zurück; Merovan-Starter von 40,0 % (Zuglimit 28, gleiche Seeds) auf 34,5 % (Zuglimit 50).",
+   "target": "Eigene Balance-Runde für das Zuglimit 50: Merovan-Starter (sowie Orthea 36,9 % und Vesper 37,6 %) wieder Richtung 40–50 % bringen",
+   "since": "v0.738: Starter 34,5 %"
+  }
+ ]
 }

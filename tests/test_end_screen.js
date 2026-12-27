@@ -8,7 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { setup } = require('./test_audio_actions.js');
 const WEB = path.join(__dirname, '../Division_Command/web');
-const reasons = ['5 Siegpunkte', 'Trophy: Bollwerk', 'Sicherheitsnetz — Keine Front', 'Zuglimit 28 Wertung', 'Aufgabe', 'timeout-SP', 'timeout-Brett'];
+const reasons = ['5 Siegpunkte', 'Trophy: Bollwerk', 'Sicherheitsnetz — Keine Front', 'Zuglimit 50 Wertung', 'Aufgabe', 'timeout-SP', 'timeout-Brett'];
 let checked = 0;
 for (const reason of reasons) {
   for (const [mode, you, winner, expected] of [

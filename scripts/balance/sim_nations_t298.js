@@ -58,7 +58,7 @@ for (const a of nations) for (const b of nations) {
     apFirst.push(eng.state.players[sp].ap);
     const played = [new Set(), new Set()], inDeck = [new Set(d0.cards), new Set(d1.cards)];
     let steps = 0, stuck = 0; const fail = {};
-    while (eng.state.winner == null && steps < 5000 && eng.state.turn <= 40) {
+    while (eng.state.winner == null && steps < 5000 && eng.state.turn <= 60) {
       const pend = eng.state.pending, pid = pend && typeof pend.player === 'number' ? pend.player : eng.state.active;
       let act; try { act = Bot.step(eng, pid, fail) || { type: 'END_TURN', player: pid }; } catch (e) { act = { type: 'END_TURN', player: pid }; }
       if (act.player == null) act.player = pid;

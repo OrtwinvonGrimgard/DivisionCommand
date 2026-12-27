@@ -199,7 +199,7 @@ function put(eng, pid, cardId, section, row) {
 // Trophy knobs defaults (candidate K)
 {
   assert(DC_CATALOG.rules.trophy_safety_empty_from === 26, 'safety empty 26');
-  assert(DC_CATALOG.rules.trophy_safety_vp_cap === 28, 'safety cap 28');
+  assert(DC_CATALOG.rules.trophy_safety_vp_cap === 50, 'safety cap 50');
   assert(DC_CATALOG.rules.trophy_durchbruch_max_claims === 3, 'db max 3');
   assert(DC_CATALOG.rules.trophy_doctrine_need_scale === 0.65, 'dok scale 0.65');
   const eng = makeTrophy(['dc_dok_abnutzung', 'dc_dok_sturmangriff']);

@@ -205,8 +205,8 @@ function playMatch(seed, mode) {
 
   const fail = {};
   let steps = 0, stuck = 0;
-  const MAX = 4000; // Schrittobergrenze; Partien enden regulär spätestens bei Zuglimit 28
-  const TURN_CAP = 30;
+  const MAX = 4000; // Schrittobergrenze; Partien enden regulär spätestens bei Zuglimit 50
+  const TURN_CAP = 52; // v0.738: Zuglimit 50
   const errors = [];
   let lastPending = null, pendingStuck = 0;
 

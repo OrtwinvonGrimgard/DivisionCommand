@@ -2,7 +2,7 @@
 /**
  * t283: Funktionsdurchgang für Modi, die andere Browser-Tests nicht abdecken:
  * Hotseat (Start, Mulligan, Zugwechsel über mehrere Züge), Aufgeben → Endbildschirm (Rückblick),
- * Deckbau-Erzwingung 60 + 2 im Browser (DC_checkDeckForMatch), Versionsanzeige 0.736.
+ * Deckbau-Erzwingung 60 + 2 im Browser (DC_checkDeckForMatch), Versionsanzeige 0.738.
  * Aufruf: npm run funcs-play   Umgebung: DC_FN_PORT, DC_FN_OUT. Exit-Code 1 bei Fehler; Bericht <OUT>/funcs_report.json
  */
 import { chromium } from 'playwright';
@@ -68,8 +68,8 @@ async function main() {
   // Version
   try {
     const v = await page.evaluate(() => ({ v: window.DC_VERSION, t: document.title, d: (document.getElementById('dc-version') || {}).textContent }));
-    if (v.v !== '0.736' || !/0\.736/.test(v.t)) throw new Error(JSON.stringify(v));
-    ok('version 0.736 (' + v.t + ')');
+    if (v.v !== '0.738' || !/0\.738/.test(v.t)) throw new Error(JSON.stringify(v));
+    ok('version 0.738 (' + v.t + ')');
   } catch (e) { fail('version', e); }
   // Deckbau-Erzwingung 60 + 2 (Browser-Katalog)
   try {
@@ -112,6 +112,62 @@ async function main() {
     if (seen.size < 2 || st.turn < 4) throw new Error('Zugwechsel ' + JSON.stringify({ seen: [...seen], st }));
     ok('Hotseat-Zugwechsel beide Seiten, Zug ' + st.turn);
     await shot(page, 'fn_hotseat_turn');
+    // v0.738: Token im Niemandsland anklicken → Detailansicht (Werte, Effekte, Beziehungen)
+    try {
+      const placed = await page.evaluate(() => {
+        const e = dcGetEngine();
+        const inf = e.catalog ? null : null;
+        const unitId = (window.DC_CATALOG.cards.find((c) => c.typ === 'Einheit') || {}).id;
+        [0, 1].forEach((pid) => { if (!e.player(pid).front.L[0]) e.player(pid).front.L[0] = e.instFromId(unitId, pid); if (!e.player(pid).front.C[1]) e.player(pid).front.C[1] = e.instFromId(unitId, pid); });
+        const vw = window.dcViewer === 1 ? 1 : 0, fo = 1 - vw; // Hotseat: Blick des aktiven Spielers (Münzwurf)
+        const mine = e.placeNml(e.player(vw), 'L', 0, 'ground', e._makeNmlToken('dc_tok_minenfeld', vw, { facedown: true }));
+        mine.flags.charges = 1;
+        e.placeNml(e.player(vw), 'L', 0, 'air', e._makeNmlToken('dc_tok_giftgas', fo));
+        e.placeNml(e.player(fo), 'C', 1, 'ground', e._makeNmlToken('dc_tok_stacheldraht', fo));
+        const hid = e.placeNml(e.player(fo), 'R', 2, 'ground', e._makeNmlToken('dc_tok_minenfeld', fo, { facedown: true }));
+        window.dcRender();
+        return { mine: mine.uid, hid: hid.uid, cap: e._trophySafetyVpCap() };
+      });
+      if (placed.cap !== 50) throw new Error('Zuglimit im Browser ' + placed.cap);
+      await sleep(300);
+      const cells = await page.locator('#my-nml .slot.nml-cell, #enemy-nml .slot.nml-cell').count();
+      if (cells < 3) throw new Error('Niemandsland-Token nicht gerendert: ' + cells);
+      const cursor = await page.locator('#my-nml .slot.nml-cell').first().evaluate((el) => getComputedStyle(el).cursor + '|' + el.getAttribute('role') + '|' + el.getAttribute('tabindex'));
+      if (cursor !== 'pointer|button|0') throw new Error('Token nicht als Knopf/Zeiger: ' + cursor);
+      const readInspect = () => page.evaluate(() => { const b = document.getElementById('inspect'); return { open: !!b && b.style.display === 'flex', text: b ? b.innerText.replace(/\s+/g, ' ') : '', tokens: b ? b.querySelectorAll('.nml-inspect-token').length : 0 }; });
+      await page.locator('#my-nml .slot.nml-cell[data-section="L"][data-row="0"]').click();
+      await sleep(250);
+      let v = await readInspect();
+      if (!v.open || v.tokens !== 2) throw new Error('Detailansicht nicht offen: ' + JSON.stringify(v).slice(0, 300));
+      for (const need of ['Minenfeld', 'Giftgas', 'Werte', 'Effekte', 'Beziehungen', 'Ladungen', '1 von 2', 'Gasschutz', 'Eigenes Niemandsland']) if (!v.text.includes(need)) throw new Error('Detailansicht ohne „' + need + '“: ' + v.text.slice(0, 400));
+      await shot(page, 'fn_nml_token_inspect');
+      await page.keyboard.press('Escape'); await sleep(200);
+      v = await readInspect();
+      if (v.open) throw new Error('Escape schließt die Token-Detailansicht nicht');
+      // Klick außerhalb schließt
+      await page.locator('#my-nml .slot.nml-cell[data-section="L"][data-row="0"]').click(); await sleep(200);
+      await page.mouse.click(5, 5); await sleep(200);
+      v = await readInspect();
+      if (v.open) throw new Error('Klick außerhalb schließt die Token-Detailansicht nicht');
+      // Gegnerisches Feld + Tastatur
+      const foe = page.locator('#enemy-nml .slot.nml-cell[data-section="C"][data-row="1"]');
+      await foe.focus(); await page.keyboard.press('Enter'); await sleep(200);
+      v = await readInspect();
+      if (!v.open || !v.text.includes('Stacheldraht') || !v.text.includes('Gegnerisches Niemandsland') || !v.text.includes('3 von 3')) throw new Error('Tastatur/Gegner-Token: ' + JSON.stringify(v).slice(0, 300));
+      await page.locator('#inspect [data-act="close"]').click(); await sleep(200);
+      v = await readInspect();
+      if (v.open) throw new Error('Schließen-Knopf schließt nicht');
+      // Verdecktes gegnerisches Hindernis bleibt verborgen
+      {
+        await page.locator('#enemy-nml .slot.nml-cell[data-section="R"][data-row="2"]').click(); await sleep(200);
+        v = await readInspect();
+        if (!v.open || !v.text.includes('Verdeckter Token') || (await page.evaluate(() => [...document.querySelectorAll('#inspect .nml-inspect-token h3')].some((h) => /Minenfeld|Scheinmine/.test(h.textContent))))) throw new Error('Verdecktes Hindernis verraten: ' + v.text.slice(0, 300));
+        await page.keyboard.press('Escape'); await sleep(200);
+      }
+      const pend = await page.evaluate(() => !!dcGetEngine().state.pending);
+      if (pend) throw new Error('Token-Klick hat eine Auswahl geöffnet');
+      ok('Niemandsland-Token anklickbar: Detailansicht mit Werten, Effekten, Beziehungen; Schließen per Escape, Außenklick, Knopf; Tastatur');
+    } catch (e) { fail('nml-token-inspect', e); await shot(page, 'fn_nml_fail').catch(() => {}); }
     // Aufgeben → Endbildschirm
     await page.evaluate(() => { const m = document.getElementById('hud-more'); if (m && m.tagName === 'DETAILS') m.open = true; });
     page.once('dialog', (d) => d.accept());

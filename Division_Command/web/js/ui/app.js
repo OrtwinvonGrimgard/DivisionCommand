@@ -219,7 +219,7 @@
   }
   function nmlBadge(v) { return v.badge ? '<span class="nml-badge">' + escapeHtml(v.badge) + '</span>' : ''; }
   /** Ein Niemandsland-Feld: Boden-Token als Basis, Luft-Token halbtransparent darüber. */
-  function nmlSlotHtml(cell, meId) {
+  function nmlSlotHtml(cell, meId, ownerId, section, row) {
     var g = cell && cell.ground, a = cell && cell.air;
     if (!g && !a) return '<div class="slot empty"></div>';
     var gv = g ? nmlTokenView(g, meId) : null;
@@ -232,10 +232,178 @@
     }
     var over = av ? '<div class="nml-air nml-' + av.type + '">' + nmlIcon(av.art, av.type) + nmlBadge(av) + '</div>' : '';
     var names = [gv, av].filter(Boolean);
-    return '<div class="slot filled nml-cell' + (gv && gv.hidden && !av ? ' facedown' : '') + '" data-uid="' + (g || a).uid + '" title="' +
-      escapeHtml(names.map(function (v) { return v.title; }).join(' | ')) + '">' + base + over +
+    /* v0.738: Token im Niemandsland anklicken → Detailansicht (Werte, Effekte, Beziehungen). */
+    var label = names.map(function (v) { return v.name; }).join(' · ');
+    return '<div class="slot filled nml-cell' + (gv && gv.hidden && !av ? ' facedown' : '') + '" data-uid="' + (g || a).uid + '"' +
+      ' data-nml-owner="' + ownerId + '" data-section="' + (section || '') + '" data-row="' + (row == null ? '' : row) + '"' +
+      ' role="button" tabindex="0" aria-label="' + escapeHtml(label + ' – Details anzeigen') + '" title="' +
+      escapeHtml(names.map(function (v) { return v.title; }).join(' | ') + ' (Klick: Details)') + '">' + base + over +
       '<div class="unit-name">' + escapeHtml(names.map(function (v) { return v.name; }).join(' · ')) + '</div></div>';
   }
+  /* v0.738: Detailansicht eines Niemandsland-Tokens (Werte, Effekte, Beziehungen). */
+  var nmlInspectBound = false;
+  var SEC_NAMES = { L: 'Links (L)', C: 'Mitte (C)', R: 'Rechts (R)' };
+  function nmlTokenKey(tok, hidden) {
+    var f = tok.flags || {};
+    if (hidden) return '';
+    if (f.decoy) return 'scheinmine';
+    return String(f.type || '');
+  }
+  function nmlTokenArtSrc(tok, key) {
+    if (key === 'scheinmine' && engine.byId.dc_tok_scheinmine && engine.byId.dc_tok_scheinmine.image) return 'assets/cards/' + engine.byId.dc_tok_scheinmine.image;
+    if (tok.image && key === 'nebel') {
+      var im = String(tok.image);
+      return im.indexOf('/') >= 0 ? 'assets/cards/' + im : 'assets/cards/' + im;
+    }
+    var d = engine.byId['dc_tok_' + key];
+    return d && d.image ? 'assets/cards/' + d.image : '';
+  }
+  function nmlInspectEntry(tok, layer, viewer, ownerId, section, row) {
+    var f = tok.flags || {};
+    var hidden = !!(tok.facedown && f.by !== viewer);
+    var key = nmlTokenKey(tok, hidden);
+    var meta = (window.DC_TOKEN_INSPECT || {})[key] || null;
+    var ownerP = engine.player(ownerId);
+    var unit = ownerP && ownerP.front[section] ? ownerP.front[section][row] : null;
+    var unitName = !unit ? 'leeres Feld' : (unit.facedown && ownerId !== viewer ? 'verdeckte Einheit' : ((engine.defOf(unit) || {}).name || 'Einheit'));
+    var sideTxt = ownerId === viewer ? 'Eigenes Niemandsland' : 'Gegnerisches Niemandsland';
+    var where = sideTxt + ' · Abschnitt ' + (SEC_NAMES[section] || section) + ', Feld ' + (Number(row) + 1) + ' · vor ' + unitName;
+    var layerTxt = layer === 'air' ? 'Luft' : 'Boden';
+    if (hidden) {
+      return {
+        uid: tok.uid, hidden: true, name: 'Verdeckter Token', art: '', layer: layerTxt, where: where,
+        side: 'Unbekannt (verdeckt gelegt)',
+        values: [['Lage', 'Verdeckt'], ['Schicht', layerTxt]],
+        effects: ['Dieses Hindernis wurde verdeckt gelegt. Art und Werte bleiben verborgen, bis es aufgedeckt oder ausgelöst wird (z. B. durch einen direkten Bodenangriff).'],
+        relations: ['Verdeckte Boden-Hindernisse sind entweder ein Minenfeld oder eine Scheinmine.']
+      };
+    }
+    var def = engine.byId['dc_tok_' + key] || {};
+    var by = f.by;
+    var byTxt = by == null ? 'Unbekannt' : (by === viewer ? 'Von dir gelegt' : 'Vom Gegner gelegt');
+    var side = (by == null ? '' : (by === viewer ? 'Eigener Token' : 'Gegnerischer Token'));
+    var values = [];
+    values.push(['Schicht', layerTxt]);
+    values.push(['Lage', tok.facedown ? 'Verdeckt (für dich sichtbar)' : 'Offen']);
+    if (f.charges != null && !f.decoy) {
+      var base = (def.nml && def.nml.charges != null) ? def.nml.charges : null;
+      values.push(['Ladungen', f.charges + (base != null ? ' von ' + base : '')]);
+    }
+    if (f.turns != null) {
+      var bt = (def.nml && def.nml.turns != null) ? def.nml.turns : null;
+      values.push(['Restliche Züge', f.turns + (bt != null && bt !== f.turns ? ' von ' + bt : (bt != null ? ' von ' + bt : '')) + ' (Züge des Feldbesitzers)']);
+    }
+    if (key === 'minenfeld') {
+      var bonus = 0;
+      try { bonus = engine._fortValueBonus ? engine._fortValueBonus(ownerP) : 0; } catch (eB) { bonus = 0; }
+      var dmg = 3 + bonus;
+      try { var fx = (def.effects || []).find(function (x) { return x.code === 'MINE_TOKEN'; }); if (fx && fx.param && fx.param.dmg != null) dmg = Number(fx.param.dmg) + bonus; } catch (eD) { /* Grundwert 3 */ }
+      values.push(['Schaden am Angreifer', dmg + (bonus ? ' (3 + ' + bonus + ' Bollwerk)' : '')]);
+    }
+    if (key === 'panzersperre') { values.push(['Fahrzeuge hindurch', '+1 AP, −2 ATK']); values.push(['Deckung', 'ja']); }
+    if (key === 'krater') { values.push(['Deckung', f.grantsCover ? 'ja' : 'nein']); values.push(['Infanterie gegen Steilfeuer', '+1 DEF']); }
+    if (key === 'stacheldraht') { values.push(['Infanterie hindurch', '+1 AP']); }
+    if (key === 'giftgas') { values.push(['Wirkung je Zugbeginn', '1 Schaden (nicht verhinderbar), −1 ATK']); }
+    if (key === 'leuchtmunition') { values.push(['Eigenes Steilfeuer', '+1 Schaden']); }
+    if (f.charges == null && f.turns == null && !f.decoy) values.push(['Dauer', 'Bis zum Räumen oder Ersetzen']);
+    if (f.decoy) values.push(['Wirkung', 'Keine (Attrappe)']);
+    var src = f.srcCard;
+    if (src && f.by === viewer) {
+      var sd = null; try { sd = engine.defOf(src); } catch (eS) { sd = null; }
+      if (sd && sd.name) values.push(['Gelegt mit', sd.name]);
+    }
+    var other = null;
+    try {
+      var cell = ownerP.nml[section][row];
+      var o = layer === 'air' ? cell.ground : cell.air;
+      if (o) {
+        var oh = !!(o.facedown && o.flags && o.flags.by !== viewer);
+        other = oh ? 'Verdeckter Token' : (o.flags && o.flags.decoy ? 'Scheinmine' : ((engine.defOf(o) || {}).name || 'Token'));
+      }
+    } catch (eO) { other = null; }
+    if (other) values.push([layer === 'air' ? 'Boden darunter' : 'Luft darüber', other]);
+    return {
+      uid: tok.uid, hidden: false, name: def.name || key, art: nmlTokenArtSrc(tok, key), layer: layerTxt, where: where,
+      side: side + (side ? ' · ' : '') + byTxt, text: def.text || '',
+      values: values,
+      effects: (meta && meta.effects) || [def.text || ''],
+      relations: (meta && meta.relations) || []
+    };
+  }
+  function nmlInspectEntries(ownerId, section, row) {
+    var viewer = mode === 'hotseat' ? engine.state.active : you;
+    var p = engine.player(ownerId);
+    var cell = p && p.nml && p.nml[section] ? p.nml[section][row] : null;
+    if (!cell) return [];
+    var out = [];
+    if (cell.ground) out.push(nmlInspectEntry(cell.ground, 'ground', viewer, ownerId, section, row));
+    if (cell.air) out.push(nmlInspectEntry(cell.air, 'air', viewer, ownerId, section, row));
+    return out;
+  }
+  function nmlEntryHtml(e) {
+    var art = e.art ? '<img class="nml-inspect-art" draggable="false" alt="" src="' + escapeHtml(e.art) + '">' : '<div class="nml-inspect-art nml-inspect-hidden" aria-hidden="true">?</div>';
+    return '<section class="nml-inspect-token" data-token-uid="' + escapeHtml(String(e.uid)) + '">' +
+      '<div class="nml-inspect-head">' + art + '<div><h3>' + escapeHtml(e.name) + '</h3>' +
+      '<div class="tiny nml-inspect-side">' + escapeHtml('Token · ' + e.layer + (e.side ? ' · ' + e.side : '')) + '</div>' +
+      '<div class="tiny nml-inspect-where">' + escapeHtml(e.where) + '</div></div></div>' +
+      (e.text ? '<p class="nml-inspect-text">' + escapeHtml(e.text) + '</p>' : '') +
+      '<h4>Werte</h4><dl class="nml-inspect-values">' + e.values.map(function (v) { return '<dt>' + escapeHtml(v[0]) + '</dt><dd>' + escapeHtml(String(v[1])) + '</dd>'; }).join('') + '</dl>' +
+      '<h4>Effekte</h4><ul class="nml-inspect-effects">' + e.effects.map(function (x) { return '<li>' + escapeHtml(x) + '</li>'; }).join('') + '</ul>' +
+      '<h4>Beziehungen</h4><ul class="nml-inspect-relations">' + (e.relations.length ? e.relations.map(function (x) { return '<li>' + escapeHtml(x) + '</li>'; }).join('') : '<li>Keine besonderen Beziehungen.</li>') + '</ul>' +
+      '</section>';
+  }
+  function openNmlInspect(ownerId, section, row) {
+    if (!engine || !engine.state) return false;
+    var entries = nmlInspectEntries(ownerId, section, row);
+    if (!entries.length) return false;
+    var key = 'nml:' + ownerId + ':' + section + ':' + row;
+    var box = document.getElementById('inspect');
+    /* Kein Umschalten bei erneutem Klick: Enter/Leertaste auf dem Feld erzeugt zusätzlich einen Klick, der die Ansicht sonst sofort wieder schließen würde. */
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'inspect';
+      box.className = 'overlay';
+      document.body.appendChild(box);
+    }
+    box.innerHTML = '<div class="inspect-modal nml-inspect" role="dialog" aria-modal="true" aria-label="Niemandsland-Token">' +
+      '<div class="info nml-inspect-body"><div class="tiny nml-inspect-kicker">Niemandsland</div>' + entries.map(nmlEntryHtml).join('') + '</div>' +
+      '<div class="acts"><button type="button" class="primary" data-act="close">Schließen</button></div></div>';
+    box.style.display = 'flex';
+    box.classList.remove('over-dialog');
+    box.setAttribute('data-uid', key);
+    box.onclick = function (ev) { if (ev.target === box) hideInspect(); };
+    box.querySelectorAll('[data-act]').forEach(function (btn) {
+      btn.onclick = function (ev) { ev.stopPropagation(); hideInspect(); };
+    });
+    /* Kein Autofokus auf „Schließen“: Sonst würde das Loslassen von Enter/Leertaste den Knopf auslösen und die Ansicht sofort wieder schließen. */
+    if (document.activeElement && document.activeElement.blur && document.activeElement !== document.body) { try { document.activeElement.blur(); } catch (eF) { /* optional */ } }
+    return true;
+  }
+  function bindNmlInspect() {
+    if (nmlInspectBound) return;
+    nmlInspectBound = true;
+    function cellOf(t) { return t && t.closest ? t.closest('#my-nml .slot.nml-cell, #enemy-nml .slot.nml-cell') : null; }
+    function openCell(cell) {
+      var owner = Number(cell.getAttribute('data-nml-owner'));
+      var sec = cell.getAttribute('data-section');
+      var row = Number(cell.getAttribute('data-row'));
+      if (!isFinite(owner) || !sec) return false;
+      hideHover();
+      return openNmlInspect(owner, sec, row);
+    }
+    document.addEventListener('click', function (ev) {
+      var cell = cellOf(ev.target);
+      if (!cell || document.body.classList.contains('dc-dragging')) return;
+      if (openCell(cell)) { ev.preventDefault(); ev.stopPropagation(); }
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Enter' && ev.key !== ' ' && ev.key !== 'Spacebar') return;
+      var cell = cellOf(ev.target);
+      if (!cell || ev.target !== cell) return;
+      if (openCell(cell)) { ev.preventDefault(); ev.stopPropagation(); }
+    });
+  }
+
   /**
    * HTML der Ausrüstung am Träger; leer, wenn der Feind verdeckt liegt.
    * @param {object} inst
@@ -722,7 +890,7 @@
       eventPlaying = false; eventFlying = false;
       var ov = $('#overlay');
       if (ov) ov.style.display = 'none';
-      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.736 Alpha');
+      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.738 Alpha');
       window.dcTimerHold = true;
       render();
       // t256: Münzwurf erst nach dem Einblend-Countdown zeigen. Vorher lag er unter dem
@@ -2086,6 +2254,7 @@
     return null;
   }
   function bindInspectGestures() {
+    bindNmlInspect();
     if (inspectGesturesBound) return;
     inspectGesturesBound = true;
     function openFromEvent(ev) {
@@ -3735,7 +3904,7 @@ document.querySelectorAll('#my-front .slot.empty, #my-support .slot.empty').forE
     function nmlHtml(p) {
       var order = [['L',0],['L',1],['L',2],['C',0],['C',1],['C',2],['R',0],['R',1],['R',2]];
       return order.map(function (pr) {
-        return nmlSlotHtml(p.nml && p.nml[pr[0]] ? p.nml[pr[0]][pr[1]] : null, me.id);
+        return nmlSlotHtml(p.nml && p.nml[pr[0]] ? p.nml[pr[0]][pr[1]] : null, me.id, p.id, pr[0], pr[1]);
       }).join('');
     }
     var en = document.getElementById('enemy-nml');
