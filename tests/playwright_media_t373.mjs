@@ -14,6 +14,7 @@
 import { chromium } from 'playwright';
 import { spawn, execFileSync } from 'child_process';
 import http from 'http';
+import os from 'os';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -34,15 +35,29 @@ try { oldSw = execFileSync('git', ['show', 'v0.692:Division_Command/web/sw.js'],
 let phase = oldSw ? 'old' : 'new';
 if (!oldSw) report.skip.push('Tag v0.692 nicht verfügbar – Update-Phase übersprungen');
 
-const srv = spawn('python3', [path.join(DC, 'server.py'), '--port', String(SPORT)], { cwd: DC, stdio: 'ignore' });
+/* v0.736: Schließt der Test die Seite (B1 → B2), sendet sie /api/quit; ohne neue Anfrage binnen 4 s beendet sich
+   server.py. Damit zwischen Schließen und Neuöffnen auf die Aktivierung des neuen SW gewartet werden kann,
+   läuft der Testserver mit DC_KEEP_ALIVE=1 (kein Selbstbeenden). Die Prüfungen bleiben unverändert. */
+const srv = spawn('python3', [path.join(DC, 'server.py'), '--port', String(SPORT)], { cwd: DC, stdio: 'ignore', env: { ...process.env, DC_KEEP_ALIVE: '1' } });
+/** v0.736: Laufende Proxy-Anfragen (inkl. der 30-ms-Verzögerung) mitzählen, damit zwischen B1 und B2
+ *  abgewartet bzw. abgebrochen werden kann, bis der alte SW keine Streams mehr über den Proxy hält. */
+const inflight = new Set();
 const proxy = http.createServer((req, res) => {
-  setTimeout(() => {
+  const it = { req, res, up: null, timer: null };
+  inflight.add(it);
+  const done = () => inflight.delete(it);
+  res.on('close', done);
+  res.on('finish', done);
+  it.timer = setTimeout(() => {
+    it.timer = null;
+    if (res.destroyed || res.writableEnded) { done(); return; }
     if (phase === 'old' && req.url.split('?')[0] === '/sw.js') {
       res.writeHead(200, { 'Content-Type': 'text/javascript', 'Cache-Control': 'no-store' });
       res.end(oldSw);
       return;
     }
     const up = http.request({ host: '127.0.0.1', port: SPORT, path: req.url, method: req.method, headers: req.headers }, (r) => { res.writeHead(r.statusCode, r.headers); r.pipe(res); });
+    it.up = up;
     up.on('error', () => { try { res.writeHead(502); res.end(); } catch (e) { /* schon gesendet */ } });
     req.pipe(up);
   }, DELAY);
@@ -140,6 +155,33 @@ async function tour(p, tag, lib) {
   }
 }
 
+/** Hält Audio/Video der Seite an und bricht ihre Ladevorgänge ab, damit der alte SW keine Medien mehr streamt
+ *  und der wartende neue SW aktivieren kann (Aktivierung wartet, bis der alte SW keine laufenden Anfragen mehr hat). */
+async function stopMedia(p) {
+  await p.evaluate(() => {
+    for (const m of document.querySelectorAll('audio, video')) {
+      try { m.pause(); m.removeAttribute('src'); m.querySelectorAll('source').forEach((s) => s.remove()); m.load(); } catch (e) { /* schon entladen */ }
+    }
+  }).catch(() => {});
+}
+
+/** Wartet, bis keine Proxy-Anfrage mehr läuft; bleiben Streams hängen, werden sie abgebrochen. */
+async function drainProxy(waitMs, abortMs) {
+  let t0 = Date.now();
+  while (inflight.size && Date.now() - t0 < waitMs) await sleep(200);
+  if (!inflight.size) return true;
+  for (const it of [...inflight]) {
+    if (it.timer) { clearTimeout(it.timer); it.timer = null; }
+    try { if (it.up) it.up.destroy(); } catch (e) { /* schon beendet */ }
+    try { it.res.destroy(); } catch (e) { /* schon beendet */ }
+    try { it.req.destroy(); } catch (e) { /* schon beendet */ }
+    inflight.delete(it);
+  }
+  t0 = Date.now();
+  while (inflight.size && Date.now() - t0 < abortMs) await sleep(200);
+  return inflight.size === 0;
+}
+
 async function swState(p) {
   return p.evaluate(async () => {
     const r = await navigator.serviceWorker.getRegistration();
@@ -147,13 +189,20 @@ async function swState(p) {
   });
 }
 
-let browser;
+let profileB = null;
+let profileC = null;
+const openContexts = new Set();
 try {
   await waitServer();
-  const opts = { headless: true, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] };
-  browser = await chromium.launch({ ...opts, channel: 'chrome' }).catch(() => chromium.launch(opts));
-  const mk = async () => {
-    const ctx = await browser.newContext({ viewport: { width: 1600, height: 900 } });
+  const opts = { headless: true, viewport: { width: 1600, height: 900 }, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] };
+  /* v0.736: Persistente Profile, damit Service-Worker-Registrierung und Cache Storage einen Browser-Neustart
+     zwischen B1 und B2 überstehen (wie beim Nutzer: Spiel/Browser schließen und neu öffnen). */
+  profileB = fs.mkdtempSync(path.join(os.tmpdir(), 'dc-media-t373-b-'));
+  profileC = fs.mkdtempSync(path.join(os.tmpdir(), 'dc-media-t373-c-'));
+  const mkPersistent = async (dir) => {
+    const ctx = await chromium.launchPersistentContext(dir, { ...opts, channel: 'chrome' }).catch(() => chromium.launchPersistentContext(dir, opts));
+    openContexts.add(ctx);
+    ctx.on('close', () => openContexts.delete(ctx));
     await ctx.addInitScript(() => {
       try {
         localStorage.setItem('dc_tutorial_done', '1');
@@ -163,11 +212,12 @@ try {
     });
     return ctx;
   };
+  const firstPage = async (ctx) => ctx.pages()[0] || await ctx.newPage();
 
   if (oldSw) {
     // A: alter Stand
-    const ctx = await mk();
-    let p = await ctx.newPage();
+    let ctx = await mkPersistent(profileB);
+    let p = await firstPage(ctx);
     let w = watch(p);
     await p.goto(BASE + '/', { waitUntil: 'commit', timeout: 120000 });
     await toTitle(p);
@@ -187,11 +237,35 @@ try {
     // Wie beim Nutzer: Spiel schließen und neu öffnen – dann übernimmt der neue SW.
     for (let i = 0; i < 60; i++) { const s = await swState(p); if (s.waiting || s.keys.includes('divcmd-alpha49x') && !s.keys.includes('divcmd-alpha49b')) break; await sleep(1000); }
     if (w.errors.length) fail('B1: Fehler ' + w.errors.slice(0, 3).join(' | '));
-    await p.close();
-    p = await ctx.newPage();
+    // v0.736: Der alte SW (v0.692) leitet große .wav/.mp4 über den Proxy und hält diese Streams auch nach dem
+    // Schließen der Seite noch offen (fetch/cache.put). Solange er dadurch läuft, bleibt der neue SW
+    // (divcmd-alpha49x) trotz skipWaiting() im Zustand "waiting: installed", und die nächste Seite hängt sich
+    // wieder an den alten SW. Deshalb: Medien anhalten, Seite schließen, restliche Proxy-Streams aus B1 abwarten
+    // bzw. abbrechen und erst B2 öffnen, wenn höchstens noch ein Service Worker läuft.
+    // v0.736: Nur die Seite zu schließen genügt nicht zuverlässig: Der alte SW (v0.692) kann noch Arbeit offen haben
+    // (z. B. ein nicht abgeschlossenes cache.put() großer .wav/.mp4 aus B1). Dann aktiviert Chromium den wartenden
+    // neuen SW (divcmd-alpha49x) trotz skipWaiting() nicht, und die nächste Seite hängt sich wieder an den alten SW.
+    // Deshalb wie bei einem echten Neustart den ganzen Browser-Kontext schließen und mit demselben persistenten
+    // Profil neu starten: Der alte SW wird dabei sauber beendet, Registrierung und Caches bleiben erhalten.
+    await stopMedia(p);
+    await ctx.close();
+    await drainProxy(10000, 5000);
+    await sleep(2000);
+    ctx = await mkPersistent(profileB);
+    p = await firstPage(ctx);
     w = watch(p);
     await p.goto(BASE + '/', { waitUntil: 'commit', timeout: 120000 });
-    for (let i = 0; i < 30; i++) { const s = await swState(p).catch(() => null); if (s && s.ctrl && !s.keys.includes('divcmd-alpha49b')) break; await sleep(1000); }
+    // Hat doch noch der alte SW die neue Seite übernommen, dessen Medienstreams anhalten und begrenzt auf die
+    // Aktivierung des neuen SW warten (divcmd-alpha49x aktiv, kein wartender SW, alte Caches entfernt).
+    // Aktiviert der neue SW nie, läuft die Schleife aus und die strenge B2-Prüfung unten schlägt fehl.
+    for (let i = 0; i < 45; i++) {
+      const s = await swState(p).catch(() => null);
+      if (s && s.ctrl && !s.waiting && !s.installing && s.keys.includes('divcmd-alpha49x') && !s.keys.some((k) => k.startsWith('divcmd-alpha49b'))) break;
+      if (s && s.keys.includes('divcmd-alpha49b')) await stopMedia(p);
+      await sleep(1000);
+    }
+    // Vor dem Neuladen Medien anhalten: streamt der alte SW noch, kann p.reload sonst bis zum Timeout hängen.
+    await stopMedia(p);
     w.media.length = 0;
     await p.reload({ waitUntil: 'commit', timeout: 120000 });
     const tB2 = await bgmReady(p, 60);
@@ -210,8 +284,8 @@ try {
 
   // C: frisch nur mit neuem SW
   phase = 'new';
-  const ctx = await mk();
-  const p = await ctx.newPage();
+  const ctx = await mkPersistent(profileC);
+  const p = await firstPage(ctx);
   const w = watch(p);
   await p.goto(BASE + '/', { waitUntil: 'commit', timeout: 120000 });
   const tC1 = await bgmReady(p, 60);
@@ -230,7 +304,8 @@ try {
 } catch (e) {
   fail('Ausnahme: ' + e.message.split('\n')[0]);
 } finally {
-  if (browser) await browser.close();
+  for (const c of [...openContexts]) await c.close().catch(() => {});
+  for (const d of [profileB, profileC].filter(Boolean)) { try { fs.rmSync(d, { recursive: true, force: true }); } catch (e) { /* schon entfernt */ } }
   proxy.close();
   srv.kill('SIGTERM');
 }
