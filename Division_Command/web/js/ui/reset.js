@@ -37,7 +37,8 @@
     dc_perf: 'Leistungsanzeige',
     dc_camera_prefs: 'Tischkamera',
     dc_bot_tempo: 'Bot-Tempo',
-    dc_bot_react: 'Reaktionsfenster im Bot-Zug'
+    dc_bot_react: 'Reaktionsfenster im Bot-Zug',
+    dc_bot_diff: 'Bot-Schwierigkeit'
   };
 
   /**

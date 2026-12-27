@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Division Command 0.734 Alpha</title>
+  <title>Division Command 0.736 Alpha</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#12140f">
   <link rel="stylesheet" href="css/app.css?v=t265">
@@ -48,7 +48,7 @@
   <template id="match-tpl">
   <div id="app">
     <header class="topbar">
-      <h1>DIVISION COMMAND <span class="ver">0.734 α</span></h1>
+      <h1>DIVISION COMMAND <span class="ver">0.736 α</span></h1>
       <div class="hud-center">
         <div class="hud-scn"><span id="hud-scn">Gefecht</span><span class="nowplay" id="nowplay"></span></div>
         <div class="meta" id="turnmeta">Lobby</div>
@@ -188,7 +188,7 @@
   <audio id="bgm" autoplay preload="auto" src="assets/audio/menue/Division%20Command%20(Remastered).wav"></audio>
   <audio id="bgm-battle" preload="auto"></audio>
   <div id="kick-veil"><p id="kick-msg">Viel Glück</p></div>
-  <div id="dc-version">Alpha 0.734</div>
+  <div id="dc-version">Alpha 0.736</div>
 
   <div id="title-root" class="boot-intro">
       <div class="title-world" id="title-world" aria-hidden="true">
@@ -201,7 +201,7 @@
       </div>
       <div class="title-brand">
         <img class="title-logo" src="assets/title-logo.png?v=6" alt="Division Command" width="1381" height="507">
-        <p class="sub ver-big" hidden>Alpha 0.734</p>
+        <p class="sub ver-big" hidden>Alpha 0.736</p>
       </div>
     <div class="title-panel" id="menu-panel">
       <div id="scr-boot" class="screen on splash">
@@ -301,7 +301,7 @@
 
       <div id="scr-library" class="screen">
         <h1 class="page-title">BIBLIOTHEK</h1>
-        <p class="tiny" id="lib-build">Stand 0.734</p>
+        <p class="tiny" id="lib-build">Stand 0.736</p>
         <p class="tiny lib-hint">Klick = große Ansicht · Doppelklick = eine Kopie ins Deck · im Deck: Doppelklick legt zurück. Kopien: Gold 1× · Silber 2× · Bronze 4× · 2 verschiedene Doktrinen.</p>
         <div class="lib-wrap">
           <div class="lib-main">
@@ -375,6 +375,13 @@
         <label>Name des Gegners <input id="opponent-name" maxlength="24" value="Test"></label>
         <label id="bot-deck-row">Deck des Bots
           <select id="deck-pick-bot"></select>
+        </label>
+        <label id="bot-diff-row">Schwierigkeit
+          <select id="bot-difficulty" data-bot-diff>
+            <option value="rekrut">Rekrut (Einsteiger)</option>
+            <option value="veteran" selected>Veteran (Standard)</option>
+            <option value="generalstab">Generalstab (Schwer)</option>
+          </select>
         </label>
         <label id="hotseat-row" style="display:none">Hotseat-Gegner (Benutzer)
           <select id="hotseat-user"></select>
@@ -491,6 +498,8 @@
           <p class="tiny">Schreibgeschwindigkeit passt sich der Pause an. 0 beim Flug = sofort am Ziel.</p>
           <label>Zugtimer <span id="v-timer">5:00</span>
             <input id="opt-timer" type="range" min="30" max="300" step="30" value="300"></label>
+          <label for="opt-bot-diff">Bot-Schwierigkeit
+            <select id="opt-bot-diff" data-bot-diff><option value="rekrut">Rekrut (Einsteiger)</option><option value="veteran" selected>Veteran (Standard)</option><option value="generalstab">Generalstab (Schwer)</option></select></label>
           <label for="opt-bot-tempo">Bot-Tempo
             <select id="opt-bot-tempo" data-bot-tempo><option value="slow">Langsam</option><option value="normal" selected>Normal</option><option value="fast">Schnell</option></select></label>
           <label for="opt-bot-react">Reaktionsfenster im Bot-Zug
@@ -557,7 +566,7 @@
             </div>
 <button type="button" data-hilfe="stand">Entwicklungsstand</button>
             <div class="hilfe-sub" data-for="stand">
-              <button type="button" data-jump="version">Version 0.734</button>
+              <button type="button" data-jump="version">Version 0.736</button>
               <button type="button" data-jump="stand-engine">Regeln & Engine</button>
               <button type="button" data-jump="karten">Karten & Grafik</button>
               <button type="button" data-jump="stand-bot">Bot & Balance</button>
@@ -805,7 +814,8 @@
 
             <article class="hilfe-page dossier" id="hilfe-stand">
               <p class="tiny">Stand 12.&nbsp;November&nbsp;2026, nachgezählt im Code auf <code>main</code> nach t270 (Analyse t265, Kartenreparatur t267, Balance und Eindeutigkeit t268, einheitliche Schrift t270, Analyse t271). Alle Zahlen stammen aus Katalog, Tests und Messdateien im Repo.</p>
-              <h2 id="version">Version 0.734 Alpha</h2>
+              <h2 id="version">Version 0.736 Alpha</h2>
+              <p>Gesetzte Version 0.736 (27.&nbsp;12.&nbsp;2026). Gegenüber 0.734: <b>Bot-KI ausgebaut.</b> Die KI bespielt jetzt alle drei Frontabschnitte (L/C/R), nutzt Stellungswechsel und Umgruppieren gezielt mit Schleifenschutz, stabilisiert das Reaktionsfenster (<code>botseq-play</code>) und bietet drei Schwierigkeitsstufen (<b>Rekrut</b>, <b>Veteran</b>, <b>Generalstab</b>) in der Gefechtsauswahl und den Optionen. Offline-Cache: <code>divcmd-alpha49x</code>.</p>
               <p>Gesetzte Version 0.734 (26.&nbsp;12.&nbsp;2026). Gegenüber 0.732: <b>Schlüsselwörter umbenannt.</b> Neun Schlüsselwörter tragen neue Namen: Absetzen (nach dem Angriff wieder verdeckt) heißt jetzt Tarnen, Gefechtsabbruch heißt jetzt Absetzen, Platztausch heißt Umgruppieren, Erstschadenschutz heißt Schutzstellung, Zuteilung heißt Nachschub, Überlast heißt Gewaltstoß, Feuerschutz heißt Deckungsfeuer, Heranführung heißt Aufmarsch, Abschirmung heißt Auffangen. Wirkung, Kartenwerte und Karten-IDs unverändert; die betroffenen Kartengrafiken sind neu gerendert. Offline-Cache: <code>divcmd-alpha49w</code>.</p>
               <p>Gesetzte Version 0.732 (t406 vom 26.&nbsp;12.&nbsp;2026). Gegenüber 0.730: <b>Gefechts-Balance-Gate grün.</b> Die drei Doktrinen außerhalb des Bands sind angepasst: Blitzkrieg gibt Panzern +2 ATK im Einsatzzug und im Folgezug (vorher +1 nur im Einsatzzug), Bollwerk gibt +1 DEF nur noch der Infanterie (vorher allen Einheiten), Scheinschwerpunkt gibt in dünn besetzten Abschnitten nur noch +1 DEF (vorher +1 ATK/+1 DEF). Dazu geänderte Kartenwerte: Merovan und Orthea gestärkt, Averon im Nationenpool gestärkt, Sahr und Karsk im Nationenpool abgeschwächt, Vesper im Nationenpool nach dem Wegfall des Scheinschwerpunkt-Angriffsbonus nachjustiert, einzelne Randkorrekturen bei Dargan, Namar, Rothain, Theryn und Ossaria. Das volle Balance-Gate (57.024 Partien) ist mit 0 Fehlern grün: alle 16 Starter-Decks, alle 16 Mischdecks und alle 36 Doktrinen liegen im Band 40–60&nbsp;%; die drei bisherigen Ausnahmen sind aus der Ausnahmeliste entfernt. Offline-Cache: <code>divcmd-alpha49v</code>, Karten-Caches: <code>divcmd-cards-2</code> / <code>divcmd-thumbs-2</code>.</p>
               <p>Gesetzte Version 0.730 (t404 vom 26.&nbsp;12.&nbsp;2026). Gegenüber 0.728: <b>Kampagnen-Schwierigkeitskurve.</b> Die Gegnerdecks der Kampagne werden mit dem Rang stärker: als Fähnrich abgeschwächte Bronze, ab Major stärkere Decks, auf den höchsten Rängen der volle Pool. Einzelne Fähnrich-Auto-Decks (Rothain, Karsk, Namar, Averon, Vael, Theryn, Orthea, Ossaria) nehmen stärkere Karten des Startbestands. Die Nationswahl zeigt die Schwierigkeit der Nation (Einstieg, Mittel, Anspruchsvoll). Gefechts-Starterdecks, Kartenwerte und Regeln unverändert. Offline-Cache: <code>divcmd-alpha49u</code>.</p>
@@ -952,6 +962,7 @@
                   <tr><td>23.&nbsp;12.</td><td>t389 / Version 0.716: Bildmarken für alle Niemandsland-Wirkmittel und Statusmarken Gasschutz und Luftlandung.</td></tr>
                   <tr><td>23.&nbsp;12.</td><td>t390 / Version 0.718: Niemandsland-Regelkorrekturen (Minen, Stacheldraht, Gas/Leuchtmunition) und Niemandsland-Karten in allen Starterdecks.</td></tr>
                   <tr><td>24.&nbsp;12.</td><td>t391 / Version 0.720: 14 Kartentausche in den Starterdecks (mehr Nebel und Leuchtmunition, eigene Mörser).</td></tr>
+                  <tr><td>27.&nbsp;12.</td><td>Version 0.736: Bot-KI mit Flügelspiel (L/C/R), Stellungswechsel &amp; Umgruppieren (mit Schleifenschutz), stabilem Reaktionsfenster und drei Schwierigkeitsstufen (Rekrut, Veteran, Generalstab).</td></tr>
                   <tr><td>26.&nbsp;12.</td><td>Version 0.734: neun Schlüsselwörter umbenannt (u.&nbsp;a. Gefechtsabbruch → Absetzen, Absetzen → Tarnen, Platztausch → Umgruppieren).</td></tr>
                   <tr><td>26.&nbsp;12.</td><td>t406 / Version 0.732: Gefechts-Balance-Gate grün – drei Doktrinen und Nationen-Kartenwerte angepasst.</td></tr>
                   <tr><td>26.&nbsp;12.</td><td>t404 / Version 0.730: Kampagnen-Schwierigkeitskurve geschärft, Fähnrich-Auto-Decks einzelner Nationen, Schwierigkeit der Nation in der Nationswahl.</td></tr>
@@ -1140,7 +1151,7 @@
       });
     }
     (function () {
-      document.title = window.DC_BUILD_LABEL || 'Division Command 0.734 Alpha';
+      document.title = window.DC_BUILD_LABEL || 'Division Command 0.736 Alpha';
       var dcVer = document.getElementById('dc-version');
       if (dcVer) dcVer.textContent = 'Alpha ' + (window.DC_VERSION || '0.624');
       var bgm = document.getElementById('bgm');
@@ -1208,9 +1219,17 @@
       }
       function applyBotRuntime(fromIg) {
         if (!window.DCBot) return;
+        var diffEl = document.getElementById('bot-difficulty');
+        var diff = (diffEl && diffEl.value) || (function () { try { return localStorage.getItem('dc_bot_diff'); } catch (e) { return ''; } })() || 'veteran';
         var stock = document.getElementById('bot-stock');
-        if (stock && stock.checked && !fromIg) DCBot.useDefaults();
-        else DCBot.applyCfg(collectBotCfg(fromIg ? 'ig-' : ''));
+        if (stock && stock.checked && !fromIg) {
+          if (DCBot.setDifficulty) DCBot.setDifficulty(diff);
+          else DCBot.useDefaults();
+        } else {
+          var customCfg = collectBotCfg(fromIg ? 'ig-' : '');
+          customCfg.difficulty = diff;
+          DCBot.applyCfg(customCfg);
+        }
       }
       function paintBotSliders(cfg, prefix) {
         prefix = prefix || '';
@@ -1894,6 +1913,8 @@
         document.getElementById('btn-bot-cfg').style.display = v === 'hotseat' ? 'none' : 'inline-block';
         var bd = document.getElementById('bot-deck-row');
         if (bd) bd.style.display = v === 'hotseat' ? 'none' : 'block';
+        var bdf = document.getElementById('bot-diff-row');
+        if (bdf) bdf.style.display = v === 'hotseat' ? 'none' : 'block';
         var sc = document.getElementById('scr-single');
         if (sc) sc.setAttribute('data-mode', v === 'hotseat' ? 'hotseat' : 'bot');
       }

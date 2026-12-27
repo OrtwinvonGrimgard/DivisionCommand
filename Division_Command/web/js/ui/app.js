@@ -722,7 +722,7 @@
       eventPlaying = false; eventFlying = false;
       var ov = $('#overlay');
       if (ov) ov.style.display = 'none';
-      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.734 Alpha');
+      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.736 Alpha');
       window.dcTimerHold = true;
       render();
       // t256: Münzwurf erst nach dem Einblend-Countdown zeigen. Vorher lag er unter dem
@@ -915,7 +915,7 @@
     function botSettings() {
       var ls = null;
       try { ls = window.localStorage; } catch (eLs) { ls = null; }
-      return window.DCBotSeq ? DCBotSeq.readSettings(ls) : { tempo: 'normal', react: 'stop' };
+      return window.DCBotSeq ? DCBotSeq.readSettings(ls) : { tempo: 'normal', react: 'stop', diff: 'veteran' };
     }
     /**
      * t291: Denkpause vor dem nächsten Bot-Schritt.
@@ -1032,7 +1032,7 @@
     var hold = botHoldReason();
     if (hold) { scheduleBot(hold === 'hintergrund' ? 600 : 300, true); return; }
     var mark = engine.state.turn + ':' + engine.state.active;
-    if (botMark !== mark) { botMark = mark; botFail = {}; botSteps = 0; }
+    if (botMark !== mark) { botMark = mark; botFail = {}; botSteps = 0; botReactDue = false; }
     botSteps += 1;
     // t254: Folgewahlen (Ziel, Stellung, Massen-/Gassen-Folgen) zählen mit; 60 Schritte statt 18.
     if (botSteps > 60) { botForceEnd(); return; }
@@ -1063,6 +1063,7 @@
     var pend = engine.state.pending;
     if (pend && pend.player !== 1) {
       // Regel-Reaktionsfenster der Engine (Feindkontakt, SAM, Geist, tac-*) für den Menschen: Bot wartet.
+      botReactDue = false;
       try { if (!eventPlaying) showPending(); } catch (e) { if (typeof console !== 'undefined' && console.debug) console.debug('[dc] app.js: ignorierter Fehler', e); }
       return;
     }
@@ -1075,7 +1076,13 @@
       if (res && res.ok !== false && window.DCBotSeq && DCBotSeq.isMainAction(act)) botReactDue = true;
       if (engine.state.pending && engine.state.pending.player === 1) { scheduleBot(botPause('follow'), true); return; }
       // Reaktionsfenster erst, wenn die Hauptaktion samt Folgewahlen (Stellung, Ziel) abgeschlossen ist.
-      if (botReactDue) { botReactDue = false; if (offerBotReaction()) return; }
+      if (botReactDue) {
+        var ovBusy = document.getElementById('overlay');
+        var otherModal = !!(ovBusy && ovBusy.style.display !== 'none' && ovBusy.innerHTML.trim() && !ovBusy.querySelector('.bot-react'));
+        if (eventPlaying || otherModal) { scheduleBot(250, true); return; }
+        botReactDue = false;
+        if (offerBotReaction()) return;
+      }
       scheduleBot(botPause('act'), true);
     }
   }
@@ -1238,7 +1245,11 @@
     if (visible) return;
     var opts = window.DCBotSeq ? DCBotSeq.reactionOptions(engine, you) : [];
     var key = botReact.key, m = botReact.mode;
-    if (!opts.length || engine.state.active !== 1) { closeBotReact(); scheduleBot(botPause('act'), true); return; }
+    if (!opts.length || engine.state.active !== 1) {
+      closeBotReact();
+      if (engine.state.active === 1) scheduleBot(botPause('act'), true);
+      return;
+    }
     if (ov && ov.style.display !== 'none' && ov.innerHTML.trim()) return; // anderer Dialog: später erneut
     showBotReact(opts, m, key);
   }
@@ -4267,17 +4278,23 @@ document.querySelectorAll('#my-front .slot.empty, #my-support .slot.empty').forE
     var s = botSettings();
     document.querySelectorAll('select[data-bot-tempo]').forEach(function (el) { if (el.value !== s.tempo) el.value = s.tempo; });
     document.querySelectorAll('select[data-bot-react]').forEach(function (el) { if (el.value !== s.react) el.value = s.react; });
+    document.querySelectorAll('select[data-bot-diff]').forEach(function (el) { if (el.value !== s.diff) el.value = s.diff; });
+    if (window.DCBot && DCBot.setDifficulty) {
+      var stock = document.getElementById('bot-stock');
+      if (!stock || stock.checked) DCBot.setDifficulty(s.diff);
+      else DCBot.cfg.difficulty = s.diff;
+    }
   }
   document.addEventListener('change', function (ev) {
     var el = ev.target;
     if (!el || !el.matches) return;
-    var key = el.matches('select[data-bot-tempo]') ? 'dc_bot_tempo' : (el.matches('select[data-bot-react]') ? 'dc_bot_react' : '');
+    var key = el.matches('select[data-bot-tempo]') ? 'dc_bot_tempo' : (el.matches('select[data-bot-react]') ? 'dc_bot_react' : (el.matches('select[data-bot-diff]') ? 'dc_bot_diff' : ''));
     if (!key) return;
     try { localStorage.setItem(key, el.value); } catch (eSet) { /* gesperrter Speicher */ }
     syncBotSeqSelects();
   });
   document.addEventListener('focusin', function (ev) {
-    if (ev.target && ev.target.matches && ev.target.matches('select[data-bot-tempo], select[data-bot-react]')) syncBotSeqSelects();
+    if (ev.target && ev.target.matches && ev.target.matches('select[data-bot-tempo], select[data-bot-react], select[data-bot-diff]')) syncBotSeqSelects();
   });
   window.dcSyncBotSeqSelects = syncBotSeqSelects;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncBotSeqSelects);

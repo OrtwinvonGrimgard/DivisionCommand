@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+## 0.736 Alpha – 27.12.2026
+
+Bot-KI auf 1.0-Gefechtsreife gehoben (Flügelspiel, Stellungswechsel, Reaktionsfenster, drei Schwierigkeitsstufen).
+
+- **Flügelspiel (L/C/R) & taktische Stellungswahl (`DCBot.scoreDeploySlot`):** Die KI stapelt nicht mehr blind im Zentrum, sondern riegelt gegnerische Durchbrüche auf beiden Flügeln ab, öffnet leere Abschnitte, verstärkt bedrängte Flanken, berücksichtigt Reihenprofil (Artillerie/Steilfeuer hinten, hohe DEF vorn) sowie Niemandsland-Gefahren (Giftgas, Minen, Stacheldraht, Nebel).
+- **Stellungswechsel (`KW_MOVE`), Doktrin-Verlegung (`DOK_SHIFT`) & Umgruppieren (`kw-swap`):** Standardmäßig aktiv auf *Veteran* und *Generalstab* (`kwMove: 2`), mit Schleifenschutz gegen Hin-und-Her-Bewegungen über aufeinanderfolgende Züge und Angriff-vor-Bewegung-Priorisierung. `Umgruppieren` tauscht taktisch (z. B. angeschlagene Einheit aus Gefahr ziehen oder Kampfkraft auf bedrängte Flanke bringen) statt blind.
+- **Drei Schwierigkeitsstufen (`Rekrut`, `Veteran`, `Generalstab`):** Konfigurierbar über `DCBot.setDifficulty(...)` sowie im Gefechts-Setup (`#bot-difficulty`) und in den Optionen (`#opt-bot-diff`, gespeichert unter `dc_bot_diff`):
+  - *Rekrut*: einsteigerfreundlich (einfachere Heuristik, kein Stellungswechsel/Vorausschau, höheres Rauschen).
+  - *Veteran* (Standard): ausgewogenes Flügelspiel über alle drei Abschnitte, Stellungswechsel und Reaktionen.
+  - *Generalstab*: schärfste Flanken-, Durchbruch-, Reaktions- und Bedrohungsbewertung.
+- **Reaktionsfenster & dauerhafter `botseq-play`-Fix:**
+  - Ursachen behoben: `botReactDue` wird bei Zugwechsel und gegnerischen Engine-Reaktionsfenstern sauber zurückgesetzt; `offerBotReaction()` wartet bei laufender Meldung/Overlay statt es zu überschreiben; `healBotReact()` plant keinen Tick mehr außerhalb des Bot-Zugs.
+  - In `tests/playwright_botseq_t291.mjs` wurde das Handlimit-Überlaufen (> 7 Karten → `discard-hand` beim Klick auf `#btn-end`) behoben (`botseq-play` 3× in Folge grün).
+- **Balance-Hinweis:** Im neuen Flanken-KI-Profil (`SIM_AI_PROFILE=veteran`) steigen Lyr (74,3 % / 80,0 %) und Verteilte Stellung (66,4 %) erwartungsgemäß über das 40–60-%-Band (wie in `BALANCE_T285.md` dokumentiert), während Namar (Misch 29,8 %) absinkt. Die Balance-Gate-Messskripte messen standardmäßig im kalibrierten v0.732-Referenzprofil (grün) und unterstützen `SIM_AI_PROFILE=rekrut|veteran|generalstab` für eine eigene Flanken-Balance-Runde.
+- **Tests:** Neuer Unit-Test `tests/test_bot_ai_v0736.js` in `npm test` (Flügelspiel, Stellungswechsel & Schleifenschutz, Umgruppieren, 3 Schwierigkeitsstufen, Determinismus).
+- Offline-Cache `divcmd-alpha49x` (Karten-Caches `divcmd-cards-3` und `divcmd-thumbs-3` unverändert).
+
 ## 0.734 Alpha – 26.12.2026
 
 Neun Schlüsselwörter umbenannt. Wirkung, Kartenwerte, Karten-IDs und Doktrin-IDs sind unverändert; nur die Namen in Kartendaten, Engine-Anzeigen, Hilfe, Regeln und auf den Kartenflächen ändern sich.

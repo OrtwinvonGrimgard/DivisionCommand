@@ -23,8 +23,13 @@ if (process.env.SIM_PATCH) { const P = JSON.parse(process.env.SIM_PATCH); w.DC_C
 function mulberry32(a) { return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const botRng = { f: Math.random };
 const BotMath = Object.create(Math); BotMath.random = () => botRng.f();
-vm.runInNewContext(fs.readFileSync(path.join(L.WEB, 'js/ai/bot.js'), 'utf8'), { window: w, console: { log() {}, warn() {} }, Math: BotMath, JSON, Object, Array, String, Number, Error });
-const Bot = w.DCBot, C = w.DC_CATALOG.cards, byId = Object.fromEntries(C.map((c) => [c.id, c]));
+vm.runInNewContext(fs.readFileSync(path.join(L.WEB, 'js/ai/bot.js'), 'utf8'), { window: w, console: { log() {}, warn() {} }, Math: BotMath, JSON, Object, Array, String, Number, Error, WeakMap });
+const Bot = w.DCBot;
+// v0.736: Balance-Gate misst im kalibrierten v0.732-Referenzprofil, bis eine eigene Flanken-Balance-Runde erfolgt;
+// mit SIM_AI_PROFILE=rekrut|veteran|generalstab lässt sich direkt gegen die neue Flanken-KI messen.
+if (process.env.SIM_AI_PROFILE && Bot.setDifficulty) Bot.setDifficulty(process.env.SIM_AI_PROFILE);
+else if (Bot.applyCfg) Bot.applyCfg({ kwMove: 0, flankWeight: 0, reactionSkill: 0, mistakeNoise: 0 });
+const C = w.DC_CATALOG.cards, byId = Object.fromEntries(C.map((c) => [c.id, c]));
 const nations = Object.keys(w.DC_NATION_DECKS);
 const variant = process.argv[2] || 'starter', per = Number(process.argv[3] || 4);
 /**

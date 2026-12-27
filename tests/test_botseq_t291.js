@@ -32,9 +32,9 @@ assert.ok(S && typeof S.nextAction === 'function', 'DCBotSeq geladen');
 
 // readSettings
 const mem = (o) => ({ getItem: (k) => (k in o ? o[k] : null) });
-same(S.readSettings(null), { tempo: 'normal', react: 'stop' });
-same(S.readSettings(mem({ dc_bot_tempo: 'fast', dc_bot_react: 'off' })), { tempo: 'fast', react: 'off' });
-same(S.readSettings(mem({ dc_bot_tempo: 'turbo', dc_bot_react: 'x' })), { tempo: 'normal', react: 'stop' });
+same(S.readSettings(null), { tempo: 'normal', react: 'stop', diff: 'veteran' });
+same(S.readSettings(mem({ dc_bot_tempo: 'fast', dc_bot_react: 'off', dc_bot_diff: 'generalstab' })), { tempo: 'fast', react: 'off', diff: 'generalstab' });
+same(S.readSettings(mem({ dc_bot_tempo: 'turbo', dc_bot_react: 'x', dc_bot_diff: 'invalid' })), { tempo: 'normal', react: 'stop', diff: 'veteran' });
 
 // thinkDelay
 for (const t of Object.keys(S.TEMPO)) {

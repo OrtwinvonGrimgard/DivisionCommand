@@ -156,15 +156,17 @@ const listed = (eng, type) => eng.listActions(0).filter((a) => a.type === type);
   assert.notEqual(a.type, 'UEBERSCHUSS', 'kein Überschuss, wenn die zweite Fähigkeit nicht bezahlbar ist');
 }
 
-// 4) Stellungswechsel (Bot-Schalter kwMove, Standard 0): leeren Abschnitt besetzen, wenn die Einheit schon angegriffen
-//    hat; nie eine Lücke vor dem Feind öffnen. Im Standard bleibt der Bot beim bisherigen Verhalten.
+// 4) Stellungswechsel (v0.736: Standard Veteran kwMove=2, Rekrut kwMove=0): leeren Abschnitt besetzen,
+//    wenn die Einheit schon angegriffen hat; nie eine Lücke vor dem Feind öffnen.
 {
   const { eng, Bot } = boot();
-  assert.equal(Number(Bot.cfg.kwMove), 0, 'Standard: Stellungswechsel aus');
+  assert.equal(Number(Bot.cfg.kwMove), 2, 'Standard (Veteran): Stellungswechsel aktiv');
+  Bot.setDifficulty('rekrut');
+  assert.equal(Number(Bot.cfg.kwMove), 0, 'Rekrut: Stellungswechsel aus');
   const mv = L.put(eng, 0, MOVER, 'L', 0); mv.attackUsed = true;
   L.put(eng, 0, INF, 'L', 1); L.put(eng, 1, INF, 'L', 0); L.put(eng, 1, INF, 'R', 0);
   eng.player(0).ap = 0;
-  assert.notEqual(Bot.step(eng, 0, {}).type, 'KW_MOVE', 'Standard: kein Stellungswechsel');
+  assert.notEqual(Bot.step(eng, 0, {}).type, 'KW_MOVE', 'Rekrut: kein Stellungswechsel');
 }
 {
   const { eng, Bot } = boot();

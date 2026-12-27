@@ -14,11 +14,57 @@
 (function (global) {
   'use strict';
 
+  var DIFFICULTIES = {
+    rekrut: {
+      label: 'Rekrut',
+      hint: 'Einsteiger: einfachere Bewertung, seltener Flanken- und Stellungswechsel.',
+      aggression: 35,
+      tiered: 0,
+      lookahead: 0,
+      vpLook: 0,
+      kwMove: 0,
+      flankWeight: 0.35,
+      reactionSkill: 0.35,
+      mistakeNoise: 10,
+      holdAp: 0,
+      probe: 1
+    },
+    veteran: {
+      label: 'Veteran',
+      hint: 'Standard: bespielt alle drei Abschnitte (L/C/R), nutzt Stellungswechsel und Reaktionen.',
+      aggression: 45,
+      tiered: 1,
+      lookahead: 1,
+      vpLook: 1,
+      kwMove: 2,
+      flankWeight: 1.0,
+      reactionSkill: 0.85,
+      mistakeNoise: 1.0,
+      holdAp: 1,
+      probe: 1
+    },
+    generalstab: {
+      label: 'Generalstab',
+      hint: 'Schwer: schärfste Flanken-, Durchbruch-, Stellungswechsel- und Bedrohungsbewertung.',
+      aggression: 58,
+      tiered: 1,
+      lookahead: 1,
+      vpLook: 1,
+      kwMove: 2,
+      flankWeight: 1.35,
+      reactionSkill: 1.0,
+      mistakeNoise: 0.1,
+      holdAp: 1,
+      probe: 1
+    }
+  };
+
   var DEFAULTS = {
     playChance: 75,
     instantChance: 30,
     delayMs: 350,
     model: 'test',
+    difficulty: 'veteran',
     aggression: 45,
     allowUnit: 1,
     allowSupport: 1,
@@ -36,13 +82,37 @@
     apWeight: 4,
     // t254: Angriffe auf einer Kopie ausführen und Siegpunkt-Gewinne (Doktrinziele, Durchbruch) einpreisen.
     vpLook: 1,
-    // t285: Stellungswechsel: 0 aus (Standard, Nationen sind ohne ihn austariert), 1 nur gegnerischen Durchbruch
-    // blockieren, 2 auch leere Abschnitte besetzen. Messung in docs/balance/BALANCE_T285.md.
-    kwMove: 0
+    // v0.736: Stellungswechsel standardmäßig aktiv (2 auf Veteran/Generalstab: Durchbruch blockieren & Flanken besetzen; 0 auf Rekrut).
+    kwMove: 2,
+    // v0.736: Flanken-Gewichtung, Reaktionsgüte und Bewertungsrauschen je Schwierigkeitsstufe.
+    flankWeight: 1.0,
+    reactionSkill: 0.85,
+    mistakeNoise: 1.0
   };
 
   var cfg = {};
   Object.keys(DEFAULTS).forEach(function (k) { cfg[k] = DEFAULTS[k]; });
+
+  /** v0.736: Letzte Bewegungen je Partie-Zustand (Schleifenschutz ohne State-Mutation). */
+  var moveHistory = typeof WeakMap === 'function' ? new WeakMap() : null;
+  function getMoveHist(engine) {
+    if (!moveHistory || !engine || !engine.state) return null;
+    var h = moveHistory.get(engine.state);
+    if (!h) { h = {}; moveHistory.set(engine.state, h); }
+    return h;
+  }
+  function recordMove(engine, uid, fromSec, toSec) {
+    var h = getMoveHist(engine);
+    if (!h || !uid || !fromSec || !toSec) return;
+    h[uid] = { from: fromSec, to: toSec, turn: Number(engine.state.turn || 0) };
+  }
+  function isReverseMoveLoop(engine, uid, fromSec, toSec) {
+    var h = getMoveHist(engine);
+    if (!h || !uid || !h[uid]) return false;
+    var prev = h[uid];
+    var curTurn = Number((engine.state && engine.state.turn) || 0);
+    return prev.from === toSec && prev.to === fromSec && (curTurn - prev.turn) <= 2;
+  }
 
   /**
    * Zufälliges Element oder null.
@@ -416,6 +486,34 @@
     if (pend.kind === 'fire-mission' && !mine) {
       return 10 + hitValue(engine, loc, Number(pend.dmg || 3));
     }
+    if (pend.kind === 'kw-swap') {
+      var fwSwap = n('flankWeight', 0, 2, 1);
+      if (act.target === 'kw:none') return 14;
+      if (!mine || loc.zone !== 'front') return 0;
+      var revLoc = pend.uid ? engine.findInst(pend.uid) : null;
+      if (!revLoc || revLoc.zone !== 'front') return 10;
+      var scSwap = sectionStats(engine, pid);
+      var revSt = statsOf(engine, revLoc.inst);
+      var hidSt = statsOf(engine, loc.inst);
+      var revDef = defOf(engine, revLoc.inst);
+      var swapScore = 10;
+      // Aus Giftgas/Minenfeld auf ein sauberes Feld tauschen
+      if (isFootDef(revDef)) {
+        var gasA = !!(engine.nmlAir && engine.nmlAir(revLoc.player, revLoc.section, revLoc.row) && engine.nmlAir(revLoc.player, revLoc.section, revLoc.row).flags && engine.nmlAir(revLoc.player, revLoc.section, revLoc.row).flags.type === 'giftgas');
+        var gasB = !!(engine.nmlAir && engine.nmlAir(loc.player, loc.section, loc.row) && engine.nmlAir(loc.player, loc.section, loc.row).flags && engine.nmlAir(loc.player, loc.section, loc.row).flags.type === 'giftgas');
+        if (gasA && !gasB) swapScore += 18;
+        if (gasB && !gasA) swapScore -= 18;
+      }
+      // Kampfstarke aufgedeckte Einheit auf einen bedrängten Abschnitt bringen
+      if (scSwap.foe[loc.section] > scSwap.foe[revLoc.section] && revSt.atk >= Math.max(2, hidSt.atk)) {
+        swapScore += ((scSwap.foe[loc.section] - scSwap.foe[revLoc.section]) * 5 + (revSt.atk - hidSt.atk) * 1.5) * fwSwap;
+      }
+      // Angeschlagene/fragile Einheit aus einem bedrohten Abschnitt in einen ruhigen Abschnitt ziehen
+      if (revSt.def <= 2 && scSwap.foe[revLoc.section] > 0 && scSwap.foe[loc.section] === 0) {
+        swapScore += 9 * fwSwap;
+      }
+      return swapScore;
+    }
     return null;
   }
 
@@ -596,9 +694,14 @@
       }
     }
     if (act.slot) {
-      s += 8;
-      if (act.slot.section === 'C') s += 2;
-      return s + Math.random();
+      var deployDef = null;
+      if (pend && pend.uid && engine.player) {
+        var plD = engine.player(pid);
+        var hcD = plD && (plD.hand || []).find(function (c) { return c.uid === pend.uid; });
+        if (hcD) deployDef = defOf(engine, hcD);
+      }
+      var slotNoise = n('flankWeight', 0, 2, 1) <= 0 ? 1 : Math.min(2, n('mistakeNoise', 0, 20, 1) * 0.25);
+      return scoreDeploySlot(engine, pid, act.slot, deployDef) + Math.random() * slotNoise;
     }
     if (!loc) return s + Math.random();
     var mine = loc.player && loc.player.id === pid;
@@ -1057,6 +1160,101 @@
   }
 
   /**
+   * v0.736: Abschnitts-Übersicht (Einheitenanzahl und Angriffskraft je L/C/R).
+   * @param {object} engine
+   * @param {number} pid
+   */
+  function sectionStats(engine, pid) {
+    var own = { L: 0, C: 0, R: 0 }, foe = { L: 0, C: 0, R: 0 };
+    var ownAtk = { L: 0, C: 0, R: 0 }, foeAtk = { L: 0, C: 0, R: 0 };
+    engine.frontList(engine.player(pid)).forEach(function (l) {
+      own[l.section] = (own[l.section] || 0) + 1;
+      ownAtk[l.section] += statsOf(engine, l.inst).atk;
+    });
+    engine.frontList(engine.opponent(pid)).forEach(function (l) {
+      foe[l.section] = (foe[l.section] || 0) + 1;
+      if (!l.inst.facedown) foeAtk[l.section] += statsOf(engine, l.inst).atk;
+      else foeAtk[l.section] += 2;
+    });
+    return { own: own, foe: foe, ownAtk: ownAtk, foeAtk: foeAtk };
+  }
+
+  /**
+   * v0.736: Taktische Bewertung einer Zielstellung beim Ausspielen (L/C/R + Reihe + Niemandsland).
+   * Verhindert das stumpfe Stapeln im Zentrum und bespielt gezielt beide Flügel.
+   * @param {object} engine
+   * @param {number} pid
+   * @param {{section:string, row:number}} slot
+   * @param {object|null} [cardDef]
+   * @returns {number}
+   */
+  function scoreDeploySlot(engine, pid, slot, cardDef) {
+    if (!slot || !slot.section) return 8;
+    var sec = slot.section;
+    var row = Number(slot.row || 0);
+    var fw = n('flankWeight', 0, 2, 1);
+    if (fw <= 0) return 9 + (sec === 'C' ? 2 : 0);
+    var st = sectionStats(engine, pid);
+    var s = 10;
+    var ownHere = st.own[sec] || 0;
+    var foeHere = st.foe[sec] || 0;
+
+    // 1. Gegenerischen Durchbruch auf diesem Abschnitt sofort abriegeln
+    if (ownHere === 0 && foeHere > 0) {
+      s += (14 + Math.min(6, (st.foeAtk[sec] || 0) * 0.6)) * fw;
+    } else if (ownHere === 0 && foeHere === 0) {
+      // 2. Unbesetzten Abschnitt (Flanke oder Zentrum) für eigenen Durchbruch öffnen
+      s += 9 * fw;
+    } else if (foeHere > ownHere) {
+      // 3. Unterlegenen Abschnitt verstärken
+      s += (5 + (foeHere - ownHere) * 2.5) * fw;
+    }
+    if ((st.foeAtk[sec] || 0) > (st.ownAtk[sec] || 0)) {
+      s += Math.min(5, ((st.foeAtk[sec] || 0) - (st.ownAtk[sec] || 0)) * 0.5) * fw;
+    }
+
+    // 4. Nicht in einem Abschnitt stapeln, solange andere Abschnitte leer oder unbewacht sind
+    var anyEmptyOwn = ['L', 'C', 'R'].some(function (k) { return k !== sec && !st.own[k]; });
+    var anyUnblockedFoe = ['L', 'C', 'R'].some(function (k) { return k !== sec && !st.own[k] && st.foe[k] > 0; });
+    if (ownHere >= 2 && anyEmptyOwn) s -= 7 * fw;
+    if (ownHere >= 1 && anyUnblockedFoe) s -= 6 * fw;
+
+    // Leichtes Zentrum-Tiebreak nur bei sonst gleicher Lage (auf Rekrut etwas stärker)
+    if (sec === 'C') s += fw < 0.5 ? 1.8 : 0.6;
+
+    // 5. Kartenprofil & Reihe (Artillerie/Steilfeuer nach hinten, robuste Einheiten nach vorn, Flankensynergie)
+    if (cardDef) {
+      var kws = cardDef.keywords || [];
+      var isRanged = anyTag(cardDef, ['artillerie']) || kws.indexOf('Steilfeuer') >= 0;
+      var defVal = Number(cardDef.def || 0);
+      if (isRanged || defVal <= 2) {
+        s += row === 2 ? 2.5 : (row === 1 ? 1.0 : -1.0);
+      } else if (defVal >= 5) {
+        s += row === 0 ? 1.5 : 0;
+      }
+      if (sec !== 'C' && (kws.indexOf('Stellungswechsel') >= 0 || kws.indexOf('Hinterhalt') >= 0 || kws.indexOf('Umgruppieren') >= 0 || kws.indexOf('Tarnen') >= 0)) {
+        s += 2.0 * fw;
+      }
+    }
+
+    // 6. Niemandsland-Gefahren auf dieser Stellung meiden
+    try {
+      var pl = engine.player(pid);
+      var air = engine.nmlAir && engine.nmlAir(pl, sec, row);
+      var airType = air && air.flags && air.flags.type;
+      var gnd = engine.nmlGround && engine.nmlGround(pl, sec, row);
+      var gndType = gnd && gnd.flags && gnd.flags.type;
+      if (airType === 'giftgas' && (!cardDef || isFootDef(cardDef))) s -= 16;
+      if (airType === 'nebel') s += 3;
+      if (gndType === 'minenfeld') s -= 10;
+      if (gndType === 'stacheldraht' && (!cardDef || isFootDef(cardDef))) s -= 9;
+      if (gndType === 'krater' && cardDef && (cardDef.keywords || []).indexOf('Stellungswechsel') >= 0) s -= 5;
+    } catch (eNml) { /* ohne NML-Helfer weiter */ }
+
+    return s;
+  }
+
+  /**
    * t285: Durchbruch-Lage: +1 je Abschnitt, den nur wir halten, −1 je Abschnitt, den nur der Gegner hält.
    * @param {Object<string, number>} own
    * @param {Object<string, number>} foe
@@ -1072,8 +1270,8 @@
   }
 
   /**
-   * t285: Stellungswechsel bewerten. Lohnt, wenn er die Durchbruch-Lage verbessert (leeren Abschnitt besetzen
-   * oder einen gegnerischen Durchbruch blockieren), ohne einen Angriff dieser Einheit in diesem Zug zu opfern.
+   * t285/v0.736: Stellungswechsel bewerten. Nutzt Flanken- und Durchbruch-Taktik, weicht Giftgas/Minen aus,
+   * verhindert Hin-und-Her-Schleifen und verschiebt bevorzugt nach dem Angriff (da KW_MOVE den Angriff im Zug sperrt).
    * @param {object} engine
    * @param {number} pid
    * @param {object} a KW_MOVE-Aktion aus listActions
@@ -1082,26 +1280,85 @@
   function scoreKwMove(engine, pid, a) {
     var loc = engine.findInst(a.uid);
     if (!loc || !a.slot) return 0;
+    var uDef = defOf(engine, loc.inst);
+    var toSec = a.slot.section;
+    var toRow = a.slot.row;
     // Aus dem Giftgas ziehen, nie hinein (nur ungepanzerte Infanterie leidet darunter).
-    if (isFootDef(defOf(engine, loc.inst))) {
-      var gasAt = function (s, r) { var t = engine.nmlAir(loc.player, s, r); return !!(t && t.flags && t.flags.type === 'giftgas'); };
-      var from = gasAt(loc.section, loc.row), to = gasAt(a.slot.section, a.slot.row);
-      if (from && !to) return 22;
-      if (to && !from) return -22;
+    if (isFootDef(uDef)) {
+      var gasAt = function (s, r) { var t = engine.nmlAir && engine.nmlAir(loc.player, s, r); return !!(t && t.flags && t.flags.type === 'giftgas'); };
+      var fromGas = gasAt(loc.section, loc.row), toGas = gasAt(toSec, toRow);
+      if (fromGas && !toGas) return 24;
+      if (toGas && !fromGas) return -24;
     }
-    var sc = sectionCounts(engine, pid);
-    var before = breachBalance(sc.own, sc.foe);
+    // Nicht in Minenfeld oder (für Infanterie) Stacheldraht wechseln
+    try {
+      var toGnd = engine.nmlGround && engine.nmlGround(loc.player, toSec, toRow);
+      var toGndType = toGnd && toGnd.flags && toGnd.flags.type;
+      if (toGndType === 'minenfeld') return -16;
+      if (toGndType === 'stacheldraht' && isFootDef(uDef)) return -12;
+    } catch (eG) { /* ignorieren */ }
+
     var mode = Number(cfg.kwMove);
     if (!mode) return 0;
-    var blocks = !sc.own[a.slot.section] && sc.foe[a.slot.section] > 0;
+    var fw = n('flankWeight', 0, 2, 1);
+    var sc = sectionCounts(engine, pid);
+    var before = breachBalance(sc.own, sc.foe);
+    var blocks = !sc.own[toSec] && sc.foe[toSec] > 0;
     if (mode < 2 && !blocks) return 0;
-    sc.own[loc.section] -= 1;
-    sc.own[a.slot.section] = (sc.own[a.slot.section] || 0) + 1;
-    var delta = breachBalance(sc.own, sc.foe) - before;
-    if (delta <= 0) return 0;
-    var canStillAttack = !loc.inst.attackUsed && !(loc.inst.flags && loc.inst.flags.exhausted) && engine.legalAttackTargets(loc).length > 0 &&
+
+    // Schleifenschutz: unmittelbares Zurückziehen auf den Herkunftsabschnitt innerhalb von 2 Zügen unterbinden,
+    // außer wenn dort jetzt ein neuer gegnerischer Durchbruch geblockt wird.
+    if (isReverseMoveLoop(engine, a.uid, loc.section, toSec) && !blocks) return 0;
+
+    var afterOwn = { L: sc.own.L, C: sc.own.C, R: sc.own.R };
+    afterOwn[loc.section] -= 1;
+    afterOwn[toSec] = (afterOwn[toSec] || 0) + 1;
+    var delta = breachBalance(afterOwn, sc.foe) - before;
+
+    var score = 0;
+    if (delta > 0) {
+      score = (18 * delta + (blocks ? 6 : 0)) * fw;
+    } else if (delta === 0 && mode >= 2 && sc.own[loc.section] >= 2 && sc.foe[loc.section] === 0 && sc.foe[toSec] > sc.own[toSec]) {
+      // Überschüssige Einheit von sicherem Abschnitt auf eine bedrängte Flanke verlegen
+      score = 10 * fw;
+    } else {
+      return 0;
+    }
+
+    var alreadyAttacked = !!loc.inst.attackUsed;
+    var canStillAttack = !alreadyAttacked && !(loc.inst.flags && loc.inst.flags.exhausted) && engine.legalAttackTargets(loc).length > 0 &&
       engine.player(pid).ap >= Number((engine.rules && engine.rules.attack_ap) || 1);
-    return 16 * delta - (canStillAttack ? 12 : 0);
+    if (alreadyAttacked) score += 6;
+    else if (canStillAttack) score -= 15;
+    return score;
+  }
+
+  /**
+   * v0.736: Doktrin-Verlegung (DOK_SHIFT) taktisch über Flanken/Durchbruch und Schleifenschutz bewerten.
+   * @param {object} engine
+   * @param {number} pid
+   * @param {object} a
+   * @returns {number}
+   */
+  function scoreDokShift(engine, pid, a) {
+    var loc = engine.findInst(a.uid);
+    if (!loc || !a.slot) return -10;
+    var toSec = a.slot.section;
+    var fw = n('flankWeight', 0, 2, 1);
+    var sc = sectionCounts(engine, pid);
+    var blocks = !sc.own[toSec] && sc.foe[toSec] > 0;
+    if (isReverseMoveLoop(engine, a.uid, loc.section, toSec) && !blocks) return -10;
+    var before = breachBalance(sc.own, sc.foe);
+    var afterOwn = { L: sc.own.L, C: sc.own.C, R: sc.own.R };
+    afterOwn[loc.section] -= 1;
+    afterOwn[toSec] = (afterOwn[toSec] || 0) + 1;
+    var delta = breachBalance(afterOwn, sc.foe) - before;
+    var cost = Number(a.cost || 0);
+    if (delta > 0) return (16 * delta + (blocks ? 5 : 0)) * fw - 4 * cost;
+    if (delta === 0 && sc.own[loc.section] >= 2 && sc.foe[loc.section] === 0 && sc.foe[toSec] > sc.own[toSec]) {
+      return 9 * fw - 4 * cost;
+    }
+    return -5;
   }
 
   /**
@@ -1228,6 +1485,12 @@
       return a.type === 'RESOLVE_PENDING' && !(skip && skip[actKey(a)]);
     });
     if (!pending.length) {
+      // v0.736: Reaktionsfenster (z. B. SAM-Abwehr) nach Schwierigkeitsstufe statt blindem Passen bewerten.
+      var samBlock = acts.find(function (a) { return a.type === 'SAM_BLOCK' && !(skip && skip[actKey(a)]); });
+      if (samBlock) {
+        var rSkill = n('reactionSkill', 0, 1, 0.85);
+        if (Math.random() < rSkill) return Object.assign({ player: pid }, samBlock);
+      }
       var passT = passAction(acts, skip);
       if (passT) return Object.assign({ player: pid }, passT);
     }
@@ -1271,9 +1534,14 @@
       }
       if (a.type === 'REVEAL_UNIT') scored.push({ act: a, score: 3 });
       if (a.type === 'DOK_SHIFT') {
-        var sc = 6 - 3 * Number(a.cost || 0);
-        if (a.slot && a.slot.section === 'C') sc += 4;
-        scored.push({ act: a, score: sc });
+        if (n('flankWeight', 0, 2, 1) <= 0) {
+          var sc0 = 6 - 3 * Number(a.cost || 0);
+          if (a.slot && a.slot.section === 'C') sc0 += 4;
+          scored.push({ act: a, score: sc0 });
+        } else {
+          var dsc = scoreDokShift(engine, pid, a);
+          if (dsc > 2) scored.push({ act: a, score: dsc, tier: 0 });
+        }
       }
       // t285: aktive Doktrin-Fähigkeiten und Stellungswechsel.
       if (a.type === 'HEAL_ARMORED') { scored.push({ act: a, score: scoreHealArmored(engine, a), tier: Number(cfg.tiered) ? 3 : 0 }); return; }
@@ -1287,12 +1555,24 @@
     });
     if (Number(cfg.tiered)) abilityCandidates(engine, pid, acts, skip).forEach(function (r) { scored.push(r); });
     if (!scored.length) return { type: 'END_TURN', player: pid };
-    scored.forEach(function (r) { r.tierN = tierOf(engine, pid, r); });
-    scored.sort(function (x, y) { return (y.tierN - x.tierN) || (y.score - x.score); });
+    var mNoise = depth === 0 ? n('mistakeNoise', 0, 20, 1) : 0;
+    scored.forEach(function (r) {
+      r.tierN = tierOf(engine, pid, r);
+      if (mNoise > 0) r.sortScore = r.score + (Math.random() - 0.5) * mNoise;
+      else r.sortScore = r.score;
+    });
+    scored.sort(function (x, y) { return (y.tierN - x.tierN) || (y.sortScore - x.sortScore); });
     var useProbe = Number(cfg.probe) && depth === 0;
+    var probeMax = cfg.difficulty === 'generalstab' ? 8 : 6;
     for (var i = 0; i < scored.length; i++) {
       var out = emit(pid, scored[i]);
-      if (!useProbe || scored[i].probed || i >= 6 || probeOk(engine, out)) return out;
+      if (!useProbe || scored[i].probed || i >= probeMax || probeOk(engine, out)) {
+        if (depth === 0 && (out.type === 'KW_MOVE' || out.type === 'DOK_SHIFT') && out.uid && out.slot) {
+          var mvLoc = engine.findInst(out.uid);
+          if (mvLoc) recordMove(engine, out.uid, mvLoc.section, out.slot.section);
+        }
+        return out;
+      }
       // Probe gescheitert: die nächstbeste Aktion versuchen (die Sperrliste des Aufrufers bleibt unberührt).
     }
     return { type: 'END_TURN', player: pid };
@@ -1382,31 +1662,59 @@
    * Überschreibt Bot-Parameter (Chancen, erlaubte Aktionstypen).
    * @param {object} next
    */
+  function normalizeDifficulty(level) {
+    var k = String(level || '').toLowerCase();
+    return DIFFICULTIES[k] ? k : 'veteran';
+  }
+
+  /**
+   * v0.736: Setzt eine der 3 Schwierigkeitsstufen ('rekrut' | 'veteran' | 'generalstab').
+   * @param {string} level
+   * @returns {string} aktive Stufe
+   */
+  function setDifficulty(level) {
+    var k = normalizeDifficulty(level);
+    var preset = DIFFICULTIES[k];
+    cfg.difficulty = k;
+    Object.keys(preset).forEach(function (pk) {
+      if (pk === 'label' || pk === 'hint') return;
+      cfg[pk] = preset[pk];
+    });
+    return k;
+  }
+
   function applyCfg(next) {
     if (!next) return;
+    if (next.difficulty != null) setDifficulty(next.difficulty);
     Object.keys(DEFAULTS).forEach(function (k) {
+      if (k === 'difficulty') return;
       if (next[k] != null) cfg[k] = k === 'model' ? String(next[k]) : Number(next[k]);
     });
     if (next.model) cfg.model = String(next.model);
   }
 
   /**
-   * Setzt die Bot-Konfiguration auf die Standardwerte zurück.
+   * Setzt die Bot-Konfiguration auf die Standardwerte zurück (erhält Modell und Schwierigkeitsstufe).
    */
   function useDefaults() {
     var m = cfg.model;
-    applyCfg(DEFAULTS);
+    var d = cfg.difficulty || DEFAULTS.difficulty;
+    Object.keys(DEFAULTS).forEach(function (k) { cfg[k] = DEFAULTS[k]; });
+    setDifficulty(d);
     cfg.model = m;
   }
 
   global.DCBot = {
     name: 'Test',
     defaults: DEFAULTS,
+    DIFFICULTIES: DIFFICULTIES,
     cfg: cfg,
     step: step,
     actKey: actKey,
     scoreNmlCell: scoreNmlCell,
+    scoreDeploySlot: scoreDeploySlot,
     scoreKwMove: scoreKwMove,
+    setDifficulty: setDifficulty,
     applyCfg: applyCfg,
     useDefaults: useDefaults
   };

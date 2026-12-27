@@ -29,6 +29,9 @@
   /** Erlaubte Werte der Einstellung „Reaktionsfenster“. */
   var REACT_MODES = ['stop', 'brief', 'off'];
 
+  /** Erlaubte Werte der Einstellung „Bot-Schwierigkeit“. */
+  var DIFFICULTIES = ['rekrut', 'veteran', 'generalstab'];
+
   /** Sekunden, die das Reaktionsfenster im Modus „brief“ offen bleibt. */
   var BRIEF_MS = 5000;
 
@@ -44,14 +47,16 @@
    * @returns {{tempo: string, react: string}}
    */
   function readSettings(storage) {
-    var tempo = 'normal', react = 'stop';
+    var tempo = 'normal', react = 'stop', diff = 'veteran';
     try {
       var t = storage && storage.getItem('dc_bot_tempo');
       var r = storage && storage.getItem('dc_bot_react');
+      var d = storage && storage.getItem('dc_bot_diff');
       if (t && TEMPO[t]) tempo = t;
       if (r && REACT_MODES.indexOf(r) >= 0) react = r;
+      if (d && DIFFICULTIES.indexOf(d) >= 0) diff = d;
     } catch (e) { /* gesperrter Speicher: Standardwerte */ }
-    return { tempo: tempo, react: react };
+    return { tempo: tempo, react: react, diff: diff };
   }
 
   /**
@@ -201,6 +206,7 @@
   var api = {
     TEMPO: TEMPO,
     REACT_MODES: REACT_MODES,
+    DIFFICULTIES: DIFFICULTIES,
     BRIEF_MS: BRIEF_MS,
     AUTO_KINDS: AUTO_KINDS,
     readSettings: readSettings,

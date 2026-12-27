@@ -94,13 +94,17 @@ async function prepareBotTurn(page, o) {
     const plain = C.filter((c) => c.typ === 'Einheit' && !(c.effects || []).length && !(c.keywords || []).length && Number(c.ap) <= 2 && c.atk >= 1);
     const me = e.player(0), foe = e.player(1);
     me.hand = me.hand.filter((c) => e.defOf(c).typ !== 'Soforteinsatz');
+    // Handlimit 7 einhalten, damit #btn-end direkt den Zug beendet statt discard-hand zu öffnen.
+    const maxKeep = o.napalm ? 6 : 7;
+    if (me.hand.length > maxKeep) me.hand = me.hand.slice(0, maxKeep);
     let nap = null;
     if (o.napalm) { nap = e.instFromId('dc_so_napalm', 0); me.hand.push(nap); }
     me.ap = o.ap;
-    // Bot: Platz an der Front, drei einfache Einheiten auf der Hand, eine Einheit liegt schon (Napalm-Ziel).
+    // Bot: Platz an der Front, drei günstige einfache Einheiten auf der Hand (und oben im Deck), eine Einheit liegt schon (Napalm-Ziel).
     ['L', 'C', 'R'].forEach((s) => { foe.front[s] = [null, null, null]; });
     const u0 = e.instFromId(plain[0].id, 1); u0.summonedTurn = -9; u0.playedTurn = -9; foe.front.L[0] = u0;
     foe.hand = [e.instFromId(plain[1].id, 1), e.instFromId(plain[2].id, 1), e.instFromId(plain[3].id, 1)];
+    if (foe.deck && foe.deck.length) foe.deck[foe.deck.length - 1] = e.instFromId(plain[0].id, 1);
     window.__seq = [];
     if (!e.__seqHooked) {
       const prev = e.dispatch; e.__seqHooked = true;
