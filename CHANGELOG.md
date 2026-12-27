@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.740 Alpha – 27.12.2026
+
+Eigene Illustrationen und Kartenvorderseiten für die 17 neutralen Niemandsland-Karten, die bisher nur als Platzhalter „Entwurf · ohne Artwork“ erschienen.
+
+- **17 neue Motive:** `Division_Command/web/assets/cards/art-v2/<id>.jpg` (1152×864, JPEG Qualität 90, wie die übrigen art-v2-Motive), gemalt im Stil der bestehenden Kartenillustrationen, ohne Text, Rahmen oder nationale Abzeichen. Einheiten: `dc_nml_pionierzug`, `dc_nml_fallschirmjaeger`, `dc_nml_gasschutztrupp`, `dc_nml_gaswerfer`, `dc_nml_leuchtspaeher`. Soforteinsätze: `dc_so_stacheldraht`, `dc_so_panzersperre`, `dc_so_giftgas`, `dc_so_leuchtmunition`, `dc_so_scheinmine`, `dc_nml_nebelteppich`, `dc_nml_sprenggasse`, `dc_nml_leuchtschirm`, `dc_nml_versorgungsabwurf`. Unterstützung: `dc_nml_pionierpark`, `dc_nml_leuchtbatterie`, `dc_nml_gasschutzlager`.
+- **Vorderseiten neu gebaut:** `npm run build:graphics` rendert die 17 Vorderseiten (`faces-v2`) und Vorschaubilder (`faces-v2-thumb`) und aktualisiert `card-faces.js`, `image-manifest.js` und `scripts/graphics/graphics-manifest.json`. `verify.py`: 1772 Vorderseiten, 0 ohne Motiv. Die Regeldaten bleiben unverändert; das Darstellungsmanifest löst den Platzhalter ab.
+- Offline-Cache `divcmd-alpha49y` → `divcmd-alpha49z`; Karten-Caches `divcmd-cards-3` → `divcmd-cards-4` und `divcmd-thumbs-3` → `divcmd-thumbs-4`.
+
 ## 0.738 Alpha – 27.12.2026
 
 Zuglimit von Zug 28 auf Zug 50 angehoben; Token im Niemandsland sind anklickbar und zeigen eine Detailansicht.

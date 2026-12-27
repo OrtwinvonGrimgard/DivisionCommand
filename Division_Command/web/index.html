@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Division Command 0.738 Alpha</title>
+  <title>Division Command 0.740 Alpha</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#12140f">
   <link rel="stylesheet" href="css/app.css?v=t265">
@@ -48,7 +48,7 @@
   <template id="match-tpl">
   <div id="app">
     <header class="topbar">
-      <h1>DIVISION COMMAND <span class="ver">0.738 α</span></h1>
+      <h1>DIVISION COMMAND <span class="ver">0.740 α</span></h1>
       <div class="hud-center">
         <div class="hud-scn"><span id="hud-scn">Gefecht</span><span class="nowplay" id="nowplay"></span></div>
         <div class="meta" id="turnmeta">Lobby</div>
@@ -188,7 +188,7 @@
   <audio id="bgm" autoplay preload="auto" src="assets/audio/menue/Division%20Command%20(Remastered).wav"></audio>
   <audio id="bgm-battle" preload="auto"></audio>
   <div id="kick-veil"><p id="kick-msg">Viel Glück</p></div>
-  <div id="dc-version">Alpha 0.738</div>
+  <div id="dc-version">Alpha 0.740</div>
 
   <div id="title-root" class="boot-intro">
       <div class="title-world" id="title-world" aria-hidden="true">
@@ -201,7 +201,7 @@
       </div>
       <div class="title-brand">
         <img class="title-logo" src="assets/title-logo.png?v=6" alt="Division Command" width="1381" height="507">
-        <p class="sub ver-big" hidden>Alpha 0.738</p>
+        <p class="sub ver-big" hidden>Alpha 0.740</p>
       </div>
     <div class="title-panel" id="menu-panel">
       <div id="scr-boot" class="screen on splash">
@@ -301,7 +301,7 @@
 
       <div id="scr-library" class="screen">
         <h1 class="page-title">BIBLIOTHEK</h1>
-        <p class="tiny" id="lib-build">Stand 0.738</p>
+        <p class="tiny" id="lib-build">Stand 0.740</p>
         <p class="tiny lib-hint">Klick = große Ansicht · Doppelklick = eine Kopie ins Deck · im Deck: Doppelklick legt zurück. Kopien: Gold 1× · Silber 2× · Bronze 4× · 2 verschiedene Doktrinen.</p>
         <div class="lib-wrap">
           <div class="lib-main">
@@ -566,7 +566,7 @@
             </div>
 <button type="button" data-hilfe="stand">Entwicklungsstand</button>
             <div class="hilfe-sub" data-for="stand">
-              <button type="button" data-jump="version">Version 0.738</button>
+              <button type="button" data-jump="version">Version 0.740</button>
               <button type="button" data-jump="stand-engine">Regeln & Engine</button>
               <button type="button" data-jump="karten">Karten & Grafik</button>
               <button type="button" data-jump="stand-bot">Bot & Balance</button>
@@ -814,7 +814,8 @@
 
             <article class="hilfe-page dossier" id="hilfe-stand">
               <p class="tiny">Stand 12.&nbsp;November&nbsp;2026, nachgezählt im Code auf <code>main</code> nach t270 (Analyse t265, Kartenreparatur t267, Balance und Eindeutigkeit t268, einheitliche Schrift t270, Analyse t271). Alle Zahlen stammen aus Katalog, Tests und Messdateien im Repo.</p>
-              <h2 id="version">Version 0.738 Alpha</h2>
+              <h2 id="version">Version 0.740 Alpha</h2>
+              <p>Gesetzte Version 0.740 (27.&nbsp;12.&nbsp;2026). Gegenüber 0.738: <b>Illustrationen für die neutralen Niemandsland-Karten.</b> Die 17 neutralen Karten, die auf Fronteffekte zielen (Pionierzug, Fallschirmjägerzug, Gasschutztrupp, Gaswerfertrupp, Leuchtspähtrupp, Drahtverhau, Höckersperre, Gasangriff, Leuchtkugeln, Scheinmine, Nebelteppich, Sprenggasse, Leuchtschirm-Abwurf, Versorgungsabwurf, Pionierpark, Leuchtbatterie, Gasschutzlager), haben jetzt eigene gemalte Motive und fertige Kartenvorderseiten statt des Platzhalters „Entwurf · ohne Artwork“. Damit haben alle 1.772 Katalogeinträge eine Vorderseite. Offline-Cache: <code>divcmd-alpha49z</code>; Karten-Caches <code>divcmd-cards-4</code> und <code>divcmd-thumbs-4</code>.</p>
               <p>Gesetzte Version 0.738 (27.&nbsp;12.&nbsp;2026). Gegenüber 0.736: <b>Zuglimit 50 und Token-Detailansicht.</b> Das Zuglimit (Wertung nach Siegpunkten, dann Brettanteil) steigt von Zug 28 auf Zug 50, damit Partien häufiger über die 10 Siegpunkte entschieden werden; das Sicherheitsnetz „keine Front“ ab Zug 26 bleibt. Token im Niemandsland lassen sich anklicken (auch per Tastatur): Die Detailansicht zeigt Bild, Name, Seite, Feld, die aktuellen Werte (Ladungen, Restzüge, Schaden, Deckung), die Effekte und die Beziehungen zu anderen Token, Einheitenarten, Schlüsselwörtern und Karten. Offline-Cache: <code>divcmd-alpha49y</code>.</p>
               <p>Gesetzte Version 0.736 (27.&nbsp;12.&nbsp;2026). Gegenüber 0.734: <b>Bot-KI ausgebaut.</b> Die KI bespielt jetzt alle drei Frontabschnitte (L/C/R), nutzt Stellungswechsel und Umgruppieren gezielt mit Schleifenschutz, stabilisiert das Reaktionsfenster (<code>botseq-play</code>) und bietet drei Schwierigkeitsstufen (<b>Rekrut</b>, <b>Veteran</b>, <b>Generalstab</b>) in der Gefechtsauswahl und den Optionen. Offline-Cache: <code>divcmd-alpha49x</code>.</p>
               <p>Gesetzte Version 0.734 (26.&nbsp;12.&nbsp;2026). Gegenüber 0.732: <b>Schlüsselwörter umbenannt.</b> Neun Schlüsselwörter tragen neue Namen: Absetzen (nach dem Angriff wieder verdeckt) heißt jetzt Tarnen, Gefechtsabbruch heißt jetzt Absetzen, Platztausch heißt Umgruppieren, Erstschadenschutz heißt Schutzstellung, Zuteilung heißt Nachschub, Überlast heißt Gewaltstoß, Feuerschutz heißt Deckungsfeuer, Heranführung heißt Aufmarsch, Abschirmung heißt Auffangen. Wirkung, Kartenwerte und Karten-IDs unverändert; die betroffenen Kartengrafiken sind neu gerendert. Offline-Cache: <code>divcmd-alpha49w</code>.</p>
@@ -963,6 +964,7 @@
                   <tr><td>23.&nbsp;12.</td><td>t389 / Version 0.716: Bildmarken für alle Niemandsland-Wirkmittel und Statusmarken Gasschutz und Luftlandung.</td></tr>
                   <tr><td>23.&nbsp;12.</td><td>t390 / Version 0.718: Niemandsland-Regelkorrekturen (Minen, Stacheldraht, Gas/Leuchtmunition) und Niemandsland-Karten in allen Starterdecks.</td></tr>
                   <tr><td>24.&nbsp;12.</td><td>t391 / Version 0.720: 14 Kartentausche in den Starterdecks (mehr Nebel und Leuchtmunition, eigene Mörser).</td></tr>
+                  <tr><td>27.&nbsp;12.</td><td>Version 0.740: eigene Illustrationen und Kartenvorderseiten für die 17 neutralen Niemandsland-Karten (Einheiten, Soforteinsätze und Unterstützungen mit Fronteffekten).</td></tr>
                   <tr><td>27.&nbsp;12.</td><td>Version 0.738: Zuglimit von Zug 28 auf Zug 50 angehoben; Token im Niemandsland anklickbar mit Detailansicht (Werte, Effekte, Beziehungen).</td></tr>
                   <tr><td>27.&nbsp;12.</td><td>Version 0.736: Bot-KI mit Flügelspiel (L/C/R), Stellungswechsel &amp; Umgruppieren (mit Schleifenschutz), stabilem Reaktionsfenster und drei Schwierigkeitsstufen (Rekrut, Veteran, Generalstab).</td></tr>
                   <tr><td>26.&nbsp;12.</td><td>Version 0.734: neun Schlüsselwörter umbenannt (u.&nbsp;a. Gefechtsabbruch → Absetzen, Absetzen → Tarnen, Platztausch → Umgruppieren).</td></tr>
@@ -1153,7 +1155,7 @@
       });
     }
     (function () {
-      document.title = window.DC_BUILD_LABEL || 'Division Command 0.738 Alpha';
+      document.title = window.DC_BUILD_LABEL || 'Division Command 0.740 Alpha';
       var dcVer = document.getElementById('dc-version');
       if (dcVer) dcVer.textContent = 'Alpha ' + (window.DC_VERSION || '0.624');
       var bgm = document.getElementById('bgm');

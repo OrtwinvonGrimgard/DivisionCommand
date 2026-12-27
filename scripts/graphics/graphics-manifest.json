@@ -1,27 +1,9 @@
 {
  "version": "alpha40",
  "catalog_ids": 1772,
- "new_faces": 1755,
- "missing_illustrations": [
-  "dc_nml_pionierzug",
-  "dc_nml_fallschirmjaeger",
-  "dc_nml_gasschutztrupp",
-  "dc_nml_gaswerfer",
-  "dc_nml_leuchtspaeher",
-  "dc_nml_pionierpark",
-  "dc_nml_leuchtbatterie",
-  "dc_nml_gasschutzlager",
-  "dc_so_stacheldraht",
-  "dc_so_panzersperre",
-  "dc_so_giftgas",
-  "dc_so_leuchtmunition",
-  "dc_so_scheinmine",
-  "dc_nml_nebelteppich",
-  "dc_nml_sprenggasse",
-  "dc_nml_leuchtschirm",
-  "dc_nml_versorgungsabwurf"
- ],
- "complete": false,
+ "new_faces": 1772,
+ "missing_illustrations": [],
+ "complete": true,
  "failed": [],
  "records": [
   {
@@ -5210,12 +5192,20 @@
      "pionier"
     ]
    },
-   "art": null,
-   "art_sha256": null,
-   "provenance": "missing_illustration",
-   "ready": false,
-   "output": null,
-   "tex_seed": 2016516858
+   "art": "assets/cards/art-v2/dc_nml_pionierzug.jpg",
+   "art_sha256": "f6645c77172e710fd98bccaa7c85cad619788115a77f0ffdc7b12fec53ed4241",
+   "provenance": "generated_art",
+   "ready": true,
+   "output": "faces-v2/dc_nml_pionierzug.webp",
+   "tex_seed": 2016516858,
+   "layout": {
+    "art_h": 854,
+    "art_pct": 40.0,
+    "tex_seed": 2016516858
+   },
+   "renderer": "7a3b08945370f3b11c11900be76915e2ad5695e149a1dfc6fb995248a1d6ae32",
+   "output_sha256": "b13f801804e350b85b5fef11f335718012325d3ffd47694bb6cddfa32a4309a8",
+   "thumb": "faces-v2-thumb/dc_nml_pionierzug.webp"
   },
   {
    "id": "dc_nml_fallschirmjaeger",
@@ -5237,12 +5227,20 @@
      "fallschirm"
     ]
    },
-   "art": null,
-   "art_sha256": null,
-   "provenance": "missing_illustration",
-   "ready": false,
-   "output": null,
-   "tex_seed": 87611543
+   "art": "assets/cards/art-v2/dc_nml_fallschirmjaeger.jpg",
+   "art_sha256": "16d313925771bf410458d0ff65de4ab32a34844f042fedcf79492b6b9b5c06c0",
+   "provenance": "generated_art",
+   "ready": true,
+   "output": "faces-v2/dc_nml_fallschirmjaeger.webp",
+   "tex_seed": 87611543,
+   "layout": {
+    "art_h": 854,
+    "art_pct": 40.0,
+    "tex_seed": 87611543
+   },
+   "renderer": "7a3b08945370f3b11c11900be76915e2ad5695e149a1dfc6fb995248a1d6ae32",
+   "output_sha256": "1e9aeb102da804bd172697e2146fc0013bd72593f7d1fa51d63fe969fc4cda37",
+   "thumb": "faces-v2-thumb/dc_nml_fallschirmjaeger.webp"
   },
   {
    "id": "dc_nml_gasschutztrupp",
@@ -5263,12 +5261,20 @@
      "gasmaske"
     ]
    },
-   "art": null,
-   "art_sha256": null,
-   "provenance": "missing_illustration",
-   "ready": false,
-   "output": null,
-   "tex_seed": 321066510
+   "art": "assets/cards/art-v2/dc_nml_gasschutztrupp.jpg",
+   "art_sha256": "5a8d7fdc4a140bdc9fca2814a1796f95c89f36dbed11991053291830a5382298",
+   "provenance": "generated_art",
+   "ready": true,
+   "output": "faces-v2/dc_nml_gasschutztrupp.webp",
+   "tex_seed": 321066510,
+   "layout": {
+    "art_h": 854,
+    "art_pct": 40.0,
+    "tex_seed": 321066510
+   },
+   "renderer": "7a3b08945370f3b11c11900be76915e2ad5695e149a1dfc6fb995248a1d6ae32",
+   "output_sha256": "da6ff3872b654272ef425f6d7404675a4ea7d9a50d5d5b542cfa78563a040bce",
+   "thumb": "faces-v2-thumb/dc_nml_gasschutztrupp.webp"
   },
   {
    "id": "dc_eh_donner",
@@ -14242,12 +14248,20 @@
      "gasmaske"
     ]
    },
-   "art": null,
-   "art_sha256": null,
-   "provenance": "missing_illustration",
-   "ready": false,
-   "output": null,
-   "tex_seed": 1727376219
+   "art": "assets/cards/art-v2/dc_nml_gaswerfer.jpg",
+   "art_sha256": "e9c702a021bd9e087affaeac26abdc31c3c0eb85ca51f9706892ad5d276644bf",
+   "provenance": "generated_art",
+   "ready": true,
+   "output": "faces-v2/dc_nml_gaswerfer.webp",
+   "tex_seed": 1727376219,
+   "layout": {
+    "art_h": 854,
+    "art_pct": 40.0,
+    "tex_seed": 1727376219
+   },
+   "renderer": "7a3b08945370f3b11c11900be76915e2ad5695e149a1dfc6fb995248a1d6ae32",
+   "output_sha256": "9d6435d54ce4248ca3dfa604c826b4e910624e023a7c799c2d56ddca2b294423",
+   "thumb": "faces-v2-thumb/dc_nml_gaswerfer.webp"
   },
   {
    "id": "dc_eh_aufklaerer",
@@ -16571,12 +16585,20 @@
      "aufklaerung"
     ]
    },
-   "art": null,
-   "art_sha256": null,
-   "provenance": "missing_illustration",
-   "ready": false,
-   "output": null,
-   "tex_seed": 1893263646
+   "art": "assets/cards/art-v2/dc_nml_leuchtspaeher.jpg",
+   "art_sha256": "54104f64e7b8290eb65bb262b84fee7c1a4902b36b5e2ed8d6ff989f5c22126c",
+   "provenance": "generated_art",
+   "ready": true,
+   "output": "faces-v2/dc_nml_leuchtspaeher.webp",
+   "tex_seed": 1893263646,
+   "layout": {
+    "art_h": 854,
+    "art_pct": 40.0,
+    "tex_seed": 1893263646
+   },
+   "renderer": "7a3b08945370f3b11c11900be76915e2ad5695e149a1dfc6fb995248a1d6ae32",
+   "output_sha256": "3ca697357f596575d6a230d770f8a5a9856d10ebd90439a75e0c0fdd75df9ef0",
+   "thumb": "faces-v2-thumb/dc_nml_leuchtspaeher.webp"
   },
   {
    "id": "dc_eh_helden",
@@ -23855,12 +23877,20 @@
      "pionier"
     ]
    },
-   "art": null,
-   "art_sha256": null,
-   "provenance": "missing_illustration",
-   "ready": false,
-   "output": null,
-   "tex_seed": 374698009
+   "art": "assets/cards/art-v2/dc_nml_pionierpark.jpg",
+   "art_sha256": "83a94d08514386e839c6d231d4815d26e3186cd9753ffce0525c28c7a27867a6",
+   "provenance": "generated_art",
+   "ready": true,
+   "output": "faces-v2/dc_nml_pionierpark.webp",
+   "tex_seed": 374698009,
+   "layout": {
+    "art_h": 854,
+    "art_pct": 40.0,
+    "tex_seed": 374698009
+   },
+   "renderer": "7a3b08945370f3b11c11900be76915e2ad5695e149a1dfc6fb995248a1d6ae32",
+   "output_sha256": "00e6a96a0679d4c817b7a4ee1fc8dfadc32f3c46209ebbb0840b5bce0511689b",
+   "thumb": "faces-v2-thumb/dc_nml_pionierpark.webp"
   },
   {
    "id": "dc_nml_leuchtbatterie",
@@ -23880,12 +23910,20 @@
      "aufklaerung"
     ]
    },
-   "art": null,
-   "art_sha256": null,
-   "provenance": "missing_illustration",
-   "ready": false,
-   "output": null,
-   "tex_seed": 682865335
+   "art": "assets/cards/art-v2/dc_nml_leuchtbatterie.jpg",
+   "art_sha256": "c679793679f12850e82755e4aca526e3f1095661ee7529f1d2ce8b0f976b8b89",
+   "provenance": "generated_art",
+   "ready": true,
+   "output": "faces-v2/dc_nml_leuchtbatterie.webp",
+   "tex_seed": 682865335,
+   "layout": {
+    "art_h": 854,
+    "art_pct": 40.0,
+    "tex_seed": 682865335
+   },
+   "renderer": "7a3b08945370f3b11c11900be76915e2ad5695e149a1dfc6fb995248a1d6ae32",
+   "output_sha256": "5b4f4e7c721668878f7fe404c7a1d95824dde1199d938e2e376868cb9224f0e4",
+   "thumb": "faces-v2-thumb/dc_nml_leuchtbatterie.webp"
   },
   {
    "id": "dc_nml_gasschutzlager",
@@ -23904,12 +23942,20 @@
      "unterstuetzung"
     ]
    },
-   "art": null,
-   "art_sha256": null,
-   "provenance": "missing_illustration",
-   "ready": false,
-   "output": null,
-   "tex_seed": 1191625242
+   "art": "assets/cards/art-v2/dc_nml_gasschutzlager.jpg",
+   "art_sha256": "e283ac23937823d573fab52b738719d609aa547fe76811a1bd64c862b18fe358",
+   "provenance": "generated_art",
+   "ready": true,
+   "output": "faces-v2/dc_nml_gasschutzlager.webp",
+   "tex_seed": 1191625242,
+   "layout": {
+    "art_h": 854,
+    "art_pct": 40.0,
+    "tex_seed": 1191625242
+   },
+   "renderer": "7a3b08945370f3b11c11900be76915e2ad5695e149a1dfc6fb995248a1d6ae32",
+   "output_sha256": "1a612b3e6d4ffbb64b5dedf18067746edf7b798e8f83e54b9b6ba2163ae62c73",
+   "thumb": "faces-v2-thumb/dc_nml_gasschutzlager.webp"
   },
   {
    "id": "dc_so_marschbefehl",
@@ -31266,12 +31312,20 @@
      "stacheldraht"
     ]
    },
-   "art": null,
-   "art_sha256": null,
-   "provenance": "missing_illustration",
-   "ready": false,
-   "output": null,
-   "tex_seed": 1940513201
+   "art": "assets/cards/art-v2/dc_so_stacheldraht.jpg",
+   "art_sha256": "f5b138260e7088fbf2e017ec443a26a905b3af0d99b454cee0ed95686badfe0e",
+   "provenance": "generated_art",
+   "ready": true,
+   "output": "faces-v2/dc_so_stacheldraht.webp",
+   "tex_seed": 1940513201,
+   "layout": {
+    "art_h": 854,
+    "art_pct": 40.0,
+    "tex_seed": 1940513201
+   },
+   "renderer": "7a3b08945370f3b11c11900be76915e2ad5695e149a1dfc6fb995248a1d6ae32",
+   "output_sha256": "20cdd6539c7c580f3fddc4b6d711b2e761faa01296ef0600d1ce4cd70ff91f55",
+   "thumb": "faces-v2-thumb/dc_so_stacheldraht.webp"
   },
   {
    "id": "dc_so_panzersperre",
@@ -31291,12 +31345,20 @@
      "panzersperre"
     ]
    },
-   "art": null,
-   "art_sha256": null,
-   "provenance": "missing_illustration",
-   "ready": false,
-   "output": null,
-   "tex_seed": 2102487764
+   "art": "assets/cards/art-v2/dc_so_panzersperre.jpg",
+   "art_sha256": "4ce4ea7c6eb25c38c3f23616f8e3f83e1fa61c9464be58ce9e0836e6bbb38470",
+   "provenance": "generated_art",
+   "ready": true,
+   "output": "faces-v2/dc_so_panzersperre.webp",
+   "tex_seed": 2102487764,
+   "layout": {
+    "art_h": 854,
+    "art_pct": 40.0,
+    "tex_seed": 2102487764
+   },
+   "renderer": "7a3b08945370f3b11c11900be76915e2ad5695e149a1dfc6fb995248a1d6ae32",
+   "output_sha256": "46626b6d0f3bb8ce6fe4e78ebd02b1860f39dcd107204bc74689b9c9876a6ab7",
+   "thumb": "faces-v2-thumb/dc_so_panzersperre.webp"
   },
   {
    "id": "dc_so_giftgas",
@@ -31316,12 +31378,20 @@
      "giftgas"
     ]
    },
-   "art": null,
-   "art_sha256": null,
-   "provenance": "missing_illustration",
-   "ready": false,
-   "output": null,
-   "tex_seed": 211930830
+   "art": "assets/cards/art-v2/dc_so_giftgas.jpg",
+   "art_sha256": "9e170a572f26b941b55bab1fb0ac27a06541409e00078404f35b435abaa3ec81",
+   "provenance": "generated_art",
+   "ready": true,
+   "output": "faces-v2/dc_so_giftgas.webp",
+   "tex_seed": 211930830,
+   "layout": {
+    "art_h": 854,
+    "art_pct": 40.0,
+    "tex_seed": 211930830
+   },
+   "renderer": "7a3b08945370f3b11c11900be76915e2ad5695e149a1dfc6fb995248a1d6ae32",
+   "output_sha256": "ad8eed5db986031fdeedf9e4fcda81499062f089d9f41927f2772ccf4df21e99",
+   "thumb": "faces-v2-thumb/dc_so_giftgas.webp"
   },
   {
    "id": "dc_so_leuchtmunition",
@@ -31341,12 +31411,20 @@
      "leuchtmunition"
     ]
    },
-   "art": null,
-   "art_sha256": null,
-   "provenance": "missing_illustration",
-   "ready": false,
-   "output": null,
-   "tex_seed": 153167555
+   "art": "assets/cards/art-v2/dc_so_leuchtmunition.jpg",
+   "art_sha256": "4842cbbbcfb1f04f9294de0e9ba67551e11ba342540d689cffb5a90fb11b8ac7",
+   "provenance": "generated_art",
+   "ready": true,
+   "output": "faces-v2/dc_so_leuchtmunition.webp",
+   "tex_seed": 153167555,
+   "layout": {
+    "art_h": 854,
+    "art_pct": 40.0,
+    "tex_seed": 153167555
+   },
+   "renderer": "7a3b08945370f3b11c11900be76915e2ad5695e149a1dfc6fb995248a1d6ae32",
+   "output_sha256": "5aa1a4a954534b6759e4e0e0dce0c5e89509e6a92b2cf04e9dde5a66795e5485",
+   "thumb": "faces-v2-thumb/dc_so_leuchtmunition.webp"
   },
   {
    "id": "dc_so_scheinmine",
@@ -31366,12 +31444,20 @@
      "scheinmine"
     ]
    },
-   "art": null,
-   "art_sha256": null,
-   "provenance": "missing_illustration",
-   "ready": false,
-   "output": null,
-   "tex_seed": 1991037170
+   "art": "assets/cards/art-v2/dc_so_scheinmine.jpg",
+   "art_sha256": "e0656b7fbfd7bbe6e35d17ce2dd1401d8e2a6339fd7cd5feeea4831c16f2568b",
+   "provenance": "generated_art",
+   "ready": true,
+   "output": "faces-v2/dc_so_scheinmine.webp",
+   "tex_seed": 1991037170,
+   "layout": {
+    "art_h": 854,
+    "art_pct": 40.0,
+    "tex_seed": 1991037170
+   },
+   "renderer": "7a3b08945370f3b11c11900be76915e2ad5695e149a1dfc6fb995248a1d6ae32",
+   "output_sha256": "227d19e6ad8798cdba1764a99f3500a83237d6775035c1feaf95cbaaf041c72c",
+   "thumb": "faces-v2-thumb/dc_so_scheinmine.webp"
   },
   {
    "id": "dc_nml_nebelteppich",
@@ -31391,12 +31477,20 @@
      "nebel"
     ]
    },
-   "art": null,
-   "art_sha256": null,
-   "provenance": "missing_illustration",
-   "ready": false,
-   "output": null,
-   "tex_seed": 1243291457
+   "art": "assets/cards/art-v2/dc_nml_nebelteppich.jpg",
+   "art_sha256": "5dddc1aed992deeddec6f676e9b8d42102bda8611ffea1c4cb9ee5cb71fecff3",
+   "provenance": "generated_art",
+   "ready": true,
+   "output": "faces-v2/dc_nml_nebelteppich.webp",
+   "tex_seed": 1243291457,
+   "layout": {
+    "art_h": 854,
+    "art_pct": 40.0,
+    "tex_seed": 1243291457
+   },
+   "renderer": "7a3b08945370f3b11c11900be76915e2ad5695e149a1dfc6fb995248a1d6ae32",
+   "output_sha256": "02171bba23ae704a31bfd2535c60b94556c1ec3fe9fefbb86f7de3fa220627a4",
+   "thumb": "faces-v2-thumb/dc_nml_nebelteppich.webp"
   },
   {
    "id": "dc_nml_sprenggasse",
@@ -31416,12 +31510,20 @@
      "pionier"
     ]
    },
-   "art": null,
-   "art_sha256": null,
-   "provenance": "missing_illustration",
-   "ready": false,
-   "output": null,
-   "tex_seed": 2099435935
+   "art": "assets/cards/art-v2/dc_nml_sprenggasse.jpg",
+   "art_sha256": "783c45fd1adee1fb627363e6b56c222ddb352c161e7c82a526c8ae94dd099f10",
+   "provenance": "generated_art",
+   "ready": true,
+   "output": "faces-v2/dc_nml_sprenggasse.webp",
+   "tex_seed": 2099435935,
+   "layout": {
+    "art_h": 854,
+    "art_pct": 40.0,
+    "tex_seed": 2099435935
+   },
+   "renderer": "7a3b08945370f3b11c11900be76915e2ad5695e149a1dfc6fb995248a1d6ae32",
+   "output_sha256": "8f31c640f6034493a7686d63b24698ad587cc79f8deae4e41425a7348300a001",
+   "thumb": "faces-v2-thumb/dc_nml_sprenggasse.webp"
   },
   {
    "id": "dc_nml_leuchtschirm",
@@ -31441,12 +31543,20 @@
      "abwurf"
     ]
    },
-   "art": null,
-   "art_sha256": null,
-   "provenance": "missing_illustration",
-   "ready": false,
-   "output": null,
-   "tex_seed": 1356056580
+   "art": "assets/cards/art-v2/dc_nml_leuchtschirm.jpg",
+   "art_sha256": "5ae3167731118849d3d93014613f3cff10305f82abf7908805f349982cb8476f",
+   "provenance": "generated_art",
+   "ready": true,
+   "output": "faces-v2/dc_nml_leuchtschirm.webp",
+   "tex_seed": 1356056580,
+   "layout": {
+    "art_h": 854,
+    "art_pct": 40.0,
+    "tex_seed": 1356056580
+   },
+   "renderer": "7a3b08945370f3b11c11900be76915e2ad5695e149a1dfc6fb995248a1d6ae32",
+   "output_sha256": "cd6049e3b7fa65dec83123163bb928499d44679de7dbae7c0794ac0c938984f1",
+   "thumb": "faces-v2-thumb/dc_nml_leuchtschirm.webp"
   },
   {
    "id": "dc_nml_versorgungsabwurf",
@@ -31466,12 +31576,20 @@
      "abwurf"
     ]
    },
-   "art": null,
-   "art_sha256": null,
-   "provenance": "missing_illustration",
-   "ready": false,
-   "output": null,
-   "tex_seed": 49133784
+   "art": "assets/cards/art-v2/dc_nml_versorgungsabwurf.jpg",
+   "art_sha256": "ae154e1850831c0c254e013d7dfaeb9724aac7b1b202f6ec576b352143c561eb",
+   "provenance": "generated_art",
+   "ready": true,
+   "output": "faces-v2/dc_nml_versorgungsabwurf.webp",
+   "tex_seed": 49133784,
+   "layout": {
+    "art_h": 854,
+    "art_pct": 40.0,
+    "tex_seed": 49133784
+   },
+   "renderer": "7a3b08945370f3b11c11900be76915e2ad5695e149a1dfc6fb995248a1d6ae32",
+   "output_sha256": "0af584453e75b0238f07dffc2ddaac90787ba1501d8d691b5704bd0e507e74ce",
+   "thumb": "faces-v2-thumb/dc_nml_versorgungsabwurf.webp"
   },
   {
    "id": "dc_eq_standarte",

@@ -1,8 +1,8 @@
 /**
- * Service Worker: legt das Offline-Cache (`divcmd-alpha49y`) für App-Shell
+ * Service Worker: legt das Offline-Cache (`divcmd-alpha49z`) für App-Shell
  * und Kern-Assets an. Bei geänderten Karten/Assets die Cache-Version erhöhen.
  */
-const CACHE = 'divcmd-alpha49y';
+const CACHE = 'divcmd-alpha49z';
 const ASSETS = [
   './',
   './index.html',
@@ -1888,11 +1888,28 @@ const THUMBS = [
   './assets/cards/faces-v2-thumb/dc_tok_panzersperre.webp',
   './assets/cards/faces-v2-thumb/dc_tok_scheinmine.webp',
   './assets/cards/faces-v2-thumb/dc_tok_stacheldraht.webp',
+  './assets/cards/faces-v2-thumb/dc_nml_fallschirmjaeger.webp',
+  './assets/cards/faces-v2-thumb/dc_nml_gasschutzlager.webp',
+  './assets/cards/faces-v2-thumb/dc_nml_gasschutztrupp.webp',
+  './assets/cards/faces-v2-thumb/dc_nml_gaswerfer.webp',
+  './assets/cards/faces-v2-thumb/dc_nml_leuchtbatterie.webp',
+  './assets/cards/faces-v2-thumb/dc_nml_leuchtschirm.webp',
+  './assets/cards/faces-v2-thumb/dc_nml_leuchtspaeher.webp',
+  './assets/cards/faces-v2-thumb/dc_nml_nebelteppich.webp',
+  './assets/cards/faces-v2-thumb/dc_nml_pionierpark.webp',
+  './assets/cards/faces-v2-thumb/dc_nml_pionierzug.webp',
+  './assets/cards/faces-v2-thumb/dc_nml_sprenggasse.webp',
+  './assets/cards/faces-v2-thumb/dc_nml_versorgungsabwurf.webp',
+  './assets/cards/faces-v2-thumb/dc_so_giftgas.webp',
+  './assets/cards/faces-v2-thumb/dc_so_leuchtmunition.webp',
+  './assets/cards/faces-v2-thumb/dc_so_panzersperre.webp',
+  './assets/cards/faces-v2-thumb/dc_so_scheinmine.webp',
+  './assets/cards/faces-v2-thumb/dc_so_stacheldraht.webp',
 ];
 /* t373 (0.698): Kleinbilder und Kartenbilder liegen in versionsfesten Caches. Ein neuer Cache-Name (Update)
    lädt sie deshalb nicht erneut; geprüft wird über die genaue URL (inklusive ?v=), damit geänderte Bilder neu kommen. */
-const THUMB_CACHE = 'divcmd-thumbs-3';
-const CARD_CACHE = 'divcmd-cards-3';
+const THUMB_CACHE = 'divcmd-thumbs-4';
+const CARD_CACHE = 'divcmd-cards-4';
 const CARD_CACHE_MAX = 400;
 const KEEP = [CACHE, THUMB_CACHE, CARD_CACHE];
 
