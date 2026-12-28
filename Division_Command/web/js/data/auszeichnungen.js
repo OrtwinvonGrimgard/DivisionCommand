@@ -7,7 +7,6 @@
  */
 (function (root) {
   'use strict';
-  var KEY = 'dc_auszeichnungen';
   var TIERS = ['bronze', 'silber', 'gold'];
   var TIER_LABEL = { bronze: 'Bronze', silber: 'Silber', gold: 'Gold' };
 
@@ -390,7 +389,7 @@
     detailPrev = document.activeElement;
     var ov = document.createElement('div');
     ov.id = 'aw-detail';
-    ov.className = 'aw-detail';
+    ov.className = 'aw-detail modal-layer'; // modal-layer: generische Dialogbehandlung (Schließen/Ausblenden) erkennt die Detailansicht
     ov.setAttribute('role', 'dialog');
     ov.setAttribute('aria-modal', 'true');
     ov.setAttribute('aria-labelledby', 'aw-detail-title');
@@ -403,7 +402,7 @@
     }).join('');
     var unit = Array.isArray(stats[def.stat]) ? 'verschieden' : '';
     ov.innerHTML = '<div class="aw-detail-panel">' +
-      '<button type="button" class="aw-close" aria-label="Schließen">✕</button>' +
+      '<button type="button" class="aw-close" aria-label="Schließen">×</button>' +
       '<div class="aw-detail-img"><img src="' + assetFor(def, a.tier) + '" alt="' + esc(def.name) + '"></div>' +
       '<div class="aw-detail-txt">' +
       '<p class="aw-detail-kind">' + kindLabel(def.kind) + ' · ' + (def.tiers.length === 3 ? 'Bronze, Silber, Gold' : TIER_LABEL[def.tiers[0].tier]) + '</p>' +
@@ -467,7 +466,7 @@
     });
   }
 
-  var api = { KEY: KEY, CATALOG: CATALOG, TIERS: TIERS, TIER_LABEL: TIER_LABEL, emptyStats: emptyStats, loadStats: loadStats, saveStats: saveStats,
+  var api = { CATALOG: CATALOG, TIERS: TIERS, TIER_LABEL: TIER_LABEL, emptyStats: emptyStats, loadStats: loadStats, saveStats: saveStats,
     activeUid: activeUid, valueOf: valueOf, tierFor: tierFor, evaluate: evaluate, retro: retro, refresh: refresh, isNmlCard: isNmlCard,
     beginMatch: beginMatch, endMatch: endMatch, tutorialDone: tutorialDone, campaignChanged: campaignChanged, renderAkte: renderAkte,
     openDetail: openDetail, closeDetail: closeDetail, showEndNotice: showEndNotice, showToast: showToast, assetFor: assetFor,
