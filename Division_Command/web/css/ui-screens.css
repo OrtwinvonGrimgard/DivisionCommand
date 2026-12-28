@@ -821,14 +821,22 @@ html.ui280 #work-root#work-root #scr-user.screen.on.dossier-create :is(#user-dos
 html.ui280 #work-root#work-root #scr-user.screen.on:not(.dossier-create) #user-create-head { display: none !important; }
 html.ui280 #work-root#work-root #scr-user.screen.on .dossier-id { width: 100%; text-align: center; margin: 0 0 2px; }
 .dossier-id .dossier-kicker { margin: 0; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #cbb98a; }
-.dossier-id .dossier-name { margin: 2px 0 0; font: 600 24px/1.15 Cinzel, Georgia, serif; color: #f0d58a; overflow-wrap: anywhere; }
+.dossier-id .dossier-name { margin: 2px 0 0; font: 600 clamp(18px, 2.2vh, 24px)/1.15 Cinzel, Georgia, serif; color: #f0d58a; overflow-wrap: anywhere; }
 .dossier-id .dossier-call { margin: 2px 0 0; font-size: 14px; font-style: italic; color: #e8dcc0; }
 .dossier-id .dossier-meta { margin: 3px 0 0; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #cbb98a; }
+html.ui280 #work-root#work-root #scr-user.screen.on.dossier-locked .char-preview { top: 64px !important; gap: 5px !important; }
 html.ui280 #work-root#work-root #scr-user.screen.on.dossier-locked .char-preview img {
+  max-height: clamp(130px, calc(100vh - 420px), 340px) !important;
   border: 3px double var(--c-gold, #e2c36a) !important; box-shadow: 0 0 0 4px rgba(20, 12, 8, .9), 0 0 0 5px rgba(226, 195, 106, .55), 0 14px 34px rgba(0, 0, 0, .6) !important;
 }
-.dossier-lock { margin: 4px 0 0; max-width: 100%; font-size: 11px; line-height: 1.35; text-align: center; color: #cbb98a; letter-spacing: .04em; }
-html.ui280 #work-root#work-root #scr-user.screen.on button.dossier-delete { margin: 6px 0 0 !important; min-height: 34px !important; padding: 5px 14px !important; width: auto !important; max-width: 100%; font-size: 12px !important; letter-spacing: .08em; }
+@media (min-width: 1600px) and (min-height: 900px) {
+  html.ui280 #work-root#work-root #scr-user.screen.on.dossier-locked .char-preview img { max-height: calc((100vh - 48px) / 1.25 - 410px) !important; }
+}
+@media (min-width: 2300px) and (min-height: 1300px) {
+  html.ui280 #work-root#work-root #scr-user.screen.on.dossier-locked .char-preview img { max-height: calc((100vh - 48px) / 1.6 - 410px) !important; }
+}
+.dossier-lock { margin: 2px 0 0; max-width: 100%; font-size: 11px; line-height: 1.3; text-align: center; color: #cbb98a; letter-spacing: .04em; }
+html.ui280 #work-root#work-root #scr-user.screen.on button.dossier-delete { margin: 2px 0 0 !important; min-height: 32px !important; padding: 4px 12px !important; width: auto !important; max-width: 100%; font-size: 12px !important; letter-spacing: .08em; }
 html.ui280 #work-root#work-root #scr-user.screen.on > .profile-stats {
   grid-column: 1 !important; margin: var(--sp-3) var(--sp-5) 0 !important; padding: var(--sp-3) var(--sp-4) var(--sp-3) !important;
   border: 1px solid rgba(201, 168, 96, .35) !important; border-radius: var(--r-sm) !important;
