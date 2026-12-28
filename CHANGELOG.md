@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 0.750 Alpha – 28.12.2026
+
+Menü- und Optionsfenster verbreitert und Titelbildschirm-Logo bündig über den Knöpfen ausgerichtet.
+
+- **Bildschirmbreite Menü- und Optionsfenster:** Arbeitsseiten (`#scr-single`, `#scr-lan`, `#scr-options`, `#scr-kampagne`, `#scr-user`, `#scr-setup`) sowie die Dialoge „Optionen in der Partie“ (`#ingame-opts`), „Bot einstellen“ (`#bot-modal`) und „Playtest / Logs“ orientieren sich an der Bildschirmbreite (`min(1280px, 94vw)` bzw. `min(920px–1320px, 94vw)`) statt an schmalen mittigen Spalten. Optionen, Partie-Optionen, Bot-Regler und LAN nutzen auf Desktop mehrspaltige Raster (`>= 860 px`), um Scrollen zu vermeiden.
+- **Titelbildschirm-Logo bündig ausgerichtet:** Im Hauptmenü (`#scr-title`) teilen sich `.title-brand` und `#menu-panel` dieselbe Breite (`--title-menu-w`) samt Knopf-Innenabstand; das Logo steht gleichmäßig zentriert über den Knöpfen ohne seitlichen Überstand.
+- **Offline-Cache:** App-Shell-Cache in `sw.js` auf `divcmd-alpha50e` erhöht.
+- **Tests:** Neuer Unit-Test `tests/test_menu_layout_logo_v0750.js` (19 Prüfungen in `npm test`).
+
 ## 0.748 Alpha – 28.12.2026
 
 Profilansicht (Offiziersakte) überarbeitet: Charakterwahl und festgelegter Charakterbildschirm.

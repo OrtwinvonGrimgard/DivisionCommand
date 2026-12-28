@@ -6,15 +6,21 @@
 /* =========================================================
    Hauptmenü: Logo oben links, Kommandopanel links unten, Akte rechts
    ========================================================= */
+html.ui280 #title-root:has(#scr-title.on) { --title-menu-w: min(clamp(320px, 28vw, 520px), 90vw); }
 html.ui280 #title-root:has(#scr-title.on) > .title-brand {
   position: fixed !important; top: 3.5vh !important; left: 5vw !important; right: auto !important;
-  transform: none !important; width: min(640px, 36vw, calc(26vh * 2.72)) !important; max-width: none !important;
-  align-items: flex-start !important;
+  transform: none !important; box-sizing: border-box !important;
+  width: var(--title-menu-w) !important; max-width: var(--title-menu-w) !important; padding: 0 var(--sp-4) !important;
+  align-items: center !important;
 }
-html.ui280 #title-root:has(#scr-title.on) > .title-brand .title-logo { width: 100% !important; filter: drop-shadow(0 6px 18px rgba(0, 0, 0, .7)); }
+html.ui280 #title-root:has(#scr-title.on) > .title-brand .title-logo {
+  display: block !important; width: 100% !important; max-width: 100% !important; height: auto !important; max-height: 22vh !important;
+  object-fit: contain !important; object-position: center !important;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, .7));
+}
 html.ui280 #title-root:has(#scr-title.on) #menu-panel {
   position: fixed !important; left: 5vw !important; bottom: 4.5vh !important; top: auto !important;
-  width: clamp(320px, 28vw, 520px) !important; margin: 0 !important; padding: var(--sp-4) !important;
+  box-sizing: border-box !important; width: var(--title-menu-w) !important; margin: 0 !important; padding: var(--sp-4) !important;
   background: var(--panel-bg) !important; border: 1px solid var(--c-edge) !important; border-radius: var(--r-md) !important;
   box-shadow: var(--shadow-panel) !important;
 }
@@ -74,7 +80,7 @@ html.ui280 #work-root#work-root .screen.on {
   box-shadow: var(--shadow-panel) !important; text-align: left !important;
   align-items: stretch !important; justify-content: flex-start !important;
 }
-html.ui280 #work-root#work-root .screen.on:not(#scr-library):not(#scr-hilfe) { width: min(760px, 94vw) !important; margin: 0 auto !important; }
+html.ui280 #work-root#work-root .screen.on:not(#scr-library):not(#scr-hilfe) { width: min(1280px, 94vw) !important; margin: 0 auto !important; }
 html.ui280 #work-root#work-root .screen.on > :not(.page-title):not(.menu):not(.lib-foot):not(.hilfe-body):not(.lib-wrap):not(.modal-layer) { margin-left: var(--sp-5) !important; margin-right: var(--sp-5) !important; }
 html.ui280 #work-root#work-root .page-title {
   position: sticky !important; top: 0 !important; z-index: 4 !important; flex: none !important;
@@ -180,14 +186,14 @@ html.ui280 #work-root#work-root #scr-single.screen.on > #ui-hotseat-empty { widt
    ========================================================= */
 html.ui280 #title-root#title-root:has(#scr-setup.on) { padding: var(--sp-5) !important; align-items: center !important; justify-content: center !important; }
 html.ui280 #title-root#title-root:has(#scr-setup.on) #menu-panel {
-  width: min(1120px, 100%) !important; height: auto !important; max-height: 100% !important; margin: 0 auto !important; padding: 0 !important;
+  width: min(1320px, 100%) !important; height: auto !important; max-height: 100% !important; margin: 0 auto !important; padding: 0 !important;
   background: none !important; border: 0 !important; box-shadow: none !important; overflow: visible !important; flex: 0 1 auto !important;
 }
 html.ui280 #title-root#title-root #scr-setup.on,
 html.ui280 #work-root#work-root #scr-user.screen.on {
   display: grid !important; grid-template-columns: minmax(0, 1fr) clamp(220px, 30vw, 400px) !important; grid-auto-rows: max-content !important;
   align-content: start !important; column-gap: var(--sp-5) !important; row-gap: var(--sp-2) !important;
-  width: min(1120px, 100%) !important; max-width: none !important; height: auto !important; max-height: calc(100vh - 2 * var(--sp-5)) !important;
+  width: min(1320px, 94vw) !important; max-width: none !important; height: auto !important; max-height: calc(100vh - 2 * var(--sp-5)) !important;
   margin: 0 auto !important; padding: 0 !important; overflow: hidden auto !important; box-sizing: border-box !important;
   background: var(--panel-bg) !important; border: 1px solid var(--c-edge) !important; border-radius: var(--r-lg) !important; box-shadow: var(--shadow-panel) !important;
   text-align: left !important;
@@ -266,15 +272,15 @@ html.ui280 body:has(#scr-setup.on) #dc-version { display: none !important; }
 /* Große Fenster: Panels mitwachsen lassen statt winzig in der Mitte (am Dateiende, damit es gewinnt) */
 @media (min-width: 1600px) and (min-height: 900px) {
   html.ui280 #work-root#work-root .screen.on:not(#scr-library):not(#scr-hilfe),
-  html.ui280 #title-root#title-root #scr-setup.on { zoom: 1.25; max-height: calc((100vh - 48px) / 1.25) !important; }
+  html.ui280 #title-root#title-root #scr-setup.on { zoom: 1.15; width: min(1320px, calc(94vw / 1.15)) !important; max-height: calc((100vh - 48px) / 1.15) !important; }
   html.ui280 #title-root#title-root #scr-setup.on .char-preview img,
-  html.ui280 #work-root#work-root #scr-user.screen.on .char-preview img { max-height: calc((100vh - 48px) / 1.25 - 250px) !important; }
+  html.ui280 #work-root#work-root #scr-user.screen.on .char-preview img { max-height: calc((100vh - 48px) / 1.15 - 250px) !important; }
 }
 @media (min-width: 2300px) and (min-height: 1300px) {
   html.ui280 #work-root#work-root .screen.on:not(#scr-library):not(#scr-hilfe),
-  html.ui280 #title-root#title-root #scr-setup.on { zoom: 1.6; max-height: calc((100vh - 48px) / 1.6) !important; }
+  html.ui280 #title-root#title-root #scr-setup.on { zoom: 1.35; width: min(1440px, calc(94vw / 1.35)) !important; max-height: calc((100vh - 48px) / 1.35) !important; }
   html.ui280 #title-root#title-root #scr-setup.on .char-preview img,
-  html.ui280 #work-root#work-root #scr-user.screen.on .char-preview img { max-height: calc((100vh - 48px) / 1.6 - 250px) !important; }
+  html.ui280 #work-root#work-root #scr-user.screen.on .char-preview img { max-height: calc((100vh - 48px) / 1.35 - 250px) !important; }
 }
 /* Beim Hineinscrollen (Tastatur, Tests) Abstand zu klebender Titel- und Aktionsleiste halten */
 html.ui280 #work-root#work-root .screen.on, html.ui280 #title-root#title-root #scr-setup.on { scroll-padding: 80px 0 90px !important; }
@@ -330,7 +336,7 @@ html.ui280 #work-root#work-root #bot-modal.modal-layer:not([style*="none"]) {
 html.ui280 #work-root#work-root #scr-lan.screen.on #lan-pick > .menu:has(> .back) { margin: var(--sp-4) 0 0 !important; }
 /* Bot-Dialog */
 html.ui280 #work-root#work-root #bot-modal .modal.bot-dlg {
-  width: min(520px, 92vw) !important; max-height: calc(100vh - 48px) !important; overflow: auto !important; padding: 0 !important; text-align: left !important;
+  width: min(920px, 94vw) !important; max-width: none !important; max-height: calc(100vh - 48px) !important; overflow: auto !important; padding: 0 !important; text-align: left !important;
   background: var(--panel-bg) !important; border: 1px solid var(--c-edge-strong) !important; border-radius: var(--r-lg) !important; box-shadow: 0 24px 60px rgba(0, 0, 0, .7) !important;
   display: flex !important; flex-direction: column !important;
 }
@@ -499,7 +505,7 @@ html.ui280 #overlay .recap-left img { max-height: calc(100vh - 100px) !important
    ========================================================= */
 html.ui280 #ingame-opts#ingame-opts > .modal {
   display: grid !important; grid-template-columns: 1fr 1fr !important; column-gap: var(--sp-4) !important; row-gap: 2px !important; align-content: start !important;
-  width: min(620px, 94vw) !important; max-width: none !important; max-height: calc(100vh - 32px) !important; overflow: hidden auto !important; box-sizing: border-box !important;
+  width: min(1120px, 94vw) !important; max-width: none !important; max-height: calc(100vh - 32px) !important; overflow: hidden auto !important; box-sizing: border-box !important;
   padding: 0 var(--sp-5) 0 !important; text-align: left !important;
   background: var(--panel-bg) !important; border: 1px solid var(--c-edge-strong) !important; border-radius: var(--r-lg) !important; box-shadow: 0 24px 60px rgba(0, 0, 0, .7) !important;
 }
@@ -532,7 +538,7 @@ html.ui280 #work-root#work-root #scr-hilfe.screen.on { margin: 0 auto !important
 
 /* Playtest-Fenster im gleichen Stil wie die übrigen Dialoge */
 html.ui280 .playtest-overlay .playtest-modal {
-  padding: 0 !important; overflow: hidden auto !important; max-height: calc(100vh - 40px) !important;
+  width: min(1040px, 94vw) !important; padding: 0 !important; overflow: hidden auto !important; max-height: calc(100vh - 40px) !important;
   background: var(--panel-bg) !important; border: 1px solid var(--c-edge-strong) !important; border-radius: var(--r-lg) !important; box-shadow: 0 24px 60px rgba(0, 0, 0, .7) !important;
 }
 html.ui280 .playtest-overlay .playtest-head {
@@ -856,3 +862,56 @@ html.ui280 #work-root#work-root #scr-user.screen.on button.dossier-cancel { marg
   .profile-stats .ps-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 420px) { .profile-stats .ps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* =========================================================
+   v0.750: Bildschirmbreite Menü- und Optionsfenster (weniger Scrollen)
+   ========================================================= */
+@media (min-width: 860px) {
+  /* LAN: Name und Deck nebeneinander */
+  html.ui280 #work-root#work-root #scr-lan.screen.on #lan-pick {
+    display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: var(--sp-4) !important; align-items: start !important;
+  }
+  html.ui280 #work-root#work-root #scr-lan.screen.on #lan-pick > :not(label) { grid-column: 1 / -1 !important; }
+  html.ui280 #work-root#work-root #scr-lan.screen.on #lan-pick > label:nth-of-type(odd) { margin: 0 0 var(--sp-3) var(--sp-5) !important; }
+  html.ui280 #work-root#work-root #scr-lan.screen.on #lan-pick > label:nth-of-type(even) { margin: 0 var(--sp-5) var(--sp-3) 0 !important; }
+
+  /* Bot-Dialog: Regler zweispaltig nebeneinander statt untereinander */
+  html.ui280 #work-root#work-root #bot-modal .bot-sliders:not([style*="none"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: var(--sp-5) !important; row-gap: var(--sp-2) !important;
+  }
+  html.ui280 #work-root#work-root #bot-modal .bot-sliders > label:has(input[type=range]) { grid-column: auto !important; }
+
+  /* Optionen: zweispaltiges Raster je Reiter, damit die Seite auf Desktop ohne Scrollen passt */
+  html.ui280 #work-root#work-root #scr-options.screen.on > .opt-pane:not([style*="none"]) {
+    display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: var(--sp-5) !important; row-gap: var(--sp-1) !important; align-items: start !important;
+  }
+  html.ui280 #work-root#work-root #scr-options.screen.on .opt-pane > :is(p.tiny, .opt-danger) { grid-column: 1 / -1 !important; }
+  html.ui280 #work-root#work-root #scr-options.screen.on #opt-audio > label:has(> input[type=checkbox]) { grid-column: 1 / -1 !important; }
+  html.ui280 #work-root#work-root #scr-options.screen.on #opt-audio > label[for="opt-vol"] { grid-column: 1 !important; grid-row: 2 !important; }
+  html.ui280 #work-root#work-root #scr-options.screen.on #opt-audio > #opt-vol { grid-column: 1 !important; grid-row: 3 !important; }
+  html.ui280 #work-root#work-root #scr-options.screen.on #opt-audio > label[for="opt-sfx"] { grid-column: 2 !important; grid-row: 2 !important; }
+  html.ui280 #work-root#work-root #scr-options.screen.on #opt-audio > #opt-sfx { grid-column: 2 !important; grid-row: 3 !important; }
+  html.ui280 #work-root#work-root #scr-options.screen.on .opt-pane > label > select { min-width: 180px !important; max-width: 100% !important; }
+
+  /* Optionen in der Partie: 6-Spalten-Raster (2 Spalten Regler/Auswahl, 3 Spalten Haken) -> kein Scrollen */
+  html.ui280 #ingame-opts#ingame-opts > .modal {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important; column-gap: var(--sp-4) !important; row-gap: 4px !important;
+  }
+  html.ui280 #ingame-opts#ingame-opts > .modal > label:has(#opt-music-ingame) { grid-column: 1 / -1 !important; }
+  html.ui280 #ingame-opts#ingame-opts > .modal > label[for="opt-vol-ingame"] { grid-column: 1 / 4 !important; grid-row: 3 !important; }
+  html.ui280 #ingame-opts#ingame-opts > .modal > #opt-vol-ingame { grid-column: 1 / 4 !important; grid-row: 4 !important; }
+  html.ui280 #ingame-opts#ingame-opts > .modal > label[for="opt-sfx-ingame"] { grid-column: 4 / 7 !important; grid-row: 3 !important; }
+  html.ui280 #ingame-opts#ingame-opts > .modal > #opt-sfx-ingame { grid-column: 4 / 7 !important; grid-row: 4 !important; }
+  html.ui280 #ingame-opts#ingame-opts > .modal > label:has(input[type=range]),
+  html.ui280 #ingame-opts#ingame-opts > .modal > label:has(select),
+  html.ui280 #ingame-opts#ingame-opts > .modal > label:has(#opt-cam-auto-ingame) { grid-column: span 3 !important; }
+  html.ui280 #ingame-opts#ingame-opts > .modal > label > select { min-width: 160px !important; max-width: 100% !important; }
+  html.ui280 #ingame-opts#ingame-opts > .modal > label:has(> input[type=checkbox]:first-child) { grid-column: span 2 !important; }
+  html.ui280 #ingame-opts#ingame-opts > .modal > #opt-ingame-close { grid-column: 1 / 4 !important; grid-row: 999 !important; justify-self: start !important; }
+  html.ui280 #ingame-opts#ingame-opts > .modal > #ig-bot-apply { grid-column: 4 / 7 !important; grid-row: 999 !important; justify-self: end !important; }
+
+  /* Rückfragen etwas großzügiger bemessen */
+  html.ui280 #dc-reset .dc-reset-box { width: min(640px, 92vw) !important; }
+}
