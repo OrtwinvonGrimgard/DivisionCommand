@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 0.744 Alpha – 28.12.2026
+
+Deck-Auswahl mit Nationsnamen.
+
+- Die Deck-Auswahlen in Einzelspieler („Deck“, „Deck des Bots“) und LAN zeigen die Starterdecks als „<Nation> (<Doktrin 1>, <Doktrin 2>)“, z. B. „Steinmark (Feuerplan, Normverband)“, „Karsk (Stoßtrupp, Weiterkämpfen)“, „Namar (Vormarsch mit vollem Nachschub, Entsatz)“. Bisher stand dort der Deckname wie „Professionell und methodisch“.
+- Selbst gespeicherte Decks behalten den vom Spieler vergebenen Namen; fehlt er, gilt dieselbe Form aus Nation und Doktrinen.
+- Gemeinsame Beschriftung formatDeckSelectionLabel in web/js/ui/library.js; Test tests/test_deck_selection_labels_v0744.js.
+- Offline-Cache divcmd-alpha50a → divcmd-alpha50b.
+
+
 ## 0.742 Alpha – 28.12.2026
 
 Spangen und Orden in der Offiziersakte.

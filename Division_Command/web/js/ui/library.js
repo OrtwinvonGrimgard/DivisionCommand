@@ -998,6 +998,7 @@
       (d.cards || []).forEach(function (id) { counts[id] = (counts[id] || 0) + 1; });
       out.push({
         id: 'nation:' + nat,
+        nation: nat,
         name: d.name || ('Deck ' + nat),
         cards: counts,
         doctrines: (d.doktrinen || []).slice(),
@@ -1005,6 +1006,47 @@
       });
     });
     return out;
+  }
+
+  /**
+   * v0.744: Beschriftung eines Decks in den Deck-Auswahlen (Einzelspieler, Bot, LAN).
+   * Starterdecks der Nationen: „<Nation> (<Doktrin 1>, <Doktrin 2>)“ mit den deutschen Namen aus dem Katalog,
+   * ohne Doktrinen nur „<Nation>“. Eigene gespeicherte Decks behalten den vom Spieler vergebenen Namen;
+   * fehlt er, gilt dieselbe Form aus Nation (über die Doktrinen bestimmt) und Doktrinen.
+   * @param {object} d Deck aus nationStarterDecks() oder userDecks()
+   * @returns {string}
+   */
+  function doctrineName(id) {
+    var c = cardById(id);
+    if (c && c.name) return String(c.name);
+    var set = (global.DC_SET_TYPES && global.DC_SET_TYPES['Doktrin']) || [];
+    for (var i = 0; i < set.length; i++) if (set[i] && set[i].id === id && set[i].name) return String(set[i].name);
+    return '';
+  }
+  function deckDoctrineIds(d) {
+    var list = (d && (d.doctrines || d.doktrinen)) || [];
+    return Array.isArray(list) ? list.filter(function (x) { return !!x; }) : [];
+  }
+  function deckNationName(d) {
+    if (!d) return '';
+    var id = String(d.id || '');
+    if (id.indexOf('nation:') === 0) return id.slice(7);
+    if (d.nation) return String(d.nation);
+    var nations = [];
+    deckDoctrineIds(d).forEach(function (docId) {
+      var n = doctrineNation(docId);
+      if (n && nations.indexOf(n) < 0) nations.push(n);
+    });
+    return nations.join(' / ');
+  }
+  function formatDeckSelectionLabel(d) {
+    if (!d) return '';
+    var builtin = !!d.builtin || String(d.id || '').indexOf('nation:') === 0;
+    var own = String(d.name || '').trim();
+    if (!builtin && own) return own;
+    var nation = deckNationName(d) || own || 'Eigenes Deck';
+    var docs = deckDoctrineIds(d).map(doctrineName).filter(function (n) { return !!n; });
+    return docs.length ? nation + ' (' + docs.join(', ') + ')' : nation;
   }
 
   function fillSelects() {
@@ -1017,7 +1059,8 @@
       list.forEach(function (d) {
         var o = document.createElement('option');
         o.value = d.id;
-        o.textContent = d.name;
+        o.textContent = formatDeckSelectionLabel(d);
+        o.title = o.textContent;
         sel.appendChild(o);
       });
       if (cur) sel.value = cur;
@@ -1069,6 +1112,8 @@
     _rarityCounts: rarityCounts,
     render: render,
     fillSelects: fillSelects,
+    formatDeckSelectionLabel: formatDeckSelectionLabel,
+    nationStarterDecks: nationStarterDecks,
     saveNamed: saveNamed,
     selectedDeck: selectedDeck,
     expand: expand,
