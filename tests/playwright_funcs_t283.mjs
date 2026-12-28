@@ -2,7 +2,7 @@
 /**
  * t283: Funktionsdurchgang für Modi, die andere Browser-Tests nicht abdecken:
  * Hotseat (Start, Mulligan, Zugwechsel über mehrere Züge), Aufgeben → Endbildschirm (Rückblick),
- * Deckbau-Erzwingung 60 + 2 im Browser (DC_checkDeckForMatch), Versionsanzeige 0.740.
+ * Deckbau-Erzwingung 60 + 2 im Browser (DC_checkDeckForMatch), Versionsanzeige 0.742.
  * Aufruf: npm run funcs-play   Umgebung: DC_FN_PORT, DC_FN_OUT. Exit-Code 1 bei Fehler; Bericht <OUT>/funcs_report.json
  */
 import { chromium } from 'playwright';
@@ -68,8 +68,8 @@ async function main() {
   // Version
   try {
     const v = await page.evaluate(() => ({ v: window.DC_VERSION, t: document.title, d: (document.getElementById('dc-version') || {}).textContent }));
-    if (v.v !== '0.740' || !/0\.740/.test(v.t)) throw new Error(JSON.stringify(v));
-    ok('version 0.740 (' + v.t + ')');
+    if (v.v !== '0.742' || !/0\.742/.test(v.t)) throw new Error(JSON.stringify(v));
+    ok('version 0.742 (' + v.t + ')');
   } catch (e) { fail('version', e); }
   // Deckbau-Erzwingung 60 + 2 (Browser-Katalog)
   try {
@@ -180,6 +180,44 @@ async function main() {
     ok('Aufgeben → Endbildschirm: ' + es.slice(0, 80));
     await shot(page, 'fn_endscreen');
   } catch (e) { fail('hotseat', e); await shot(page, 'fn_fail').catch(() => {}); }
+  // v0.742: Spangen & Orden in der Offiziersakte
+  try {
+    await page.evaluate(() => { try { localStorage.removeItem('dc_auszeichnungen'); } catch (e) {} });
+    await page.goto(BASE + '/', { waitUntil: 'load' });
+    await page.waitForSelector('#go-start, #scr-title.on', { timeout: 20000 });
+    if (await page.locator('#scr-boot.on #go-start').count()) await page.click('#go-start');
+    await page.waitForSelector('#scr-title.on', { timeout: 15000 });
+    await page.click('#go-user');
+    await page.waitForSelector('#scr-user.on #aw-section', { timeout: 10000 });
+    await page.evaluate(() => Promise.all([...document.querySelectorAll('#aw-section img.aw-img')].map((i) => (i.complete ? null : new Promise((r) => { i.onload = r; i.onerror = r; })))));
+    const aw = await page.evaluate(() => {
+      const sec = document.getElementById('aw-section');
+      const groups = [...sec.querySelectorAll('.aw-group')].map((g) => ({ kind: g.dataset.kind, title: g.querySelector('.aw-group-title').textContent.trim(), n: g.querySelectorAll('.aw-tile').length }));
+      const imgs = [...sec.querySelectorAll('img.aw-img')];
+      return { groups, imgs: imgs.length, loaded: imgs.filter((i) => i.naturalWidth > 0).length, locked: sec.querySelectorAll('.aw-tile.aw-locked').length, overflow: sec.scrollWidth > sec.clientWidth + 1 };
+    });
+    if (aw.groups.length !== 2 || aw.groups[0].kind !== 'orden' || aw.groups[1].kind !== 'spange' || aw.groups.some((g) => g.n !== 6) || !/Orden · \d\/6/.test(aw.groups[0].title) || !/Spangen · \d\/6/.test(aw.groups[1].title)) throw new Error('Gruppen ' + JSON.stringify(aw));
+    if (aw.imgs !== 12 || aw.loaded !== 12) throw new Error('Grafiken ' + JSON.stringify(aw));
+    if (aw.overflow) throw new Error('Auszeichnungen laufen horizontal über');
+    await shot(page, 'fn_auszeichnungen');
+    const tile = page.locator('#aw-section .aw-tile[data-award="orden_wende"]');
+    await tile.scrollIntoViewIfNeeded();
+    await tile.click();
+    await page.waitForSelector('#aw-detail', { timeout: 5000 });
+    const det = await page.evaluate(() => { const d = document.getElementById('aw-detail'); const i = d.querySelector('.aw-detail-img img'); return { title: d.querySelector('#aw-detail-title').textContent, kind: d.querySelector('.aw-detail-kind').textContent, w: i.naturalWidth, steps: d.querySelectorAll('.aw-step').length, text: d.innerText.replace(/\s+/g, ' ') }; });
+    if (det.title !== 'Orden der Wende' || !/Orden/.test(det.kind) || !(det.w > 0) || det.steps !== 1 || !/Fortschritt/.test(det.text)) throw new Error('Detail ' + JSON.stringify(det));
+    await shot(page, 'fn_auszeichnung_detail');
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('#aw-detail', { state: 'detached', timeout: 5000 });
+    const t2 = page.locator('#aw-section .aw-tile[data-award="spange_gefecht"]');
+    await t2.focus(); await page.keyboard.press('Enter');
+    await page.waitForSelector('#aw-detail', { timeout: 5000 });
+    const steps = await page.evaluate(() => document.querySelectorAll('#aw-detail .aw-step').length);
+    if (steps !== 3) throw new Error('Stufen in Detailansicht: ' + steps);
+    await page.click('#aw-detail .aw-close');
+    await page.waitForSelector('#aw-detail', { state: 'detached', timeout: 5000 });
+    ok('Offiziersakte: Orden · x/6 und Spangen · y/6, 12 Grafiken geladen, Detailansicht öffnet (Klick/Enter) und schließt (Escape/Knopf)');
+  } catch (e) { fail('auszeichnungen', e); await shot(page, 'fn_auszeichnungen_fail').catch(() => {}); }
   if (rep.pageerrors.length) fail('pageerrors', rep.pageerrors.join(' | '));
   await browser.close();
 }

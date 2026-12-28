@@ -518,6 +518,9 @@
         }
       } catch (e) { if (typeof console !== 'undefined' && console.debug) console.debug('[dc] app.js: ignorierter Fehler', e); }
     }
+    // v0.742: Auszeichnungen – Ergebnis einmal je Partie verbuchen
+    var awFresh = [];
+    try { if (window.DCAwards) awFresh = DCAwards.endMatch(st) || []; } catch (eAw) { console.warn('[auszeichnungen]', eAw); }
     var isRl = !!(matchSetup && matchSetup.roguelite);
     if (window.DCEndScreen) DCEndScreen.show(st, {
       mode: mode, you: you, lan: /^(lan|host|join)$/.test(mode),
@@ -532,6 +535,7 @@
       },
       onMenu: function () { leaveMatch(false); }
     });
+    try { if (window.DCAwards && awFresh.length) DCAwards.showEndNotice(awFresh); } catch (eAw2) { /* Hinweis ist optional */ }
   }
   var CATALOG = window.DC_CATALOG;
   function dcPortraitSrc(id, rank) {
@@ -890,7 +894,7 @@
       eventPlaying = false; eventFlying = false;
       var ov = $('#overlay');
       if (ov) ov.style.display = 'none';
-      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.740 Alpha');
+      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.742 Alpha');
       window.dcTimerHold = true;
       render();
       // t256: Münzwurf erst nach dem Einblend-Countdown zeigen. Vorher lag er unter dem
@@ -904,6 +908,11 @@
         afterKickoff();
       }
       try { installPlayLogger(engine, mode, you); } catch (ePl) { console.warn('[playtest]', ePl); }
+      // v0.742: Auszeichnungen – Gefecht für die Offiziersakte verfolgen
+      try {
+        if (window.DCAwards) DCAwards.beginMatch(engine, { mode: mode, you: you, difficulty: window.DCBot && DCBot.cfg && DCBot.cfg.difficulty,
+          deck: deck0, doctrines: doctrine0, campaign: !!rl });
+      } catch (eAw) { console.warn('[auszeichnungen]', eAw); }
     } catch (err) { // Fehler behandeln
       showErr(String(err && err.message ? err.message : err));
     }
@@ -3829,6 +3838,13 @@ document.querySelectorAll('#my-front .slot.empty, #my-support .slot.empty').forE
     function render() { // Tisch neu zeichnen
     bindInspectGestures();
     if (!engine || !engine.state || !engine.state.players) return;
+    // v0.742: LAN-Gast startet ohne startGame – Verfolgung beim ersten Zeichnen beginnen
+    try {
+      if (window.DCAwards && /^(lan|host|join)$/.test(mode) && !isTerminal(engine.state)) {
+        var trk = DCAwards._track();
+        if (!trk || trk.engine !== engine || trk.recorded) DCAwards.beginMatch(engine, { mode: mode, you: you });
+      }
+    } catch (eAwR) { /* optional */ }
     if (!armedPlay && (!engine.state.pending || engine.state.pending.kind !== 'deploy')) document.body.classList.remove('dc-armed');
     var st = engine.state;
     var p0 = st.players[0], p1 = st.players[1];

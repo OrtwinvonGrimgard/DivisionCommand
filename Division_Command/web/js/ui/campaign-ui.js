@@ -625,6 +625,7 @@
     var p = loadP();
     K.recordResult(CAT, p, !!won);
     saveP(p);
+    try { if (window.DCAwards && DCAwards.campaignChanged) DCAwards.campaignChanged(); } catch (eAw) { console.warn('[auszeichnungen]', eAw); } // v0.742
   }
   /** Bildschirm öffnen (nach der Partie). */
   function open() {

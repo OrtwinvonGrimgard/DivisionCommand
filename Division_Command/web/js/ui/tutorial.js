@@ -628,6 +628,7 @@
     var my = run;
     run = null;
     markDone(how);
+    if (how === 'done') { try { if (root.DCAwards && root.DCAwards.tutorialDone) root.DCAwards.tutorialDone(); } catch (eAw) { /* optional */ } } // v0.742: Ausbildungsspange
     clearInterval(my.timer);
     root.removeEventListener('resize', my.onResize);
     document.removeEventListener('keydown', my.onKey, true);
