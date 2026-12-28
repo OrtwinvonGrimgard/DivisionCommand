@@ -530,7 +530,10 @@
 }
 
 /* v0.746: Report-Knopf in der Befehlsleiste am Handy – „Weitere Befehle“ teilt sich die Zeile mit ihm. */
-@media (max-width: 899px), (orientation: landscape) and (max-height: 500px) and (max-width: 940px) {
+@media (max-width: 820px), (max-width: 940px) and (max-height: 500px) {
+  html body:not(.dc-cam) #app .table-side .hud-more-row { display: contents; margin: 0; }
+  html body:not(.dc-cam) #app .table-side .hud-more-row > #btn-report {
+    min-height: 44px; width: 100%; margin: 0 !important; padding: 6px 4px; font-size: 12px; letter-spacing: 0; line-height: 1.15; box-sizing: border-box;
+  }
   html body:not(.dc-cam) #app .table-side .hud-more { grid-column: span 1; }
-  html body:not(.dc-cam) #app .table-side .actions button#btn-report { min-height: 44px; }
 }

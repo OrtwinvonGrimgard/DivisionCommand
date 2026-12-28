@@ -698,3 +698,8 @@ html body #app .hud-cmd #cmd-foe .badge.pplate.active { box-shadow: 0 0 0 1px rg
 #ingame-report .igr-del { flex: 0 0 auto; min-width: 28px; padding: 2px 8px; }
 #ingame-report .igr-actions { display: flex; justify-content: flex-end; gap: 8px; }
 #ingame-report .igr-actions button { min-height: 36px; }
+/* v0.746: Report-Knopf teilt sich die Zeile mit „Weitere Befehle“, damit die Befehlsspalte nicht höher wird. */
+#app .table-side .hud-more-row { display: flex; align-items: stretch; gap: 6px; margin-top: 6px; }
+#app .table-side .hud-more-row > #btn-report { flex: 0 0 auto; margin: 0; padding: 3px 10px; min-height: 0; font-size: 12px; }
+#app .table-side .hud-more-row > .hud-more { flex: 1 1 auto; min-width: 0; margin-top: 0; }
+#app .table-side .hud-more-row > .hud-more > summary { padding-top: 3px; padding-bottom: 3px; }

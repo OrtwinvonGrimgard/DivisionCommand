@@ -6,7 +6,7 @@
 
 In-Game-Report während der Partie.
 
-- Neuer Knopf „Report“ in der Befehlsspalte des Spieltisches (neben „Protokoll“ und „Optionen“), jederzeit während der Partie erreichbar; ein Zähler zeigt die Zahl der Reports dieser Partie.
+- Neuer Knopf „Report“ in der Befehlsspalte des Spieltisches (neben „Weitere Befehle“, unter „Protokoll“ und „Optionen“), jederzeit während der Partie erreichbar; ein Zähler zeigt die Zahl der Reports dieser Partie.
 - Report-Dialog (Kategorie Bug, Regel / Effekt, UI / Darstellung, Balance, Sonstiges; Beschreibung; Kontextzeile „Zug · Phase · SP“; Liste der bisherigen Reports mit Entfernen). Speichern mit „Report speichern“ oder Strg/Cmd+Enter, Schließen mit ×, Abbrechen oder Esc.
 - Jeder Report erfasst Zeitpunkt (UTC und lokale Uhrzeit), Zeit seit Partiebeginn, Position im Aktionsprotokoll, Zug, aktiven Spieler, Phase, Modus, Seed, Version und einen Spielstand (beide Seiten mit SP, AP, Hand, Deck, Friedhof, Doktrinen, Front, Support, Niemandsland-Tokens; letzte Protokollzeilen). Im Tisch-Protokoll erscheint „[REPORT #n · Kategorie] …“.
 - Export (Playtest → „Logs exportieren“): `logs/<Partie>.json` enthält `reports[]` und `zeitstrahl[]` mit den Reports an ihrer chronologischen Stelle; je Partie mit Reports zusätzlich `auswertung/<Partie>.md` mit Zeitstrahl und Abschnitt „Reports / Fehlerberichte“ samt Spielstand. Der Endbildschirm nennt die Zahl der enthaltenen Reports.
