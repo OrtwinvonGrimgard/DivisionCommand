@@ -537,3 +537,9 @@
   }
   html body:not(.dc-cam) #app .table-side .hud-more { grid-column: span 1; }
 }
+
+/* v0.748: Charakterbildschirm am Handy – Löschknopf und Abbruch als große Bedienflächen */
+@media (pointer: coarse), (max-width: 820px) {
+  html.ui280 #work-root#work-root #scr-user.screen.on button.dossier-delete,
+  html.ui280 #work-root#work-root #scr-user.screen.on button.dossier-cancel { min-height: 44px !important; }
+}

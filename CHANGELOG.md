@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## 0.748 Alpha – 28.12.2026
+
+Profilansicht (Offiziersakte) überarbeitet: Charakterwahl und festgelegter Charakterbildschirm.
+
+- **Charakterwahl** nur, solange noch kein Offizier angelegt ist (Erststart) oder ein weiterer Offizier angelegt wird: Nation, Person, Uniform, Kopfbedeckung, Narben und Blickrichtung stehen zur Wahl.
+- Nach „Akte anlegen“ bzw. „Charakter festlegen“ ist das Porträt **festgelegt**. In der Offiziersakte (Menü „Benutzer“) ist die Bildauswahl ausgeblendet und geleert; Änderungen am Porträt werden auch bei programmatischen Klicks abgefangen. Bereits gespeicherte Offiziere in `dc_users` gelten als festgelegt (`avatarLocked` nur ausdrücklich `false` wäre offen).
+- **Charakterbildschirm:** gewähltes Porträt groß im Doppelrahmen, Name, Rufname, Dienstgrad und Nation; **Statistiken · Gefechts- & Dienstbilanz** (gespielte Gefechte, Siege, Niederlagen, Siegquote, 10-SP-Siege, Generalstab-Siege, abgeschlossene Feldzüge, Nationen, Doktrinen, Niemandsland-Effekte, Flankensiege, Auszeichnungen x/12); **Ausgestellte Auszeichnungen** mit Orden und Spangen wie in 0.742 (Bronze/Silber/Gold, Fortschritt, Detailansicht).
+- Name und Rufname bleiben änderbar („Akte speichern“ ändert im festgelegten Zustand nur diese beiden Felder).
+- **Charakter löschen** (mit Bestätigung) entfernt den aktiven Offizier samt Statistik und Auszeichnungen. Bleiben andere Offiziere, wird der nächste aktiv; war es der letzte, öffnet sich wieder die Charakterwahl. „Spielstand zurücksetzen“ führt wie bisher zum Erststart.
+- „Neuen Benutzer anlegen“ speichert nicht mehr sofort einen Standard-Offizier, sondern öffnet die Charakterwahl für den neuen Namen („Charakter festlegen“ / „Auswahl abbrechen“).
+- Neu: `Division_Command/web/js/ui/profile-dossier.js`, Test `tests/test_profile_dossier_v0748.js`.
+- Offline-Cache divcmd-alpha50c → divcmd-alpha50d.
+
 ## 0.746 Alpha – 28.12.2026
 
 In-Game-Report während der Partie.
