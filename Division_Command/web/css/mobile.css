@@ -528,3 +528,9 @@
 @media (max-width: 820px), (max-width: 940px) and (max-height: 500px) {
   body > #instant-bar#instant-bar button { min-height: 44px !important; box-sizing: border-box; }
 }
+
+/* v0.746: Report-Knopf in der Befehlsleiste am Handy – „Weitere Befehle“ teilt sich die Zeile mit ihm. */
+@media (max-width: 899px), (orientation: landscape) and (max-height: 500px) and (max-width: 940px) {
+  html body:not(.dc-cam) #app .table-side .hud-more { grid-column: span 1; }
+  html body:not(.dc-cam) #app .table-side .actions button#btn-report { min-height: 44px; }
+}

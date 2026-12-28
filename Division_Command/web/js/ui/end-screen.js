@@ -61,6 +61,12 @@
     var reason = document.createElement('p'); reason.id = 'dc-end-reason'; reason.textContent = st.endReason || 'Partie beendet';
     var score = document.createElement('p'); score.className = 'dc-end-score';
     score.textContent = st.players.map(function (p, i) { return (p.name || ('Seite ' + (i + 1))) + ': ' + (p.vp || 0) + ' SP'; }).join('  ·  ');
+    // v0.746: Hinweis auf In-Game-Reports, die in der Auswertung der Partie enthalten sind.
+    var reps = null;
+    if (opts.reportCount > 0) {
+      reps = document.createElement('p'); reps.className = 'dc-end-reports'; reps.id = 'dc-end-reports';
+      reps.textContent = opts.reportCount + (opts.reportCount === 1 ? ' Report' : ' Reports') + ' enthalten (Playtest → Logs exportieren)';
+    }
     var buttons = document.createElement('div'); buttons.className = 'dc-end-buttons';
     function button(id, text, cb) {
       var b = document.createElement('button'); b.type = 'button'; b.id = id; b.textContent = text;
@@ -69,7 +75,7 @@
     var first = button('dc-end-again', opts.againLabel || (opts.lan ? 'Zur Lobby' : 'Erneut spielen'), opts.onAgain);
     first.className = 'primary';
     button('dc-end-menu', 'Zurück zum Menü', opts.onMenu);
-    [kicker, title, reason, score, buttons].forEach(function (el) { panel.appendChild(el); });
+    [kicker, title, reason, score, reps, buttons].forEach(function (el) { if (el) panel.appendChild(el); });
     root.appendChild(panel); document.body.appendChild(root);
     document.body.classList.add('dc-game-ended');
     Array.prototype.forEach.call(document.body.children, function (el) {

@@ -1,8 +1,8 @@
 /**
- * Service Worker: legt das Offline-Cache (`divcmd-alpha50b`) für App-Shell
+ * Service Worker: legt das Offline-Cache (`divcmd-alpha50c`) für App-Shell
  * und Kern-Assets an. Bei geänderten Karten/Assets die Cache-Version erhöhen.
  */
-const CACHE = 'divcmd-alpha50b';
+const CACHE = 'divcmd-alpha50c';
 const ASSETS = [
   './',
   './index.html',
@@ -133,6 +133,7 @@ const ASSETS = [
   './js/playtest/store.js',
   './js/playtest/logger.js',
   './js/playtest/panel.js',
+  './js/playtest/report.js',
   './js/ui/table-chat.js',
   './js/ui/perf.js',
   './js/ui/card-placeholder.js',

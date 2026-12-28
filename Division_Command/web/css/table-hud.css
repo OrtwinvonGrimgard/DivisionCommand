@@ -664,3 +664,37 @@ html body #app .hud-cmd #cmd-foe .badge.pplate.active { box-shadow: 0 0 0 1px rg
   #app .topbar .hud-scn { flex-direction: column; align-items: flex-end; gap: 0; line-height: 1.1; }
   #app .topbar .hud-scn .nowplay { line-height: 1.1; }
 }
+
+/* v0.746: In-Game-Report – Knopf in der Befehlsspalte und Report-Dialog */
+#app #btn-report { position: relative; }
+#app #btn-report .report-badge {
+  position: absolute; top: -6px; right: -4px; min-width: 16px; height: 16px; padding: 0 4px;
+  border-radius: 8px; background: #b8321f; color: #fff4e0; font-size: 10px; line-height: 16px;
+  text-align: center; font-weight: 700; box-shadow: 0 1px 3px rgba(0, 0, 0, .6); pointer-events: none;
+}
+#ingame-report.igr-layer { display: none; position: fixed; inset: 0; z-index: 10040; align-items: center; justify-content: center; padding: 12px; background: rgba(0, 0, 0, .72); }
+#ingame-report .igr-panel {
+  position: relative; width: min(520px, 100%); max-height: calc(100dvh - 24px); overflow: auto; box-sizing: border-box;
+  padding: 18px 18px 14px; border: 1px solid rgba(226, 195, 106, .55); border-radius: 8px;
+  background: linear-gradient(180deg, #241410, #120a08); color: #efe3c4; text-align: left;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .7);
+}
+#ingame-report .igr-close { position: absolute; top: 8px; right: 8px; width: 34px; min-width: 34px; height: 34px; min-height: 34px; margin: 0; padding: 0; border-radius: 50%; font-size: 20px; line-height: 1; }
+#ingame-report h2 { margin: 0 32px 6px 0; font-size: 20px; color: #f0d58a; letter-spacing: .06em; }
+#ingame-report .igr-ctx { margin: 0 0 10px; font-size: 13px; color: #d7c28c; }
+#ingame-report .igr-field { display: block; margin: 0 0 10px; font-size: 13px; }
+#ingame-report .igr-field select, #ingame-report .igr-field textarea {
+  display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 6px 8px;
+  background: #0e0807; color: #efe3c4; border: 1px solid #5a4a30; border-radius: 6px; font: inherit;
+}
+#ingame-report .igr-field textarea { resize: vertical; min-height: 96px; }
+#ingame-report .igr-err { margin: -4px 0 8px; color: #f08a72; font-size: 13px; }
+#ingame-report .igr-note { margin: 0 0 8px; font-size: 12px; color: #b9a77c; line-height: 1.35; }
+#ingame-report .igr-list { margin: 0 0 10px; font-size: 12.5px; }
+#ingame-report .igr-list summary { cursor: pointer; color: #d7b45c; }
+#ingame-report .igr-list ul { list-style: none; margin: 6px 0 0; padding: 0; max-height: 160px; overflow: auto; }
+#ingame-report .igr-list li { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; padding: 5px 0; border-top: 1px solid rgba(198, 154, 69, .25); }
+#ingame-report .igr-list li span { overflow-wrap: anywhere; }
+#ingame-report .igr-del { flex: 0 0 auto; min-width: 28px; padding: 2px 8px; }
+#ingame-report .igr-actions { display: flex; justify-content: flex-end; gap: 8px; }
+#ingame-report .igr-actions button { min-height: 36px; }

@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Division Command 0.744 Alpha</title>
+  <title>Division Command 0.746 Alpha</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#12140f">
   <link rel="stylesheet" href="css/app.css?v=t265">
@@ -48,7 +48,7 @@
   <template id="match-tpl">
   <div id="app">
     <header class="topbar">
-      <h1>DIVISION COMMAND <span class="ver">0.744 α</span></h1>
+      <h1>DIVISION COMMAND <span class="ver">0.746 α</span></h1>
       <div class="hud-center">
         <div class="hud-scn"><span id="hud-scn">Gefecht</span><span class="nowplay" id="nowplay"></span></div>
         <div class="meta" id="turnmeta">Lobby</div>
@@ -115,6 +115,7 @@
             <button type="button" id="btn-mulligan" hidden title="Ganze Hand ins Deck mischen und eine neue Starthand ziehen. Nur im ersten eigenen Zug vor jeder anderen Aktion, einmal je Partie.">Mulligan (1 AP)</button>
             <button type="button" id="btn-log">Protokoll</button>
             <button type="button" id="btn-opts">Optionen</button>
+            <button type="button" id="btn-report" title="Fehler oder Problem an dieser Stelle melden">Report</button>
           </div>
           <details class="hud-more" id="hud-more">
             <summary>Weitere Befehle</summary>
@@ -188,7 +189,7 @@
   <audio id="bgm" autoplay preload="auto" src="assets/audio/menue/Division%20Command%20(Remastered).wav"></audio>
   <audio id="bgm-battle" preload="auto"></audio>
   <div id="kick-veil"><p id="kick-msg">Viel Glück</p></div>
-  <div id="dc-version">Alpha 0.744</div>
+  <div id="dc-version">Alpha 0.746</div>
 
   <div id="title-root" class="boot-intro">
       <div class="title-world" id="title-world" aria-hidden="true">
@@ -201,7 +202,7 @@
       </div>
       <div class="title-brand">
         <img class="title-logo" src="assets/title-logo.png?v=6" alt="Division Command" width="1381" height="507">
-        <p class="sub ver-big" hidden>Alpha 0.744</p>
+        <p class="sub ver-big" hidden>Alpha 0.746</p>
       </div>
     <div class="title-panel" id="menu-panel">
       <div id="scr-boot" class="screen on splash">
@@ -301,7 +302,7 @@
 
       <div id="scr-library" class="screen">
         <h1 class="page-title">BIBLIOTHEK</h1>
-        <p class="tiny" id="lib-build">Stand 0.744</p>
+        <p class="tiny" id="lib-build">Stand 0.746</p>
         <p class="tiny lib-hint">Klick = große Ansicht · Doppelklick = eine Kopie ins Deck · im Deck: Doppelklick legt zurück. Kopien: Gold 1× · Silber 2× · Bronze 4× · 2 verschiedene Doktrinen.</p>
         <div class="lib-wrap">
           <div class="lib-main">
@@ -566,7 +567,7 @@
             </div>
 <button type="button" data-hilfe="stand">Entwicklungsstand</button>
             <div class="hilfe-sub" data-for="stand">
-              <button type="button" data-jump="version">Version 0.744</button>
+              <button type="button" data-jump="version">Version 0.746</button>
               <button type="button" data-jump="stand-engine">Regeln & Engine</button>
               <button type="button" data-jump="karten">Karten & Grafik</button>
               <button type="button" data-jump="stand-bot">Bot & Balance</button>
@@ -814,8 +815,8 @@
 
             <article class="hilfe-page dossier" id="hilfe-stand">
               <p class="tiny">Stand 12.&nbsp;November&nbsp;2026, nachgezählt im Code auf <code>main</code> nach t270 (Analyse t265, Kartenreparatur t267, Balance und Eindeutigkeit t268, einheitliche Schrift t270, Analyse t271). Alle Zahlen stammen aus Katalog, Tests und Messdateien im Repo.</p>
-              <h2 id="version">Version 0.744 Alpha</h2>
-<p>Gesetzte Version 0.744 (28.&nbsp;12.&nbsp;2026). Gegenüber 0.742: <b>Deck-Auswahl mit Nationsnamen.</b> In den Deck-Auswahlen von Einzelspieler („Deck“ und „Deck des Bots“) und LAN stehen die Starterdecks jetzt als Nationsname mit ihren Doktrinen in Klammern, zum Beispiel „Steinmark (Feuerplan, Normverband)“ oder „Namar (Vormarsch mit vollem Nachschub, Entsatz)“, statt der bisherigen Decknamen wie „Professionell und methodisch“. Selbst gespeicherte Decks behalten den eigenen Namen. Spielregeln unverändert. Offline-Cache: <code>divcmd-alpha50b</code>.</p>
+              <h2 id="version">Version 0.746 Alpha</h2>
+<p>Gesetzte Version 0.746 (28.&nbsp;12.&nbsp;2026). Gegenüber 0.744: <b>In-Game-Report.</b> In der Befehlsspalte des Spieltisches gibt es den Knopf „Report“. Damit lässt sich jederzeit während der Partie ein Fehlerbericht mit Kategorie (Bug, Regel / Effekt, UI / Darstellung, Balance, Sonstiges) und Beschreibung anlegen. Zeitpunkt, Zug, Phase, Position im Zeitstrahl und der aktuelle Spielstand werden automatisch erfasst; im Protokoll erscheint eine Zeile „[REPORT #n · Kategorie]“. Beim Export über Playtest → „Logs exportieren“ enthält die Partie-Datei <code>logs/&lt;Partie&gt;.json</code> die Reports samt Spielstand und einen Zeitstrahl mit den Reports an ihrer Stelle; zusätzlich liegt je Partie mit Reports eine lesbare Auswertung <code>auswertung/&lt;Partie&gt;.md</code> im ZIP. Der Endbildschirm nennt die Zahl der enthaltenen Reports. Spielregeln unverändert. Offline-Cache: <code>divcmd-alpha50c</code>.</p>
 <p>Gesetzte Version 0.742 (28.&nbsp;12.&nbsp;2026). Gegenüber 0.740: <b>Spangen und Orden in der Offiziersakte.</b> Die Offiziersakte (Menü „Benutzer“) zeigt jetzt Auszeichnungen: 6 Spangen für einfachere, fortlaufende Leistungen (Ausbildung, Gefecht, Kommando, Front, Flanke, Doktrin) und 6 Orden für schwierige Errungenschaften (Siegpunkt-Kreuz, Generalstabs-Orden, Feldzug-Stern, Orden der Vereinten Front, Orden der Unerschütterlichkeit, Orden der Wende). Fortlaufende Auszeichnungen gibt es in Bronze, Silber und Gold; gesperrte erscheinen gedämpft mit Fortschritt bis zur nächsten Stufe. Ein Klick oder Enter öffnet die Detailansicht mit großer Darstellung, allen Stufen, Fortschritt und Verleihdatum. Neue Auszeichnungen werden am Ende eines Gefechts, Feldzugs oder Tutorials kurz gemeldet. Bereits vorhandene Tutorial- und Kampagnenstände werden rückwirkend gewertet. Die Grafiken sind eigene, detailreiche Ordensbilder im Stil des Elite-Ordens auf den Elitekarten, je Stufe in Bronze, Silber oder Gold. Gespeichert wird je Offizier in seiner Offiziersakte; „Spielstand zurücksetzen“ löscht sie mit. Spielregeln unverändert. Offline-Cache: <code>divcmd-alpha50a</code>.</p>
               <p>Gesetzte Version 0.740 (27.&nbsp;12.&nbsp;2026). Gegenüber 0.738: <b>Illustrationen für die neutralen Niemandsland-Karten.</b> Die 17 neutralen Karten, die auf Fronteffekte zielen (Pionierzug, Fallschirmjägerzug, Gasschutztrupp, Gaswerfertrupp, Leuchtspähtrupp, Drahtverhau, Höckersperre, Gasangriff, Leuchtkugeln, Scheinmine, Nebelteppich, Sprenggasse, Leuchtschirm-Abwurf, Versorgungsabwurf, Pionierpark, Leuchtbatterie, Gasschutzlager), haben jetzt eigene gemalte Motive und fertige Kartenvorderseiten statt des Platzhalters „Entwurf · ohne Artwork“. Damit haben alle 1.772 Katalogeinträge eine Vorderseite. Offline-Cache: <code>divcmd-alpha49z</code>; Karten-Caches <code>divcmd-cards-4</code> und <code>divcmd-thumbs-4</code>.</p>
               <p>Gesetzte Version 0.738 (27.&nbsp;12.&nbsp;2026). Gegenüber 0.736: <b>Zuglimit 50 und Token-Detailansicht.</b> Das Zuglimit (Wertung nach Siegpunkten, dann Brettanteil) steigt von Zug 28 auf Zug 50, damit Partien häufiger über die 10 Siegpunkte entschieden werden; das Sicherheitsnetz „keine Front“ ab Zug 26 bleibt. Token im Niemandsland lassen sich anklicken (auch per Tastatur): Die Detailansicht zeigt Bild, Name, Seite, Feld, die aktuellen Werte (Ladungen, Restzüge, Schaden, Deckung), die Effekte und die Beziehungen zu anderen Token, Einheitenarten, Schlüsselwörtern und Karten. Offline-Cache: <code>divcmd-alpha49y</code>.</p>
@@ -966,7 +967,8 @@
                   <tr><td>23.&nbsp;12.</td><td>t389 / Version 0.716: Bildmarken für alle Niemandsland-Wirkmittel und Statusmarken Gasschutz und Luftlandung.</td></tr>
                   <tr><td>23.&nbsp;12.</td><td>t390 / Version 0.718: Niemandsland-Regelkorrekturen (Minen, Stacheldraht, Gas/Leuchtmunition) und Niemandsland-Karten in allen Starterdecks.</td></tr>
                   <tr><td>24.&nbsp;12.</td><td>t391 / Version 0.720: 14 Kartentausche in den Starterdecks (mehr Nebel und Leuchtmunition, eigene Mörser).</td></tr>
-                  <tr><td>28.&nbsp;12.</td><td>Version 0.744: Deck-Auswahl zeigt die Starterdecks als Nation mit Doktrinen in Klammern, z.&nbsp;B. „Steinmark (Feuerplan, Normverband)“; eigene Decks behalten ihren Namen.</td></tr>
+                  <tr><td>28.&nbsp;12.</td><td>Version 0.746: Deck-Auswahl zeigt die Starterdecks als Nation mit Doktrinen in Klammern, z.&nbsp;B. „Steinmark (Feuerplan, Normverband)“; eigene Decks behalten ihren Namen.</td></tr>
+                  <tr><td>28.&nbsp;12.</td><td>Version 0.746: In-Game-Report – während der Partie jederzeit Fehlerberichte mit Zeitpunkt und Spielstand erfassen; sie stehen im Zeitstrahl und als Report-Block in der Auswertung der Partie.</td></tr>
                   <tr><td>28.&nbsp;12.</td><td>Version 0.742: Spangen und Orden in der Offiziersakte – 12 Auszeichnungen (6 Spangen, 6 Orden), teils in Bronze, Silber und Gold, mit Detailansicht und Meldung bei Verleihung.</td></tr>
                   <tr><td>27.&nbsp;12.</td><td>Version 0.740: eigene Illustrationen und Kartenvorderseiten für die 17 neutralen Niemandsland-Karten (Einheiten, Soforteinsätze und Unterstützungen mit Fronteffekten).</td></tr>
                   <tr><td>27.&nbsp;12.</td><td>Version 0.738: Zuglimit von Zug 28 auf Zug 50 angehoben; Token im Niemandsland anklickbar mit Detailansicht (Werte, Effekte, Beziehungen).</td></tr>
@@ -1127,6 +1129,7 @@
   <script src="js/playtest/store.js?v=nochat1"></script>
   <script src="js/playtest/logger.js?v=alpha44a"></script>
   <script src="js/playtest/panel.js?v=pt2"></script>
+  <script src="js/playtest/report.js?v=0746"></script>
   <script src="js/ui/table-chat.js?v=alpha44a"></script>
   <script src="js/ui/perf.js?v=alpha44a"></script>
   <script src="js/ui/card-placeholder.js?v=gfx2-kw1"></script>
@@ -1160,7 +1163,7 @@
       });
     }
     (function () {
-      document.title = window.DC_BUILD_LABEL || 'Division Command 0.744 Alpha';
+      document.title = window.DC_BUILD_LABEL || 'Division Command 0.746 Alpha';
       var dcVer = document.getElementById('dc-version');
       if (dcVer) dcVer.textContent = 'Alpha ' + (window.DC_VERSION || '0.624');
       var bgm = document.getElementById('bgm');

@@ -525,6 +525,7 @@
     if (window.DCEndScreen) DCEndScreen.show(st, {
       mode: mode, you: you, lan: /^(lan|host|join)$/.test(mode),
       againLabel: isRl ? 'Weiter zum Feldzug' : null,
+      reportCount: (window.DCIngameReport && DCIngameReport.list) ? DCIngameReport.list().length : 0,
       onAgain: function () {
         if (isRl) { leaveMatch(false); if (window.DCCampaignUI) DCCampaignUI.open(); return; }
         if (/^(lan|host|join)$/.test(mode)) { leaveMatch(true); return; }
@@ -598,6 +599,8 @@
     }
     bindLogWin();
     bind('btn-playtest', function () { if (window.DCPlayPanel) DCPlayPanel.show(); });
+    // v0.746: Report-Knopf – jederzeit während der Partie einen Fehlerbericht erfassen.
+    if (window.DCIngameReport && DCIngameReport.bindButton) DCIngameReport.bindButton(function () { return engine; });
     bind('btn-end', endTurn);
     // t283: Mulligan (RULES §23.4) – neue Starthand für 1 AP, nur im ersten eigenen Zug vor jeder anderen Aktion.
     bind('btn-mulligan', function () { dispatch({ type: 'MULLIGAN', player: activePlayer() }); });
@@ -674,6 +677,8 @@
     try {
       DCPlayLogger.beginMatch({ engine: eng, mode: modeName, you: youPid });
     } catch (eBeg) { console.warn('[playtest] begin', eBeg); }
+    // v0.746: In-Game-Reports der neuen Partie beginnen leer.
+    try { if (window.DCIngameReport) DCIngameReport.beginMatch(eng, { mode: modeName, you: youPid, logged: true }); } catch (eRep) { /* optional */ }
     var rawDispatch = eng.dispatch.bind(eng);
     eng.dispatch = function (action) {
       if (isTerminal(eng.state)) return { ok: false, error: 'Spiel ist vorbei' };
@@ -894,7 +899,7 @@
       eventPlaying = false; eventFlying = false;
       var ov = $('#overlay');
       if (ov) ov.style.display = 'none';
-      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.744 Alpha');
+      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.746 Alpha');
       window.dcTimerHold = true;
       render();
       // t256: Münzwurf erst nach dem Einblend-Countdown zeigen. Vorher lag er unter dem
@@ -4416,6 +4421,7 @@ document.querySelectorAll('#my-front .slot.empty, #my-support .slot.empty').forE
     if (!opts || !opts.engine) return false;
     clearMatchPresentation();
     engine = opts.engine; mode = 'tutorial'; you = 0; scripted = opts;
+    try { if (window.DCIngameReport) DCIngameReport.beginMatch(engine, { mode: 'tutorial', you: 0 }); } catch (eRepT) { /* optional */ }
     matchSetup = null; endHandledKey = null;
     if (window.dcMountMatch) window.dcMountMatch();
     bindTableControls();

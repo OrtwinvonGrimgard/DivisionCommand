@@ -218,7 +218,10 @@
     opts = opts || {};
     var api = global.DCPlayStore || { getAll: getAll };
     return Promise.all([api.getAll('games'), api.getAll('notes')]).then(function (pair) {
-      var games = pair[0].map(stripChat).sort(function (a, b) {
+      // v0.746: Partien mit In-Game-Reports bekommen reports[] + zeitstrahl[] und eine lesbare Auswertung.
+      var games = pair[0].map(stripChat).map(function (g) {
+        return (global.DCIngameReport && DCIngameReport.decorateGame) ? DCIngameReport.decorateGame(g) : g;
+      }).sort(function (a, b) {
         return String(a.startedAt || '').localeCompare(String(b.startedAt || ''));
       });
       var notes = pair[1].slice().sort(function (a, b) {
@@ -240,6 +243,9 @@
       games.forEach(function (g) {
         var safe = String(g.id || 'game').replace(/[^\w.-]+/g, '_');
         files.push({ name: 'logs/' + safe + '.json', text: JSON.stringify(g, null, 2) });
+        if (g.reports && g.reports.length && global.DCIngameReport && DCIngameReport.buildMarkdown) {
+          files.push({ name: 'auswertung/' + safe + '.md', text: DCIngameReport.buildMarkdown(g) });
+        }
       });
       notes.forEach(function (n) {
         var safe = String(n.id || 'note').replace(/[^\w.-]+/g, '_');

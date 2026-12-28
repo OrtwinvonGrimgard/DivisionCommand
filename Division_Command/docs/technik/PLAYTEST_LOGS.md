@@ -67,3 +67,9 @@ Kennzahlen: WR je Nation/Doktrin, Kartennutzung, Siegarten, Partielänge, Mensch
 Enthalten: Partie-Kopf (Version, Modus, Seed, Münzwurf, Nationen, Doktrinen, Steuerung); je Aktion Zeit, Bedenkzeit, Akteur, Aktion (Typ, Karten-UID, Feld, Ziel), Bot-Vorschlag und Übereinstimmung, Ergebnis (ok, Fehlertext, Code, offene Auswahl), AP und Siegpunkte beider Seiten, beide Fronten mit aktuellen ATK/DEF, Gefechtsergebnis; ab 0.690 Kartennamen, Zeitpunkt, offene Auswahl, Handkartennamen des Menschen und von der Oberfläche abgelehnte Versuche; Anmerkungen aus dem Panel.
 
 Nicht enthalten: Chat, Bildschirmaufnahmen, einzelne Klicks (z. B. Lupe/Vergrößern), die Protokollzeilen des Tisches (Texte wie „Napalm! …“), Handkarten des Gegners, die Liste der wählbaren Ziele einer Zielwahl.
+
+## In-Game-Reports (ab 0.746)
+
+- Knopf **Report** in der Befehlsspalte des Spieltisches. Der Dialog erfasst Kategorie und Beschreibung; Zeitpunkt, Zug, Phase, Position im Aktionsprotokoll und Spielstand kommen automatisch dazu.
+- Reports hängen an der Partie (`reports[]` im Partie-JSON, IndexedDB `games`). Im Tutorial gibt es kein Partie-Protokoll; dort bleiben Reports nur im Speicher.
+- Export: `logs/<gameId>.json` enthält bei Partien mit Reports zusätzlich `reports[]` (mit `snapshot`) und `zeitstrahl[]` (Aktionen und Reports in chronologischer Folge). Je Partie mit Reports liegt außerdem `auswertung/<gameId>.md` im ZIP: Kopf, **Zeitstrahl** mit `[REPORT #n · Kategorie]` an der jeweiligen Stelle und **Reports / Fehlerberichte** mit Zeitpunkt, Zug, Phase, Beschreibung und Spielstand.
