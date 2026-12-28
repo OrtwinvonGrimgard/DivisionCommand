@@ -182,7 +182,7 @@ async function main() {
   } catch (e) { fail('hotseat', e); await shot(page, 'fn_fail').catch(() => {}); }
   // v0.742: Spangen & Orden in der Offiziersakte
   try {
-    await page.evaluate(() => { try { localStorage.removeItem('dc_auszeichnungen'); } catch (e) {} });
+    await page.evaluate(() => { try { const l = JSON.parse(localStorage.getItem('dc_users') || '[]'); l.forEach((u) => { delete u.auszeichnungen; }); localStorage.setItem('dc_users', JSON.stringify(l)); } catch (e) {} });
     await page.goto(BASE + '/', { waitUntil: 'load' });
     await page.waitForSelector('#go-start, #scr-title.on', { timeout: 20000 });
     if (await page.locator('#scr-boot.on #go-start').count()) await page.click('#go-start');

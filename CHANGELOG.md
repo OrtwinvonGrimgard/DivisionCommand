@@ -8,7 +8,7 @@ Spangen und Orden in der Offiziersakte.
 
 - **12 Auszeichnungen:** 6 Spangen (Ausbildung, Gefecht, Kommando, Front, Flanke, Doktrin) und 6 Orden (Siegpunkt-Kreuz, Generalstabs-Orden, Feldzug-Stern, Orden der Vereinten Front, Orden der Unerschütterlichkeit, Orden der Wende), fortlaufende in Bronze, Silber und Gold.
 - Eigene detailreiche Ordensgrafiken in web/assets/medals/ (36 WebP, Bronze/Silber/Gold), im Stil des Elite-Ordens.
-- Offiziersstatistik je Benutzer in dc_auszeichnungen, Gefechtsverfolgung (Niemandsland-Karten, Flankenangriffe, Rückstand, gegnerische Durchbrüche), rückwirkende Wertung von Tutorial und Kampagne, Löschung beim Zurücksetzen.
+- Offiziersstatistik je Benutzer im Feld auszeichnungen der Offiziersakte (dc_users), Gefechtsverfolgung (Niemandsland-Karten, Flankenangriffe, Rückstand, gegnerische Durchbrüche), rückwirkende Wertung von Tutorial und Kampagne, Löschung beim Zurücksetzen.
 - Detailansicht per Klick/Enter, Hinweis auf neue Auszeichnungen am Ende von Gefecht, Feldzug und Tutorial.
 - Offline-Cache divcmd-alpha49z → divcmd-alpha50a.
 

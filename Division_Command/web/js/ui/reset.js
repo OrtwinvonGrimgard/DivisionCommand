@@ -23,7 +23,6 @@
   var KNOWN_KEYS = {
     dc_users: 'Offiziersakten (Benutzer)',
     dc_campaign: 'Kampagne (Rang, Karten, Feldzug je Nation)',
-    dc_auszeichnungen: 'Auszeichnungen (Spangen und Orden) der Offiziersakten',
     dc_roguelite: 'alter Roguelite-Stand (wird verworfen)',
     dc_user_active: 'aktiver Benutzer',
     dc_decks: 'eigene Decks',

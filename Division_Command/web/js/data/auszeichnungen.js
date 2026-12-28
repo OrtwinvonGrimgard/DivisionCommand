@@ -1,7 +1,7 @@
 /**
  * v0.742: Spangen & Orden – Auszeichnungen der Offiziersakte.
  * Katalog (6 Spangen für einfachere/fortlaufende Leistungen, 6 Orden für schwierige Errungenschaften),
- * Offiziersstatistik je Benutzer (localStorage „dc_auszeichnungen“), Gefechtsverfolgung, Freischaltung,
+ * Offiziersstatistik je Benutzer (Feld „auszeichnungen“ in der Offiziersakte dc_users), Gefechtsverfolgung, Freischaltung,
  * rückwirkende Auswertung (Tutorial, Kampagne) und die Anzeige in der Offiziersakte samt Detailansicht.
  * Export: window.DCAwards (auch per require in Node-Tests).
  */
@@ -62,34 +62,35 @@
     if (storage) return storage;
     try { return root.localStorage || null; } catch (e) { return null; }
   }
-  function readAll(storage) {
-    var st = storageOf(storage);
-    try {
-      var o = JSON.parse((st && st.getItem(KEY)) || 'null');
-      if (!o || typeof o !== 'object' || !o.users || typeof o.users !== 'object') return { v: 1, users: {} };
-      return o;
-    } catch (e) { return { v: 1, users: {} }; }
+  /* Gespeichert wird im Benutzerobjekt der Offiziersakte (dc_users[i].auszeichnungen), damit kein neuer
+     Speicherschlüssel entsteht (das Tutorial darf nur seinen eigenen Merker schreiben). Ohne angelegten
+     Offizier wird nichts gespeichert; die rückwirkende Auswertung holt Tutorial/Kampagne später nach. */
+  function usersOf(st) {
+    try { var l = JSON.parse((st && st.getItem('dc_users')) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; }
   }
   function activeUid(storage) {
     var st = storageOf(storage);
-    try {
-      var list = JSON.parse((st && st.getItem('dc_users')) || '[]');
-      var id = st && st.getItem('dc_user_active');
-      var u = (Array.isArray(list) ? list : []).filter(function (x) { return x && x.id === id; })[0] || (list && list[0]);
-      return (u && u.id) || '_';
-    } catch (e) { return '_'; }
+    var list = usersOf(st);
+    var id = null;
+    try { id = st && st.getItem('dc_user_active'); } catch (e) { id = null; }
+    var u = list.filter(function (x) { return x && x.id === id; })[0] || list[0];
+    return (u && u.id) || '_';
   }
   function loadStats(storage, uid) {
-    var all = readAll(storage);
-    return normStats(all.users[uid || activeUid(storage)]);
+    var st = storageOf(storage);
+    uid = uid || activeUid(storage);
+    var u = usersOf(st).filter(function (x) { return x && x.id === uid; })[0];
+    return normStats(u && u.auszeichnungen);
   }
   function saveStats(storage, uid, stats) {
     var st = storageOf(storage);
     if (!st) return;
-    var all = readAll(storage);
-    all.v = 1;
-    all.users[uid || activeUid(storage)] = stats;
-    try { st.setItem(KEY, JSON.stringify(all)); } catch (e) { /* Speicher voll/gesperrt */ }
+    uid = uid || activeUid(storage);
+    var list = usersOf(st);
+    var u = list.filter(function (x) { return x && x.id === uid; })[0];
+    if (!u) return; // noch keine Offiziersakte angelegt
+    u.auszeichnungen = stats;
+    try { st.setItem('dc_users', JSON.stringify(list)); } catch (e) { /* Speicher voll/gesperrt */ }
   }
 
   function byId(id) { for (var i = 0; i < CATALOG.length; i++) if (CATALOG[i].id === id) return CATALOG[i]; return null; }

@@ -133,14 +133,14 @@ if (w.DCCampaign) {
   ok(rr.stats.campaignWins === 3 && rr.stats.awards.orden_feldzug.tier === 'silber', 'Feldzugsiege rückwirkend: ' + rr.stats.campaignWins);
   ok(rr.stats.awards.orden_vereint.tier === 'bronze', 'drei Nationen rückwirkend → Vereinte Front Bronze');
 }
-const store4 = memStorage({ dc_tutorial_done: JSON.stringify({ v: 1, how: 'skip' }) });
+const store4 = memStorage({ dc_users: JSON.stringify([{ id: 'u1', name: 'A' }]), dc_user_active: 'u1', dc_tutorial_done: JSON.stringify({ v: 1, how: 'skip' }) });
 ok(A.refresh(store4, 'u1').stats.tutorial === 0, 'übersprungenes Tutorial zählt nicht');
 A.tutorialDone(store4);
-ok(A.loadStats(store4, '_').awards.spange_ausbildung.tier === 'bronze', 'tutorialDone schaltet Ausbildungsspange frei');
+ok(A.loadStats(store4, 'u1').awards.spange_ausbildung.tier === 'bronze', 'tutorialDone schaltet Ausbildungsspange frei');
 
 // --- Zurücksetzen ---
 const reset = fs.readFileSync(path.join(WEB, 'js', 'ui', 'reset.js'), 'utf8');
-ok(reset.includes("var PREFIX = 'dc_'") && reset.includes('dc_auszeichnungen'), 'Zurücksetzen löscht dc_-Schlüssel inkl. Auszeichnungen');
+ok(reset.includes("var PREFIX = 'dc_'") && reset.includes("var PREFIX = 'dc_'") && !fs.readFileSync(path.join(WEB, 'js', 'data', 'auszeichnungen.js'), 'utf8').includes("setItem(KEY"), 'Zurücksetzen löscht dc_users samt Auszeichnungen; kein eigener Speicherschlüssel');
 ok(fs.readFileSync(path.join(WEB, 'index.html'), 'utf8').includes('js/data/auszeichnungen.js'), 'Modul in index.html eingebunden');
 
 console.log('PASS auszeichnungen v0.742: ' + checks + ' Prüfungen');
