@@ -423,7 +423,7 @@
    * @param {string} method
    */
   // Audio is optional presentation: never let it interrupt an action or mutate engine data.
-  var soundAttackerDefs = {}; // v0.752: Angreifer-Kartendaten je uid (Zielwahl nach dem Angriff)
+  var soundAttackerDefs = {}; // v0.754: Angreifer-Kartendaten je uid (Zielwahl nach dem Angriff)
   function audioCall(method) {
     try {
       var audio = window.DCAudio;
@@ -900,7 +900,7 @@
       eventPlaying = false; eventFlying = false;
       var ov = $('#overlay');
       if (ov) ov.style.display = 'none';
-      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.752 Alpha');
+      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.754 Alpha');
       window.dcTimerHold = true;
       render();
       // t256: Münzwurf erst nach dem Einblend-Countdown zeigen. Vorher lag er unter dem
@@ -968,7 +968,7 @@
     } catch (audioLookupError) { if (typeof console !== 'undefined' && console.debug) console.debug('[dc] app.js: ignorierter Fehler', audioLookupError); }
     var res;
     var rejName = '';
-    // v0.752: offene Wahl vor der Aktion merken (Zielwahl eines Angriffs erkennen).
+    // v0.754: offene Wahl vor der Aktion merken (Zielwahl eines Angriffs erkennen).
     var pendBefore = null;
     if (action && action.type === 'ATTACK' && action.uid && soundDef) soundAttackerDefs[action.uid] = soundDef;
     try { pendBefore = engine.state && engine.state.pending ? { kind: engine.state.pending.kind, attacker: engine.state.pending.attacker || engine.state.pending.uid } : null; } catch (ePb) { pendBefore = null; }
@@ -1039,24 +1039,20 @@
       var cdef = soundDef;
       if (action.type === 'PLAY') audioCall('playForCard', 'deploy', cdef);
       else if (action.type === 'ATTACK') {
-        // v0.752: Angriff angeklickt = Ladegeräusch. Feuer + Einschlag erst, wenn das Ziel feststeht
+        // v0.754: Angriff angeklickt = Ladegeräusch. Feuer + Einschlag erst, wenn das Ziel feststeht
         // (Zielwahl) bzw. sofort, wenn der Angriff ohne Zielwahl direkt ausgeführt wird (ein Ziel, Zug auf Ziel).
         audioCall('playUnitCue', 'load', cdef);
-        var pendAfter = engine.state && engine.state.pending;
-        if (!(pendAfter && pendAfter.kind === 'attack-target')) {
-          // Sofort (nicht verzögert): der Angriffsklang setzt die Einschlag-Sperre, bevor die Ereignisklänge laufen.
-          audioCall('playUnitCue', 'fire', cdef);
-        }
+        // v0.754: Abschuss und Antwort erklingen bei der Kampfauflösung (Ereignis 'combat-sfx'), für beide Seiten.
       }
       else if (action.type === 'CHOOSE_TARGET' && pendBefore && pendBefore.kind === 'attack-target') {
-        // v0.752: gültiges Angriffsziel gewählt = Feuer + Einschlag (einmal; der bisherige Klang beim Angriff entfällt hier).
+        // v0.754: gültiges Angriffsziel gewählt = Feuer + Einschlag (einmal; der bisherige Klang beim Angriff entfällt hier).
         var atkDef = cdef;
         try {
           var atkLoc = pendBefore.attacker && engine.findInst(pendBefore.attacker);
           if (atkLoc) atkDef = engine.defOf(atkLoc.inst);
           else if (pendBefore.attacker && soundAttackerDefs[pendBefore.attacker]) atkDef = soundAttackerDefs[pendBefore.attacker];
         } catch (eAtk) { atkDef = cdef; }
-        audioCall('playUnitCue', 'fire', atkDef);
+        // v0.754: Feuer folgt bei der Kampfauflösung (combat-sfx).
       }
       else if (action.type === 'END_TURN') audioCall('playSfx', 'turn');
       else if (action.type === 'REVEAL_UNIT') audioCall('playSfx', 'reveal');
@@ -1480,7 +1476,7 @@
     var res;
     try { res = engine.dispatch(act); } catch (err) { res = { ok: false, error: String(err && err.message || err) }; }
     if (res && res.ok && act.type === 'PLAY') audioCall('playForCard', 'deploy', engine.byId[(engine.findInst(act.uid) || { inst: {} }).inst.cardId]);
-    else if (res && res.ok && act.type === 'ATTACK') audioCall('playSfx', 'attack');
+    // v0.754: Abschuss und Antwort des Tutorial-Gegners kommen aus dem Kampf-Ereignis (combat-sfx).
     else if (res && res.ok && act.type === 'END_TURN') audioCall('playSfx', 'turn');
     if (isTerminal(engine.state)) { render(); showMatchEnd(engine.state); return; }
     var pend = engine.state.pending;
@@ -2809,7 +2805,7 @@
 
   function isLiveEvent(ev) {
     if (!ev) return false;
-    if (ev.kind === 'reveal') return false;
+    if (ev.kind === 'reveal' || ev.kind === 'combat-sfx') return false;
     return true;
   }
   /** t291: Laufnummer (`ev.n`) des zuletzt gezeigten Engine-Ereignisses. */
@@ -2852,6 +2848,16 @@
         var def = null;
         if (ev.cardId && engine.byId) def = engine.byId[ev.cardId];
         if (!def && ev.name) def = { name: ev.name, tags: [], typ: '', image: ev.image };
+        // v0.754: Kampf aufgelöst -> Abschuss nach Waffe, danach Antwort der getroffenen Einheit.
+        if (ev.kind === 'combat-sfx') {
+          if (ev.combat) audioCall('playCombat', ev.combat);
+          return;
+        }
+        if (ev.kind === 'destroy' && ev.uid) {
+          var handled = false;
+          try { handled = !!(window.DCAudio && DCAudio.combatDeathHandled && DCAudio.combatDeathHandled(ev.uid)); } catch (eCd) { handled = false; }
+          if (handled) return; // Zerstörung klang schon als Kampfantwort
+        }
         // Mine / Minenfeld
         if (ev.name && /Minenfeld|Mine/i.test(ev.name)) {
           audioCall('playSfx', 'mine', { prio: 1, duck: 0.4, duckMs: 800 });
@@ -4092,7 +4098,7 @@ document.querySelectorAll('#my-front .slot.empty, #my-support .slot.empty').forE
         var loc = engine.findInst(el.dataset.uid);
         if (!loc) return;
         var d = engine.defOf(loc.inst);
-        audioCall('playUnitCue', 'prep', d, loc.inst.uid); // v0.752: Vorbereitung (z. B. Panzer fährt auf)
+        audioCall('playUnitCue', 'prep', d, loc.inst.uid); // v0.754: Vorbereitung (z. B. Panzer fährt auf)
         clearTimeout(el._dcActTimer);
         el._dcActTimer = setTimeout(function () {
           showActChooser(loc, d, viewer);
@@ -4146,7 +4152,7 @@ document.querySelectorAll('#my-front .slot.empty, #my-support .slot.empty').forE
         var loc = engine.findInst(el.dataset.uid);
         if (!loc) return;
         var d = engine.defOf(loc.inst);
-        audioCall('playUnitCue', 'prep', d, loc.inst.uid); // v0.752: Vorbereitung der Unterstützung
+        audioCall('playUnitCue', 'prep', d, loc.inst.uid); // v0.754: Vorbereitung der Unterstützung
         var locked = engine._supportLocked && engine._supportLocked(viewer);
         var btns = [{ id: 'close', label: 'Zurück' }];
         if ((d.effects || []).length) btns.unshift({ id: 'activate', label: locked ? 'Blockiert' : 'Fähigkeit', primary: !locked });

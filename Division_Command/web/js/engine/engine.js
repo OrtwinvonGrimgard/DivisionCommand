@@ -565,6 +565,8 @@
         owner: extra && extra.owner,
         uid: extra && extra.uid
       });
+      // v0.754: Kampf-Klangdaten (nur Darstellung, keine Regelwirkung).
+      if (extra && extra.combat) this.state.events[this.state.events.length - 1].combat = extra.combat;
       if (this.state.events.length > 80) this.state.events.splice(0, this.state.events.length - 80);
       if (text) this._log(text); // Zeile ins Protokoll
     }
@@ -5273,8 +5275,25 @@
      * @param {boolean} [fog]
      * @returns {number} Schaden, den der Angreifer durch Gegen- oder Erstschlag tatsächlich erlitten hat (t298)
      */
+    /** v0.754: Klangdaten eines Kampfes (Angreifer, Ziel, tatsaechlicher Schaden, Zerstoerung). Nur Darstellung. */
+    _combatSfxInfo(aLoc, tLoc, dmgT, dmgA, blocked) {
+      const snap = (loc) => {
+        const d = this.defOf(loc.inst) || {};
+        return { uid: loc.inst.uid, cardId: d.id, name: d.name, tags: (d.tags || []).slice(), klasse: d.klasse || '', typ: d.typ || '', zone: loc.zone, elite: !!(d.elite || (d.tags || []).some((t) => String(t).toLowerCase() === 'elite')) };
+      };
+      return {
+        attacker: snap(aLoc),
+        target: snap(tLoc),
+        dmgT: Math.max(0, Number(dmgT) || 0),
+        dmgA: Math.max(0, Number(dmgA) || 0),
+        deadT: !!this._isDead(tLoc.inst),
+        deadA: !!this._isDead(aLoc.inst),
+        blocked: !!blocked
+      };
+    }
     _applyCombatHits(aLoc, tLoc, dmgToT, dmgToA, fog) {
       const A = aLoc.inst, T = tLoc.inst;
+      const sfxDefT0 = Number(T.def), sfxDefA0 = Number(A.def); // v0.754
       this._evt('attack', this.defOf(A), this.defOf(A).name + ' — Kampfhandlung.');
       this._fireAttackTriggers(aLoc, tLoc);
       this._onEnemyAttack(aLoc.player, aLoc.section);
@@ -5303,6 +5322,11 @@
         this._damage(T, dmgToT, { tag: 'attack' });
         if (!this._isDead(T) && counterDmg > 0) { this._damage(A, counterDmg, { tag: 'counter' }); toA = this.state._lastDamage || 0; }
       }
+      // v0.754: tatsaechlich erlittener Schaden (nach Verhinderung/Negation) fuer die Antwortgeraeusche.
+      try {
+        const lost = (before, inst) => (isFinite(before) && inst && isFinite(Number(inst.def))) ? Math.max(0, before - Number(inst.def)) : 0;
+        this._evt('combat-sfx', this.defOf(A), '', { combat: this._combatSfxInfo(aLoc, tLoc, lost(sfxDefT0, T), lost(sfxDefA0, A), false) });
+      } catch (eSfx) { /* Darstellung optional */ }
       return toA;
     }
     /**
@@ -5315,6 +5339,14 @@
       if (!pend || pend.kind !== 'sam') throw new Error('Kein Luftangriff offen');
       this.state.pending = null;
       if (block) {
+        // v0.754: abgewehrter Luftangriff -> Abschuss + Abprallen, kein Treffer.
+        try {
+          const sA = pend.attackerUid && this.findInst(pend.attackerUid);
+          const sT = pend.targetUid && this.findInst(pend.targetUid);
+          if (sA && sT && !pend.spell && !pend.moveUid) {
+            this._evt('combat-sfx', this.defOf(sA.inst), '', { combat: this._combatSfxInfo(sA, sT, 0, 0, true) });
+          }
+        } catch (eSfx) { /* Darstellung optional */ }
         const p = this.player(pid);
         let card = p.hand.find((c) => this._defHas(this.defOf(c), 'CANCEL_AIR_DAMAGE'));
         if (!card) card = (p.support || []).find((c) => c && this._defHas(this.defOf(c), 'CANCEL_AIR_DAMAGE'));

@@ -72,7 +72,8 @@ function board(tagA, enemies, enemyTag = 'infanterie') {
   const timers = [];
   w.setTimeout = (fn, ms) => { timers.push([fn, ms]); return timers.length; };
   const flush = (all) => { const t = timers.splice(0); t.forEach(([fn, ms]) => { if (!all && ms !== 280) { timers.push([fn, ms]); return; } try { fn(); } catch (e) {} }); };
-  return { h, w, eng, u, foe, flush };
+  const flushAll = () => { for (let k = 0; k < 8 && timers.length; k++) { const t = timers.splice(0); t.forEach(([fn]) => { try { fn(); } catch (e) {} }); } };
+  return { h, w, eng, u, foe, flush, flushAll };
 }
 {
   const b = board('panzer', 3);
@@ -99,10 +100,12 @@ function board(tagA, enemies, enemyTag = 'infanterie') {
   ok(!ids(w).slice(before).some(id => /^(attack-panzer|prep-|load-)/.test(id)), 'Neuzeichnen spielt keine Hinweise');
   const tgt = w.document.querySelector('#enemy-front [data-uid="' + b.foe[0].uid + '"]');
   tgt.click();
-  const fire = ids(w).filter(id => /^attack-panzer/.test(id));
+  b.flushAll(); // v0.754: Abschuss und Antwort folgen bei der Kampfauflösung
+  const fire = ids(w).filter(id => /^fire-panzer/.test(id));
   ok(fire.length === 1, 'gültiges Ziel: Feuer + Einschlag genau einmal (' + fire.join(',') + ')');
   b.flush();
-  ok(ids(w).filter(id => /^attack-panzer/.test(id)).length === 1, 'auch nach Zeitablauf kein zweites Feuer');
+  ok(ids(w).filter(id => /^fire-panzer/.test(id)).length === 1, 'auch nach Zeitablauf kein zweites Feuer');
+  ok(ids(w).some(id => /^(hit-|death-|deflect-)/.test(id)), 'Antwort der getroffenen Einheit nach dem Abschuss ' + JSON.stringify(ids(w)));
   ok(b.h.errors.length === 0, 'keine Handler-Fehler');
 }
 {
@@ -113,10 +116,12 @@ function board(tagA, enemies, enemyTag = 'infanterie') {
   ok(ids(w).includes('prep-infanterie'), 'Infanterie auswählen: prep-infanterie');
   b.flush();
   w.document.getElementById('ac-atk').click();
+  b.flushAll();
   const l = ids(w);
   ok(l.includes('load-infanterie'), 'Infanterie Angriff: load-infanterie (durchladen)');
-  ok(l.filter(id => /^attack(-infanterie)?(-|$)/.test(id)).length === 1, 'ein Ziel: Feuer genau einmal ' + JSON.stringify(l));
-  ok(!l.includes('hit-infanterie'), 'kein zusätzlicher Einschlag neben dem Angriffsklang');
+  ok(l.filter(id => /^fire-infanterie/.test(id)).length >= 1, 'ein Ziel: Abschuss ' + JSON.stringify(l));
+  ok(l.some(id => /^(hit-|death-|deflect-)/.test(id)), 'ein Ziel: Antwort der getroffenen Einheit');
+  ok(!l.some(id => /^attack/.test(id)), 'kein alter Angriffsklang mit eingebautem Einschlag');
 }
 {
   // Typzuordnung

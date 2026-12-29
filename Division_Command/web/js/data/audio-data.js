@@ -125,6 +125,29 @@
     { id: 'select-unterstuetzung-01', src: 'assets/sfx/select-unterstuetzung-01.mp3', ogg: 'assets/sfx/ogg/select-unterstuetzung-01.ogg' },
     { id: 'select-unterstuetzung-02', src: 'assets/sfx/select-unterstuetzung-02.mp3', ogg: 'assets/sfx/ogg/select-unterstuetzung-02.ogg' },
     // v0.752: Vorbereitung beim Auswaehlen einer eigenen Einheit (prep-*) und Laden beim Klick auf Angriff (load-*).
+    // v0.754: reine Abschussklaenge (fire-*, ohne Einschlag) und Antwort-/Abprallgeraeusche der getroffenen Einheit.
+    { id: 'death-fahrzeug', src: 'assets/sfx/death-fahrzeug.mp3', ogg: 'assets/sfx/ogg/death-fahrzeug.ogg' },
+    { id: 'death-luft', src: 'assets/sfx/death-luft.mp3', ogg: 'assets/sfx/ogg/death-luft.ogg' },
+    { id: 'deflect-earth', src: 'assets/sfx/deflect-earth.mp3', ogg: 'assets/sfx/ogg/deflect-earth.ogg' },
+    { id: 'deflect-heavy', src: 'assets/sfx/deflect-heavy.mp3', ogg: 'assets/sfx/ogg/deflect-heavy.ogg' },
+    { id: 'deflect-metal', src: 'assets/sfx/deflect-metal.mp3', ogg: 'assets/sfx/ogg/deflect-metal.ogg' },
+    { id: 'fire-artillerie', src: 'assets/sfx/fire-artillerie.mp3', ogg: 'assets/sfx/ogg/fire-artillerie.ogg' },
+    { id: 'fire-artillerie-02', src: 'assets/sfx/fire-artillerie-02.mp3', ogg: 'assets/sfx/ogg/fire-artillerie-02.ogg' },
+    { id: 'fire-artillerie-03', src: 'assets/sfx/fire-artillerie-03.mp3', ogg: 'assets/sfx/ogg/fire-artillerie-03.ogg' },
+    { id: 'fire-aufklaerung-01', src: 'assets/sfx/fire-aufklaerung-01.mp3', ogg: 'assets/sfx/ogg/fire-aufklaerung-01.ogg' },
+    { id: 'fire-aufklaerung-02', src: 'assets/sfx/fire-aufklaerung-02.mp3', ogg: 'assets/sfx/ogg/fire-aufklaerung-02.ogg' },
+    { id: 'fire-aufklaerung-03', src: 'assets/sfx/fire-aufklaerung-03.mp3', ogg: 'assets/sfx/ogg/fire-aufklaerung-03.ogg' },
+    { id: 'fire-fahrzeug', src: 'assets/sfx/fire-fahrzeug.mp3', ogg: 'assets/sfx/ogg/fire-fahrzeug.ogg' },
+    { id: 'fire-infanterie', src: 'assets/sfx/fire-infanterie.mp3', ogg: 'assets/sfx/ogg/fire-infanterie.ogg' },
+    { id: 'fire-infanterie-02', src: 'assets/sfx/fire-infanterie-02.mp3', ogg: 'assets/sfx/ogg/fire-infanterie-02.ogg' },
+    { id: 'fire-infanterie-03', src: 'assets/sfx/fire-infanterie-03.mp3', ogg: 'assets/sfx/ogg/fire-infanterie-03.ogg' },
+    { id: 'fire-luft', src: 'assets/sfx/fire-luft.mp3', ogg: 'assets/sfx/ogg/fire-luft.ogg' },
+    { id: 'fire-mg', src: 'assets/sfx/fire-mg.mp3', ogg: 'assets/sfx/ogg/fire-mg.ogg' },
+    { id: 'fire-panzer', src: 'assets/sfx/fire-panzer.mp3', ogg: 'assets/sfx/ogg/fire-panzer.ogg' },
+    { id: 'fire-panzer-02', src: 'assets/sfx/fire-panzer-02.mp3', ogg: 'assets/sfx/ogg/fire-panzer-02.ogg' },
+    { id: 'fire-panzer-03', src: 'assets/sfx/fire-panzer-03.mp3', ogg: 'assets/sfx/ogg/fire-panzer-03.ogg' },
+    { id: 'hit-fahrzeug-leicht', src: 'assets/sfx/hit-fahrzeug-leicht.mp3', ogg: 'assets/sfx/ogg/hit-fahrzeug-leicht.ogg' },
+    { id: 'hit-infanterie-schwer', src: 'assets/sfx/hit-infanterie-schwer.mp3', ogg: 'assets/sfx/ogg/hit-infanterie-schwer.ogg' },
     { id: 'load-artillerie', src: 'assets/sfx/load-artillerie.mp3', ogg: 'assets/sfx/ogg/load-artillerie.ogg' },
     { id: 'load-aufklaerung', src: 'assets/sfx/load-aufklaerung.mp3', ogg: 'assets/sfx/ogg/load-aufklaerung.ogg' },
     { id: 'load-elite', src: 'assets/sfx/load-elite.mp3', ogg: 'assets/sfx/ogg/load-elite.ogg' },
@@ -520,6 +543,9 @@
       else if (id === 'trigger-unterstuetzung') id = resolveVariant('trigger-unterstuetzung');
       else if (id === 'doktrin-proc') id = resolveVariant('doktrin-proc');
       else if (id === 'unequip') id = resolveVariant('unequip');
+      else if (id === 'fire-infanterie') id = resolveVariant('fire-infanterie');
+      else if (id === 'fire-aufklaerung') id = resolveVariant('fire-aufklaerung');
+      else if (id === 'fire-artillerie') id = resolveVariant('fire-artillerie');
 
       var src = sfxEmbed[id];
       if (!src) {
@@ -667,6 +693,156 @@
       playSfx(kind, { prio: 2 });
     }
   }
+
+  // ---- v0.754: Abschuss nach Waffe, Antwort nach Ergebnis, Zieltyp und Waffenklasse ----
+  function tagList(d) {
+    var tags = ((d && d.tags) || []).map(function (x) { return String(x).toLowerCase(); });
+    if (d && d.klasse) tags.push(String(d.klasse).toLowerCase());
+    return tags;
+  }
+  function hasAny(tags, keys) {
+    return tags.some(function (t) { return keys.some(function (k) { return t === k || t.indexOf(k) === 0; }); });
+  }
+  /** Waffe des Angreifers: artillery | air | cannon | mg | rifle */
+  function weaponClass(d) {
+    var t = tagList(d);
+    if (hasAny(t, ['artillerie', 'steilfeuer'])) return 'artillery';
+    if (hasAny(t, ['luft', 'luftschlag', 'flugzeug', 'drehfluegler'])) return 'air';
+    if (hasAny(t, ['panzer'])) return 'cannon';
+    if (hasAny(t, ['mg', 'fahrzeug', 'aufklaer', 'aufklär'])) return 'mg';
+    return 'rifle';
+  }
+  /** Zieltyp ohne Elite-Sonderweg: aircraft | artillery | tank | vehicle | recon | infantry */
+  function targetClass(d) {
+    var t = tagList(d).filter(function (x) { return x !== 'elite'; });
+    if (hasAny(t, ['luft', 'luftschlag', 'flugzeug', 'drehfluegler'])) return 'aircraft';
+    if (hasAny(t, ['artillerie', 'steilfeuer'])) return 'artillery';
+    if (hasAny(t, ['panzer'])) return 'tank';
+    if (hasAny(t, ['fahrzeug'])) return 'vehicle';
+    if (hasAny(t, ['aufklaer', 'aufklär'])) return 'recon';
+    return 'infantry';
+  }
+  function fireSoundFor(weapon, attacker) {
+    var t = tagList(attacker);
+    if (weapon === 'artillery') return 'fire-artillerie';
+    if (weapon === 'air') return 'fire-luft';
+    if (weapon === 'cannon') return 'fire-panzer';
+    if (weapon === 'mg') {
+      if (hasAny(t, ['aufklaer', 'aufklär'])) return 'fire-aufklaerung';
+      if (hasAny(t, ['fahrzeug']) && !hasAny(t, ['mg'])) return 'fire-fahrzeug';
+      return 'fire-mg';
+    }
+    return 'fire-infanterie';
+  }
+  /** Zeitpunkt des Einschlags nach Beginn des Abschussklangs (ms). */
+  function impactDelay(weapon, fireId) {
+    if (weapon === 'artillery') return 880;
+    if (weapon === 'air') return 1000;
+    if (weapon === 'cannon') return 620;
+    if (weapon === 'mg') return /^fire-aufklaerung/.test(fireId || '') ? 950 : 1000;
+    return 620;
+  }
+  /**
+   * Antwort der getroffenen Einheit.
+   * outcome: 'destroy' | 'hit' | 'deflect'
+   * Liefert { ids: [...], elite: bool }.
+   */
+  function responseSounds(outcome, target, weapon) {
+    var tc = targetClass(target);
+    var heavy = weapon === 'cannon' || weapon === 'artillery' || weapon === 'air';
+    var armored = tc === 'tank' || tc === 'vehicle' || tc === 'aircraft';
+    var ids = [];
+    if (outcome === 'deflect') {
+      ids.push(heavy ? 'deflect-heavy' : (armored ? 'deflect-metal' : 'deflect-earth'));
+    } else if (outcome === 'destroy') {
+      if (tc === 'tank') ids.push('death-panzer');
+      else if (tc === 'artillery') ids.push('death-artillerie');
+      else if (tc === 'vehicle') ids.push('death-fahrzeug');
+      else if (tc === 'aircraft') ids.push('death-luft');
+      else if (tc === 'recon') ids.push('death-aufklaerung');
+      else ids.push('death-infanterie');
+      if (heavy && tc !== 'tank' && tc !== 'vehicle' && tc !== 'aircraft') ids.push('hit-explosion');
+      else if (heavy && tc === 'vehicle') ids.push('hit-explosion');
+    } else {
+      if (tc === 'infantry' || tc === 'recon') ids.push(heavy ? 'hit-infanterie-schwer' : 'hit-infanterie');
+      else if (tc === 'tank') ids.push(heavy ? 'hit-panzer' : 'hit-fahrzeug-leicht');
+      else if (tc === 'vehicle') ids.push(heavy ? 'hit-metall' : 'hit-fahrzeug-leicht');
+      else if (tc === 'aircraft') ids.push(heavy ? 'hit-metall' : 'hit-fahrzeug-leicht');
+      else if (tc === 'artillery') ids.push(heavy ? 'hit-artillerie' : 'hit-metall');
+      else ids.push('hit');
+    }
+    return { ids: ids, elite: !!(target && target.elite) };
+  }
+  var combatTimers = [];
+  var combatDestroyed = {};
+  var combatQueueAt = 0;
+  function later(fn, ms) {
+    var h = setTimeout(function () {
+      combatTimers = combatTimers.filter(function (x) { return x !== h; });
+      try { fn(); } catch (e) {}
+    }, ms);
+    combatTimers.push(h);
+  }
+  function clearCombatTimers() {
+    combatTimers.forEach(function (h) { clearTimeout(h); });
+    combatTimers = [];
+    combatQueueAt = 0;
+  }
+  /**
+   * Spielt einen Kampf: Abschuss des Angreifers, danach Antwort des Ziels (und ggf. Gegenschlag auf den Angreifer).
+   * Mehrere Kaempfe kurz hintereinander werden gestaffelt (kein Klangbrei).
+   * @returns {object} Plan (fuer Tests)
+   */
+  function playCombat(c) {
+    if (!c || !c.attacker || !c.target) return null;
+    var weapon = weaponClass(c.attacker);
+    var fireId = fireSoundFor(weapon, c.attacker);
+    var now = Date.now();
+    var start = Math.max(0, combatQueueAt - now);
+    if (start > 1600) start = 1600;
+    combatQueueAt = now + start + 450;
+    var delay = impactDelay(weapon, fireId);
+    var outcome = c.blocked || !(c.dmgT > 0) ? (c.deadT ? 'destroy' : 'deflect') : (c.deadT ? 'destroy' : 'hit');
+    var resp = responseSounds(outcome, c.target, weapon);
+    var plan = { weapon: weapon, fire: fireId, outcome: outcome, response: resp.ids.slice(), counter: null, delay: delay, start: start };
+    if (c.deadT) combatDestroyed[c.target.uid] = now;
+    if (c.deadA) combatDestroyed[c.attacker.uid] = now;
+    later(function () {
+      playSfx(fireId, { prio: 1 });
+      if (c.attacker.elite) playSfx('attack-elite', { prio: 2, gain: 0.45 });
+      if (weapon === 'artillery' || weapon === 'cannon' || weapon === 'air') duckMusic(0.45, 900);
+    }, start);
+    later(function () {
+      resp.ids.forEach(function (id) { playSfx(id, { prio: 1 }); });
+      if (resp.elite && outcome === 'destroy') playSfx('death-elite', { prio: 2, gain: 0.5 });
+    }, start + delay);
+    if (c.dmgA > 0 || c.deadA) {
+      // Gegenschlag: die verteidigende Einheit feuert zurueck, der Angreifer antwortet.
+      var cw = weaponClass(c.target);
+      var cfire = fireSoundFor(cw, c.target);
+      var cout = c.deadA ? 'destroy' : 'hit';
+      var cresp = responseSounds(cout, c.attacker, cw);
+      plan.counter = { weapon: cw, fire: cfire, outcome: cout, response: cresp.ids.slice() };
+      later(function () { playSfx(cfire, { prio: 2, gain: 0.8 }); }, start + delay + 380);
+      later(function () {
+        cresp.ids.forEach(function (id) { playSfx(id, { prio: 1, gain: 0.9 }); });
+        if (cresp.elite && cout === 'destroy') playSfx('death-elite', { prio: 2, gain: 0.5 });
+      }, start + delay + 380 + Math.min(impactDelay(cw, cfire), 800));
+    }
+    lastAttackHadImpact = true;
+    lastAttackAt = now + start + delay;
+    if (typeof window !== 'undefined' && window.__DC_COMBAT_LOG) window.__DC_COMBAT_LOG.push(plan);
+    return plan;
+  }
+  /** True, wenn die Zerstoerung dieser Einheit schon als Kampfantwort erklang. */
+  function combatDeathHandled(uid) {
+    var t = uid && combatDestroyed[uid];
+    if (!t) return false;
+    if (Date.now() - t > 6000) { delete combatDestroyed[uid]; return false; }
+    delete combatDestroyed[uid];
+    return true;
+  }
+
   function optsForceHit(def) { return !!(def && def._forceHit); }
 
   /**
@@ -767,6 +943,8 @@
   function stopSfx() {
     sfxBusy.forEach(function (a) { try { a.pause(); a.currentTime = 0; } catch (e) {} });
     sfxBusy = [];
+    clearCombatTimers();
+    combatDestroyed = {};
     lastAttackAt = 0; lastAttackHadImpact = false; lastSelectAt = 0;
     [document.getElementById('bgm'), document.getElementById('bgm-battle')].forEach(function (a) {
       if (a && a._dcDuckTimer) { clearTimeout(a._dcDuckTimer); a._dcDuckTimer = null; }
@@ -802,6 +980,11 @@
     playSfx: playSfx,
     playForCard: playForCard,
     playUnitCue: playUnitCue,
+    playCombat: playCombat,
+    combatDeathHandled: combatDeathHandled,
+    weaponClass: weaponClass,
+    targetClass: targetClass,
+    responseSounds: responseSounds,
     cueBucket: cueBucket,
     musicBase: MUSIC_BASE,
     sfxBase: SFX_BASE,
