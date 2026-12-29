@@ -8,12 +8,14 @@ Antwortgeräusche der angegriffenen Einheit: Abschuss und Einschlag getrennt.
 
 - **Abschuss nach Waffe:** neue reine Abschussklänge ohne eingebauten Einschlag (fire-infanterie Gewehr, fire-mg, fire-aufklaerung, fire-fahrzeug, fire-panzer Kanone, fire-artillerie mit Pfeifen, fire-luft).
 - **Antwort nach Ergebnis, Zieltyp und Waffenklasse:** Treffer ohne Zerstörung (hit-infanterie, hit-infanterie-schwer, hit-fahrzeug-leicht, hit-panzer, hit-metall, hit-artillerie), Zerstörung deutlich anders (death-infanterie, death-aufklaerung, death-panzer, death-artillerie, neu death-fahrzeug und death-luft, bei schweren Waffen zusätzlich hit-explosion), abgewehrt/kein Schaden als Abprallen (deflect-metal, deflect-earth, deflect-heavy). Elite-Einheiten nutzen ihren Grundtyp plus leisen Elite-Zusatz bei Zerstörung.
+- **MG-Feuer:** 35 Einheiten nutzen fire-mg (zuvor nur MG-Stellung), darunter Sturm-, schwere und Unterstützungsinfanterie sowie leichte Panzer- und Aufklärungsfahrzeuge.
+- **Kanonensalven:** Neben dem Einzelschuss erklingen wieder die Doppel- und Dreifachsalve der Panzerkanone; jeder Schuss hat einen zeitlich passenden Einschlag, Zerstörung erklingt beim letzten.
 - **Zeitpunkt:** Die Antwort folgt kurz nach Schuss bzw. Pfeifen (Gewehr/Kanone ca. 0,6 s, MG ca. 1,0 s, Artillerie ca. 0,9 s, Luft ca. 1,0 s).
 - **Beide Seiten:** Kampf-Klangereignis combat-sfx der Engine (nur Darstellung) mit tatsächlichem Schaden nach Verhinderung; gilt für Mensch, Bot, Tutorial-Gegner und LAN-Gast. Gegenschlag auf den Angreifer erklingt ebenso. Die spätere Zerstörungsmeldung spielt keinen zweiten Zerstörungsklang; Zerstörungen außerhalb des Kampfes bleiben unverändert. Mehrere Kämpfe werden gestaffelt. stopSfx bricht geplante Folgeklänge ab.
 - **Entfernt:** Feuer bei der Zielwahl aus 0.752; Abschuss und Antwort kommen jetzt aus der Kampfauflösung. Das Ladegeräusch beim Klick auf „Angriff“ bleibt.
 - **Neue Sounds:** 22 kurze SFX (mp3 + ogg), erzeugt mit dem bestehenden v4-Generator (trocken, 16-Bit-Konsolenstil). Alte attack-*-Dateien bleiben erhalten.
 - **Offline-Cache:** App-Shell-Cache in sw.js auf divcmd-alpha50g erhöht.
-- **Tests:** Neuer Test tests/test_combat_response_v0754.js (53 Prüfungen); tests/test_audio_mix_cues_v0752.js an die neue Klangfolge angepasst.
+- **Tests:** Neuer Test tests/test_combat_response_v0754.js (109 Prüfungen); tests/test_audio_mix_cues_v0752.js an die neue Klangfolge angepasst.
 
 ## 0.752 Alpha – 29.12.2026
 

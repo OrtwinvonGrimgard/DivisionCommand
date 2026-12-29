@@ -703,11 +703,39 @@
   function hasAny(tags, keys) {
     return tags.some(function (t) { return keys.some(function (k) { return t === k || t.indexOf(k) === 0; }); });
   }
+  /** MG-Waffe: explizites Tag/Name oder passende Sturm-, Unterstützungsinfanterie und leichte Fahrzeuge. Nur Klang. */
+  function isMgUnit(d) {
+    if (!d) return false;
+    var t = tagList(d);
+    var name = String(d.name || '').toLowerCase();
+    var id = String(d.cardId || d.id || '').toLowerCase();
+    var explicit = /(^|[^a-z0-9äöü])[sl]?mg[0-9]*(?=$|[^a-zäöü])/;
+    if (hasAny(t, ['mg']) || explicit.test(name) || explicit.test(id) ||
+        /maschinengewehr|maschinenpistole|sturmgewehr|schnellfeuer/.test(name)) return true;
+    if (hasAny(t, ['scharfschuetze', 'scharfschütze'])) return false;
+    if (d.typ && d.typ !== 'Einheit' && d.typ !== 'Token') return false;
+    if (hasAny(t, ['panzer'])) {
+      return /schützenpanzer|spähwagen|panzerwagen/.test(name) ||
+        /sperrwagen|riegelwagen|engpasswagen|schildwagen/.test(name) ||
+        (/leicht/.test(name) && /wagen/.test(name));
+    }
+    if (hasAny(t, ['fahrzeug'])) {
+      // Reine Fahrzeuge behalten ihren Fahrzeugklang; Aufklärungsfahrzeuge mit MG nutzen das MG-Feuer.
+      return hasAny(t, ['aufklaer', 'aufklär']);
+    }
+    if (hasAny(t, ['aufklaer', 'aufklär'])) {
+      return /spähwagen|spähpanzer|motorrad|halbkette/.test(name);
+    }
+    if (!hasAny(t, ['infanterie'])) return false;
+    if (t.indexOf('schwer') >= 0 || t.indexOf('grossverband') >= 0) return true;
+    return /stoß(?!l)|sturmtrupp|sturmgruppe|sturmkolonne|grenadier|sicherung|sperrzug|abriegel|durchbruch|stellungshalter|unterstützungsgruppe|feuerunterstützung|lieferkordon/.test(name);
+  }
   /** Waffe des Angreifers: artillery | air | cannon | mg | rifle */
   function weaponClass(d) {
     var t = tagList(d);
     if (hasAny(t, ['artillerie', 'steilfeuer'])) return 'artillery';
     if (hasAny(t, ['luft', 'luftschlag', 'flugzeug', 'drehfluegler'])) return 'air';
+    if (isMgUnit(d)) return 'mg';
     if (hasAny(t, ['panzer'])) return 'cannon';
     if (hasAny(t, ['mg', 'fahrzeug', 'aufklaer', 'aufklär'])) return 'mg';
     return 'rifle';
@@ -728,6 +756,7 @@
     if (weapon === 'air') return 'fire-luft';
     if (weapon === 'cannon') return 'fire-panzer';
     if (weapon === 'mg') {
+      if (isMgUnit(attacker)) return 'fire-mg';
       if (hasAny(t, ['aufklaer', 'aufklär'])) return 'fire-aufklaerung';
       if (hasAny(t, ['fahrzeug']) && !hasAny(t, ['mg'])) return 'fire-fahrzeug';
       return 'fire-mg';
@@ -773,6 +802,11 @@
     }
     return { ids: ids, elite: !!(target && target.elite) };
   }
+  // Kanonensalven: Beginn jedes weiteren Schusses in fire-panzer-02 bzw. fire-panzer-03 (ms).
+  var CANNON_SALVOS = {
+    'fire-panzer-02': [0, 1730],
+    'fire-panzer-03': [0, 1930, 3860]
+  };
   var combatTimers = [];
   var combatDestroyed = {};
   var combatQueueAt = 0;
@@ -797,14 +831,28 @@
     if (!c || !c.attacker || !c.target) return null;
     var weapon = weaponClass(c.attacker);
     var fireId = fireSoundFor(weapon, c.attacker);
+    if (fireId === 'fire-panzer') fireId = resolveVariant('fire-panzer');
     var now = Date.now();
     var start = Math.max(0, combatQueueAt - now);
     if (start > 1600) start = 1600;
     combatQueueAt = now + start + 450;
-    var delay = impactDelay(weapon, fireId);
+    var salvo = CANNON_SALVOS[fireId] || [0];
+    var delay = impactDelay(weapon, fireId) + salvo[salvo.length - 1];
     var outcome = c.blocked || !(c.dmgT > 0) ? (c.deadT ? 'destroy' : 'deflect') : (c.deadT ? 'destroy' : 'hit');
     var resp = responseSounds(outcome, c.target, weapon);
     var plan = { weapon: weapon, fire: fireId, outcome: outcome, response: resp.ids.slice(), counter: null, delay: delay, start: start };
+    if (salvo.length > 1) {
+      plan.impacts = salvo.map(function (ms) { return ms + impactDelay(weapon, fireId); });
+      // Vor dem letzten Schuss: Treffer je Schuss; Zerstörung erklingt erst mit dem letzten Einschlag.
+      var early = outcome === 'destroy' ? responseSounds('hit', c.target, weapon) : resp;
+      for (var si = 0; si < salvo.length - 1; si++) {
+        (function (ms) {
+          later(function () {
+            early.ids.forEach(function (id) { playSfx(id, { prio: 1, gain: 0.85 }); });
+          }, start + ms);
+        })(plan.impacts[si]);
+      }
+    }
     if (c.deadT) combatDestroyed[c.target.uid] = now;
     if (c.deadA) combatDestroyed[c.attacker.uid] = now;
     later(function () {
@@ -822,12 +870,27 @@
       var cfire = fireSoundFor(cw, c.target);
       var cout = c.deadA ? 'destroy' : 'hit';
       var cresp = responseSounds(cout, c.attacker, cw);
+      if (cfire === 'fire-panzer') cfire = resolveVariant('fire-panzer');
       plan.counter = { weapon: cw, fire: cfire, outcome: cout, response: cresp.ids.slice() };
-      later(function () { playSfx(cfire, { prio: 2, gain: 0.8 }); }, start + delay + 380);
+      var csalvo = CANNON_SALVOS[cfire] || [0];
+      var cstart = start + delay + 380;
+      var cdelay = Math.min(impactDelay(cw, cfire), 800);
+      if (csalvo.length > 1) {
+        plan.counter.impacts = csalvo.map(function (ms) { return delay + 380 + ms + cdelay; });
+        var cearly = cout === 'destroy' ? responseSounds('hit', c.attacker, cw) : cresp;
+        for (var ci = 0; ci < csalvo.length - 1; ci++) {
+          (function (ms) {
+            later(function () {
+              cearly.ids.forEach(function (id) { playSfx(id, { prio: 1, gain: 0.8 }); });
+            }, start + ms);
+          })(plan.counter.impacts[ci]);
+        }
+      }
+      later(function () { playSfx(cfire, { prio: 2, gain: 0.8 }); }, cstart);
       later(function () {
         cresp.ids.forEach(function (id) { playSfx(id, { prio: 1, gain: 0.9 }); });
         if (cresp.elite && cout === 'destroy') playSfx('death-elite', { prio: 2, gain: 0.5 });
-      }, start + delay + 380 + Math.min(impactDelay(cw, cfire), 800));
+      }, cstart + csalvo[csalvo.length - 1] + cdelay);
     }
     lastAttackHadImpact = true;
     lastAttackAt = now + start + delay;
