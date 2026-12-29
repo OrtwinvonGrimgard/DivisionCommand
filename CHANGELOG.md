@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## 0.752 Alpha – 29.12.2026
+
+Musik insgesamt etwas leiser, Soundeffekte etwas lauter; Vorbereitungs-, Lade- und Feuergeräusche beim Auswählen und Angreifen von Einheiten.
+
+- **Audio-Mix:** Musik-Grundpegel −2 dB (Faktor 0,7943), Soundeffekt-Grundpegel +2 dB (Faktor 1,2589). Wirkt zusätzlich zu den gespeicherten Reglern für Musik und Soundeffekte; 0 % bleibt stumm, Pegel nie über 1 (kein Clipping). Musikdateien unverändert.
+- **Einheit auswählen:** Klick auf eine eigene Front- oder Unterstützungseinheit spielt ein kurzes Vorbereitungsgeräusch passend zum Typ (prep-panzer: Motor/Ketten, prep-infanterie, prep-artillerie, prep-luft, prep-fahrzeug, prep-aufklaerung, prep-elite, prep-unterstuetzung). Kein Doppelklang bei Doppelklick, nichts beim Neuzeichnen oder bei Zielwahl-Klicks.
+- **Angriff klicken:** Ladegeräusch passend zum Typ (load-panzer: Verschluss, load-infanterie/load-elite: Durchladen, load-artillerie, load-luft, load-fahrzeug, load-aufklaerung).
+- **Ziel wählen:** Nur ein gültiges Angriffsziel spielt Feuer und Einschlag (bisherige Angriffsklänge, genau einmal). Bei nur einem Ziel oder Angriff per Ziehen auf ein Ziel folgen Laden und Feuer direkt aufeinander. Bot-Züge unverändert.
+- **Neue Sounds:** 15 kurze SFX (mp3 + ogg, zusammen ca. 0,2 MB), erzeugt mit dem bestehenden v4-Generator (trocken, 16-Bit-Konsolenstil).
+- **Offline-Cache:** App-Shell-Cache in sw.js auf divcmd-alpha50f erhöht.
+- **Tests:** Neuer Test tests/test_audio_mix_cues_v0752.js (50 Prüfungen in npm test).
+
 ## 0.750 Alpha – 28.12.2026
 
 Menü- und Optionsfenster verbreitert und Titelbildschirm-Logo bündig über den Knöpfen ausgerichtet.

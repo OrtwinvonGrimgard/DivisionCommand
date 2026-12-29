@@ -41,10 +41,10 @@ async function main() {
   assert.equal(w.document.getElementById('opt-sfx').value, '35', 'migrate shared legacy level');
   assert.equal(w.document.querySelectorAll('#opt-sfx').length, 1, 'one menu SFX control');
   input('opt-sfx', 80); w.DCAudio.playSfx('ui-click', { gain: 0.5 });
-  assert.equal(media.at(-1).volume, 0.4, 'SFX independent gain');
+  assert.equal(media.at(-1).volume, 0.4 * 1.2589, 'SFX independent gain (+2 dB Grundpegel v0.752)');
   input('opt-vol', 10);
-  assert.equal(media.at(-1).volume, 0.4, 'music slider does not alter SFX');
-  assert.equal(w.document.getElementById('bgm').volume, 0.1, 'music updates live');
+  assert.equal(media.at(-1).volume, 0.4 * 1.2589, 'music slider does not alter SFX');
+  assert(Math.abs(w.document.getElementById('bgm').volume - 0.1 * 0.7943) < 1e-9, 'music updates live (-2 dB Grundpegel v0.752)');
   input('opt-sfx', 0);
   assert.equal(media.at(-1).volume, 0, 'in-flight SFX immediately muted');
   const n = media.length;
@@ -65,7 +65,7 @@ async function main() {
   assert.equal(w.document.getElementById('opt-sfx-ingame-value').textContent, '25%');
   input('opt-vol-ingame', 65);
   assert.equal(w.document.getElementById('opt-vol').value, '65');
-  assert.equal(w.document.getElementById('bgm').volume, 0.65);
+  assert(Math.abs(w.document.getElementById('bgm').volume - 0.65 * 0.7943) < 1e-9);
   const saved = JSON.parse(w.localStorage.getItem('dc_settings'));
   assert.equal(saved.timerSec, '300', 'preserve unrelated preferences');
   const reloaded = fixture(saved);

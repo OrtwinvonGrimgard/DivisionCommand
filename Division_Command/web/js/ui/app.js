@@ -423,6 +423,7 @@
    * @param {string} method
    */
   // Audio is optional presentation: never let it interrupt an action or mutate engine data.
+  var soundAttackerDefs = {}; // v0.752: Angreifer-Kartendaten je uid (Zielwahl nach dem Angriff)
   function audioCall(method) {
     try {
       var audio = window.DCAudio;
@@ -899,7 +900,7 @@
       eventPlaying = false; eventFlying = false;
       var ov = $('#overlay');
       if (ov) ov.style.display = 'none';
-      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.750 Alpha');
+      document.title = (window.DC_BUILD_LABEL || 'Division Command 0.752 Alpha');
       window.dcTimerHold = true;
       render();
       // t256: Münzwurf erst nach dem Einblend-Countdown zeigen. Vorher lag er unter dem
@@ -967,6 +968,10 @@
     } catch (audioLookupError) { if (typeof console !== 'undefined' && console.debug) console.debug('[dc] app.js: ignorierter Fehler', audioLookupError); }
     var res;
     var rejName = '';
+    // v0.752: offene Wahl vor der Aktion merken (Zielwahl eines Angriffs erkennen).
+    var pendBefore = null;
+    if (action && action.type === 'ATTACK' && action.uid && soundDef) soundAttackerDefs[action.uid] = soundDef;
+    try { pendBefore = engine.state && engine.state.pending ? { kind: engine.state.pending.kind, attacker: engine.state.pending.attacker || engine.state.pending.uid } : null; } catch (ePb) { pendBefore = null; }
     try { if (action && action.type === 'PLAY' && action.uid) rejName = handCardName(action.player, action.uid); } catch (eNm) { rejName = ''; }
     try { res = engine.dispatch(action); }
     catch (err) { showErr(String(err.message || err)); return; }
@@ -1033,7 +1038,26 @@
     if (res && res.ok) {
       var cdef = soundDef;
       if (action.type === 'PLAY') audioCall('playForCard', 'deploy', cdef);
-      else if (action.type === 'ATTACK') audioCall('playForCard', 'attack', cdef);
+      else if (action.type === 'ATTACK') {
+        // v0.752: Angriff angeklickt = Ladegeräusch. Feuer + Einschlag erst, wenn das Ziel feststeht
+        // (Zielwahl) bzw. sofort, wenn der Angriff ohne Zielwahl direkt ausgeführt wird (ein Ziel, Zug auf Ziel).
+        audioCall('playUnitCue', 'load', cdef);
+        var pendAfter = engine.state && engine.state.pending;
+        if (!(pendAfter && pendAfter.kind === 'attack-target')) {
+          // Sofort (nicht verzögert): der Angriffsklang setzt die Einschlag-Sperre, bevor die Ereignisklänge laufen.
+          audioCall('playUnitCue', 'fire', cdef);
+        }
+      }
+      else if (action.type === 'CHOOSE_TARGET' && pendBefore && pendBefore.kind === 'attack-target') {
+        // v0.752: gültiges Angriffsziel gewählt = Feuer + Einschlag (einmal; der bisherige Klang beim Angriff entfällt hier).
+        var atkDef = cdef;
+        try {
+          var atkLoc = pendBefore.attacker && engine.findInst(pendBefore.attacker);
+          if (atkLoc) atkDef = engine.defOf(atkLoc.inst);
+          else if (pendBefore.attacker && soundAttackerDefs[pendBefore.attacker]) atkDef = soundAttackerDefs[pendBefore.attacker];
+        } catch (eAtk) { atkDef = cdef; }
+        audioCall('playUnitCue', 'fire', atkDef);
+      }
       else if (action.type === 'END_TURN') audioCall('playSfx', 'turn');
       else if (action.type === 'REVEAL_UNIT') audioCall('playSfx', 'reveal');
       else if (action.type === 'DOK_SHIFT') audioCall('playSfx', 'doktrin-shift');
@@ -4068,6 +4092,7 @@ document.querySelectorAll('#my-front .slot.empty, #my-support .slot.empty').forE
         var loc = engine.findInst(el.dataset.uid);
         if (!loc) return;
         var d = engine.defOf(loc.inst);
+        audioCall('playUnitCue', 'prep', d, loc.inst.uid); // v0.752: Vorbereitung (z. B. Panzer fährt auf)
         clearTimeout(el._dcActTimer);
         el._dcActTimer = setTimeout(function () {
           showActChooser(loc, d, viewer);
@@ -4121,6 +4146,7 @@ document.querySelectorAll('#my-front .slot.empty, #my-support .slot.empty').forE
         var loc = engine.findInst(el.dataset.uid);
         if (!loc) return;
         var d = engine.defOf(loc.inst);
+        audioCall('playUnitCue', 'prep', d, loc.inst.uid); // v0.752: Vorbereitung der Unterstützung
         var locked = engine._supportLocked && engine._supportLocked(viewer);
         var btns = [{ id: 'close', label: 'Zurück' }];
         if ((d.effects || []).length) btns.unshift({ id: 'activate', label: locked ? 'Blockiert' : 'Fähigkeit', primary: !locked });

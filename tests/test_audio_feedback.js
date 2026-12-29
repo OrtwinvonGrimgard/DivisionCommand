@@ -48,7 +48,7 @@ async function main() {
   emit('pointerdown', { isTrusted: true });
   hover(menu);
   assert.equal(media.length, 1, 'menu enter gets soft feedback');
-  assert(Math.abs(media[0].volume - 0.4 * 0.18) < 1e-9, 'hover respects opt-sfx gain');
+  assert(Math.abs(media[0].volume - 0.4 * 0.18 * 1.2589) < 1e-9, 'hover respects opt-sfx gain');
   hover(child, menu); tick(); hover(menu.lastElementChild, child);
   assert.equal(media.length, 1, 'child transition is not re-entry');
   hover(card); assert.equal(media.length, 2, 'game hand card enter gets feedback');
@@ -62,7 +62,7 @@ async function main() {
   assert.equal(media.length, 4, 'zero SFX volume skips playback entirely');
   w.document.getElementById('opt-sfx').remove(); w.document.getElementById('opt-vol').value = '20';
   tick(); hover(card); assert.equal(media.length, 5, 'master volume fallback plays');
-  assert(Math.abs(media[4].volume - 0.2 * 0.18) < 1e-9, 'master fallback gain');
+  assert(Math.abs(media[4].volume - 0.2 * 0.18 * 1.2589) < 1e-9, 'master fallback gain');
   // Native autoplay failures and missing Audio are harmless.
   media.forEach(a => { a.paused = true; });
   w.Audio = function () { throw Error('no audio'); };

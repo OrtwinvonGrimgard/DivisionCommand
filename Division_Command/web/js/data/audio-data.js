@@ -124,6 +124,22 @@
     { id: 'select-panzer-02', src: 'assets/sfx/select-panzer-02.mp3', ogg: 'assets/sfx/ogg/select-panzer-02.ogg' },
     { id: 'select-unterstuetzung-01', src: 'assets/sfx/select-unterstuetzung-01.mp3', ogg: 'assets/sfx/ogg/select-unterstuetzung-01.ogg' },
     { id: 'select-unterstuetzung-02', src: 'assets/sfx/select-unterstuetzung-02.mp3', ogg: 'assets/sfx/ogg/select-unterstuetzung-02.ogg' },
+    // v0.752: Vorbereitung beim Auswaehlen einer eigenen Einheit (prep-*) und Laden beim Klick auf Angriff (load-*).
+    { id: 'load-artillerie', src: 'assets/sfx/load-artillerie.mp3', ogg: 'assets/sfx/ogg/load-artillerie.ogg' },
+    { id: 'load-aufklaerung', src: 'assets/sfx/load-aufklaerung.mp3', ogg: 'assets/sfx/ogg/load-aufklaerung.ogg' },
+    { id: 'load-elite', src: 'assets/sfx/load-elite.mp3', ogg: 'assets/sfx/ogg/load-elite.ogg' },
+    { id: 'load-fahrzeug', src: 'assets/sfx/load-fahrzeug.mp3', ogg: 'assets/sfx/ogg/load-fahrzeug.ogg' },
+    { id: 'load-infanterie', src: 'assets/sfx/load-infanterie.mp3', ogg: 'assets/sfx/ogg/load-infanterie.ogg' },
+    { id: 'load-luft', src: 'assets/sfx/load-luft.mp3', ogg: 'assets/sfx/ogg/load-luft.ogg' },
+    { id: 'load-panzer', src: 'assets/sfx/load-panzer.mp3', ogg: 'assets/sfx/ogg/load-panzer.ogg' },
+    { id: 'prep-artillerie', src: 'assets/sfx/prep-artillerie.mp3', ogg: 'assets/sfx/ogg/prep-artillerie.ogg' },
+    { id: 'prep-aufklaerung', src: 'assets/sfx/prep-aufklaerung.mp3', ogg: 'assets/sfx/ogg/prep-aufklaerung.ogg' },
+    { id: 'prep-elite', src: 'assets/sfx/prep-elite.mp3', ogg: 'assets/sfx/ogg/prep-elite.ogg' },
+    { id: 'prep-fahrzeug', src: 'assets/sfx/prep-fahrzeug.mp3', ogg: 'assets/sfx/ogg/prep-fahrzeug.ogg' },
+    { id: 'prep-infanterie', src: 'assets/sfx/prep-infanterie.mp3', ogg: 'assets/sfx/ogg/prep-infanterie.ogg' },
+    { id: 'prep-luft', src: 'assets/sfx/prep-luft.mp3', ogg: 'assets/sfx/ogg/prep-luft.ogg' },
+    { id: 'prep-panzer', src: 'assets/sfx/prep-panzer.mp3', ogg: 'assets/sfx/ogg/prep-panzer.ogg' },
+    { id: 'prep-unterstuetzung', src: 'assets/sfx/prep-unterstuetzung.mp3', ogg: 'assets/sfx/ogg/prep-unterstuetzung.ogg' },
     { id: 'trigger-unterstuetzung-01', src: 'assets/sfx/trigger-unterstuetzung-01.mp3', ogg: 'assets/sfx/ogg/trigger-unterstuetzung-01.ogg' },
     { id: 'trigger-unterstuetzung-02', src: 'assets/sfx/trigger-unterstuetzung-02.mp3', ogg: 'assets/sfx/ogg/trigger-unterstuetzung-02.ogg' },
     { id: 'trigger-unterstuetzung-03', src: 'assets/sfx/trigger-unterstuetzung-03.mp3', ogg: 'assets/sfx/ogg/trigger-unterstuetzung-03.ogg' },
@@ -230,9 +246,16 @@
     });
   }
 
+  // v0.752: Grundpegel. Musik insgesamt 2 dB leiser (Faktor 10^(-2/20)), Soundeffekte 2 dB lauter
+  // (Faktor 10^(2/20)). Wirkt zusaetzlich zu den gespeicherten Reglern; 0 % bleibt stumm, SFX nie ueber 1.
+  var MUSIC_BASE = 0.7943;
+  var SFX_BASE = 1.2589;
+
   function vol() {
     var el = document.getElementById('opt-vol') || document.getElementById('opt-vol-ingame');
-    return el ? Number(el.value) / 100 : 0.55;
+    var v = el ? Number(el.value) / 100 : 0.55;
+    if (!isFinite(v)) v = 0.55;
+    return Math.max(0, Math.min(1, v)) * MUSIC_BASE;
   }
 
   function musicOn() {
@@ -522,7 +545,7 @@
 
       var a = new Audio(src);
       a._prio = prio;
-      a._sfxGain = opts.gain != null ? opts.gain : 1.05;
+      a._sfxGain = (opts.gain != null ? opts.gain : 1.05) * SFX_BASE;
       a.volume = Math.min(1, sfxVol() * a._sfxGain);
       a.addEventListener('ended', function () {
         var ix = sfxBusy.indexOf(a);
@@ -646,6 +669,57 @@
   }
   function optsForceHit(def) { return !!(def && def._forceHit); }
 
+  /**
+   * v0.752: Einheitentyp fuer Vorbereitungs- und Ladegeraeusche.
+   * Luft > Artillerie > Panzer > Aufklaerung > Fahrzeug > Unterstuetzung > Infanterie; reine Elite ohne Grundtyp = elite.
+   */
+  function cueBucket(def) {
+    var tags = tagsOf(def);
+    var order = [
+      [['luftschlag', 'luft'], 'luft'],
+      [['artillerie'], 'artillerie'],
+      [['panzer'], 'panzer'],
+      [['aufklaer', 'aufklär'], 'aufklaerung'],
+      [['fahrzeug'], 'fahrzeug'],
+      [['unterstuetz', 'unterstütz'], 'unterstuetzung'],
+      [['infanterie'], 'infanterie']
+    ];
+    for (var i = 0; i < order.length; i++) {
+      var keys = order[i][0];
+      if (tags.some(function (t) { return keys.some(function (k) { return t.indexOf(k) >= 0; }); })) return order[i][1];
+    }
+    if (tags.some(function (t) { return t.indexOf('elite') >= 0; })) return 'elite';
+    return 'infanterie';
+  }
+  var lastPrepAt = 0;
+  var lastPrepUid = null;
+  /**
+   * v0.752: Kurze Hinweise fuer den menschlichen Spieler.
+   * step 'prep' = eigene Einheit ausgewaehlt (Vorbereitung, z. B. Panzer faehrt auf),
+   * step 'load' = Angriff angeklickt (Laden/Durchladen),
+   * step 'fire' = gueltiges Ziel gewaehlt bzw. Angriff sofort ausgefuehrt (Feuer + Einschlag, vorhandene Angriffsklaenge).
+   * @returns {string|null} gespielte Klang-ID (Basis)
+   */
+  function playUnitCue(step, def, uid) {
+    try {
+      if (step === 'fire') {
+        playForCard('attack', def);
+        return 'attack';
+      }
+      if (step !== 'prep' && step !== 'load') return null;
+      var now = Date.now();
+      if (step === 'prep') {
+        // Doppelklick/erneutes Oeffnen derselben Einheit kurz hintereinander nicht doppelt.
+        if (uid != null && uid === lastPrepUid && now - lastPrepAt < 450) return null;
+        if (now - lastPrepAt < 120) return null;
+        lastPrepAt = now; lastPrepUid = uid == null ? null : uid;
+      }
+      var id = (step === 'prep' ? 'prep-' : 'load-') + cueBucket(def);
+      playSfx(id, { prio: step === 'prep' ? 3 : 2, gain: step === 'prep' ? 0.8 : 0.9 });
+      return id;
+    } catch (e) { return null; }
+  }
+
   function playEvent(ev) {
     if (!ev) return;
     try {
@@ -727,6 +801,10 @@
     stopTable: stopTable,
     playSfx: playSfx,
     playForCard: playForCard,
+    playUnitCue: playUnitCue,
+    cueBucket: cueBucket,
+    musicBase: MUSIC_BASE,
+    sfxBase: SFX_BASE,
     playEvent: playEvent,
     notifyGameEnd: notifyGameEnd,
     duckMusic: duckMusic,
