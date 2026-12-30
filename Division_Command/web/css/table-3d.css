@@ -1,0 +1,138 @@
+/* Division Command – 3D-Kartentisch (WebGL / Three.js)
+ * Hält HUD, Dialoge, Protokoll und Karten-Vergrößerung (#inspect) sauber als 2D darüber. */
+
+body.dc-3d .table-main {
+  position: relative;
+  overflow: hidden;
+  min-height: 520px;
+}
+
+.table3d-viewport {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: #130807;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+
+.table3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.table3d-canvas:active {
+  cursor: grabbing;
+}
+
+/* Zugrundeliegendes Brett-DOM bleibt für app.js live, aber optisch unter dem 3D-Tisch verborgen */
+body.dc-3d .table-main > #enemy-support-label,
+body.dc-3d .table-main > #enemy-support,
+body.dc-3d .table-main > #enemy-front-label,
+body.dc-3d .table-main > #enemy-front,
+body.dc-3d .table-main > .nml-band,
+body.dc-3d .table-main > #my-front-label,
+body.dc-3d .table-main > #my-front,
+body.dc-3d .table-main > #my-support-label,
+body.dc-3d .table-main > #my-support {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Obere & untere Leiste bleiben als kompakte 2D-HUD-Streifen sauber bedienbar */
+body.dc-3d .table-main > .top-bar {
+  position: relative;
+  z-index: 6;
+  background: linear-gradient(180deg, rgba(18, 9, 7, 0.78), rgba(18, 9, 7, 0));
+  pointer-events: none;
+}
+body.dc-3d .table-main > .top-bar .nameplate,
+body.dc-3d .table-main > .top-bar .piles,
+body.dc-3d .table-main > .top-bar .doc-window {
+  pointer-events: auto;
+}
+
+body.dc-3d .table-main > .bottom-bar {
+  position: relative;
+  z-index: 6;
+  opacity: 0;
+  pointer-events: none;
+  max-height: 2px;
+  overflow: hidden;
+}
+
+/* Kamera-HUD oben rechts im 3D-Ansichtsfenster */
+.table3d-hud {
+  position: absolute;
+  top: 74px;
+  right: 12px;
+  z-index: 18;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: rgba(20, 11, 9, 0.80);
+  border: 1px solid rgba(196, 152, 68, 0.42);
+  color: #f0dbb0;
+  font-size: 12px;
+  backdrop-filter: blur(4px);
+}
+
+.table3d-hud button {
+  background: linear-gradient(180deg, #5e1d22, #3c1014);
+  color: #f6e1b2;
+  border: 1px solid rgba(206, 162, 74, 0.65);
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.table3d-hud button:hover {
+  background: linear-gradient(180deg, #74252c, #4b151a);
+}
+
+.table3d-hint {
+  opacity: 0.82;
+  white-space: nowrap;
+}
+
+/* Dezente Karten-Info-Plakette beim Überfahren im 3D-Tisch */
+.table3d-hover-pill {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 18;
+  padding: 6px 12px;
+  border-radius: 5px;
+  background: rgba(18, 10, 8, 0.88);
+  border: 1px solid rgba(206, 162, 74, 0.55);
+  color: #f6e3b8;
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+}
+
+/* Effekte-Ebene (#dc-fx-canvas, z-index 14) liegt im #table3d-viewport (z-index 4): über dem 3D-Canvas, unter .table3d-hud (18), .top-bar (6), Karten-Zoom (30), #inspect (40) und Dialogen (80). */
+
+@media (max-width: 820px) {
+  .table3d-hint {
+    display: none;
+  }
+  .table3d-hud {
+    top: 62px;
+    right: 8px;
+    padding: 4px 6px;
+  }
+  .table3d-hover-pill {
+    font-size: 12px;
+    left: 8px;
+    bottom: 8px;
+  }
+}

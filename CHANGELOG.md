@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 0.760 Alpha – 30.12.2026
+
+Echter 3D-Kartentisch (WebGL / Three.js) als dritte Tischansicht neben Flach und 2,5D.
+
+- **3D-Kartentisch im Gefechtsstand:** Modelliert nach dem Titelbild (dunkles Gefechtszelt mit roten Samtvorhängen und Goldquasten, Holztisch mit rotem Brokattuch, abgegriffene Lagekarte mit Frontabschnitten und Stellungen, flackernde Laterne als echte Lichtquelle, Bücher, Kiste, Feld-Funkgerät, Ordenskasten, Säbel und das brennende Schlachtfeld im Abendrot). Lokales `three.module.min.js` (r160, MIT) für Offline-Betrieb.
+- **Kamera & Bedienung:** Frei dreh- und zoombare Kamera mit Grenzen (Yaw ±35°, Pitch 26–74°, Distanz 6,2–16,5) per Maus, Touch/Pinch und Tastatur sowie Knopf „Übersicht“. Karten, Slots, Stapel, Doktrinen und Hand werden aus dem Spiel-DOM gespiegelt; Raycasting leitet Klicks und Vergrößerung exakt weiter, ohne verdeckte Gegnerkarten zu verraten.
+- **Persistenz & Fallback:** Gespeichert in `dc_camera_prefs` (kein neuer localStorage-Key). Ohne WebGL automatischer Fallback auf 2,5D; bei Software-Rendering reduzierte Qualität und saubere Kontext-Freigabe (`WEBGL_lose_context`) beim Verlassen.
+- **3D-Effektverankerung:** `combat-fx.js` nutzt `#table3d-viewport` und `DCTable3D.projectRef()` für Karten-, Frontabschnitts- (`@sec:…`), Front-, Unterstützungs-, Stellungs- (`@zone:…`) und Niemandsland-Effekte sowie Status und Krater — über dem 3D-Tisch und unter HUD, Kartenvergrößerung und Dialogen.
+- **Tests:** `tests/test_table_3d_v0760.js` im `npm test` (Optionen/Persistenz, WebGL-Fallback, Raycasting, kein Hidden-Info-Leak, 3D-Effektverankerung, Kamera-Grenzen, Teardown). Spielregeln unverändert. Offline-Cache `divcmd-alpha50j`.
+
 ## 0.758 Alpha – 30.12.2026
 
 Effekte sind auf ihrem Ziel verankert: Karte, Frontabschnitt oder Stellung.

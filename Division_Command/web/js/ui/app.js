@@ -485,6 +485,7 @@
     if (window.DCNet && DCNet.disconnect) DCNet.disconnect();
     clearMatchPresentation();
     fxCall('unmount');
+    if (window.DCTable3D && DCTable3D.teardown) { try { DCTable3D.teardown(); } catch (e3d) {} }
     engine = null; matchSetup = null; endHandledKey = null; tableBound = false;
     window.dcTimerHold = true;
     if (window.dcShowTitle) window.dcShowTitle();
@@ -2855,7 +2856,7 @@
    * @param {object[]} fresh
    */
 
-  /* v0.758: Welcher Ort gehoert zu einem Soforteinsatz?
+  /* v0.760: Welcher Ort gehoert zu einem Soforteinsatz?
      kind: card | section | stellung | global. ref ist ein Element, eine uid oder ein Bereichsanker (@...). */
   var FX_SECTION_CODES = { BUFF_SECTION: 1, DAMAGE_SECTION: 1, NML_SECTION: 1, KEIN_LOCH: 1, SACRIFICE_INFANTRY_DAMAGE: 1 };
   var FX_OWN_ZONE_CODES = { BUFF_ALL_OWN: 1, LAST_STAND: 1, RATIONS: 1, BRIEFING: 1, FORMATION: 'card' };

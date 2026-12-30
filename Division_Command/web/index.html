@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="css/table-effects.css?v=fit1">
   <link rel="stylesheet" href="css/table-camera.css?v=ot1">
   <link rel="stylesheet" href="css/officer-table.css?v=sc4">
+  <link rel="stylesheet" href="css/table-3d.css?v=0760">
   <link rel="stylesheet" href="css/inspect-large.css?v=1">
   <link rel="stylesheet" href="css/table-chat.css?v=1">
   <link rel="stylesheet" href="css/hud-pro.css?v=1">
@@ -48,7 +49,7 @@
   <template id="match-tpl">
   <div id="app">
     <header class="topbar">
-      <h1>DIVISION COMMAND <span class="ver">0.758 α</span></h1>
+      <h1>DIVISION COMMAND <span class="ver">0.760 α</span></h1>
       <div class="hud-center">
         <div class="hud-scn"><span id="hud-scn">Gefecht</span><span class="nowplay" id="nowplay"></span></div>
         <div class="meta" id="turnmeta">Lobby</div>
@@ -159,7 +160,7 @@
       <label for="opt-fx-ingame">Grafikeffekte
         <select id="opt-fx-ingame" data-fx-mode><option value="on">An (Voll)</option><option value="reduced">Reduziert</option><option value="off">Aus</option></select></label>
       <label for="opt-table-view-ingame">Tischansicht
-        <select id="opt-table-view-ingame" data-cam-view><option value="flat">Flach (klassisch)</option><option value="cam">2,5D (beweglich, Test)</option></select></label>
+        <select id="opt-table-view-ingame" data-cam-view><option value="flat">Flach (klassisch)</option><option value="cam">2,5D (beweglich, Test)</option><option value="3d">3D-Tisch</option></select></label>
       <label>Kamera-Auto-Fokus <input id="opt-cam-auto-ingame" type="checkbox" data-cam-auto checked> (nur 2,5D)</label>
       <h3>Bot</h3>
       <label>Aggressivität <span id="ig-v-agg">45</span>
@@ -193,7 +194,7 @@
   <audio id="bgm" autoplay preload="auto" src="assets/audio/menue/Division%20Command%20(Remastered).wav"></audio>
   <audio id="bgm-battle" preload="auto"></audio>
   <div id="kick-veil"><p id="kick-msg">Viel Glück</p></div>
-  <div id="dc-version">Alpha 0.758</div>
+  <div id="dc-version">Alpha 0.760</div>
 
   <div id="title-root" class="boot-intro">
       <div class="title-world" id="title-world" aria-hidden="true">
@@ -206,7 +207,7 @@
       </div>
       <div class="title-brand">
         <img class="title-logo" src="assets/title-logo.png?v=6" alt="Division Command" width="1381" height="507">
-        <p class="sub ver-big" hidden>Alpha 0.758</p>
+        <p class="sub ver-big" hidden>Alpha 0.760</p>
       </div>
     <div class="title-panel" id="menu-panel">
       <div id="scr-boot" class="screen on splash">
@@ -516,7 +517,7 @@
             <select id="opt-fx" data-fx-mode><option value="on">An (Voll)</option><option value="reduced">Reduziert</option><option value="off">Aus</option></select></label>
           <label>Bewegung reduzieren <input id="opt-motion" type="checkbox"> kürzere Dialoge und Flüge</label>
           <label for="opt-table-view">Tischansicht
-            <select id="opt-table-view" data-cam-view><option value="flat">Flach (klassisch)</option><option value="cam">2,5D (beweglich, Test)</option></select></label>
+            <select id="opt-table-view" data-cam-view><option value="flat">Flach (klassisch)</option><option value="cam">2,5D (beweglich, Test)</option><option value="3d">3D-Tisch</option></select></label>
           <label>Kamera-Auto-Fokus <input id="opt-cam-auto" type="checkbox" data-cam-auto checked> folgt wichtigen Aktionen (nur 2,5D)</label>
         </div>
         <div id="opt-sys" class="opt-pane" style="display:none">
@@ -822,7 +823,7 @@
             <article class="hilfe-page dossier" id="hilfe-stand">
               <p class="tiny">Stand 12.&nbsp;November&nbsp;2026, nachgezählt im Code auf <code>main</code> nach t270 (Analyse t265, Kartenreparatur t267, Balance und Eindeutigkeit t268, einheitliche Schrift t270, Analyse t271). Alle Zahlen stammen aus Katalog, Tests und Messdateien im Repo.</p>
               <h2 id="version">Version 0.758 Alpha</h2>
-<p>Gesetzte Version 0.758 (30.&nbsp;12.&nbsp;2026). Gegenüber 0.756: <b>Effekte verankert.</b> Effekte, die auf Karten wirken, sitzen auf der Karte; Effekte auf Frontabschnitte auf dem Abschnitt; Effekte auf der Stellung auf der Stellung. Effektfenster liegen bündig und verzerren sich nicht, wenn die 2,5D-Sicht verschoben wird, weil die Effektebene im selben transformierten Raum wie die Karten liegt. Die Effekte liegen über dem Tisch, aber unter HUD, Kartenvergrößerung, Dialogen und Menüs. Spielregeln unverändert. Offline-Cache: <code>divcmd-alpha50i</code>.</p>
+<p>Gesetzte Version 0.760 (30.&nbsp;12.&nbsp;2026). Gegenüber 0.758: <b>3D-Tisch als dritte Tischansicht.</b> Neben flach und 2,5D lässt sich in den Grafikoptionen (Menü und Ingame) jetzt der echte 3D-Kartentisch im Gefechtsstand wählen – modelliert nach dem Titelbild mit dunklem Zelt, roten Samtvorhängen, Goldquasten, flackernder Laterne, Eichentisch mit rotem Brokattuch, abgegriffener Lagekarte, Requisiten (Funkgerät, Ordenskasten, Säbel, Bücher, Kiste) und brennendem Schlachtfeld im Abendrot. Die Kamera lässt sich frei drehen und zoomen (mit Grenzen) und per <i>Übersicht</i> zurücksetzen. Ohne WebGL fällt das Spiel automatisch auf 2,5D zurück. Karten-, Frontabschnitts- und Stellungseffekte sitzen verankert im 3D-Raum unter HUD, Kartenvergrößerung und Dialogen. Spielregeln unverändert. Offline-Cache: <code>divcmd-alpha50j</code>.</p>
 <h3>Version 0.754 Alpha</h3>
 <p>Gesetzte Version 0.754 (29.&nbsp;12.&nbsp;2026). Gegenüber 0.752: <b>Antwortgeräusche der angegriffenen Einheit.</b> Abschuss und Einschlag sind getrennt: Der Abschuss richtet sich nach der Waffe des Angreifers (Gewehr, MG, Kanone, Artillerie mit Pfeifen, Luftangriff) und enthält keinen Einschlag mehr. Kurz nach dem Schuss antwortet die getroffene Einheit passend zum Ergebnis (Treffer ohne Zerstörung, Zerstörung, abgewehrt/abgeprallt ohne Schaden), zu ihrem Typ (Infanterie, Aufklärung, Fahrzeug, Panzer, Artillerie, Flugzeug) und zur Waffenklasse (Handfeuerwaffen/MG oder schwere Granate/Artillerie). Zerstörung klingt deutlich anders als ein Treffer; Elite-Einheiten nutzen ihren Grundtyp mit leisem Elite-Zusatz. Ein Gegenschlag auf den Angreifer erklingt ebenso. Das gilt für eigene und gegnerische Angriffe, auch für den Bot und im LAN. Spielregeln unverändert. Offline-Cache: <code>divcmd-alpha50g</code>.</p>
 <p>Gesetzte Version 0.746 (28.&nbsp;12.&nbsp;2026). Gegenüber 0.744: <b>In-Game-Report.</b> In der Befehlsspalte des Spieltisches gibt es den Knopf „Report“. Damit lässt sich jederzeit während der Partie ein Fehlerbericht mit Kategorie (Bug, Regel / Effekt, UI / Darstellung, Balance, Sonstiges) und Beschreibung anlegen. Zeitpunkt, Zug, Phase, Position im Zeitstrahl und der aktuelle Spielstand werden automatisch erfasst; im Protokoll erscheint eine Zeile „[REPORT #n · Kategorie]“. Beim Export über Playtest → „Logs exportieren“ enthält die Partie-Datei <code>logs/&lt;Partie&gt;.json</code> die Reports samt Spielstand und einen Zeitstrahl mit den Reports an ihrer Stelle; zusätzlich liegt je Partie mit Reports eine lesbare Auswertung <code>auswertung/&lt;Partie&gt;.md</code> im ZIP. Der Endbildschirm nennt die Zahl der enthaltenen Reports. Spielregeln unverändert. Offline-Cache: <code>divcmd-alpha50c</code>.</p>
@@ -1152,7 +1153,9 @@
   <script src="js/ui/table-card-art.js?v=gfx2-kw1"></script>
   <script src="js/ui/table-effects.js?v=alpha44a"></script>
   <script src="js/ui/table-stencil.js?v=sc4"></script>
-  <script src="js/ui/table-camera.js?v=alpha44a"></script>
+  <script src="js/ui/table-3d-scene.js?v=0760"></script>
+  <script src="js/ui/table-3d.js?v=0760"></script>
+  <script src="js/ui/table-camera.js?v=0760"></script>
   <script src="js/ui/combat-fx.js?v=0758"></script>
   <script src="js/ui/end-screen.js?v=alpha49a"></script>
   <script src="js/ui/app.js?v=alpha49a"></script>

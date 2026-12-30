@@ -34,6 +34,10 @@
 
   function pickFxHost() {
     if (typeof document === 'undefined') return null;
+    if (document.body && document.body.classList && document.body.classList.contains('dc-3d')) {
+      var vp3d = document.getElementById('table3d-viewport');
+      if (vp3d) return vp3d;
+    }
     var world = document.getElementById('cam-world');
     if (world && document.body && document.body.classList && document.body.classList.contains('dc-cam')) return world;
     return document.querySelector('#app .table-main') || document.querySelector('.table-main') || document.body;
@@ -192,6 +196,23 @@
     if (!ref) return null;
     if (typeof ref === 'object' && ref.nodeType !== 1 && typeof ref.left === 'number' && typeof ref.top === 'number') {
       return normRect(ref);
+    }
+    if (global.DCTable3D && global.DCTable3D.isActive && global.DCTable3D.isActive() && global.DCTable3D.projectRef) {
+      var want3 = pickFxHost();
+      if (want3 && fxHost !== want3) { fxHost = want3; globalRectCache = {}; areaRectCache = {}; }
+      var p3 = global.DCTable3D.projectRef(ref);
+      if (p3) {
+        var tl = screenToHost(p3.left, p3.top);
+        var br = screenToHost(p3.right != null ? p3.right : p3.left + p3.width, p3.bottom != null ? p3.bottom : p3.top + p3.height);
+        var nr3 = normRect({ left: tl.x, top: tl.y, width: Math.max(12, br.x - tl.x), height: Math.max(12, br.y - tl.y) });
+        if (nr3) {
+          var ck3 = typeof ref === 'string' ? ref : (ref.getAttribute && ref.getAttribute('data-uid'));
+          if (ck3) globalRectCache[ck3] = { r: nr3, t: Date.now() };
+          return nr3;
+        }
+      }
+      if (typeof ref === 'string' && globalRectCache[ref] && Date.now() - globalRectCache[ref].t < 8000) return globalRectCache[ref].r;
+      return null;
     }
     if (typeof ref === 'string' && ref[0] === '@') return normRect(areaRect(ref));
     var el = resolveEl(ref);
@@ -1844,7 +1865,7 @@
       var liveRects = [];
       var liveEls = document.querySelectorAll('.slot.filled');
       for (var li = 0; li < liveEls.length; li++) {
-        var lr = localRectOfEl(liveEls[li]);
+        var lr = rectOf(liveEls[li]);
         if (!lr) continue;
         if (lr.width > 0 && lr.height > 0) liveRects.push(lr);
       }
@@ -1931,8 +1952,9 @@
       for (var i = 0; i < sKeys.length; i++) {
         var st = statuses[sKeys[i]];
         var statusEl = resolveEl(st.ref);
-        var r = statusEl ? normRect(localRectOfEl(statusEl)) : null;
-        if (!r || statusEl.classList && statusEl.classList.contains('enemy') && statusEl.classList.contains('facedown')) continue;
+        if (statusEl && statusEl.classList && statusEl.classList.contains('enemy') && statusEl.classList.contains('facedown')) continue;
+        var r = rectOf(st.ref);
+        if (!r) continue;
 
         /* ---- 1. BRAND / NAPALM: Real Volumetric Rising Houdini Flames (NO flat edge bar!) ---- */
         if (st.burn) {
@@ -2575,6 +2597,8 @@
     }
 
     function render() {
+      var wantHost = pickFxHost();
+      if (wantHost && (wantHost !== fxHost || (canvas && canvas.parentNode !== wantHost))) resize();
       try {
         if (!ctx) return;
         if (fxHost && fxHost !== document.body && canvas) {

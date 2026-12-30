@@ -76,9 +76,19 @@
   }
 
   /* ---------- Präferenzen ---------- */
+  function normMode(m, fallbackEnabled) {
+    if (m === '3d' || m === 'cam' || m === 'flat') return m;
+    return fallbackEnabled ? 'cam' : 'flat';
+  }
   function loadPrefs() {
-    var p = { enabled: false, autoFocus: true }; // Standard: klassischer flacher Tisch
-    try { var raw = JSON.parse(global.localStorage.getItem(PREF_KEY) || '{}'); if (typeof raw.enabled === 'boolean') p.enabled = raw.enabled; if (typeof raw.autoFocus === 'boolean') p.autoFocus = raw.autoFocus; } catch (e) { if (typeof console !== 'undefined' && console.debug) console.debug('[dc] table-camera.js: ignorierter Fehler', e); }
+    var p = { enabled: false, autoFocus: true, mode: 'flat' }; // Standard: klassischer flacher Tisch
+    try {
+      var raw = JSON.parse(global.localStorage.getItem(PREF_KEY) || '{}');
+      if (typeof raw.enabled === 'boolean') p.enabled = raw.enabled;
+      if (typeof raw.autoFocus === 'boolean') p.autoFocus = raw.autoFocus;
+      p.mode = normMode(raw.mode, p.enabled);
+      p.enabled = (p.mode === 'cam');
+    } catch (e) { if (typeof console !== 'undefined' && console.debug) console.debug('[dc] table-camera.js: ignorierter Fehler', e); }
     return p;
   }
   function savePrefs() { try { global.localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch (e) { if (typeof console !== 'undefined' && console.debug) console.debug('[dc] table-camera.js: ignorierter Fehler', e); } }
@@ -221,6 +231,15 @@
     try {
       bindOptions();
       if (deferredApply) applyEnabled();
+      if (prefs.mode === '3d') {
+        if (document.getElementById('cam-viewport')) teardown();
+        if (global.DCTable3D) {
+          if (global.DCTable3D.isActive && global.DCTable3D.isActive()) global.DCTable3D.afterRender();
+          else if (!mount3dPending) applyEnabled();
+        }
+        return;
+      }
+      if (global.DCTable3D && global.DCTable3D.isActive && global.DCTable3D.isActive()) global.DCTable3D.teardown();
       if (prefs.enabled) ensure(); else if (document.getElementById('cam-viewport')) teardown();
       syncStencil();
       if (!active() || !eng || !eng.state) return;
@@ -301,27 +320,61 @@
   }
   /* Live-Umschaltung. Während eines laufenden Karten-Drags wird erst nach dem Drop umgebaut. */
   var deferredApply = false;
+  var mount3dPending = false;
   function applyEnabled() {
     if (document.body.classList.contains('dc-dragging')) { deferredApply = true; return 'deferred'; }
     deferredApply = false;
     keys = {}; panDrag = null;
+    if (prefs.mode === '3d') {
+      teardown();
+      if (global.DCTable3D && global.DCTable3D.ensure) {
+        if (!document.querySelector('#app .table-main') && !document.querySelector('.table-main')) return 'applied';
+        mount3dPending = true;
+        Promise.resolve(global.DCTable3D.ensure()).then(function (res) {
+          mount3dPending = false;
+          if (prefs.mode !== '3d') {
+            if (global.DCTable3D && global.DCTable3D.teardown) global.DCTable3D.teardown();
+            return;
+          }
+          if (!res || !res.ok) {
+            if (res && res.fallback === 'cam') {
+              prefs.mode = 'cam'; prefs.enabled = true; savePrefs(); syncOptions(); ensure();
+            }
+          }
+        }).catch(function () {
+          mount3dPending = false;
+          if (prefs.mode === '3d') {
+            prefs.mode = 'cam'; prefs.enabled = true; savePrefs(); syncOptions(); ensure();
+          }
+        });
+      } else {
+        prefs.mode = 'cam'; prefs.enabled = true; savePrefs(); syncOptions(); ensure();
+      }
+      return 'applied';
+    }
+    if (global.DCTable3D && global.DCTable3D.teardown) global.DCTable3D.teardown();
     if (prefs.enabled) ensure(); else teardown();
     return 'applied';
   }
-  function setEnabled(on) {
-    prefs.enabled = !!on; savePrefs(); syncOptions();
+  function setMode(m) {
+    prefs.mode = normMode(m, false);
+    prefs.enabled = (prefs.mode === 'cam');
+    savePrefs(); syncOptions();
     return applyEnabled();
+  }
+  function setEnabled(on) {
+    return setMode(on ? 'cam' : 'flat');
   }
   function setAutoFocus(on) { prefs.autoFocus = !!on; savePrefs(); syncOptions(); }
   /* Grafikoptionen (Hauptmenü + Ingame) spiegeln dieselben dc_camera_prefs. */
   function syncOptions() {
-    document.querySelectorAll('[data-cam-view]').forEach(function (el) { el.value = prefs.enabled ? 'cam' : 'flat'; });
+    document.querySelectorAll('[data-cam-view]').forEach(function (el) { el.value = prefs.mode; });
     document.querySelectorAll('[data-cam-auto]').forEach(function (el) { el.checked = !!prefs.autoFocus; });
   }
   function bindOptions() {
     document.querySelectorAll('[data-cam-view]').forEach(function (el) {
       if (el._camBound) return; el._camBound = true;
-      el.addEventListener('change', function () { setEnabled(el.value === 'cam'); });
+      el.addEventListener('change', function () { setMode(el.value); });
     });
     document.querySelectorAll('[data-cam-auto]').forEach(function (el) {
       if (el._camBound) return; el._camBound = true;
@@ -352,9 +405,9 @@
   }
 
   global.DCCamera = {
-    ensure: ensure, afterRender: afterRender, focusUid: focusUid, overview: overview, setEnabled: setEnabled,
+    ensure: ensure, teardown: teardown, afterRender: afterRender, focusUid: focusUid, overview: overview, setEnabled: setEnabled, setMode: setMode,
     _syncFlicker: syncFlicker,
-    prefs: function () { return { enabled: prefs.enabled, autoFocus: prefs.autoFocus }; },
+    prefs: function () { return { enabled: prefs.enabled, autoFocus: prefs.autoFocus, mode: prefs.mode }; },
     setAutoFocus: setAutoFocus, syncOptions: syncOptions, bindOptions: bindOptions,
     state: function () { return { x: cam.x, y: cam.y, z: cam.z }; },
     set: function (c) { cam = { x: c.x, y: c.y, z: c.z }; apply(false); },
