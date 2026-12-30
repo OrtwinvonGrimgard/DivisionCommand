@@ -227,6 +227,14 @@
       gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false });
     } catch (e) { gl = null; }
     if (!gl) return { canvas: canvas, ok: false, resize: function(){}, render: function(){} };
+    var software = false;
+    try {
+      var dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      var rendererName = String((dbg && gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) || gl.getParameter(gl.RENDERER) || '');
+      software = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(rendererName);
+    } catch (e) {}
+    var bloomScale = software ? 0.2 : 0.5;
+    var blurW = 1, blurH = 1;
 
     var vsSrc = '#version 300 es\n' +
       'in vec2 aPos; out vec2 vUv;\n' +
@@ -330,8 +338,10 @@
 
     var gw = 1, gh = 1;
     function resize(w, h) {
-      gw = Math.max(2, Math.round(w * 0.5));
-      gh = Math.max(2, Math.round(h * 0.5));
+      gw = Math.max(2, Math.round(w * bloomScale));
+      gh = Math.max(2, Math.round(h * bloomScale));
+      blurW = Math.max(2, Math.round(w * 0.5));
+      blurH = Math.max(2, Math.round(h * 0.5));
       canvas.width = gw;
       canvas.height = gh;
       gl.viewport(0, 0, gw, gh);
@@ -343,7 +353,7 @@
       gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, emissiveCanvas);
       gl.uniform1i(uTex, 0);
-      gl.uniform2f(uTexel, 1.0 / gw, 1.0 / gh);
+      gl.uniform2f(uTexel, 1.0 / blurW, 1.0 / blurH);
       gl.uniform2f(uAspect, vw / vh, 1.0);
       gl.uniform1f(uTime, timeSec);
 
@@ -369,7 +379,7 @@
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
 
-    return { canvas: canvas, ok: true, resize: resize, render: render };
+    return { canvas: canvas, ok: true, software: software, resize: resize, render: render };
   }
 
   /* ---------------- Main Overlay Engine ---------------- */
@@ -470,6 +480,13 @@
         resetShakeEl();
         if (canvas && canvas.parentNode) canvas.parentNode.removeChild(canvas);
         if (webgl && webgl.canvas && webgl.canvas.parentNode) webgl.canvas.parentNode.removeChild(webgl.canvas);
+        if (webgl && webgl.ok && webgl.canvas.getContext) {
+          try {
+            var oldGl = webgl.canvas.getContext('webgl2');
+            var lose = oldGl && oldGl.getExtension('WEBGL_lose_context');
+            if (lose) lose.loseContext();
+          } catch (eLose) {}
+        }
         canvas = null; ctx = null; emCanvas = null; emCtx = null; webgl = null;
       } catch (e) {}
     }
@@ -2275,7 +2292,13 @@
       if (!lastTs) lastTs = ts;
       var dt = ts - lastTs;
       // Unter Last seltener zeichnen, damit Eingaben, Timer und Spielablauf Vorrang behalten.
-      if (frameInterval && dt < frameInterval && !isIdle()) {
+      var minInterval = frameInterval;
+      if (webgl && webgl.software) minInterval = Math.max(minInterval, 33);
+      // Nur noch liegende Krater: diese ändern sich kaum, daher deutlich seltener zeichnen.
+      if (decals.length && !scheduled.length && !lights.length && !bgSmoke.length && !fgSmoke.length &&
+          !effects.length && !particles.length && !Object.keys(statuses).length &&
+          !Object.keys(cardAnims).length && shake.mag <= 0) minInterval = Math.max(minInterval, 100);
+      if (minInterval && dt < minInterval && !isIdle()) {
         rafId = requestAnimationFrame(loop);
         return;
       }
