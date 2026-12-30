@@ -113,20 +113,21 @@
     if (!ctx) return null;
     var rnd = mulberry32(7603);
 
-    /* Gealtertes Pergament */
-    var bg = ctx.createRadialGradient(w * 0.46, h * 0.52, w * 0.06, w * 0.5, h * 0.5, w * 0.68);
-    bg.addColorStop(0, '#cfb584');
-    bg.addColorStop(0.62, '#b69764');
-    bg.addColorStop(1, '#81643c');
+    /* Gealtertes, nachgedunkeltes Pergament mit warmem Laternen-Zentrum und dunklem Rand */
+    var bg = ctx.createRadialGradient(w * 0.34, h * 0.56, w * 0.05, w * 0.5, h * 0.5, w * 0.68);
+    bg.addColorStop(0, '#b9935a');
+    bg.addColorStop(0.45, '#96703e');
+    bg.addColorStop(0.82, '#6b4c28');
+    bg.addColorStop(1, '#442d16');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, w, h);
 
-    /* Altersflecken */
-    for (var s = 0; s < 45; s++) {
-      var sx = rnd() * w, sy = rnd() * h, sr = (0.02 + rnd() * 0.07) * w;
+    /* Altersflecken & Kaffeeringe */
+    for (var s = 0; s < 75; s++) {
+      var sx = rnd() * w, sy = rnd() * h, sr = (0.02 + rnd() * 0.08) * w;
       var sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, sr);
-      sg.addColorStop(0, 'rgba(72, 46, 20, ' + (0.04 + rnd() * 0.07).toFixed(3) + ')');
-      sg.addColorStop(1, 'rgba(72, 46, 20, 0)');
+      sg.addColorStop(0, 'rgba(46, 26, 10, ' + (0.07 + rnd() * 0.11).toFixed(3) + ')');
+      sg.addColorStop(1, 'rgba(46, 26, 10, 0)');
       ctx.fillStyle = sg;
       ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
     }
@@ -230,9 +231,9 @@
     if (!ctx) return null;
     for (var x = 0; x < sz; x++) {
       var fold = Math.sin((x / sz) * Math.PI * 10) * 0.5 + 0.5;
-      var r = Math.round(34 + fold * 48);
-      var g = Math.round(7 + fold * 11);
-      var b = Math.round(10 + fold * 14);
+      var r = Math.round(92 + fold * 78);
+      var g = Math.round(16 + fold * 22);
+      var b = Math.round(20 + fold * 26);
       ctx.fillStyle = 'rgb(' + r + ',' + g + ',' + b + ')';
       ctx.fillRect(x, 0, 1, sz);
     }
@@ -461,42 +462,79 @@
     var vTex = createVelvetTexture(THREE, software);
     if (vTex) disposables.textures.push(vTex);
     var velvetMat = new THREE.MeshStandardMaterial({
-      color: 0x721922, map: vTex || null, roughness: 0.88, metalness: 0.05, side: THREE.DoubleSide
+      color: 0xb83240, map: vTex || null, emissive: 0x6a1420, emissiveIntensity: 0.85,
+      roughness: 0.86, metalness: 0.06, side: THREE.DoubleSide
     });
-    var goldMat = new THREE.MeshStandardMaterial({ color: 0xc89a3d, metalness: 0.72, roughness: 0.35 });
+    var goldMat = new THREE.MeshStandardMaterial({
+      color: 0xd9a844, emissive: 0x4d320a, emissiveIntensity: 0.4,
+      metalness: 0.78, roughness: 0.30
+    });
     disposables.materials.push(velvetMat, goldMat);
 
-    var sideGeo = new THREE.CylinderGeometry(1.5, 2.2, 14.5, software ? 8 : 14, 1, true, -0.9, 1.8);
-    var topGeo = new THREE.BoxGeometry(24, 2.2, 0.5);
-    var trimGeo = new THREE.BoxGeometry(24, 0.16, 0.56);
-    var tasselCordGeo = new THREE.CylinderGeometry(0.025, 0.025, 0.75, 5);
-    var tasselBulbGeo = new THREE.ConeGeometry(0.14, 0.42, 7);
-    disposables.geometries.push(sideGeo, topGeo, trimGeo, tasselCordGeo, tasselBulbGeo);
+    var sideGeo = new THREE.CylinderGeometry(1.55, 2.25, 12.5, software ? 10 : 18, 1, true, -1.15, 2.3);
+    var swagGeo = new THREE.CylinderGeometry(0.95, 1.35, 6.2, software ? 8 : 12, 1, true, -0.9, 1.8);
+    var topGeo = new THREE.BoxGeometry(22, 1.8, 0.55);
+    var trimGeo = new THREE.BoxGeometry(22, 0.16, 0.62);
+    var tasselCordGeo = new THREE.CylinderGeometry(0.032, 0.032, 0.82, 6);
+    var tasselBulbGeo = new THREE.ConeGeometry(0.17, 0.48, 8);
+    var tieGeo = new THREE.TorusGeometry(1.55, 0.075, 6, 16, Math.PI * 1.1);
+    disposables.geometries.push(sideGeo, swagGeo, topGeo, trimGeo, tasselCordGeo, tasselBulbGeo, tieGeo);
 
+    /* Linker & rechter Hauptvorhang direkt im Kamerarahmen */
     var leftCurt = new THREE.Mesh(sideGeo, velvetMat);
-    leftCurt.position.set(-10.8, 3.8, -5.8);
-    leftCurt.rotation.y = 0.6;
+    leftCurt.position.set(-8.05, 2.9, -1.7);
+    leftCurt.rotation.y = 0.68;
+    leftCurt.rotation.z = -0.10;
     g.add(leftCurt);
 
     var rightCurt = new THREE.Mesh(sideGeo, velvetMat);
-    rightCurt.position.set(10.8, 3.8, -5.8);
-    rightCurt.rotation.y = -0.6;
+    rightCurt.position.set(8.05, 2.9, -1.7);
+    rightCurt.rotation.y = -0.68;
+    rightCurt.rotation.z = 0.10;
     g.add(rightCurt);
 
+    /* Geraffte obere Eck-Vorhänge (Bogen wie im Titelbild) */
+    var leftSwag = new THREE.Mesh(swagGeo, velvetMat);
+    leftSwag.position.set(-5.8, 5.25, -6.1);
+    leftSwag.rotation.z = -1.02;
+    leftSwag.rotation.y = 0.35;
+    g.add(leftSwag);
+
+    var rightSwag = new THREE.Mesh(swagGeo, velvetMat);
+    rightSwag.position.set(5.8, 5.25, -6.1);
+    rightSwag.rotation.z = 1.02;
+    rightSwag.rotation.y = -0.35;
+    g.add(rightSwag);
+
+    /* Goldene Raffhalter links & rechts */
+    var leftTie = new THREE.Mesh(tieGeo, goldMat);
+    leftTie.position.set(-8.2, 2.2, -4.9);
+    leftTie.rotation.x = Math.PI * 0.48;
+    leftTie.rotation.z = -0.5;
+    g.add(leftTie);
+
+    var rightTie = new THREE.Mesh(tieGeo, goldMat);
+    rightTie.position.set(8.2, 2.2, -4.9);
+    rightTie.rotation.x = Math.PI * 0.48;
+    rightTie.rotation.z = 0.5;
+    g.add(rightTie);
+
+    /* Oberer Zelt-Baldachin + Goldborte + hängende Goldquasten */
     var topValance = new THREE.Mesh(topGeo, velvetMat);
-    topValance.position.set(0, 8.8, -7.2);
+    topValance.position.set(0, 6.45, -6.3);
     g.add(topValance);
 
     var trim = new THREE.Mesh(trimGeo, goldMat);
-    trim.position.set(0, 7.68, -7.15);
+    trim.position.set(0, 5.52, -6.22);
     g.add(trim);
 
-    [-8.2, -5.2, -2.0, 2.0, 5.2, 8.2].forEach(function (tx) {
+    [-7.4, -4.8, -2.2, 2.2, 4.8, 7.4].forEach(function (tx, idx) {
+      var dropY = (Math.abs(tx) > 6) ? 4.85 : (Math.abs(tx) > 3.5 ? 5.05 : 5.18);
       var cord = new THREE.Mesh(tasselCordGeo, goldMat);
-      cord.position.set(tx, 7.3, -7.1);
+      cord.position.set(tx, dropY, -6.12);
       g.add(cord);
       var bulb = new THREE.Mesh(tasselBulbGeo, goldMat);
-      bulb.position.set(tx, 6.78, -7.1);
+      bulb.position.set(tx, dropY - 0.56, -6.12);
       g.add(bulb);
     });
     return g;
@@ -509,19 +547,19 @@
     var assetBase = opts.assetBase || 'assets/';
     var disposables = { geometries: [], materials: [], textures: [] };
 
-    /* 1. Hintergrund-Nebel & Beleuchtung */
-    scene.background = new THREE.Color(0x130807);
-    if (THREE.FogExp2) scene.fog = new THREE.FogExp2(0x1b0b08, 0.010);
+    /* 1. Hintergrund-Nebel & stimmungsvolle Beleuchtung (Titelbild-Optik: warmes Orange/Gold, dunkle Ecken) */
+    scene.background = new THREE.Color(0x0d0504);
+    if (THREE.FogExp2) scene.fog = new THREE.FogExp2(0x140705, 0.016);
 
-    var ambient = new THREE.AmbientLight(0x6e4a38, 1.35);
+    var ambient = new THREE.AmbientLight(0x3b1f14, 0.52);
     scene.add(ambient);
 
-    var hemi = new THREE.HemisphereLight(0xffd2a4, 0x361d17, 1.35);
+    var hemi = new THREE.HemisphereLight(0xff9b4e, 0x160907, 0.58);
     scene.add(hemi);
 
-    /* Sonnenuntergangs-Streiflicht aus der Zeltöffnung */
-    var sunLight = new THREE.DirectionalLight(0xff9c48, 2.25);
-    sunLight.position.set(0.8, 7.5, -10.5);
+    /* Warmes Sonnenuntergangs-Streiflicht aus der Zeltöffnung */
+    var sunLight = new THREE.DirectionalLight(0xff802c, 1.32);
+    sunLight.position.set(0.6, 5.8, -10.5);
     if (!software && opts.shadows !== false) {
       sunLight.castShadow = true;
       sunLight.shadow.mapSize.width = 1024;
@@ -537,16 +575,16 @@
     scene.add(sunLight);
 
     /* Warmes Decken-Fülllicht für klare Kartenlesbarkeit */
-    var fillLight = new THREE.DirectionalLight(0xffe9c8, 1.72);
-    fillLight.position.set(0, 12.5, 4.5);
+    var fillLight = new THREE.DirectionalLight(0xffd7a6, 0.62);
+    fillLight.position.set(0, 11.5, 3.2);
     scene.add(fillLight);
 
-    /* Flackerndes Laternenlicht links */
-    var lanternLight = new THREE.PointLight(0xffb446, 7.6, 24, 1.0);
-    lanternLight.position.set(-7.6, 1.55, 2.4);
+    /* Flackerndes Laternenlicht links als warme Hauptlichtquelle mit weichem Abfall */
+    var lanternLight = new THREE.PointLight(0xff9c2e, 14.5, 22, 1.45);
+    lanternLight.position.set(-7.05, 1.65, 1.55);
     scene.add(lanternLight);
-    var rightRimLight = new THREE.PointLight(0xff9c4a, 3.4, 18, 1.0);
-    rightRimLight.position.set(7.8, 2.4, 1.2);
+    var rightRimLight = new THREE.PointLight(0xff7d30, 4.8, 15, 1.35);
+    rightRimLight.position.set(7.2, 2.0, 0.6);
     scene.add(rightRimLight);
 
     /* 2. Holztisch + rotes Brokattuch + abgenutzte Lagekarte */
@@ -556,8 +594,8 @@
     [woodTex, clothTex, mapTex].forEach(function (t) { if (t) disposables.textures.push(t); });
 
     var woodMat = new THREE.MeshStandardMaterial({ color: 0x4b2c1a, map: woodTex || null, roughness: 0.65, metalness: 0.08 });
-    var clothMat = new THREE.MeshStandardMaterial({ color: 0xb42a36, map: clothTex || null, roughness: 0.82, metalness: 0.05 });
-    var mapMat = new THREE.MeshStandardMaterial({ color: 0xe6cfa4, map: mapTex || null, roughness: 0.88, metalness: 0.02 });
+    var clothMat = new THREE.MeshStandardMaterial({ color: 0x7c1822, map: clothTex || null, roughness: 0.88, metalness: 0.04 });
+    var mapMat = new THREE.MeshStandardMaterial({ color: 0xd0ae7c, map: mapTex || null, roughness: 0.94, metalness: 0.02 });
     var brassMat = new THREE.MeshStandardMaterial({ color: 0xb68d3e, metalness: 0.78, roughness: 0.3 });
     disposables.materials.push(woodMat, clothMat, mapMat, brassMat);
 
@@ -630,10 +668,10 @@
     if (fallbackBgTex) disposables.textures.push(fallbackBgTex);
     var backdropMat = new THREE.MeshBasicMaterial({ map: fallbackBgTex || null, color: 0xf4cfa0, fog: false });
     disposables.materials.push(backdropMat);
-    var backdropGeo = new THREE.PlaneGeometry(36, 19);
+    var backdropGeo = new THREE.PlaneGeometry(28, 14.5);
     disposables.geometries.push(backdropGeo);
     var backdrop = new THREE.Mesh(backdropGeo, backdropMat);
-    backdrop.position.set(0, 3.9, -11.6);
+    backdrop.position.set(0, 2.7, -10.8);
     backdrop.name = 'sunset-backdrop';
     scene.add(backdrop);
 
@@ -654,39 +692,43 @@
     var curtains = buildCurtains(THREE, software, disposables);
     scene.add(curtains);
 
-    /* 4. Requisiten an den Tischrändern (außerhalb der Kartenfläche) */
+    /* 4. Requisiten gut sichtbar an den Tischrändern (ohne Kartenzonen zu verdecken) */
     var lantern = buildLantern(THREE, disposables);
-    lantern.position.set(-7.8, 0.03, 2.5);
+    lantern.position.set(-7.25, 0.03, 1.55);
+    lantern.scale.setScalar(1.22);
     lantern.name = 'prop-lantern';
     scene.add(lantern);
 
     var books = buildBooks(THREE, disposables);
-    books.position.set(-8.1, 0.03, 0.55);
-    books.rotation.y = 0.25;
+    books.position.set(-7.45, 0.03, -0.35);
+    books.rotation.y = 0.28;
     books.name = 'prop-books';
     scene.add(books);
 
     var chest = buildChest(THREE, disposables);
-    chest.position.set(-7.85, 0.03, -1.75);
-    chest.rotation.y = 0.18;
+    chest.position.set(-7.30, 0.03, -2.35);
+    chest.rotation.y = 0.22;
     chest.name = 'prop-chest';
     scene.add(chest);
 
     var radio = buildFieldRadio(THREE, disposables);
-    radio.position.set(7.85, 0.03, 0.45);
-    radio.rotation.y = -0.22;
+    radio.position.set(7.35, 0.03, -0.35);
+    radio.rotation.y = -0.26;
+    radio.scale.setScalar(1.12);
     radio.name = 'prop-radio';
     scene.add(radio);
 
     var medals = buildMedalCase(THREE, disposables);
-    medals.position.set(7.95, 0.03, 2.75);
-    medals.rotation.y = -0.28;
+    medals.position.set(7.35, 0.03, 1.85);
+    medals.rotation.y = -0.42;
+    medals.scale.setScalar(1.12);
     medals.name = 'prop-medals';
     scene.add(medals);
 
     var sabre = buildSabre(THREE, disposables);
-    sabre.position.set(8.35, 0.03, -2.15);
-    sabre.rotation.y = -0.15;
+    sabre.position.set(7.55, 0.03, -2.45);
+    sabre.rotation.y = -0.22;
+    sabre.scale.setScalar(1.08);
     sabre.name = 'prop-sabre';
     scene.add(sabre);
 
@@ -707,12 +749,12 @@
       },
       update: function (timeSec, reducedMotion) {
         if (reducedMotion) {
-          lanternLight.intensity = 7.4;
+          lanternLight.intensity = 14.0;
           if (lantern.userData.glassMat) lantern.userData.glassMat.emissiveIntensity = 1.5;
           return;
         }
         var flick = Math.sin(timeSec * 5.2) * 0.14 + Math.sin(timeSec * 12.7) * 0.07 + Math.sin(timeSec * 23.1) * 0.03;
-        lanternLight.intensity = 7.5 + flick * 2.2;
+        lanternLight.intensity = 14.2 + flick * 3.2;
         if (lantern.userData.glassMat) lantern.userData.glassMat.emissiveIntensity = 1.5 + flick * 0.55;
         if (lantern.userData.flame) lantern.userData.flame.scale.y = 1.42 + flick * 0.35;
       },

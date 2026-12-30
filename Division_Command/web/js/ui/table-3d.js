@@ -21,10 +21,10 @@
 
   var DEFAULT_CAM = {
     yawDeg: 0,
-    pitchDeg: 40,
-    distance: 13.8,
+    pitchDeg: 35,
+    distance: 14.8,
     targetX: 0,
-    targetZ: 0.10
+    targetZ: -0.20
   };
 
   /* Zonen-Koordinaten auf der 13,4 × 9,4 Lagekarte (Weltkoordinaten) */
@@ -371,7 +371,9 @@
       };
     }
 
-    var imgEl = el.querySelector('img');
+    /* Brett-Slots enthalten zuerst das Motiv (img.table-art, Ausschnitt) und danach die ganze
+       Kartenvorderseite (img.slot-face-img). Fuer die 3D-Karte immer die ganze Vorderseite nehmen. */
+    var imgEl = el.querySelector('img.slot-face-img') || el.querySelector('.slot-face img') || el.querySelector('img:not(.table-art)') || el.querySelector('img');
     var imgSrc = imgEl ? (imgEl.getAttribute('src') || '') : '';
     var nameEl = el.querySelector('.unit-name, .dn, .card-name');
     var statsEl = el.querySelector('.unit-stats, .card-stats');
@@ -441,12 +443,20 @@
     var botTex = getBackTexture();
     var edgeColor = info.picked ? 0xffcf5c : (info.targetable ? 0xff6b4a : 0x3b2d20);
     var edgeMat = new THREE.MeshStandardMaterial({ color: edgeColor, roughness: 0.65, metalness: info.picked ? 0.5 : 0.1 });
-    var topMat = new THREE.MeshStandardMaterial({ map: topTex || null, color: 0xffffff, emissive: 0xffffff, emissiveMap: topTex || null, emissiveIntensity: 0.34, roughness: 0.52, metalness: 0.05 });
+    var topMat = new THREE.MeshStandardMaterial({ map: topTex || null, color: 0xffffff, emissive: 0xffffff, emissiveMap: topTex || null, emissiveIntensity: 0.72, roughness: 0.52, metalness: 0.05 });
     var botMat = new THREE.MeshStandardMaterial({ map: botTex || null, color: 0xffffff, roughness: 0.6, metalness: 0.05 });
     /* BoxGeometry faces: +x, -x, +y (top), -y (bottom), +z, -z */
     var mesh = new THREE.Mesh(geo, [edgeMat, edgeMat, topMat, botMat, edgeMat, edgeMat]);
     mesh.position.set(pos.x, pos.y, pos.z);
     mesh.rotation.set(rot.x || 0, rot.y || 0, rot.z || 0);
+    /* Einheiten auf dem Brett leicht zur Kamera aufrichten und etwas groesser,
+       damit Vorderseite (Bild, Name, ATK/DEF) in der Uebersicht lesbar bleibt. */
+    var boardKind = meta && (meta.kind === 'card' || meta.kind === 'support');
+    if (boardKind) {
+      mesh.rotation.x = (rot.x || 0) + 0.46;
+      mesh.scale.set(1.16, 1, 1.16);
+      mesh.position.y = pos.y + 0.16;
+    }
     mesh.castShadow = !softwareMode;
     mesh.receiveShadow = !softwareMode;
     /* WICHTIG: Bei verdeckter Gegnerkarte keine sensiblen Daten in userData! */
@@ -479,12 +489,41 @@
     return mesh;
   }
 
+  var slotInkTex = null;
+  function getSlotInkTexture() {
+    if (slotInkTex || !THREE || typeof document === 'undefined') return slotInkTex;
+    var c = document.createElement('canvas');
+    c.width = 128; c.height = 176;
+    var ctx = c.getContext('2d');
+    if (!ctx) return null;
+    ctx.clearRect(0, 0, 128, 176);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.lineWidth = 3.2;
+    var m = 8, L = 22;
+    // Dezente Bleistift-/Tusche-Eckwinkel
+    [[m, m, 1, 1], [128 - m, m, -1, 1], [m, 176 - m, 1, -1], [128 - m, 176 - m, -1, -1]].forEach(function (k) {
+      ctx.beginPath();
+      ctx.moveTo(k[0] + k[2] * L, k[1]);
+      ctx.lineTo(k[0], k[1]);
+      ctx.lineTo(k[0], k[1] + k[3] * L);
+      ctx.stroke();
+    });
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.32)';
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([6, 6]);
+    ctx.strokeRect(m + 2, m + 2, 128 - 2 * m - 4, 176 - 2 * m - 4);
+    slotInkTex = new THREE.CanvasTexture(c);
+    return slotInkTex;
+  }
+
   function createEmptySlotMesh(pos, domEl, meta) {
     var highlight = domEl && (domEl.classList.contains('drop-ok') || domEl.classList.contains('valid-target') || domEl.classList.contains('targetable'));
+    var inkTex = getSlotInkTexture();
     var mat = new THREE.MeshBasicMaterial({
-      color: highlight ? 0xf6c453 : 0x5c4324,
+      color: highlight ? 0xffcf5c : 0x3b2412,
+      map: inkTex || null,
       transparent: true,
-      opacity: highlight ? 0.42 : 0.14,
+      opacity: highlight ? 0.88 : 0.42,
       depthWrite: false
     });
     var mesh = new THREE.Mesh(sharedSlotGeo, mat);
@@ -549,7 +588,7 @@
             info,
             sharedCardGeo,
             { x: x, y: 0.055, z: cfg.z },
-            { x: 0, y: cfg.mine ? 0 : Math.PI, z: 0 },
+            { x: 0, y: 0, z: 0 },
             el,
             { kind: 'card', side: cfg.side, section: 'support', row: i }
           );
@@ -587,7 +626,7 @@
             info,
             sharedCardGeo,
             { x: x, y: 0.058 + subRow * 0.02, z: z },
-            { x: 0, y: cfg.mine ? 0 : Math.PI, z: 0 },
+            { x: 0, y: 0, z: 0 },
             el,
             { kind: 'card', side: cfg.side, section: sec, row: row }
           );
@@ -1104,11 +1143,13 @@
       var isHov = (k === hoveredKey);
       var targetLift = isHov ? (cm.kind === 'hand' ? 0.48 : 0.34) : 0;
       cm.curLift += (targetLift - cm.curLift) * lerpK;
-      cm.mesh.position.y = cm.basePos.y + cm.curLift;
+      cm.mesh.position.y = cm.basePos.y + ((cm.kind === 'card' || cm.kind === 'support') ? 0.16 : 0) + cm.curLift;
       var sc = 1 + (cm.curLift > 0.01 ? (cm.kind === 'hand' ? 0.16 : 0.10) * (cm.curLift / (cm.kind === 'hand' ? 0.48 : 0.34)) : 0);
-      cm.mesh.scale.set(sc, 1, sc);
+      var baseSc = (cm.kind === 'card' || cm.kind === 'support') ? 1.16 : 1;
+      cm.mesh.scale.set(sc * baseSc, 1, sc * baseSc);
       if (cm.kind !== 'hand') {
-        cm.mesh.rotation.x = cm.baseRot.x + (cm.curLift / 0.34) * 0.28;
+        var tilt = (cm.kind === 'card' || cm.kind === 'support') ? 0.46 : 0;
+        cm.mesh.rotation.x = cm.baseRot.x + tilt + (cm.curLift / 0.34) * 0.28;
       }
     }
 
@@ -1186,7 +1227,7 @@
 
       if (THREE.ACESFilmicToneMapping != null) {
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.38;
+        renderer.toneMappingExposure = 0.96;
       }
       if (!softwareMode && !mobileMode && renderer.shadowMap) {
         renderer.shadowMap.enabled = true;
@@ -1194,7 +1235,7 @@
       }
 
       scene = new THREE.Scene();
-      camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.2, 60);
+      camera = new THREE.PerspectiveCamera(44, 16 / 9, 0.2, 60);
       raycaster = new THREE.Raycaster();
       boardGroup = new THREE.Group();
       boardGroup.name = 'board-cards';
@@ -1274,6 +1315,8 @@
     });
     texCache = {};
     backTex = null;
+    if (slotInkTex && slotInkTex.dispose) { try { slotInkTex.dispose(); } catch (e) {} }
+    slotInkTex = null;
 
     if (envHandle && envHandle.dispose) {
       try { envHandle.dispose(); } catch (e) {}

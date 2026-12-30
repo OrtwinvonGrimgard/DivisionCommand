@@ -1947,6 +1947,7 @@
     }
 
     function drawStatuses() {
+      var in3d = !!(typeof document !== 'undefined' && document.body && document.body.classList && document.body.classList.contains('dc-3d'));
       var sKeys = Object.keys(statuses);
       var tSec = elapsed * 0.001;
       for (var i = 0; i < sKeys.length; i++) {
@@ -2039,7 +2040,7 @@
           ctx.save();
           drawRoundedRect(ctx, r.left - 3, r.top - 3, r.width + 6, r.height + 6, 8);
           ctx.clip();
-          if (hex) {
+          if (hex && !in3d) {
             ctx.globalCompositeOperation = 'lighter';
             ctx.globalAlpha = 0.50 + 0.14 * Math.sin(tSec * 3.2);
             var driftY = (tSec * 16) % 90;
@@ -2047,6 +2048,7 @@
           }
           // Diagonal glowing energy scan-wave sweeping across shield
           var scanPos = ((tSec * 0.65) % 1.6) - 0.3;
+          if (!in3d) {
           var sx0 = r.left + (r.width + r.height) * scanPos;
           var sg = ctx.createLinearGradient(sx0 - 28, r.top, sx0 + 28, r.top + 60);
           sg.addColorStop(0, 'rgba(120, 225, 255, 0)');
@@ -2056,6 +2058,7 @@
           ctx.globalAlpha = 1;
           ctx.fillStyle = sg;
           ctx.fillRect(r.left - 3, r.top - 3, r.width + 6, r.height + 6);
+          }
           ctx.restore();
 
           // Glowing cyan Fresnel border + emissive bloom
@@ -2077,12 +2080,14 @@
           ctx.save();
           drawRoundedRect(ctx, r.left - 2, r.top - 2, r.width + 4, r.height + 4, 7);
           ctx.clip();
-          var bg = ctx.createLinearGradient(0, r.bottom, 0, r.top);
-          bg.addColorStop(0, 'rgba(72, 235, 130, ' + (0.34 * bp).toFixed(3) + ')');
-          bg.addColorStop(0.55, 'rgba(110, 245, 165, 0.10)');
-          bg.addColorStop(1, 'rgba(245, 224, 120, ' + (0.24 * bp).toFixed(3) + ')');
-          ctx.fillStyle = bg;
-          ctx.fillRect(r.left, r.top, r.width, r.height);
+          if (!in3d) {
+            var bg = ctx.createLinearGradient(0, r.bottom, 0, r.top);
+            bg.addColorStop(0, 'rgba(72, 235, 130, ' + (0.34 * bp).toFixed(3) + ')');
+            bg.addColorStop(0.55, 'rgba(110, 245, 165, 0.10)');
+            bg.addColorStop(1, 'rgba(245, 224, 120, ' + (0.24 * bp).toFixed(3) + ')');
+            ctx.fillStyle = bg;
+            ctx.fillRect(r.left, r.top, r.width, r.height);
+          }
           ctx.restore();
 
           // Glowing golden-emerald border
@@ -2095,6 +2100,8 @@
             bc.stroke();
 
             // Rising glowing double chevrons on left & right flanks
+            // Im 3D-Tisch nur der duenne Rahmen, damit die Kartenvorderseite frei bleibt.
+            if (in3d) { bc.restore(); continue; }
             bc.strokeStyle = '#d8ff96';
             bc.lineWidth = 2.4;
             bc.lineCap = 'round';
@@ -2122,6 +2129,7 @@
           ctx.clip();
 
           // Dark desaturated crimson-slate suppression veil
+          if (!in3d) {
           var dg = ctx.createRadialGradient(r.cx, r.cy, r.width * 0.12, r.cx, r.cy, r.height * 0.72);
           dg.addColorStop(0, 'rgba(30, 10, 16, 0.26)');
           dg.addColorStop(1, 'rgba(135, 18, 38, ' + (0.64 * sp).toFixed(3) + ')');
@@ -2147,6 +2155,7 @@
             ctx.lineTo(r.left + sx - 6, r.bottom);
             ctx.closePath();
             ctx.fill();
+          }
           }
           ctx.restore();
 
