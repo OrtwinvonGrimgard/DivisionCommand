@@ -2854,6 +2854,68 @@
    * Klänge für neue Engine-Ereignisse (fehlende Dateien = still).
    * @param {object[]} fresh
    */
+
+  /* v0.758: Welcher Ort gehoert zu einem Soforteinsatz?
+     kind: card | section | stellung | global. ref ist ein Element, eine uid oder ein Bereichsanker (@...). */
+  var FX_SECTION_CODES = { BUFF_SECTION: 1, DAMAGE_SECTION: 1, NML_SECTION: 1, KEIN_LOCH: 1, SACRIFICE_INFANTRY_DAMAGE: 1 };
+  var FX_OWN_ZONE_CODES = { BUFF_ALL_OWN: 1, LAST_STAND: 1, RATIONS: 1, BRIEFING: 1, FORMATION: 'card' };
+  var FX_ENEMY_FRONT_CODES = { MASS_DAMAGE: 1, RADIATION: 1 };
+  var FX_ENEMY_SUPPORT_CODES = { CLEAR_ENEMY_SUPPORT: 1 };
+  var FX_GLOBAL_CODES = { DRAW: 1, COST_NEXT: 1, LOOK_TOP: 1, DRAW_DISCARD: 1, DRAW_THEN_CHOOSE_DISCARD: 1, DRAW_AP: 1,
+    DRAW_AND_PLAY_INFANTRY: 1, MOBILIZE_INF: 1, MASS_DEPLOY: 1, EMPTY_STREETS: 1, PLAY_INF_DISCOUNT: 1, ARMAGEDDON: 1,
+    WILL_PEOPLE: 1, RETURN_INFANTRY_FROM_DISCARD: 1 };
+  function fxEffectCodes(def) {
+    var out = [];
+    var eff = def && def.effects;
+    if (!Array.isArray(eff)) return out;
+    eff.forEach(function (e) {
+      if (typeof e === 'string') out.push(e.split(/[({:]/)[0]);
+      else if (e && typeof e === 'object') {
+        var c = e.code || e.type || e.kind || e.effect;
+        if (c) out.push(String(c));
+      }
+    });
+    return out;
+  }
+  function fxSideKey(ownerMine, ownSide) {
+    var mine = ownSide ? ownerMine : !ownerMine;
+    return mine ? 'mine' : 'foe';
+  }
+  function fxSectionOfUid(uid, viewer) {
+    try {
+      var el = document.querySelector('[data-uid="' + String(uid).replace(/"/g, '') + '"]');
+      if (!el) return null;
+      var slot = el.closest ? (el.closest('.slot') || el) : el;
+      var sec = slot.getAttribute && slot.getAttribute('data-section');
+      if (!sec) return null;
+      var foe = slot.closest && (slot.closest('#enemy-front') || slot.closest('#enemy-nml'));
+      return '@sec:' + (foe ? 'foe' : 'mine') + ':' + sec;
+    } catch (e) { return null; }
+  }
+  function fxInstantAnchor(ev, def, instMine, viewer, fxHidden) {
+    var t = ev && ev.targetUid;
+    var codes = fxEffectCodes(def);
+    var isSection = codes.some(function (c) { return FX_SECTION_CODES[c]; });
+    var m = typeof t === 'string' ? /^sec:(own|enemy|any):(L|C|R)$/.exec(t) : null;
+    if (m) return { kind: 'section', ref: '@sec:' + fxSideKey(instMine, m[1] !== 'enemy') + ':' + m[2] };
+    if (typeof t === 'string' && t && !(fxHidden && fxHidden(t))) {
+      if (isSection) {
+        var sr = fxSectionOfUid(t, viewer);
+        if (sr) return { kind: 'section', ref: sr };
+      }
+      var loc = engine.findInst ? engine.findInst(t) : null;
+      if (loc || document.querySelector('[data-uid="' + t.replace(/"/g, '') + '"]')) return { kind: 'card', ref: t };
+    }
+    if (codes.some(function (c) { return FX_ENEMY_SUPPORT_CODES[c]; })) return { kind: 'stellung', ref: '@support:' + fxSideKey(instMine, false) };
+    if (codes.some(function (c) { return FX_ENEMY_FRONT_CODES[c]; })) return { kind: 'stellung', ref: '@front:' + fxSideKey(instMine, false) };
+    if (codes.some(function (c) { return FX_OWN_ZONE_CODES[c] === 1; })) return { kind: 'stellung', ref: '@zone:' + fxSideKey(instMine, true) };
+    if (isSection) return { kind: 'section', ref: '@front:' + fxSideKey(instMine, true) };
+    if (codes.length && codes.every(function (c) { return FX_GLOBAL_CODES[c]; })) return { kind: 'global', ref: '@global' };
+    if (codes.some(function (c) { return FX_GLOBAL_CODES[c]; }) && !t) return { kind: 'global', ref: '@global' };
+    var friendly = /\+\s*\d|zieht|heilt|Schutzengel|bleibt/i.test(String((ev && ev.text) || ''));
+    return { kind: 'stellung', ref: '@front:' + fxSideKey(instMine, friendly) };
+  }
+
   function eventSfx(fresh) {
     var fxBatchDeaths = {};
     try {
@@ -2960,12 +3022,16 @@
           var instLoc = instTarget && engine.findInst ? engine.findInst(instTarget) : null;
           var friendlyInstant = (instLoc && instLoc.player && instLoc.player.id === fxSideOf()) ||
             (!instLoc && /\+\s*\d|zieht|heilt|Schutzengel|bleibt/i.test(String(ev.text || '')));
-          var ownFront = instMine ? '#my-front' : '#enemy-front';
           var ownDoc = instMine ? '#my-doctrine' : '#enemy-doctrine';
-          if (friendlyInstant) {
-            fxCall('playAbility', ownDoc, instLoc ? instTarget : ownFront, { color: '#f4cc6c', accent: '#fff2be' });
+          // v0.758: Anker nach tatsaechlichem Ziel (Karte, Frontabschnitt, Stellung, global).
+          var anchor = fxInstantAnchor(ev, def, instMine, viewer, fxHidden);
+          var anchorRef = anchor.ref;
+          if (anchor.kind === 'global') {
+            fxCall('playInstant', '@global', { color: friendlyInstant ? '#f4cc6c' : '#ff9c38', accent: '#ffe28a', subtle: true, area: 'global' });
+          } else if (friendlyInstant) {
+            fxCall('playAbility', ownDoc, anchorRef, { color: '#f4cc6c', accent: '#fff2be', area: anchor.kind });
           } else {
-            fxCall('playInstant', instTarget || (instMine ? '#enemy-front' : '#my-front'), { color: '#ff9c38', accent: '#ffe28a' });
+            fxCall('playInstant', anchorRef, { color: '#ff9c38', accent: '#ffe28a', area: anchor.kind });
           }
           return;
         }

@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 0.758 Alpha – 30.12.2026
+
+Effekte sind auf ihrem Ziel verankert: Karte, Frontabschnitt oder Stellung.
+
+- **Verankerung:** Karteneffekte (Kampf, Zerstörung, Aufmarsch, Fähigkeiten, Status) sitzen auf der Karte bzw. ihrem Slot und folgen ihr bei Neuaufbau, Größenänderung und Kamerabewegung. Verschwindet die Karte während des Effekts, endet er an ihrer letzten Lage. Frontabschnitt-Effekte (BUFF_SECTION, DAMAGE_SECTION, NML_SECTION, Ziel `sec:…`) umrahmen den Abschnitt, Stellungseffekte (BUFF_ALL_OWN, MASS_DAMAGE, CLEAR_ENEMY_SUPPORT) die Front bzw. Unterstützung einer Seite. Zug- und Kosteneffekte ohne Ort bleiben dezent global. Krater und Status liegen im selben Raum wie ihr Ziel.
+- **Bündig in 2,5D:** Die Effektebenen (`#dc-fx-canvas`, `#dc-fx-webgl-bloom`) liegen im selben transformierten Raum wie die Karten (2,5D: `#cam-world`, flach: `.table-main`) und rechnen in lokalen Layout-Koordinaten statt in achsenparallelen Bildschirmrechtecken. Effektfenster liegen dadurch bündig auf Karte oder Slot und verzerren sich nicht mehr, wenn die Sicht verschoben oder geneigt wird.
+- **Ebenenfolge:** Die Effekte liegen über Tisch und Karten, aber unter HUD, Kartenvergrößerung, Dialogen und Menüs.
+- **Tests:** `tests/test_anchor_v0758.js` prüft die Zuordnung Ereignis/Ziel → Anker, die Lage der Effektebene und dass der lokale Anker bei Kamerabewegung gleich bleibt. Spielregeln unverändert. Offline-Cache `divcmd-alpha50i`.
+
 ## 0.756 Alpha – 30.12.2026
 
 Grafikeffekte und Kampfanimationen am Gefechtstisch (Canvas2D + CC0-Flipbooks + WebGL2-Bloom).

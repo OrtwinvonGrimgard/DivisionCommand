@@ -26,6 +26,145 @@
 
   var globalRectCache = {};
 
+  /* v0.758: Effekte liegen im selben transformierten Raum wie die Karten.
+     2,5D: #cam-world (mitbewegt mit Kamera und Neigung). Flach: #app .table-main.
+     Koordinaten sind lokale Layout-Koordinaten des Wirts, keine Bildschirm-AABBs. */
+  var fxHost = null;
+  var areaRectCache = {};
+
+  function pickFxHost() {
+    if (typeof document === 'undefined') return null;
+    var world = document.getElementById('cam-world');
+    if (world && document.body && document.body.classList && document.body.classList.contains('dc-cam')) return world;
+    return document.querySelector('#app .table-main') || document.querySelector('.table-main') || document.body;
+  }
+
+  function hostIsWorld(h) { return !!(h && h.id === 'cam-world'); }
+
+  function offsetInHost(el, host) {
+    var x = 0, y = 0, n = el, guard = 0;
+    while (n && n !== host && guard++ < 64) {
+      x += n.offsetLeft || 0;
+      y += n.offsetTop || 0;
+      n = n.offsetParent;
+    }
+    if (n !== host) return null;
+    return { left: x, top: y, width: el.offsetWidth, height: el.offsetHeight };
+  }
+
+  function containsNode(host, el) {
+    return !!(host && el && (host === el || (host.contains && host.contains(el))));
+  }
+
+  /* Bildschirmpunkt -> lokale Koordinaten des Wirts. In 2,5D Umkehrung von
+     Perspektive (Viewport) + rotateX (.cam-tilt) + Kamera (#cam-world). */
+  function screenToHost(sx, sy) {
+    var host = fxHost;
+    if (!host) return { x: sx, y: sy };
+    if (!hostIsWorld(host)) {
+      var hr = host.getBoundingClientRect();
+      return { x: sx - hr.left - host.clientLeft + (host.scrollLeft || 0), y: sy - hr.top - host.clientTop + (host.scrollTop || 0) };
+    }
+    try {
+      var vp = host.closest ? host.closest('.cam-viewport') : null;
+      var tilt = host.parentNode;
+      if (!vp || !tilt) throw new Error('cam');
+      var vs = getComputedStyle(vp), ts = getComputedStyle(tilt), ws = getComputedStyle(host);
+      var P = parseFloat(vs.perspective);
+      if (!(P > 0)) throw new Error('persp');
+      var po = vs.perspectiveOrigin.split(' ').map(parseFloat);
+      var tm = new DOMMatrix(ts.transform);
+      var cos = tm.m22, sin = tm.m23;
+      if (Math.abs(cos) < 1e-4) throw new Error('tilt');
+      var to = ts.transformOrigin.split(' ').map(parseFloat);
+      var wm = new DOMMatrix(ws.transform);
+      var sc = wm.a || 1, tx = wm.e, ty = wm.f;
+      var vr = vp.getBoundingClientRect();
+      sx -= vr.left + vp.clientLeft;
+      sy -= vr.top + vp.clientTop;
+      var px = po[0], py = po[1], oy = to[1], tn = sin / cos;
+      var u = (sy - py) / P;
+      var y2 = (py + u * P + u * tn * oy) / (1 + u * tn);
+      var z2 = (y2 - oy) * tn;
+      var x2 = px + (sx - px) * (P - z2) / P;
+      var y1 = oy + (y2 - oy) / cos;
+      return { x: (x2 - host.offsetLeft - tx) / sc, y: (y1 - host.offsetTop - ty) / sc };
+    } catch (e) {
+      var hb = host.getBoundingClientRect();
+      var k = host.offsetWidth ? hb.width / host.offsetWidth : 1;
+      return { x: (sx - hb.left) / (k || 1), y: (sy - hb.top) / (k || 1) };
+    }
+  }
+
+  function outsideRect(el) {
+    var b = el.getBoundingClientRect();
+    if (!b || (b.width === 0 && b.height === 0)) return null;
+    var pts = [[b.left, b.top], [b.right, b.top], [b.right, b.bottom], [b.left, b.bottom]].map(function (q) { return screenToHost(q[0], q[1]); });
+    var xs = pts.map(function (q) { return q.x; }), ys = pts.map(function (q) { return q.y; });
+    var l = Math.min.apply(null, xs), t = Math.min.apply(null, ys);
+    return { left: l, top: t, width: Math.max.apply(null, xs) - l, height: Math.max.apply(null, ys) - t };
+  }
+
+  function localRectOfEl(el) {
+    if (!el) return null;
+    if (!fxHost || !fxHost.isConnected) fxHost = pickFxHost();
+    var host = fxHost;
+    if (containsNode(host, el)) {
+      var o = offsetInHost(el, host);
+      if (o && (o.width || o.height)) return o;
+    }
+    if (!el.getBoundingClientRect) return null;
+    if (!host || host === document.body || typeof host.getBoundingClientRect !== 'function') return normRect(el.getBoundingClientRect());
+    return outsideRect(el);
+  }
+
+  function unionEls(list) {
+    var l = Infinity, t = Infinity, r = -Infinity, b = -Infinity, n = 0;
+    for (var i = 0; i < list.length; i++) {
+      var q = localRectOfEl(list[i]);
+      if (!q) continue;
+      n++;
+      l = Math.min(l, q.left); t = Math.min(t, q.top);
+      r = Math.max(r, q.left + q.width); b = Math.max(b, q.top + q.height);
+    }
+    if (!n) return null;
+    return { left: l, top: t, width: r - l, height: b - t };
+  }
+
+  /* Bereichsanker: @sec:<mine|foe>:<L|C|R>, @front:<mine|foe>, @support:<mine|foe>,
+     @zone:<mine|foe> (Stellung = Front + Unterstuetzung), @nml:<mine|foe>, @global */
+  function areaRect(ref) {
+    if (typeof document === 'undefined') return null;
+    var parts = ref.slice(1).split(':');
+    var kind = parts[0], side = parts[1] === 'foe' ? 'foe' : 'mine';
+    var pre = side === 'foe' ? 'enemy' : 'my';
+    var els = [];
+    if (kind === 'sec') {
+      var sec = parts[2] || 'C';
+      els = Array.prototype.slice.call(document.querySelectorAll('#' + pre + '-front .slot[data-section="' + sec + '"]'));
+      var nml = Array.prototype.slice.call(document.querySelectorAll('#' + pre + '-nml [data-section="' + sec + '"]'));
+      els = els.concat(nml);
+      if (!els.length) { var f = document.getElementById(pre + '-front'); if (f) els = [f]; }
+    } else if (kind === 'front') {
+      var fe = document.getElementById(pre + '-front'); if (fe) els = [fe];
+    } else if (kind === 'support') {
+      var se = document.getElementById(pre + '-support'); if (se) els = [se];
+    } else if (kind === 'zone') {
+      [pre + '-front', pre + '-support'].forEach(function (id) { var e = document.getElementById(id); if (e) els.push(e); });
+    } else if (kind === 'nml') {
+      var ne = document.getElementById(pre + '-nml'); if (ne) els = [ne];
+    } else if (kind === 'global') {
+      var host = fxHost || pickFxHost();
+      if (!host) return null;
+      return { left: host.clientWidth * 0.08, top: host.clientHeight * 0.08, width: host.clientWidth * 0.84, height: host.clientHeight * 0.84 };
+    }
+    var u = unionEls(els);
+    if (u) areaRectCache[ref] = { r: u, t: Date.now() };
+    else if (areaRectCache[ref] && Date.now() - areaRectCache[ref].t < 8000) u = areaRectCache[ref].r;
+    return u;
+  }
+
+
   function resolveEl(ref) {
     if (!ref || typeof document === 'undefined') return null;
     if (typeof ref === 'string') {
@@ -54,10 +193,15 @@
     if (typeof ref === 'object' && ref.nodeType !== 1 && typeof ref.left === 'number' && typeof ref.top === 'number') {
       return normRect(ref);
     }
+    if (typeof ref === 'string' && ref[0] === '@') return normRect(areaRect(ref));
     var el = resolveEl(ref);
-    if (el && el.getBoundingClientRect) {
-      var nr = normRect(el.getBoundingClientRect());
-      if (nr) return nr;
+    if (el) {
+      var nr = normRect(localRectOfEl(el));
+      if (nr) {
+        var ck = typeof ref === 'string' ? ref : (el.getAttribute && el.getAttribute('data-uid'));
+        if (ck) globalRectCache[ck] = { r: nr, t: Date.now() };
+        return nr;
+      }
     }
     if (typeof ref === 'string' && globalRectCache[ref]) {
       var c = globalRectCache[ref];
@@ -75,7 +219,7 @@
       for (var i = 0; i < els.length; i++) {
         var uid = els[i].getAttribute('data-uid');
         if (!uid) continue;
-        var nr = normRect(els[i].getBoundingClientRect());
+        var nr = normRect(localRectOfEl(els[i]));
         if (nr) globalRectCache[uid] = { r: nr, t: now };
       }
       var ks = Object.keys(globalRectCache);
@@ -221,7 +365,7 @@
   function createWebGLBloom() {
     var canvas = document.createElement('canvas');
     canvas.id = 'dc-fx-webgl-bloom';
-    canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:69;mix-blend-mode:screen;';
+    canvas.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:14;mix-blend-mode:screen;';
     var gl = null;
     try {
       gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false });
@@ -407,12 +551,115 @@
     var shake = { mag: 0, ox: 0, oy: 0 };
 
     var scheduled = [];
+    /* v0.758: Verankerung. Jedes gespawnte Objekt merkt sich seinen Anker (Karte/Bereich)
+       und die Ankerlage beim Spawn; vor jedem Zeichnen wird es mit dem Anker mitgefuehrt. */
+    var anchorCtx = null;
+
+    function anchorSnap(ref) {
+      if (ref == null) return null;
+      var r = rectOf(ref);
+      if (!r) return null;
+      return { ref: ref, last: { left: r.left, top: r.top, width: r.width || 1, height: r.height || 1 } };
+    }
+    function setAnchor(a, b) {
+      anchorCtx = { a: a == null ? null : a, b: b == null ? null : b, sa: null, sb: null };
+    }
+    function tagAnchored(o) {
+      if (!o || !anchorCtx || o.__an) return o;
+      var c = anchorCtx;
+      if (!c.sa && c.a != null) c.sa = anchorSnap(c.a);
+      if (!c.sb && c.b != null) c.sb = anchorSnap(c.b);
+      if (!c.sa && !c.sb) return o;
+      var copy = function (sn) { return sn ? { ref: sn.ref, last: { left: sn.last.left, top: sn.last.top, width: sn.last.width, height: sn.last.height } } : null; };
+      if (c.sa && c.sb && c.sa.ref !== c.sb.ref) o.__an = { a: copy(c.sa), b: copy(c.sb) };
+      else o.__an = { a: copy(c.sa || c.sb), b: null };
+      return o;
+    }
+    function trackArray(arr) {
+      var push = arr.push;
+      arr.push = function () {
+        for (var i = 0; i < arguments.length; i++) tagAnchored(arguments[i]);
+        return push.apply(arr, arguments);
+      };
+      return arr;
+    }
+    function followOne(sn, o, keys) {
+      if (!sn) return;
+      var r = rectOf(sn.ref);
+      if (!r) return; // Anker weg: letzte Lage behalten
+      var L = sn.last;
+      var sx = L.width ? (r.width || L.width) / L.width : 1;
+      var sy = L.height ? (r.height || L.height) / L.height : 1;
+      if (!isFinite(sx) || sx <= 0) sx = 1;
+      if (!isFinite(sy) || sy <= 0) sy = 1;
+      var moved = Math.abs(r.left - L.left) > 0.01 || Math.abs(r.top - L.top) > 0.01 || Math.abs(sx - 1) > 0.001 || Math.abs(sy - 1) > 0.001;
+      if (moved) {
+        for (var i = 0; i < keys.length; i += 2) {
+          var kx = keys[i], ky = keys[i + 1];
+          if (typeof o[kx] === 'number') o[kx] = r.left + (o[kx] - L.left) * sx;
+          if (typeof o[ky] === 'number') o[ky] = r.top + (o[ky] - L.top) * sy;
+        }
+        var sk = Math.sqrt(sx * sy);
+        ['radius', 'size', 'size0', 'size1', 'sizeEnd', 'r', 'r0', 'r1', 'w', 'h', 'cw', 'ch', 'width', 'tailLen', 'arc'].forEach(function (k) {
+          if (typeof o[k] === 'number' && !(k === 'width' && o.type === 'pillar')) o[k] *= sk;
+        });
+        if (typeof o.vx === 'number') o.vx *= sx;
+        if (typeof o.vy === 'number') o.vy *= sy;
+      }
+      L.left = r.left; L.top = r.top; L.width = r.width || L.width; L.height = r.height || L.height;
+    }
+    function followObj(o) {
+      var an = o && o.__an;
+      if (!an) return;
+      if (an.b) {
+        if (o.type === 'airstrike') {
+          followOne(an.b, o, ['tx', 'ty']);
+          return;
+        }
+        if (o.type === 'doctrineWave') {
+          followOne(an.a, o, ['sx', 'sy']);
+          followOne(an.b, o, ['fx0', 'fy']);
+          if (typeof o.fx1 === 'number') {
+            var rb = rectOf(an.b.ref);
+            if (rb) o.fx1 = rb.right;
+          }
+          return;
+        }
+        if (typeof o.x0 === 'number') {
+          followOne(an.a, o, ['x0', 'y0']);
+          followOne(an.b, o, ['x1', 'y1']);
+          return;
+        }
+        // Einzelpunkt: dem naeheren der beiden Anker folgen
+        var pick = an.b;
+        if (typeof o.x === 'number') {
+          var da = Math.hypot(o.x - (an.a.last.left + an.a.last.width / 2), o.y - (an.a.last.top + an.a.last.height / 2));
+          var db = Math.hypot(o.x - (an.b.last.left + an.b.last.width / 2), o.y - (an.b.last.top + an.b.last.height / 2));
+          pick = da <= db ? an.a : an.b;
+        }
+        followOne(pick, o, ['x', 'y', 'left', 'top']);
+        return;
+      }
+      followOne(an.a, o, ['x', 'y', 'x0', 'y0', 'x1', 'y1', 'left', 'top', 'tx', 'ty', 'sx', 'sy', 'fx0', 'fy']);
+      if (o.type === 'doctrineWave' && typeof o.fx1 === 'number') {
+        var rf = rectOf(an.a.ref);
+        if (rf) o.fx1 = rf.right;
+      }
+    }
+    function followAnchors() {
+      var lists = [effects, particles, lights, decals, bgSmoke, fgSmoke];
+      for (var li = 0; li < lists.length; li++) {
+        var arr = lists[li];
+        for (var i = 0; i < arr.length; i++) followObj(arr[i]);
+      }
+    }
     var decals = [];      // ground craters
     var lights = [];      // dynamic radial lighting
     var bgSmoke = [];     // behind active combat FX (ground dust, deploy dust)
     var fgSmoke = [];     // billowing smoke & rising plumes
     var effects = [];     // flipbook explosions, projectiles, beams, jets, shockwaves, text
     var particles = [];   // sparks, debris, embers, casings, motes
+    [effects, particles, lights, decals, bgSmoke, fgSmoke].forEach(trackArray);
     var statuses = {};    // uid -> { ref, burn, fog, shield, buff, debuff, t, nextEmber, nextTracer }
     var cardAnims = {};   // key -> DOM card recoil/hit/deploy/destroy
 
@@ -447,11 +694,12 @@
         if (typeof document === 'undefined') return;
         sprites.load();
         if (canvas && canvas.isConnected) return;
-        var host = parent || document.body;
+        var host = parent || pickFxHost() || document.body;
+        fxHost = host;
         if (!host) return;
         canvas = document.createElement('canvas');
         canvas.id = 'dc-fx-canvas';
-        canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:68;';
+        canvas.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:14;';
         host.appendChild(canvas);
         ctx = canvas.getContext('2d');
 
@@ -491,11 +739,54 @@
       } catch (e) {}
     }
 
+    function placeFxCanvas(cv) {
+      if (!cv || !fxHost) return;
+      if (fxHost === document.body) {
+        cv.style.position = 'fixed'; cv.style.left = '0px'; cv.style.top = '0px';
+        cv.style.width = '100%'; cv.style.height = '100%';
+        return;
+      }
+      cv.style.position = 'absolute';
+      if (cv.offsetParent === fxHost) {
+        cv.style.left = '0px'; cv.style.top = '0px';
+      } else {
+        // Flacher Tisch: Lage per Messung korrigieren (kein Perspektiv-Transform im flachen Tisch).
+        cv.style.left = '0px'; cv.style.top = '0px';
+        var hr = fxHost.getBoundingClientRect();
+        var cr = cv.getBoundingClientRect();
+        var dx = (hr.left + fxHost.clientLeft) - cr.left;
+        var dy = (hr.top + fxHost.clientTop) - cr.top;
+        if (Math.abs(dx) > 0.5) cv.style.left = dx + 'px';
+        if (Math.abs(dy) > 0.5) cv.style.top = dy + 'px';
+      }
+      cv.style.width = width + 'px';
+      cv.style.height = height + 'px';
+    }
+
+    function syncFxHost() {
+      if (typeof document === 'undefined' || !canvas) return;
+      var want = pickFxHost();
+      if (!want) return;
+      if (want !== fxHost || canvas.parentNode !== want) {
+        fxHost = want;
+        globalRectCache = {};
+        areaRectCache = {};
+        want.appendChild(canvas);
+        if (webgl && webgl.canvas) want.appendChild(webgl.canvas);
+      }
+    }
+
     function resize() {
       if (!canvas) return;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth || 1280;
-      height = window.innerHeight || 720;
+      syncFxHost();
+      if (fxHost && fxHost !== document.body) {
+        width = Math.max(1, fxHost.clientWidth || fxHost.offsetWidth || window.innerWidth || 1280);
+        height = Math.max(1, fxHost.clientHeight || fxHost.offsetHeight || window.innerHeight || 720);
+      } else {
+        width = window.innerWidth || 1280;
+        height = window.innerHeight || 720;
+      }
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -506,6 +797,8 @@
       emCtx.setTransform(0.5, 0, 0, 0.5, 0, 0);
 
       if (webgl && webgl.ok) webgl.resize(width, height);
+      placeFxCanvas(canvas);
+      if (webgl && webgl.canvas) placeFxCanvas(webgl.canvas);
     }
 
     function ensureMounted() {
@@ -514,7 +807,14 @@
 
     function schedule(delayMs, fn) {
       if (delayMs <= 0) fn();
-      else scheduled.push({ t: elapsed + delayMs, fn: fn });
+      else {
+        var ctxAtSchedule = anchorCtx;
+        scheduled.push({ t: elapsed + delayMs, fn: function () {
+          var prev = anchorCtx;
+          anchorCtx = ctxAtSchedule;
+          try { fn(); } finally { anchorCtx = prev; }
+        } });
+      }
     }
 
     function addShake(amount) {
@@ -986,6 +1286,7 @@
     function playCombat(cfg) {
       if (!enabled) return;
       cfg = cfg || {};
+      setAnchor(cfg.attacker, cfg.target);
       var aRect = rectOf(cfg.attacker);
       var tRect = rectOf(cfg.target);
       if (!aRect || !tRect) return;
@@ -1123,6 +1424,7 @@
 
     function playDestroy(targetRef, unitClass) {
       if (!enabled) return;
+      setAnchor(targetRef, null);
       var tr = rectOf(targetRef);
       if (!tr) return;
       var x = tr.cx, y = tr.cy;
@@ -1195,6 +1497,7 @@
 
     function playDeploy(targetRef, unitClass) {
       if (!enabled) return;
+      setAnchor(targetRef, null);
       var tr = rectOf(targetRef);
       if (!tr) return;
       var heavy = (unitClass === 'tank' || unitClass === 'artillery');
@@ -1226,6 +1529,7 @@
 
     function playAbility(sourceRef, targetRef, optsA) {
       if (!enabled) return;
+      setAnchor(sourceRef, targetRef);
       optsA = optsA || {};
       var sr = rectOf(sourceRef), tr = rectOf(targetRef);
       if (!sr || !tr) return;
@@ -1235,6 +1539,9 @@
         type: 'abilityBeam', x0: sr.cx, y0: sr.cy, x1: tr.cx, y1: tr.cy,
         color: col, accent: acc, age: 0, life: 920
       });
+      if (optsA.area === 'section' || optsA.area === 'stellung') {
+        effects.push({ type: 'areaFrame', left: tr.left, top: tr.top, cw: tr.width, ch: tr.height, color: col, age: 0, life: 980 });
+      }
       addLight(sr.cx, sr.cy, 120, col, 0.55, 650);
       schedule(320, function () {
         addLight(tr.cx, tr.cy, 165, col, 0.68, 720);
@@ -1256,15 +1563,20 @@
 
     function playInstant(targetRef, optsI) {
       if (!enabled) return;
+      setAnchor(targetRef, null);
       optsI = optsI || {};
       var tr = rectOf(targetRef);
       if (!tr) return;
       var col = optsI.color || '#ff9c38';
       var acc = optsI.accent || '#ffe28a';
       effects.push({
-        type: 'instantStrike', x: tr.cx, y: tr.cy, color: col, accent: acc, age: 0, life: 920
+        type: 'instantStrike', x: tr.cx, y: tr.cy, color: col, accent: acc, age: 0, life: 920,
+        subtle: !!optsI.subtle
       });
-      addLight(tr.cx, tr.cy, 210, col, 0.72, 680);
+      if (optsI.area === 'section' || optsI.area === 'stellung') {
+        effects.push({ type: 'areaFrame', left: tr.left, top: tr.top, cw: tr.width, ch: tr.height, color: col, age: 0, life: 980 });
+      }
+      addLight(tr.cx, tr.cy, optsI.subtle ? 120 : 210, col, optsI.subtle ? 0.28 : 0.72, 680);
       schedule(250, function () {
         spawnExplosion(tr.cx, tr.cy, 1.28, { sheet: 'exp00', ringColor: acc });
         triggerCardAnim(targetRef, 'hit', { dx: 0, dy: 12, rot: rand(-4, 4), life: 400, power: 1.25 });
@@ -1273,6 +1585,7 @@
 
     function playDoctrine(docRef, frontRef, optsD) {
       if (!enabled) return;
+      setAnchor(docRef, frontRef);
       optsD = optsD || {};
       var dr = rectOf(docRef);
       var fr = rectOf(frontRef);
@@ -1298,6 +1611,8 @@
             if (el.classList && el.classList.contains('enemy') && el.classList.contains('facedown')) return;
             var r = rectOf(el);
             if (!r) return;
+            var prevAn = anchorCtx;
+            anchorCtx = { a: el, b: null, sa: null, sb: null };
             addLight(r.cx, r.cy, 130, col, 0.16, 850);
             effects.push({
               type: 'pillar', x: r.cx, y: r.bottom, w: r.width * 0.92, h: r.height * 1.45,
@@ -1312,6 +1627,7 @@
                 alpha: 0.95, life: rand(700, 1250), kind: 'mote', additive: true, emissive: false
               });
             }
+            anchorCtx = prevAn;
           });
         })(slots[i], i);
       }
@@ -1528,7 +1844,8 @@
       var liveRects = [];
       var liveEls = document.querySelectorAll('.slot.filled');
       for (var li = 0; li < liveEls.length; li++) {
-        var lr = liveEls[li].getBoundingClientRect();
+        var lr = localRectOfEl(liveEls[li]);
+        if (!lr) continue;
         if (lr.width > 0 && lr.height > 0) liveRects.push(lr);
       }
       ctx.save();
@@ -1614,7 +1931,7 @@
       for (var i = 0; i < sKeys.length; i++) {
         var st = statuses[sKeys[i]];
         var statusEl = resolveEl(st.ref);
-        var r = statusEl ? normRect(statusEl.getBoundingClientRect()) : null;
+        var r = statusEl ? normRect(localRectOfEl(statusEl)) : null;
         if (!r || statusEl.classList && statusEl.classList.contains('enemy') && statusEl.classList.contains('facedown')) continue;
 
         /* ---- 1. BRAND / NAPALM: Real Volumetric Rising Houdini Flames (NO flat edge bar!) ---- */
@@ -2095,8 +2412,18 @@
             ac.beginPath(); ac.arc(ox, oy, ab === 0 ? 8 : 14, 0, TWO_PI); ac.fill();
             ac.restore();
           }
+        } else if (ef.type === 'areaFrame') {
+          // Rahmen buendig um Frontabschnitt oder Stellung (lokale Koordinaten, folgt dem Bereich)
+          var fal = Math.sin(Math.min(1, u) * Math.PI);
+          ctx.save();
+          drawRoundedRect(ctx, ef.left + 2, ef.top + 2, Math.max(2, ef.cw - 4), Math.max(2, ef.ch - 4), 10);
+          ctx.strokeStyle = ef.color || '#ff9c38';
+          ctx.globalAlpha = 0.75 * fal;
+          ctx.lineWidth = 3;
+          ctx.stroke();
+          ctx.restore();
         } else if (ef.type === 'instantStrike') {
-          var ial = u < 0.28 ? u / 0.28 : Math.pow(1 - (u - 0.28) / 0.72, 1.6);
+          var ial = (u < 0.28 ? u / 0.28 : Math.pow(1 - (u - 0.28) / 0.72, 1.6)) * (ef.subtle ? 0.35 : 1);
           var bw = lerp(42, 6, u);
           for (var ip = 0; ip < 2; ip++) {
             var ic = ip === 0 ? ctx : emCtx;
@@ -2250,6 +2577,16 @@
     function render() {
       try {
         if (!ctx) return;
+        if (fxHost && fxHost !== document.body && canvas) {
+          var hw = Math.max(1, fxHost.clientWidth || fxHost.offsetWidth);
+          var hh = Math.max(1, fxHost.clientHeight || fxHost.offsetHeight);
+          if (hw !== width || hh !== height || canvas.parentNode !== pickFxHost()) resize();
+        } else if (canvas && pickFxHost() !== fxHost) resize();
+        followAnchors();
+        if (fxHost && fxHost !== document.body && canvas && canvas.offsetParent !== fxHost) {
+          placeFxCanvas(canvas);
+          if (webgl && webgl.canvas) placeFxCanvas(webgl.canvas);
+        }
         if (!enabled || isIdle()) {
           if (!wasIdle) {
             ctx.clearRect(0, 0, width, height);

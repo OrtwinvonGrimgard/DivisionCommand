@@ -4332,3 +4332,9 @@ button.pick-section:hover, button.pick-section.on {
 .pick-src-btn { margin: 0 2px; padding: 4px 10px; border: 1px solid #e2c36a; border-radius: 6px; background: #2a2410; color: #f4e7b8; cursor: zoom-in; font-size: 14px; }
 .log-reject { color: #ffb4a0; }
 .pick-pos { position: absolute; top: 2px; left: 2px; z-index: 3; padding: 0 5px; border-radius: 4px; background: rgba(0, 0, 0, 0.78); border: 1px solid #8a7a45; color: #f4e7b8; font-size: 11px; font-weight: 700; pointer-events: none; }
+
+/* v0.758: Effekt-Leinwaende liegen im Tisch (flach: .table-main, 2,5D: #cam-world),
+   ueber den Karten, aber unter Kopf-/Befehlsleiste, Vergroesserung, Dialogen und Menues. */
+#dc-fx-canvas, #dc-fx-webgl-bloom { pointer-events: none; }
+body:not(.dc-cam) #app .table-main > .top-bar,
+body:not(.dc-cam) #app .table-main > .bottom-bar { position: relative; z-index: 16; }
