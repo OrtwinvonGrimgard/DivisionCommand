@@ -192,6 +192,7 @@
           var def = SHEET_DEFS[k];
           var img = new Image();
           img.decoding = 'async';
+            img.fetchPriority = 'low';
           var p = new Promise(function (resolve) {
             img.onload = function () {
               try {
@@ -220,7 +221,7 @@
   function createWebGLBloom() {
     var canvas = document.createElement('canvas');
     canvas.id = 'dc-fx-webgl-bloom';
-    canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:96;mix-blend-mode:screen;';
+    canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:69;mix-blend-mode:screen;';
     var gl = null;
     try {
       gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false });
@@ -440,7 +441,7 @@
         if (!host) return;
         canvas = document.createElement('canvas');
         canvas.id = 'dc-fx-canvas';
-        canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:95;';
+        canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:68;';
         host.appendChild(canvas);
         ctx = canvas.getContext('2d');
 
@@ -488,6 +489,10 @@
       emCtx.setTransform(0.5, 0, 0, 0.5, 0, 0);
 
       if (webgl && webgl.ok) webgl.resize(width, height);
+    }
+
+    function ensureMounted() {
+      if (enabled && typeof document !== 'undefined' && document.getElementById('app') && (!canvas || !canvas.isConnected)) mount();
     }
 
     function schedule(delayMs, fn) {
@@ -1105,6 +1110,7 @@
       if (!tr) return;
       var x = tr.cx, y = tr.cy;
       var cls = unitClass || 'infantry';
+      if (['infantry','vehicle','tank','artillery','aircraft'].indexOf(cls) < 0) cls = 'infantry';
 
       triggerCardAnim(targetRef, 'destroy', { rot: rand(-9, 9), life: 1150 });
 
@@ -1271,6 +1277,8 @@
       for (var i = 0; i < slots.length; i++) {
         (function (el, idx) {
           schedule(240 + idx * 95, function () {
+            if (!el.isConnected && typeof el.isConnected !== 'undefined') return;
+            if (el.classList && el.classList.contains('enemy') && el.classList.contains('facedown')) return;
             var r = rectOf(el);
             if (!r) return;
             addLight(r.cx, r.cy, 130, col, 0.16, 850);
@@ -1588,8 +1596,9 @@
       var tSec = elapsed * 0.001;
       for (var i = 0; i < sKeys.length; i++) {
         var st = statuses[sKeys[i]];
-        var r = rectOf(st.ref);
-        if (!r) continue;
+        var statusEl = resolveEl(st.ref);
+        var r = statusEl ? normRect(statusEl.getBoundingClientRect()) : null;
+        if (!r || statusEl.classList && statusEl.classList.contains('enemy') && statusEl.classList.contains('facedown')) continue;
 
         /* ---- 1. BRAND / NAPALM: Real Volumetric Rising Houdini Flames (NO flat edge bar!) ---- */
         if (st.burn) {
@@ -2256,11 +2265,37 @@
       } catch (e) {}
     }
 
+    var frameInterval = 0;
+    var slowFrames = 0;
+    function nowMs() {
+      return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+    }
     function loop(ts) {
       if (pausedHidden) { rafId = 0; return; }
       if (!lastTs) lastTs = ts;
-      var dt = ts - lastTs; lastTs = ts;
-      try { step(dt); render(); } catch (e) {}
+      var dt = ts - lastTs;
+      // Unter Last seltener zeichnen, damit Eingaben, Timer und Spielablauf Vorrang behalten.
+      if (frameInterval && dt < frameInterval && !isIdle()) {
+        rafId = requestAnimationFrame(loop);
+        return;
+      }
+      lastTs = ts;
+      var t0 = nowMs();
+      try {
+        var remaining = Math.min(Math.max(dt, 0), 1000);
+        if (remaining > 100) {
+          while (remaining > 0) { var part = Math.min(100, remaining); step(part); remaining -= part; }
+        } else step(dt);
+        render();
+        var cost = nowMs() - t0;
+        if (cost > 30 || dt > 120 + frameInterval) {
+          slowFrames++;
+          if (slowFrames >= 2 || cost > 80) frameInterval = Math.min(150, Math.max(50, Math.round(cost * 3)));
+        } else if (cost < 18 && dt < 60 + frameInterval) {
+          slowFrames = 0;
+          frameInterval = frameInterval > 50 ? 50 : 0;
+        }
+      } catch (e) {}
       rafId = requestAnimationFrame(loop);
     }
 
@@ -2392,7 +2427,7 @@
           for (var i = 0; i < list.length; i++) {
             var inst = list[i] && list[i].inst;
             if (!inst || !inst.uid) continue;
-            var hidden = !mine && !!inst.facedown;
+            var hidden = !mine && !!(inst.facedown || inst.hidden);
             if (hidden) {
               delete statuses[inst.uid];
               continue;
@@ -2415,7 +2450,11 @@
             };
             if (kinds.burn || kinds.fog || kinds.shield || kinds.buff || kinds.debuff) {
               activeUids[inst.uid] = true;
-              setStatus(inst.uid, inst.uid, kinds);
+              var prevSt = statuses[inst.uid];
+              if (prevSt) {
+                prevSt.burn = kinds.burn; prevSt.fog = kinds.fog; prevSt.shield = kinds.shield;
+                prevSt.buff = kinds.buff; prevSt.debuff = kinds.debuff;
+              } else setStatus(inst.uid, inst.uid, kinds);
             } else {
               delete statuses[inst.uid];
             }
@@ -2425,11 +2464,17 @@
         for (var k = 0; k < existing.length; k++) {
           if (!activeUids[existing[k]]) delete statuses[existing[k]];
         }
-        if (Object.keys(statuses).length) {
-          wasIdle = false;
-          if (enabled && (!canvas || !canvas.isConnected)) mount();
-        }
+        if (Object.keys(statuses).length) wasIdle = false;
+        // Nicht schon während des Start-Countdowns initialisieren: das erste Ereignis hängt die Ebene über safePlay ein.
+        if (Object.keys(statuses).length) ensureMounted();
       } catch (e) {}
+    }
+
+    function safePlay(fn) {
+      return safeCall(function () {
+        if (enabled) ensureMounted();
+        return fn.apply(null, arguments);
+      });
     }
 
     function safeCall(fn) {
@@ -2455,17 +2500,17 @@
       getMode: function () { return mode; },
       step: safeCall(step),
       render: render,
-      clear: safeCall(function () { clear(); combatDestroyed = {}; wasIdle = false; }),
+      clear: safeCall(function () { clear(); combatDestroyed = {}; globalRectCache = {}; wasIdle = false; }),
       clearDecals: safeCall(clearDecals),
       rememberRects: snapshotRects,
       playCombat: safeCall(playCombat),
       playCombatEvent: playCombatEvent,
       combatDeathHandled: combatDeathHandled,
-      playDestroy: safeCall(playDestroy),
-      playDeploy: safeCall(playDeploy),
-      playAbility: safeCall(playAbility),
-      playInstant: safeCall(playInstant),
-      playDoctrine: safeCall(playDoctrine),
+      playDestroy: safePlay(playDestroy),
+      playDeploy: safePlay(playDeploy),
+      playAbility: safePlay(playAbility),
+      playInstant: safePlay(playInstant),
+      playDoctrine: safePlay(playDoctrine),
       setStatus: safeCall(setStatus),
       clearStatuses: safeCall(clearStatuses),
       syncStatuses: syncStatuses,

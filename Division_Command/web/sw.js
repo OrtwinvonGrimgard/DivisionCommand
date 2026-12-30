@@ -147,19 +147,6 @@ const ASSETS = [
   './js/ui/table-stencil.js',
   './js/ui/table-camera.js',
   './js/ui/combat-fx.js',
-  './assets/fx/fx_cloud01.webp',
-  './assets/fx/fx_crater_sheet.webp',
-  './assets/fx/fx_exp00.webp',
-  './assets/fx/fx_exp01.webp',
-  './assets/fx/fx_exp02.webp',
-  './assets/fx/fx_fireball.webp',
-  './assets/fx/fx_flame02.webp',
-  './assets/fx/fx_flame03.webp',
-  './assets/fx/fx_muzzle_sheet.webp',
-  './assets/fx/fx_plume01.webp',
-  './assets/fx/fx_shield_hex.webp',
-  './assets/fx/fx_wispy01.webp',
-  './assets/fx/fx_wispy02.webp',
   './js/ui/end-screen.js',
   './js/ui/app.js',
   './js/ui/audio-feedback.js',
@@ -1970,6 +1957,22 @@ const KEEP = [CACHE, THUMB_CACHE, CARD_CACHE];
    alle 1.746 Kleinbilder auf einmal; nach jedem Update konkurrierten diese Anfragen mit den Bildern und der Musik
    der offenen Seite, die dadurch lange (bei langsamem Server minutenlang) leer bzw. stumm blieb. Die Kleinbilder
    lädt jetzt warmThumbs() später im Hintergrund, mit höchstens 2 Anfragen gleichzeitig. */
+/* v0.756: Effektbilder (ca. 3,2 MB) erst nach dem Start im Hintergrund cachen, damit Menübilder und Musik Vorrang haben. */
+const FX_ASSETS = [
+  './assets/fx/fx_cloud01.webp',
+  './assets/fx/fx_crater_sheet.webp',
+  './assets/fx/fx_exp00.webp',
+  './assets/fx/fx_exp01.webp',
+  './assets/fx/fx_exp02.webp',
+  './assets/fx/fx_fireball.webp',
+  './assets/fx/fx_flame02.webp',
+  './assets/fx/fx_flame03.webp',
+  './assets/fx/fx_muzzle_sheet.webp',
+  './assets/fx/fx_plume01.webp',
+  './assets/fx/fx_shield_hex.webp',
+  './assets/fx/fx_wispy01.webp',
+  './assets/fx/fx_wispy02.webp',
+];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(ASSETS.map(u =>
     c.add(new Request(u, { cache: 'reload' })).catch(err => console.warn('[sw] nicht gecacht:', u, err && err.message))
@@ -1981,7 +1984,22 @@ self.addEventListener('activate', e => {
 });
 
 let warming = null;
+async function warmFx() {
+  const c = await caches.open(CACHE);
+  let i = 0;
+  async function worker() {
+    while (i < FX_ASSETS.length) {
+      const u = FX_ASSETS[i++];
+      try {
+        if (await c.match(u, { ignoreSearch: true })) continue;
+        await c.add(new Request(u, { cache: 'default' }));
+      } catch (err) { return; } // offline: beim nächsten Start erneut
+    }
+  }
+  await Promise.all([worker(), worker()]);
+}
 async function warmThumbs() {
+  await warmFx().catch(() => {});
   const c = await caches.open(THUMB_CACHE);
   const have = new Set((await c.keys()).map(r => r.url));
   const todo = THUMBS.map(u => new URL(u, self.registration.scope).href).filter(u => !have.has(u));

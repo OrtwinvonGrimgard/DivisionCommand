@@ -2855,6 +2855,16 @@
    * @param {object[]} fresh
    */
   function eventSfx(fresh) {
+    var fxBatchDeaths = {};
+    try {
+      (fresh || []).forEach(function (e) {
+        if (e && e.kind === 'combat-sfx' && e.combat) {
+          var cc = e.combat;
+          if (cc.deadT && cc.target && cc.target.uid) fxBatchDeaths[cc.target.uid] = true;
+          if (cc.deadA && cc.attacker && cc.attacker.uid) fxBatchDeaths[cc.attacker.uid] = true;
+        }
+      });
+    } catch (eBatch) { fxBatchDeaths = {}; }
     fresh.forEach(function (ev) {
       try {
         var def = null;
@@ -2862,20 +2872,45 @@
         if (!def && ev.name) def = { name: ev.name, tags: [], typ: '', image: ev.image };
         var viewer = (typeof you === 'number') ? you : 0;
         // v0.754/v0.756: Kampf aufgelöst -> Abschuss nach Waffe, danach Antwort der getroffenen Einheit (Audio + Grafik synchron).
+        var fxHidden = function (uid) {
+          if (!uid || !engine.findInst) return false;
+          var locH = engine.findInst(uid);
+          if (locH && locH.inst && locH.player && locH.player.id !== viewer && (locH.inst.facedown || locH.inst.hidden)) return true;
+          return false;
+        };
+        var fxSideOf = function () { return ev.owner != null ? ev.owner : ev.actor; };
         if (ev.kind === 'combat-sfx') {
           if (ev.combat) {
             var cPlan = audioCall('playCombat', ev.combat);
-            fxCall('playCombatEvent', ev.combat, cPlan);
+            var fxCombat = ev.combat;
+            try {
+              if (fxHidden(ev.combat.attacker.uid) || fxHidden(ev.combat.target.uid)) {
+                fxCombat = JSON.parse(JSON.stringify(ev.combat));
+                ['attacker','target'].forEach(function (side) {
+                  if (fxHidden(fxCombat[side].uid)) {
+                    fxCombat[side] = { uid: fxCombat[side].uid, tags: ['infanterie'], typ: '', name: '', elite: false };
+                    if (cPlan) {
+                      cPlan = JSON.parse(JSON.stringify(cPlan));
+                      if (side === 'attacker') cPlan.weapon = 'rifle';
+                      else if (cPlan.counter) cPlan.counter.weapon = 'rifle';
+                    }
+                  }
+                });
+              }
+            } catch (eHideFx) {}
+            fxCall('playCombatEvent', fxCombat, cPlan);
           }
           return;
         }
         if (ev.kind === 'ability-fx') {
-          var abMine = ev.owner === viewer;
-          fxCall('playAbility', ev.uid || (abMine ? '#my-support' : '#enemy-support'), ev.targetUid || (abMine ? '#my-front' : '#enemy-front'), { color: '#66d9ff', accent: '#f5d27a' });
+          var abMine = fxSideOf() === viewer;
+          var abSrc = ev.uid && !fxHidden(ev.uid) && engine.findInst && engine.findInst(ev.uid) ? ev.uid : (abMine ? '#my-support' : '#enemy-support');
+          var abDst = ev.targetUid && !fxHidden(ev.targetUid) && engine.findInst && engine.findInst(ev.targetUid) ? ev.targetUid : abSrc;
+          fxCall('playAbility', abSrc, abDst, { color: '#66d9ff', accent: '#f5d27a' });
           return;
         }
         if (ev.kind === 'doctrine-fx') {
-          var docMine = ev.owner === viewer;
+          var docMine = fxSideOf() === viewer;
           fxCall('playDoctrine', docMine ? '#my-doctrine' : '#enemy-doctrine', docMine ? '#my-front' : '#enemy-front', { color: '#f4cc6c' });
           return;
         }
@@ -2883,6 +2918,7 @@
           var handled = false;
           try { handled = !!(window.DCAudio && DCAudio.combatDeathHandled && DCAudio.combatDeathHandled(ev.uid)); } catch (eCd) { handled = false; }
           var fxHandled = !!fxCall('combatDeathHandled', ev.uid);
+          if (fxBatchDeaths[ev.uid]) { fxHandled = true; delete fxBatchDeaths[ev.uid]; }
           if (!fxHandled) {
             var dCls = (def && fxCall('targetClass', def)) || 'infantry';
             fxCall('playDestroy', ev.uid, dCls);
@@ -2892,7 +2928,6 @@
         // Mine / Minenfeld
         if (ev.name && /Minenfeld|Mine/i.test(ev.name)) {
           audioCall('playSfx', 'mine', { prio: 1, duck: 0.4, duckMs: 800 });
-          if (ev.uid) fxCall('playDestroy', ev.uid, 'infantry');
           return;
         }
         if (ev.kind === 'reveal') {
@@ -2901,7 +2936,7 @@
         }
         if (ev.kind === 'deploy') {
           if (ev.uid) {
-            var hidDep = !!ev.facedown && ev.owner !== viewer;
+            var hidDep = fxSideOf() !== viewer && (!!ev.facedown || /verdeckte/.test(ev.text || '') || fxHidden(ev.uid));
             // Verdeckte gegnerische Karten: neutraler Effekt ohne Einheitenklassen-Leak
             fxCall('playDeploy', ev.uid, hidDep ? 'infantry' : ((def && fxCall('targetClass', def)) || 'infantry'));
           }
@@ -2909,19 +2944,29 @@
         }
         if (ev.kind === 'support') {
           audioCall('playSfx', 'deploy-unterstuetzung', { prio: 2 });
-          if (ev.uid && !(ev.facedown && ev.owner !== viewer)) fxCall('playDeploy', ev.uid, 'infantry');
+          if (ev.uid && !(fxSideOf() !== viewer && (ev.facedown || /verdeckte/.test(ev.text || '') || fxHidden(ev.uid)))) fxCall('playDeploy', ev.uid, 'infantry');
           return;
         }
         if (ev.kind === 'equip') {
           if (ev.uid) {
-            var eqMine = ev.owner === viewer;
+            var eqMine = fxSideOf() === viewer;
             fxCall('playAbility', eqMine ? '#my-support' : '#enemy-support', ev.uid, { color: '#74eb96', accent: '#f5d27a' });
           }
           return;
         }
         if (ev.kind === 'instant') {
-          var instMine = ev.owner === viewer;
-          fxCall('playInstant', ev.targetUid || (instMine ? '#enemy-front' : '#my-front'), { color: '#ff9c38', accent: '#ffe28a' });
+          var instMine = fxSideOf() === viewer;
+          var instTarget = ev.targetUid && !fxHidden(ev.targetUid) ? ev.targetUid : null;
+          var instLoc = instTarget && engine.findInst ? engine.findInst(instTarget) : null;
+          var friendlyInstant = (instLoc && instLoc.player && instLoc.player.id === fxSideOf()) ||
+            (!instLoc && /\+\s*\d|zieht|heilt|Schutzengel|bleibt/i.test(String(ev.text || '')));
+          var ownFront = instMine ? '#my-front' : '#enemy-front';
+          var ownDoc = instMine ? '#my-doctrine' : '#enemy-doctrine';
+          if (friendlyInstant) {
+            fxCall('playAbility', ownDoc, instLoc ? instTarget : ownFront, { color: '#f4cc6c', accent: '#fff2be' });
+          } else {
+            fxCall('playInstant', instTarget || (instMine ? '#enemy-front' : '#my-front'), { color: '#ff9c38', accent: '#ffe28a' });
+          }
           return;
         }
         // deploy/equip/instant/attack kommen schon aus dem Action-Hook — hier nur Rest
@@ -4526,6 +4571,7 @@ document.querySelectorAll('#my-front .slot.empty, #my-support .slot.empty').forE
   window.dcEndScripted = function () {
     if (mode !== 'tutorial') return;
     clearMatchPresentation();
+    fxCall('unmount');
     engine = null; scripted = null; mode = 'hotseat'; matchSetup = null; endHandledKey = null; tableBound = false;
     window.dcTimerHold = true;
     document.body.classList.remove('dc-tutorial');

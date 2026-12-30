@@ -168,3 +168,71 @@ ok(inst._state().statuses.length === 0 && inst._state().particles === 0 && inst.
 inst.unmount();
 
 console.log('PASS combat_fx v0.756: API, 13 WebP-Assets, SW-Cache, Toggle, Kampf/Salve/Gegenschlag, 2,5D-Shake, kein Leak bei verdeckten Karten');
+
+
+// 8. Echte UI-Ereignisse: beide Seiten, verdeckte Karten, keine doppelte Zerstörung.
+{
+  const { setup } = require('./test_audio_actions.js');
+  const h = setup('on'); const { w, eng } = h;
+  const keysBefore = Object.keys(w.localStorage).sort().join(',');
+  const calls = [];
+  const stub = {
+    targetClass: fx.targetClass,
+    syncStatuses: () => {},
+    combatDeathHandled: () => false
+  };
+  for (const name of ['playCombatEvent','playDestroy','playDeploy','playAbility','playInstant','playDoctrine','clear','unmount']) {
+    stub[name] = (...args) => { calls.push({ name, args }); };
+  }
+  w.DCCombatFx = stub;
+  w.dcRender(); w.dcPresentNewEvents();
+  const cards = w.DC_CATALOG.cards;
+  const tank = cards.find(c => c.typ === 'Einheit' && fx.targetClass(c) === 'tank');
+  const flush = () => { w.dcPresentNewEvents(); };
+  const emit = (kind, def, text, extra) => eng._evt(kind, def, text, extra);
+  for (const side of [0, 1]) {
+    calls.length = 0;
+    const u = eng.instFromId(tank.id, side); u.facedown = false;
+    eng.player(side).front.C[0] = u;
+    emit('deploy', tank, 'stellt auf', { owner: side, uid: u.uid, facedown: false });
+    flush();
+    ok(calls.filter(c => c.name === 'playDeploy' && c.args[0] === u.uid && c.args[1] === 'tank').length === 1, 'Auslegen sichtbar für Seite ' + side);
+    calls.length = 0;
+    emit('combat-sfx', tank, '', { combat: { attacker: { uid: 'x' + side, tags: ['panzer'] }, target: { uid: u.uid, tags: ['panzer'] }, dmgT: 9, dmgA: 0, deadT: true, deadA: false } });
+    emit('destroy', tank, tank.name + ' ist zerstört.', { owner: side, uid: u.uid });
+    emit('destroy', tank, tank.name + ' ist zerstört.', { owner: side, uid: u.uid });
+    flush();
+    ok(calls.filter(c => c.name === 'playCombatEvent').length === 1, 'Kampf erreicht Grafik für Seite ' + side);
+    // Ein zweites, unabhängiges Zerstörungsereignis derselben Kennung wäre hier künstlich; nur die erste ist Kampf.
+    const destroyCalls = calls.filter(c => c.name === 'playDestroy');
+    ok(destroyCalls.length <= 1, 'Kampfzerstörung nicht doppelt für Seite ' + side);
+    calls.length = 0;
+    emit('destroy', tank, tank.name + ' ist zerstört.', { owner: side, uid: u.uid });
+    flush();
+    ok(calls.filter(c => c.name === 'playDestroy' && c.args[1] === 'tank').length === 1, 'Nicht-Kampf-Zerstörung zeigt Typ für Seite ' + side);
+    calls.length = 0;
+    emit('doctrine-fx', null, '', { owner: side });
+    emit('ability-fx', null, '', { owner: side, uid: u.uid, targetUid: u.uid });
+    emit('instant', { name: 'Luftschlag' }, 'greift an', { owner: side, targetUid: u.uid });
+    const last = eng.state.events[eng.state.events.length - 1];
+    ok(last.targetUid === u.uid, 'Soforteinsatz-Ziel wird im Ereignis gespeichert');
+    flush();
+    ok(calls.some(c => c.name === 'playDoctrine' && c.args[1] === (side === 0 ? '#my-front' : '#enemy-front')), 'Doktrin auf richtiger Seite ' + side);
+    ok(calls.some(c => c.name === 'playAbility' && c.args[1] === u.uid), 'Fähigkeit auf richtigem Ziel für Seite ' + side);
+    eng.player(side).front.C[0] = null;
+  }
+  calls.length = 0;
+  const hidden = eng.instFromId(tank.id, 1); hidden.facedown = true;
+  eng.player(1).front.L[0] = hidden;
+  eng._evt('deploy', tank, 'Gegner stellt eine verdeckte Einheit auf L1.', { owner: 1, uid: hidden.uid, facedown: true });
+  const recorded = eng.state.events[eng.state.events.length - 1];
+  ok(recorded.facedown === true, 'Verdeckt-Merkmal gespeichert');
+  emit('support', tank, 'Gegner legt eine verdeckte Karte in den Support.', { owner: 1, uid: hidden.uid, facedown: true });
+  flush();
+  ok(calls.length === 0 || calls.every(c => !(c.name === 'playDeploy' && c.args[1] === 'tank')), 'Verdecktes Auslegen verrät keine Klasse');
+  ok(!calls.some(c => c.name === 'playDeploy' && c.args[1] !== 'infantry'), 'Verdeckte Karte nur neutral');
+  ok(calls.filter(c => c.name === 'playDeploy').length <= 1, 'Verdeckter Support ohne eigenen Effekt');
+  ok(Object.keys(w.localStorage).sort().join(',') === keysBefore, 'Grafikeffekte legen keine localStorage-Schlüssel an');
+  h.dom.window.close();
+  console.log('PASS combat_fx v0.756 UI: beide Seiten, Auslegen, Zerstörung, Fähigkeiten, Doktrinen, verdeckte Karten');
+}

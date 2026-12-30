@@ -491,6 +491,7 @@
         pend.choices.forEach((c) => { if (c && hiddenNow[c.target]) { c.target = hiddenNow[c.target]; } });
       }
       (st.events || []).forEach((ev) => {
+        if (ev.targetUid && hiddenNow[ev.targetUid]) ev.targetUid = hiddenNow[ev.targetUid];
         const secret = (ev.uid && hiddenNow[ev.uid]) || (ev.kind === 'draw' && ev.owner === oppId)
           || (ev.actor === oppId && /verdeckt/i.test(ev.text || ''));
         if (!secret) return;
@@ -547,6 +548,11 @@
      * @param {object} [extra]
      * @returns {object} Das angehängte Ereignis
      */
+    _dokFx(pid, run) {
+      const r = run();
+      try { if (r && r.ok && !r.need) this._evt('doctrine-fx', null, '', { owner: pid }); } catch (eFx) { /* Darstellung optional */ }
+      return r;
+    }
     _evt(kind, def, text, extra) {
       if (this._cmTrack) this._cmTrack(kind, def);
       if (this.state && this.state._muteEvents) return;
@@ -565,6 +571,9 @@
         owner: extra && extra.owner,
         uid: extra && extra.uid
       });
+      // v0.756: reine Darstellungsdaten.
+      if (extra && extra.facedown != null) this.state.events[this.state.events.length - 1].facedown = !!extra.facedown;
+      if (extra && typeof extra.targetUid === 'string') this.state.events[this.state.events.length - 1].targetUid = extra.targetUid;
       // v0.754: Kampf-Klangdaten (nur Darstellung, keine Regelwirkung).
       if (extra && extra.combat) this.state.events[this.state.events.length - 1].combat = extra.combat;
       if (this.state.events.length > 80) this.state.events.splice(0, this.state.events.length - 80);
@@ -2046,15 +2055,15 @@
           case 'END_TURN': return this._actEnd(pid);
           case 'USE_ABILITY': {
             const rAb = this._actUseAbility(pid, a);
-            if (rAb && rAb.ok && !rAb.need) this._evt('ability-fx', null, '', { owner: pid, uid: a && a.uid, targetUid: a && a.targetUid });
+            if (rAb && rAb.ok && !rAb.need) this._evt('ability-fx', null, '', { owner: pid, uid: a && a.uid, targetUid: a && (a.targetUid || a.target) });
             return rAb;
           }
           case 'ACTIVATE_SUPPORT': {
             const rSp = this._actUseAbility(pid, a);
-            if (rSp && rSp.ok && !rSp.need) this._evt('ability-fx', null, '', { owner: pid, uid: a && a.uid, targetUid: a && a.targetUid });
+            if (rSp && rSp.ok && !rSp.need) this._evt('ability-fx', null, '', { owner: pid, uid: a && a.uid, targetUid: a && (a.targetUid || a.target) });
             return rSp;
           }
-          case 'SCHUTZWALL': return this._actSchutzwall(pid, a);
+          case 'SCHUTZWALL': return this._dokFx(pid, () => this._actSchutzwall(pid, a));
           case 'SAM_BLOCK': return this._resolveSam(pid, true);
           case 'SAM_PASS': return this._resolveSam(pid, false);
           case 'GEIST_PASS': return this._passGeist();
@@ -2067,8 +2076,8 @@
           case 'BRUMM_JAM': return this._brummJam(pid, a);
           case 'BRUMM_HIJACK': return this._brummHijack(pid, a);
           case 'DOK_SHIFT': return this._actDokShift(pid, a);
-          case 'HEAL_ARMORED': return this._actHealArmored(pid, a);
-          case 'UEBERSCHUSS': return this._actUeberschuss(pid, a);
+          case 'HEAL_ARMORED': return this._dokFx(pid, () => this._actHealArmored(pid, a));
+          case 'UEBERSCHUSS': return this._dokFx(pid, () => this._actUeberschuss(pid, a));
           case 'KW_MOVE': return this._actKwMove(pid, a); // Schlüsselwort Stellungswechsel
           case 'CONCEDE': return this._end(pid === 0 ? 1 : 0, 'Aufgabe');
           case 'PROPOSE_PEACE': // dieser Aktionstyp
@@ -4215,7 +4224,7 @@
      */
     _resolveEffects(p, inst, targetUid) { // Karteneffekte der Reihe nach
       const def = this.defOf(inst);
-      this._evt('instant', def, p.name + ' spielt ' + def.name + '.', { owner: p.id }); // Ereignis für die Rundenübersicht
+      this._evt('instant', def, p.name + ' spielt ' + def.name + '.', { owner: p.id, targetUid: typeof targetUid === 'string' ? targetUid : undefined }); // Ereignis für die Rundenübersicht
       const effects = def.effects && def.effects.length ? def.effects : this._inferEffects(def); // Effekt aus dem Fließtext raten
       effects.forEach((e) => this._applyEffect(p, inst, e, targetUid)); // einen Effect-Code ausführen
       // Soft-draw equipment: draw when a Soforteinsatz is played
