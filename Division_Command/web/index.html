@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Division Command 0.754 Alpha</title>
+  <title>Division Command 0.756 Alpha</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#12140f">
   <link rel="stylesheet" href="css/app.css?v=t265">
@@ -48,7 +48,7 @@
   <template id="match-tpl">
   <div id="app">
     <header class="topbar">
-      <h1>DIVISION COMMAND <span class="ver">0.754 α</span></h1>
+      <h1>DIVISION COMMAND <span class="ver">0.756 α</span></h1>
       <div class="hud-center">
         <div class="hud-scn"><span id="hud-scn">Gefecht</span><span class="nowplay" id="nowplay"></span></div>
         <div class="meta" id="turnmeta">Lobby</div>
@@ -156,6 +156,8 @@
           <label for="opt-sfx-ingame">Soundeffekte <output id="opt-sfx-ingame-value" for="opt-sfx-ingame">55%</output></label>
           <input id="opt-sfx-ingame" aria-label="Soundeffekt-Lautstärke" type="range" min="0" max="100" step="1" value="55">
       <h3>Grafik</h3>
+      <label for="opt-fx-ingame">Grafikeffekte
+        <select id="opt-fx-ingame" data-fx-mode><option value="on">An (Voll)</option><option value="reduced">Reduziert</option><option value="off">Aus</option></select></label>
       <label for="opt-table-view-ingame">Tischansicht
         <select id="opt-table-view-ingame" data-cam-view><option value="flat">Flach (klassisch)</option><option value="cam">2,5D (beweglich, Test)</option></select></label>
       <label>Kamera-Auto-Fokus <input id="opt-cam-auto-ingame" type="checkbox" data-cam-auto checked> (nur 2,5D)</label>
@@ -191,7 +193,7 @@
   <audio id="bgm" autoplay preload="auto" src="assets/audio/menue/Division%20Command%20(Remastered).wav"></audio>
   <audio id="bgm-battle" preload="auto"></audio>
   <div id="kick-veil"><p id="kick-msg">Viel Glück</p></div>
-  <div id="dc-version">Alpha 0.754</div>
+  <div id="dc-version">Alpha 0.756</div>
 
   <div id="title-root" class="boot-intro">
       <div class="title-world" id="title-world" aria-hidden="true">
@@ -204,7 +206,7 @@
       </div>
       <div class="title-brand">
         <img class="title-logo" src="assets/title-logo.png?v=6" alt="Division Command" width="1381" height="507">
-        <p class="sub ver-big" hidden>Alpha 0.754</p>
+        <p class="sub ver-big" hidden>Alpha 0.756</p>
       </div>
     <div class="title-panel" id="menu-panel">
       <div id="scr-boot" class="screen on splash">
@@ -304,7 +306,7 @@
 
       <div id="scr-library" class="screen">
         <h1 class="page-title">BIBLIOTHEK</h1>
-        <p class="tiny" id="lib-build">Stand 0.754</p>
+        <p class="tiny" id="lib-build">Stand 0.756</p>
         <p class="tiny lib-hint">Klick = große Ansicht · Doppelklick = eine Kopie ins Deck · im Deck: Doppelklick legt zurück. Kopien: Gold 1× · Silber 2× · Bronze 4× · 2 verschiedene Doktrinen.</p>
         <div class="lib-wrap">
           <div class="lib-main">
@@ -510,6 +512,8 @@
           <p class="tiny">Der Bot spielt Karte für Karte mit Denkpausen. Kannst du einen Soforteinsatz aus deiner AP-Reserve spielen, hält er an.</p>
         </div>
         <div id="opt-gfx" class="opt-pane" style="display:none">
+          <label for="opt-fx">Grafikeffekte
+            <select id="opt-fx" data-fx-mode><option value="on">An (Voll)</option><option value="reduced">Reduziert</option><option value="off">Aus</option></select></label>
           <label>Bewegung reduzieren <input id="opt-motion" type="checkbox"> kürzere Dialoge und Flüge</label>
           <label for="opt-table-view">Tischansicht
             <select id="opt-table-view" data-cam-view><option value="flat">Flach (klassisch)</option><option value="cam">2,5D (beweglich, Test)</option></select></label>
@@ -569,7 +573,7 @@
             </div>
 <button type="button" data-hilfe="stand">Entwicklungsstand</button>
             <div class="hilfe-sub" data-for="stand">
-              <button type="button" data-jump="version">Version 0.754</button>
+              <button type="button" data-jump="version">Version 0.756</button>
               <button type="button" data-jump="stand-engine">Regeln & Engine</button>
               <button type="button" data-jump="karten">Karten & Grafik</button>
               <button type="button" data-jump="stand-bot">Bot & Balance</button>
@@ -817,7 +821,9 @@
 
             <article class="hilfe-page dossier" id="hilfe-stand">
               <p class="tiny">Stand 12.&nbsp;November&nbsp;2026, nachgezählt im Code auf <code>main</code> nach t270 (Analyse t265, Kartenreparatur t267, Balance und Eindeutigkeit t268, einheitliche Schrift t270, Analyse t271). Alle Zahlen stammen aus Katalog, Tests und Messdateien im Repo.</p>
-              <h2 id="version">Version 0.754 Alpha</h2>
+              <h2 id="version">Version 0.756 Alpha</h2>
+<p>Gesetzte Version 0.756 (30.&nbsp;12.&nbsp;2026). Gegenüber 0.754: <b>Grafikeffekte und Kampfanimationen.</b> Neues Effekt-Overlay (<code>js/ui/combat-fx.js</code>) mit mehrschichtiger Canvas2D-Darstellung, Houdini-Flipbooks (CC0) und WebGL2-Bloom/Druckwellen: Waffenprojektile, Mündungsfeuer, Treffer/Abpraller, zerstörte Einheiten nach Typ, Aufmarschstaub, Support-/Fähigkeitsstrahlen, Soforteinsätze, Doktrin-Glanz sowie animierte Statuseffekte (Brand/Napalm, Nebel, Schutzschild, Stärkung, Niedergehalten) synchron zum Kampfton für beide Seiten. Abschaltbar oder reduziert unter <i>Optionen → Grafik → Grafikeffekte</i> (auch im Gefecht); respektiert „Bewegung reduzieren“. Spielregeln unverändert. Offline-Cache: <code>divcmd-alpha50h</code>.</p>
+<h3>Version 0.754 Alpha</h3>
 <p>Gesetzte Version 0.754 (29.&nbsp;12.&nbsp;2026). Gegenüber 0.752: <b>Antwortgeräusche der angegriffenen Einheit.</b> Abschuss und Einschlag sind getrennt: Der Abschuss richtet sich nach der Waffe des Angreifers (Gewehr, MG, Kanone, Artillerie mit Pfeifen, Luftangriff) und enthält keinen Einschlag mehr. Kurz nach dem Schuss antwortet die getroffene Einheit passend zum Ergebnis (Treffer ohne Zerstörung, Zerstörung, abgewehrt/abgeprallt ohne Schaden), zu ihrem Typ (Infanterie, Aufklärung, Fahrzeug, Panzer, Artillerie, Flugzeug) und zur Waffenklasse (Handfeuerwaffen/MG oder schwere Granate/Artillerie). Zerstörung klingt deutlich anders als ein Treffer; Elite-Einheiten nutzen ihren Grundtyp mit leisem Elite-Zusatz. Ein Gegenschlag auf den Angreifer erklingt ebenso. Das gilt für eigene und gegnerische Angriffe, auch für den Bot und im LAN. Spielregeln unverändert. Offline-Cache: <code>divcmd-alpha50g</code>.</p>
 <p>Gesetzte Version 0.746 (28.&nbsp;12.&nbsp;2026). Gegenüber 0.744: <b>In-Game-Report.</b> In der Befehlsspalte des Spieltisches gibt es den Knopf „Report“. Damit lässt sich jederzeit während der Partie ein Fehlerbericht mit Kategorie (Bug, Regel / Effekt, UI / Darstellung, Balance, Sonstiges) und Beschreibung anlegen. Zeitpunkt, Zug, Phase, Position im Zeitstrahl und der aktuelle Spielstand werden automatisch erfasst; im Protokoll erscheint eine Zeile „[REPORT #n · Kategorie]“. Beim Export über Playtest → „Logs exportieren“ enthält die Partie-Datei <code>logs/&lt;Partie&gt;.json</code> die Reports samt Spielstand und einen Zeitstrahl mit den Reports an ihrer Stelle; zusätzlich liegt je Partie mit Reports eine lesbare Auswertung <code>auswertung/&lt;Partie&gt;.md</code> im ZIP. Der Endbildschirm nennt die Zahl der enthaltenen Reports. Spielregeln unverändert. Offline-Cache: <code>divcmd-alpha50c</code>.</p>
 <p>Gesetzte Version 0.742 (28.&nbsp;12.&nbsp;2026). Gegenüber 0.740: <b>Spangen und Orden in der Offiziersakte.</b> Die Offiziersakte (Menü „Benutzer“) zeigt jetzt Auszeichnungen: 6 Spangen für einfachere, fortlaufende Leistungen (Ausbildung, Gefecht, Kommando, Front, Flanke, Doktrin) und 6 Orden für schwierige Errungenschaften (Siegpunkt-Kreuz, Generalstabs-Orden, Feldzug-Stern, Orden der Vereinten Front, Orden der Unerschütterlichkeit, Orden der Wende). Fortlaufende Auszeichnungen gibt es in Bronze, Silber und Gold; gesperrte erscheinen gedämpft mit Fortschritt bis zur nächsten Stufe. Ein Klick oder Enter öffnet die Detailansicht mit großer Darstellung, allen Stufen, Fortschritt und Verleihdatum. Neue Auszeichnungen werden am Ende eines Gefechts, Feldzugs oder Tutorials kurz gemeldet. Bereits vorhandene Tutorial- und Kampagnenstände werden rückwirkend gewertet. Die Grafiken sind eigene, detailreiche Ordensbilder im Stil des Elite-Ordens auf den Elitekarten, je Stufe in Bronze, Silber oder Gold. Gespeichert wird je Offizier in seiner Offiziersakte; „Spielstand zurücksetzen“ löscht sie mit. Spielregeln unverändert. Offline-Cache: <code>divcmd-alpha50a</code>.</p>
@@ -972,6 +978,7 @@
                   <tr><td>24.&nbsp;12.</td><td>t391 / Version 0.720: 14 Kartentausche in den Starterdecks (mehr Nebel und Leuchtmunition, eigene Mörser).</td></tr>
                   <tr><td>28.&nbsp;12.</td><td>Version 0.746: Deck-Auswahl zeigt die Starterdecks als Nation mit Doktrinen in Klammern, z.&nbsp;B. „Steinmark (Feuerplan, Normverband)“; eigene Decks behalten ihren Namen.</td></tr>
                   <tr><td>28.&nbsp;12.</td><td>Version 0.746: In-Game-Report – während der Partie jederzeit Fehlerberichte mit Zeitpunkt und Spielstand erfassen; sie stehen im Zeitstrahl und als Report-Block in der Auswertung der Partie.</td></tr>
+<tr><td>30.&nbsp;12.</td><td>Version 0.756: Grafikeffekte und Kampfanimationen (Canvas2D + CC0-Flipbooks + WebGL2-Bloom) synchron zum Kampfton, inklusive Statuseffekten und Grafik-Option (An/Reduziert/Aus).</td></tr>
 <tr><td>29.&nbsp;12.</td><td>Version 0.754: Antwortgeräusche der angegriffenen Einheit – Abschuss nach Waffe ohne eingebauten Einschlag, danach Treffer, Zerstörung oder Abprallen passend zu Zieltyp und Waffe; auch bei Gegenschlag und Bot-Angriffen.</td></tr>
                   <tr><td>28.&nbsp;12.</td><td>Version 0.742: Spangen und Orden in der Offiziersakte – 12 Auszeichnungen (6 Spangen, 6 Orden), teils in Bronze, Silber und Gold, mit Detailansicht und Meldung bei Verleihung.</td></tr>
                   <tr><td>27.&nbsp;12.</td><td>Version 0.740: eigene Illustrationen und Kartenvorderseiten für die 17 neutralen Niemandsland-Karten (Einheiten, Soforteinsätze und Unterstützungen mit Fronteffekten).</td></tr>
@@ -1145,6 +1152,7 @@
   <script src="js/ui/table-effects.js?v=alpha44a"></script>
   <script src="js/ui/table-stencil.js?v=sc4"></script>
   <script src="js/ui/table-camera.js?v=alpha44a"></script>
+  <script src="js/ui/combat-fx.js?v=0756"></script>
   <script src="js/ui/end-screen.js?v=alpha49a"></script>
   <script src="js/ui/app.js?v=alpha49a"></script>
   <script src="js/ui/reset.js?v=alpha49a"></script>
@@ -1167,7 +1175,7 @@
       });
     }
     (function () {
-      document.title = window.DC_BUILD_LABEL || 'Division Command 0.754 Alpha';
+      document.title = window.DC_BUILD_LABEL || 'Division Command 0.756 Alpha';
       var dcVer = document.getElementById('dc-version');
       if (dcVer) dcVer.textContent = 'Alpha ' + (window.DC_VERSION || '0.624');
       var bgm = document.getElementById('bgm');
@@ -1204,6 +1212,7 @@
           vol: document.getElementById('opt-vol').value,
           sfxVol: document.getElementById('opt-sfx').value,
           motion: document.getElementById('opt-motion') && document.getElementById('opt-motion').checked ? '1' : '0',
+          fx: (document.getElementById('opt-fx') && document.getElementById('opt-fx').value) || 'on',
           timerSec: document.getElementById('opt-timer') ? document.getElementById('opt-timer').value : '300',
           botStock: document.getElementById('bot-stock') && document.getElementById('bot-stock').checked ? '1' : '0',
           botCustom: collectBotCfg()
@@ -1213,6 +1222,7 @@
         localStorage.setItem('dc_vol', o.vol);
         localStorage.setItem('dc_sfx_vol', o.sfxVol);
         window.DC_REDUCE_MOTION = o.motion === '1';
+        if (typeof applyFxMode === 'function') applyFxMode(o.fx || 'on');
         if (document.getElementById('opt-timer') && o.timerSec) document.getElementById('opt-timer').value = o.timerSec;
       }
       function collectBotCfg(prefix) {
@@ -1281,6 +1291,7 @@
         document.getElementById('opt-vol').value = o.vol == null ? '55' : o.vol;
         if (document.getElementById('opt-motion')) document.getElementById('opt-motion').checked = o.motion === '1';
         window.DC_REDUCE_MOTION = o.motion === '1';
+        if (typeof applyFxMode === 'function') applyFxMode(o.fx || 'on');
         var custom = o.botCustom || (window.DCBot && DCBot.defaults) || { playChance: 75, instantChance: 30, delayMs: 350 };
         if (document.getElementById('bot-play')) paintBotSliders(custom, '');
         if (document.getElementById('ig-bot-play')) paintBotSliders(custom, 'ig-');
@@ -2103,6 +2114,9 @@
           saveSettings();
           closeIngameOpts();
         });
+        var fxMenu = document.getElementById('opt-fx');
+        var fxIg = document.getElementById('opt-fx-ingame');
+        if (fxIg && fxMenu) fxIg.value = fxMenu.value || 'on';
         var igm = document.getElementById('opt-music-ingame');
         var igv = document.getElementById('opt-vol-ingame');
         var music = document.getElementById('opt-music');
@@ -2161,6 +2175,30 @@
         document.getElementById('opt-timer').oninput = function () { paintTimerLabel(); saveSettings(); };
         paintTimerLabel();
       }
+      function applyFxMode(val) {
+        var m = (val === 'off' || val === 'reduced' || val === 'on') ? val : 'on';
+        document.querySelectorAll('select[data-fx-mode]').forEach(function (el) {
+          if (el.value !== m) el.value = m;
+        });
+        try { if (window.DCCombatFx && DCCombatFx.setMode) DCCombatFx.setMode(m); } catch (eFx) {}
+      }
+      document.addEventListener('change', function (ev) {
+        var t = ev.target;
+        if (!t || !t.matches || !t.matches('select[data-fx-mode]')) return;
+        applyFxMode(t.value);
+        saveSettings();
+      });
+      try {
+        var fxMq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (fxMq) {
+          var onFxMq = function () {
+            var sel = document.getElementById('opt-fx');
+            applyFxMode((sel && sel.value) || 'on');
+          };
+          if (fxMq.addEventListener) fxMq.addEventListener('change', onFxMq);
+          else if (fxMq.addListener) fxMq.addListener(onFxMq);
+        }
+      } catch (eMq) {}
       if (document.getElementById('opt-motion')) {
         document.getElementById('opt-motion').onchange = saveSettings;
       }

@@ -523,6 +523,7 @@
                 permanent: !!ap.permanent
               };
               this._log(deadOwner.name + ': Ablösung — nächste Einheit in ' + deadSec + ' kostet weniger.');
+              if (this._evt) this._evt('doctrine-fx', null, '', { owner: deadOwner.id });
             }
           }
           // ABNUTZUNG for killer
@@ -757,6 +758,7 @@
           p.flags.dokSectionAtk[best] = Number(sp.atk || 1);
           p.flags.dokSectionAtkUntil = this.state.turn;
           this._log(p.name + ': Schwerpunkt auf ' + best + '.');
+          if (this._evt) this._evt('doctrine-fx', null, '', { owner: p.id });
         }
       }
       // STURMANGRIFF: strongest infantry +ATK
@@ -810,6 +812,7 @@
           if (hPick) {
             this._heal(hPick.inst, Number(ep.heal || 1));
             this._log(p.name + ': Etappensicherung heilt ' + ((this.defOf(hPick.inst) || {}).name || 'eine Einheit') + '.');
+            if (this._evt) this._evt('doctrine-fx', null, '', { owner: p.id });
           }
         }
       }

@@ -1,8 +1,8 @@
 /**
- * Service Worker: legt das Offline-Cache (`divcmd-alpha50g`) für App-Shell
+ * Service Worker: legt das Offline-Cache (`divcmd-alpha50h`) für App-Shell
  * und Kern-Assets an. Bei geänderten Karten/Assets die Cache-Version erhöhen.
  */
-const CACHE = 'divcmd-alpha50g';
+const CACHE = 'divcmd-alpha50h';
 const ASSETS = [
   './',
   './index.html',
@@ -146,6 +146,20 @@ const ASSETS = [
   './js/ui/table-effects.js',
   './js/ui/table-stencil.js',
   './js/ui/table-camera.js',
+  './js/ui/combat-fx.js',
+  './assets/fx/fx_cloud01.webp',
+  './assets/fx/fx_crater_sheet.webp',
+  './assets/fx/fx_exp00.webp',
+  './assets/fx/fx_exp01.webp',
+  './assets/fx/fx_exp02.webp',
+  './assets/fx/fx_fireball.webp',
+  './assets/fx/fx_flame02.webp',
+  './assets/fx/fx_flame03.webp',
+  './assets/fx/fx_muzzle_sheet.webp',
+  './assets/fx/fx_plume01.webp',
+  './assets/fx/fx_shield_hex.webp',
+  './assets/fx/fx_wispy01.webp',
+  './assets/fx/fx_wispy02.webp',
   './js/ui/end-screen.js',
   './js/ui/app.js',
   './js/ui/audio-feedback.js',

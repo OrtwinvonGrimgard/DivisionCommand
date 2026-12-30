@@ -2044,8 +2044,16 @@
           case 'CONFIRM_TARGETS': return this._actConfirmTargets(pid, a);
           case 'REVEAL_UNIT': return this._actReveal(pid, a);
           case 'END_TURN': return this._actEnd(pid);
-          case 'USE_ABILITY': return this._actUseAbility(pid, a);
-          case 'ACTIVATE_SUPPORT': return this._actUseAbility(pid, a);
+          case 'USE_ABILITY': {
+            const rAb = this._actUseAbility(pid, a);
+            if (rAb && rAb.ok && !rAb.need) this._evt('ability-fx', null, '', { owner: pid, uid: a && a.uid, targetUid: a && a.targetUid });
+            return rAb;
+          }
+          case 'ACTIVATE_SUPPORT': {
+            const rSp = this._actUseAbility(pid, a);
+            if (rSp && rSp.ok && !rSp.need) this._evt('ability-fx', null, '', { owner: pid, uid: a && a.uid, targetUid: a && a.targetUid });
+            return rSp;
+          }
           case 'SCHUTZWALL': return this._actSchutzwall(pid, a);
           case 'SAM_BLOCK': return this._resolveSam(pid, true);
           case 'SAM_PASS': return this._resolveSam(pid, false);
@@ -2283,7 +2291,7 @@
           if (this._istStellung(def) || trap) found.facedown = true;
         }
         p.support[idx] = found;
-        this._evt('support', def, p.name + ' legt ' + (found.facedown ? 'eine verdeckte Karte' : def.name) + ' in den Support.'); // Ereignis für die Rundenübersicht
+        this._evt('support', def, p.name + ' legt ' + (found.facedown ? 'eine verdeckte Karte' : def.name) + ' in den Support.', { owner: p.id, uid: found.uid, facedown: !!found.facedown }); // Ereignis für die Rundenübersicht
         this._onEnter(found, 'support');
         if (this._tacOnSupport) this._tacOnSupport(found);
         this._applySatAura(p);
@@ -2373,7 +2381,7 @@
       pend.paid=(pend.paid || 0)+due;
       if (this._tacConsumeEntry) this._tacConsumeEntry(p,card,slot.section);
       const def = this.defOf(card);
-      this._evt('deploy', def, p.name + ' stellt ' + (card.facedown ? 'eine verdeckte Einheit' : def.name) + ' auf ' + slot.section + (slot.row + 1) + '.');
+      this._evt('deploy', def, p.name + ' stellt ' + (card.facedown ? 'eine verdeckte Einheit' : def.name) + ' auf ' + slot.section + (slot.row + 1) + '.', { owner: p.id, uid: card.uid, facedown: !!card.facedown });
       // Ereignis für die Rundenübersicht
       const continueMass = !!pend.mass;
       const continueGassen = !!pend.gassen;
@@ -3003,7 +3011,7 @@
           }
         });
         this._applySupportCondDef(p);
-        this._evt('equip', ed, p.name + ' rüstet ' + this.defOf(host.inst).name + ' mit ' + ed.name + ' aus.');
+        this._evt('equip', ed, p.name + ' rüstet ' + this.defOf(host.inst).name + ' mit ' + ed.name + ' aus.', { owner: p.id, uid: host.inst.uid });
         this.state.pending = null;
         return { ok: true };
       }
@@ -4207,7 +4215,7 @@
      */
     _resolveEffects(p, inst, targetUid) { // Karteneffekte der Reihe nach
       const def = this.defOf(inst);
-      this._evt('instant', def, p.name + ' spielt ' + def.name + '.'); // Ereignis für die Rundenübersicht
+      this._evt('instant', def, p.name + ' spielt ' + def.name + '.', { owner: p.id }); // Ereignis für die Rundenübersicht
       const effects = def.effects && def.effects.length ? def.effects : this._inferEffects(def); // Effekt aus dem Fließtext raten
       effects.forEach((e) => this._applyEffect(p, inst, e, targetUid)); // einen Effect-Code ausführen
       // Soft-draw equipment: draw when a Soforteinsatz is played
@@ -5057,7 +5065,7 @@
       card.facedown = false;
       if (card.flags) card.flags.trap = false;
       p.hand.push(card);
-      this._evt('instant', def, p.name + ' deckt ' + def.name + ' auf.');
+      this._evt('instant', def, p.name + ' deckt ' + def.name + ' auf.', { owner: p.id });
       const res = this._playInstant(p, card, undefined, false);
       if (res && res.ok === false) { // nicht auslösbar: Falle bleibt verdeckt liegen
         p.hand = p.hand.filter((c) => c.uid !== card.uid);
@@ -7775,6 +7783,7 @@
       p.flags = p.flags || {};
       p.flags.dokVerlegungUsed = this.state.turn;
       this._log(p.name + ' verlegt ' + this.defOf(loc.inst).name + ' → ' + dest.section + (dest.row + 1) + (shiftAp ? ' (' + shiftAp + ' AP)' : '') + '.');
+      this._evt('doctrine-fx', null, '', { owner: pid, uid: loc.inst.uid });
       return { ok: true };
     }
     /**

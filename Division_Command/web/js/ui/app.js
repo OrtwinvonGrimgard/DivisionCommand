@@ -433,7 +433,16 @@
       });
       var result = audio[method].apply(audio, args);
       if (result && typeof result.then === 'function') Promise.resolve(result).catch(function () {});
+      return result;
     } catch (audioError) { /* audio must never prevent rules, pending choices or render */ }
+  }
+  function fxCall(method) {
+    try {
+      var fx = window.DCCombatFx;
+      if (!fx || typeof fx[method] !== 'function') return;
+      var args = Array.prototype.slice.call(arguments, 1);
+      return fx[method].apply(fx, args);
+    } catch (fxError) { /* visual FX must never prevent rules, input, pending choices or render */ }
   }
   var matchSetup = null;
   var endHandledKey = null;
@@ -449,6 +458,7 @@
   function clearMatchPresentation() {
     if (window.DCEndScreen) DCEndScreen.reset();
     audioCall('stopSfx');
+    fxCall('clear');
     audioCall('stopTable');
     eventQueue = []; seenEvents = 0; seenEventN = 0; eventPlaying = false; eventFlying = false;
     armedPlay = null; placing = false; suppressHandClick = false;
@@ -474,6 +484,7 @@
     if (!ended) { try { if (window.DCPlayLogger && DCPlayLogger.abort) DCPlayLogger.abort('menue'); } catch (e) { if (typeof console !== 'undefined' && console.debug) console.debug('[dc] app.js: ignorierter Fehler', e); } }
     if (window.DCNet && DCNet.disconnect) DCNet.disconnect();
     clearMatchPresentation();
+    fxCall('unmount');
     engine = null; matchSetup = null; endHandledKey = null; tableBound = false;
     window.dcTimerHold = true;
     if (window.dcShowTitle) window.dcShowTitle();
@@ -509,6 +520,7 @@
         try { DCCampaignUI.matchEnded(st.winner === you, st); } catch (eRl) { console.warn('[roguelite]', eRl); }
       }
       audioCall('stopSfx');
+      fxCall('clear');
       var neutral = /bot.*bot|simulation|spectator/i.test((mode || '') + ' ' + (st.mode || '')) || st.botVsBot || mode === 'hotseat'; // t284: Hotseat ohne Sieg/Niederlage-Klang aus Sicht von Sitz 0
       if (!neutral && st.winner != null) audioCall('notifyGameEnd', st.winner === you);
       try {
@@ -2805,7 +2817,7 @@
 
   function isLiveEvent(ev) {
     if (!ev) return false;
-    if (ev.kind === 'reveal' || ev.kind === 'combat-sfx') return false;
+    if (ev.kind === 'reveal' || ev.kind === 'combat-sfx' || ev.kind === 'ability-fx' || ev.kind === 'doctrine-fx') return false;
     return true;
   }
   /** t291: Laufnummer (`ev.n`) des zuletzt gezeigten Engine-Ereignisses. */
@@ -2848,27 +2860,68 @@
         var def = null;
         if (ev.cardId && engine.byId) def = engine.byId[ev.cardId];
         if (!def && ev.name) def = { name: ev.name, tags: [], typ: '', image: ev.image };
-        // v0.754: Kampf aufgelöst -> Abschuss nach Waffe, danach Antwort der getroffenen Einheit.
+        var viewer = (typeof you === 'number') ? you : 0;
+        // v0.754/v0.756: Kampf aufgelöst -> Abschuss nach Waffe, danach Antwort der getroffenen Einheit (Audio + Grafik synchron).
         if (ev.kind === 'combat-sfx') {
-          if (ev.combat) audioCall('playCombat', ev.combat);
+          if (ev.combat) {
+            var cPlan = audioCall('playCombat', ev.combat);
+            fxCall('playCombatEvent', ev.combat, cPlan);
+          }
+          return;
+        }
+        if (ev.kind === 'ability-fx') {
+          var abMine = ev.owner === viewer;
+          fxCall('playAbility', ev.uid || (abMine ? '#my-support' : '#enemy-support'), ev.targetUid || (abMine ? '#my-front' : '#enemy-front'), { color: '#66d9ff', accent: '#f5d27a' });
+          return;
+        }
+        if (ev.kind === 'doctrine-fx') {
+          var docMine = ev.owner === viewer;
+          fxCall('playDoctrine', docMine ? '#my-doctrine' : '#enemy-doctrine', docMine ? '#my-front' : '#enemy-front', { color: '#f4cc6c' });
           return;
         }
         if (ev.kind === 'destroy' && ev.uid) {
           var handled = false;
           try { handled = !!(window.DCAudio && DCAudio.combatDeathHandled && DCAudio.combatDeathHandled(ev.uid)); } catch (eCd) { handled = false; }
+          var fxHandled = !!fxCall('combatDeathHandled', ev.uid);
+          if (!fxHandled) {
+            var dCls = (def && fxCall('targetClass', def)) || 'infantry';
+            fxCall('playDestroy', ev.uid, dCls);
+          }
           if (handled) return; // Zerstörung klang schon als Kampfantwort
         }
         // Mine / Minenfeld
         if (ev.name && /Minenfeld|Mine/i.test(ev.name)) {
           audioCall('playSfx', 'mine', { prio: 1, duck: 0.4, duckMs: 800 });
+          if (ev.uid) fxCall('playDestroy', ev.uid, 'infantry');
           return;
         }
         if (ev.kind === 'reveal') {
           audioCall('playSfx', 'reveal', { prio: 2 });
           return;
         }
+        if (ev.kind === 'deploy') {
+          if (ev.uid) {
+            var hidDep = !!ev.facedown && ev.owner !== viewer;
+            // Verdeckte gegnerische Karten: neutraler Effekt ohne Einheitenklassen-Leak
+            fxCall('playDeploy', ev.uid, hidDep ? 'infantry' : ((def && fxCall('targetClass', def)) || 'infantry'));
+          }
+          return;
+        }
         if (ev.kind === 'support') {
           audioCall('playSfx', 'deploy-unterstuetzung', { prio: 2 });
+          if (ev.uid && !(ev.facedown && ev.owner !== viewer)) fxCall('playDeploy', ev.uid, 'infantry');
+          return;
+        }
+        if (ev.kind === 'equip') {
+          if (ev.uid) {
+            var eqMine = ev.owner === viewer;
+            fxCall('playAbility', eqMine ? '#my-support' : '#enemy-support', ev.uid, { color: '#74eb96', accent: '#f5d27a' });
+          }
+          return;
+        }
+        if (ev.kind === 'instant') {
+          var instMine = ev.owner === viewer;
+          fxCall('playInstant', ev.targetUid || (instMine ? '#enemy-front' : '#my-front'), { color: '#ff9c38', accent: '#ffe28a' });
           return;
         }
         // deploy/equip/instant/attack kommen schon aus dem Action-Hook — hier nur Rest
@@ -4015,6 +4068,7 @@ document.querySelectorAll('#my-front .slot.empty, #my-support .slot.empty').forE
       tile.tabIndex = 0; tile.setAttribute('role', 'button');
     });
     if (window.DCCamera) { try { DCCamera.afterRender(engine); } catch (eCam) { if (typeof console !== 'undefined' && console.debug) console.debug('[dc] app.js: ignorierter Fehler', eCam); } } // auch ohne DOM-Änderung (Optionen/Baseline)
+    fxCall('syncStatuses', engine, you);
     if (!dirty) { guardPendingUi(); return; }
     $('#hand').querySelectorAll('.card').forEach(function (el) { // Handkarten
       bindHover(el, function () {

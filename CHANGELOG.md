@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 0.756 Alpha – 30.12.2026
+
+Grafikeffekte und Kampfanimationen am Gefechtstisch (Canvas2D + CC0-Flipbooks + WebGL2-Bloom).
+
+- **Kampf- & Zerstörungseffekte (`js/ui/combat-fx.js`):** Mündungsfeuer, Leuchtspuren, Kanonen-/Artilleriebahnen, Luftangriff-Überflug mit Bombenabwurf und Druckwelle, Abpraller und typgerechte Zerstörung (Infanterie, Fahrzeug, Panzer-Cook-off, Artillerie-Kettenreaktion, Flugzeugabsturz) synchron zum Kampfton (`combat-sfx`, inkl. Salven und Gegenschlag) für beide Seiten (Spieler, Bot, Tutorial-Gegner, LAN-Gast).
+- **Aufmarsch, Fähigkeiten, Soforteinsätze & Doktrinen:** Platzierungsstaub, Unterstützungs-/Ausrüstungsstrahlen, Soforteinsatz-Schlag und goldener Doktrin-Schimmer.
+- **Animierte Statuseffekte:** Brand/Napalm (ATK/DEF lesbar), Nebel, Schutzschild-Hexnetz, Stärkung (Buff) und Niedergehalten (Debuff) direkt aus dem echten Engine-Zustand nach jedem Render; verdeckte gegnerische Karten verraten keinerlei Status- oder Klasseninformationen.
+- **Ansichten & Barrierefreiheit:** Funktioniert in flacher Ansicht, 2,5D-Kamera (Kamerawackeln nur auf dem äußeren Viewport `#cam-viewport`, nicht auf `#cam-world`) und Mobil-Layout. Neue Option *Grafikeffekte* (An / Reduziert / Aus) in Haupt- und Spiel-Optionen, gespeichert in `dc_settings` (kein neuer `localStorage`-Schlüssel), respektiert `prefers-reduced-motion`.
+- **Leistung & Offline-Cache:** Partikel-/Rauch-/Decal-Obergrenzen, Pause bei inaktivem Tab, Aufräumen zwischen Partien; 13 WebP-Assets unter `assets/fx/` (mit Quellenhinweis `QUELLEN.md`), App-Shell-Cache in `sw.js` auf `divcmd-alpha50h` erhöht.
+- **Tests:** Neuer Test `tests/test_combat_fx_v0756.js`. Spielregeln und Balance unverändert.
+
 ## 0.754 Alpha – 29.12.2026
 
 Antwortgeräusche der angegriffenen Einheit: Abschuss und Einschlag getrennt.
