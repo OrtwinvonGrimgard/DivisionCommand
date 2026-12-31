@@ -1,8 +1,9 @@
 /**
- * Service Worker: legt das Offline-Cache (`divcmd-alpha50j`) für App-Shell
+ * Service Worker: legt das Offline-Cache (`divcmd-alpha50k`) für App-Shell
  * und Kern-Assets an. Bei geänderten Karten/Assets die Cache-Version erhöhen.
  */
-const CACHE = 'divcmd-alpha50j';
+const CACHE = 'divcmd-alpha50k';
+const TABLE3D_CACHE = 'divcmd-table3d-1';
 const ASSETS = [
   './',
   './index.html',
@@ -52,6 +53,7 @@ const ASSETS = [
   './css/table-camera.css',
   './css/table-3d.css',
   './js/vendor/three.module.min.js',
+  './js/ui/table-3d-props.js',
   './js/ui/table-3d-scene.js',
   './js/ui/table-3d.js',
   './css/officer-table.css',

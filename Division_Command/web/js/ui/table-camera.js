@@ -370,6 +370,11 @@
   function syncOptions() {
     document.querySelectorAll('[data-cam-view]').forEach(function (el) { el.value = prefs.mode; });
     document.querySelectorAll('[data-cam-auto]').forEach(function (el) { el.checked = !!prefs.autoFocus; });
+    try {
+      var st = JSON.parse(localStorage.getItem('dc_settings') || '{}') || {};
+      var tod = st.timeOfDay || 'day';
+      document.querySelectorAll('[data-tod-3d]').forEach(function (el) { el.value = tod; });
+    } catch (e) {}
   }
   function bindOptions() {
     document.querySelectorAll('[data-cam-view]').forEach(function (el) {
@@ -379,6 +384,19 @@
     document.querySelectorAll('[data-cam-auto]').forEach(function (el) {
       if (el._camBound) return; el._camBound = true;
       el.addEventListener('change', function () { setAutoFocus(el.checked); });
+    });
+    document.querySelectorAll('[data-tod-3d]').forEach(function (el) {
+      if (el._todBound) return; el._todBound = true;
+      el.addEventListener('change', function () {
+        var val = el.value || 'day';
+        try {
+          var o = JSON.parse(localStorage.getItem('dc_settings') || '{}') || {};
+          o.timeOfDay = val;
+          localStorage.setItem('dc_settings', JSON.stringify(o));
+        } catch (e) {}
+        document.querySelectorAll('[data-tod-3d]').forEach(function (other) { other.value = val; });
+        if (global.DCTable3D && global.DCTable3D.setTimeOfDay) global.DCTable3D.setTimeOfDay(val);
+      });
     });
     syncOptions();
   }

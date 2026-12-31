@@ -1948,6 +1948,7 @@
 
     function drawStatuses() {
       var in3d = !!(typeof document !== 'undefined' && document.body && document.body.classList && document.body.classList.contains('dc-3d'));
+      if (in3d) return;
       var sKeys = Object.keys(statuses);
       var tSec = elapsed * 0.001;
       for (var i = 0; i < sKeys.length; i++) {

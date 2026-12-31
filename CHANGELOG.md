@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 0.762 Alpha – 31.12.2026
+
+Das 3D-Schlachtfeld ersetzt den bisherigen Kartentisch in der Ansicht „3D-Gelände“.
+
+- **Gelände-Diorama:** Pro Slot gestaltetes Schlachtfeld mit modellierten Schützengräben und Kratern, einzelnen Mauerwerksblöcken und deterministischer Zerstörung. Einheitlicher Maßstab: 1 u = 18 m.
+- **Vegetation:** Prozedurale Bäume mit vollständig modellierten Ästen und Blättern, Hecken und Felder; Tag, Nacht oder wechselnde Tageszeit.
+- **Unterstützung und Lager:** Leere Unterstützungsplätze sind flache Holzrahmen mit freiem Inneren. Hinter und neben den Reihen stehen 7 Feldzelte und 5 offene, an Holzpflöcken abgespannte Planenunterstände. Stoffphysik für Wind und Druckwellen, fest verbundene Spannleinen, Qualitätsstufen.
+- **Kamera und Tests:** Neigung mindestens 36°, Mindestdistanz weiterhin 6,2. `tests/test_table_3d_occlusion.js` prüft Kartensichtbarkeit, ebene Kartenflächen und Stoffphysik; `tests/test_table_3d_v0760.js` bleibt in `npm test`. Spielregeln unverändert. Offline-Cache `divcmd-alpha50k`.
+
 ## 0.760 Alpha – 30.12.2026
 
 Echter 3D-Kartentisch (WebGL / Three.js) als dritte Tischansicht neben Flach und 2,5D.

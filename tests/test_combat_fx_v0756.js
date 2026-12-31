@@ -34,7 +34,7 @@ for (const f of EXPECTED_ASSETS) {
 ok(fs.existsSync(path.join(fxDir, 'QUELLEN.md')), 'QUELLEN.md vorhanden');
 
 const sw = fs.readFileSync(path.join(WEB, 'sw.js'), 'utf8');
-ok(/const CACHE = 'divcmd-alpha50j'/.test(sw), 'SW-Cache divcmd-alpha50j');
+ok(/const CACHE = 'divcmd-alpha50k'/.test(sw), 'SW-Cache divcmd-alpha50k');
 ok(sw.includes("'./js/ui/combat-fx.js'"), 'combat-fx.js im SW-Precache');
 for (const f of EXPECTED_ASSETS) {
   ok(sw.includes("'./assets/fx/" + f + "'"), 'Asset im SW-Precache: ' + f);

@@ -159,10 +159,10 @@ async function main() {
   const fxSrc = fs.readFileSync(path.join(WEB, 'js/ui/combat-fx.js'), 'utf8');
   const appSrc = fs.readFileSync(path.join(WEB, 'js/ui/app.js'), 'utf8');
 
-  ok(new RegExp('id="opt-table-view"[^>]*>[\\s\\S]*?<option value="3d">3D-Tisch</option>').test(html), 'Menü-Option 3D-Tisch vorhanden');
-  ok(new RegExp('id="opt-table-view-ingame"[^>]*>[\\s\\S]*?<option value="3d">3D-Tisch</option>').test(html), 'Ingame-Option 3D-Tisch vorhanden');
+  ok(new RegExp('id="opt-table-view"[^>]*>[\\s\\S]*?<option value="3d">3D-Gelände</option>').test(html), 'Menü-Option 3D-Tisch vorhanden');
+  ok(new RegExp('id="opt-table-view-ingame"[^>]*>[\\s\\S]*?<option value="3d">3D-Gelände</option>').test(html), 'Ingame-Option 3D-Tisch vorhanden');
   ok(html.includes('css/table-3d.css') && html.includes('js/ui/table-3d-scene.js') && html.includes('js/ui/table-3d.js'), '3D-Assets in index.html eingebunden');
-  ok(/const CACHE = 'divcmd-alpha50j'/.test(sw), 'SW-Cache divcmd-alpha50j');
+  ok(/const CACHE = 'divcmd-alpha50k'/.test(sw), 'SW-Cache divcmd-alpha50k');
   ['./css/table-3d.css', './js/vendor/three.module.min.js', './js/ui/table-3d-scene.js', './js/ui/table-3d.js'].forEach((a) => {
     ok(sw.includes("'" + a + "'"), 'SW-Asset ' + a);
   });
@@ -208,6 +208,7 @@ async function main() {
         fillRect() {}, strokeRect() {}, clearRect() {}, beginPath() {}, moveTo() {}, lineTo() {},
         bezierCurveTo() {}, arc() {}, ellipse() {}, closePath() {}, stroke() {}, fill() {},
         save() {}, restore() {}, setLineDash() {}, fillText() {}, drawImage() {},
+        createImageData(w, h) { return { width: w, height: h, data: new Uint8ClampedArray(w * h * 4) }; }, putImageData() {},
         createLinearGradient() { return { addColorStop() {} }; },
         createRadialGradient() { return { addColorStop() {} }; }
       } : null;
@@ -294,7 +295,7 @@ async function main() {
   /* 3. Kamera-Grenzen (yaw ±35°, pitch 26–74°, distance 6.2–16.5) */
   const clamped = T3D.math.clampOrbit({ yawDeg: 99, pitchDeg: 5, distance: 1, targetX: 99, targetZ: -99 });
   assert.strictEqual(clamped.yawDeg, 35);
-  assert.strictEqual(clamped.pitchDeg, 26);
+  assert.strictEqual(clamped.pitchDeg, 36);
   assert.strictEqual(clamped.distance, 6.2);
   checks++;
 
@@ -344,6 +345,49 @@ async function main() {
     const r = T3D.projectRef(ref);
     ok(r && r.width > 12 && r.height > 12, '3D-Projektion für ' + ref);
   });
+
+
+  /* 7b. Per-Slot Terrain: Determinismus, 54-Slot-Abdeckung, 2D-Merging & Fallback */
+  const SceneMod = sandbox.DCTable3DScene;
+  ok(!!SceneMod && typeof SceneMod.deriveTerrainFromSeed === 'function', 'DCTable3DScene.deriveTerrainFromSeed vorhanden');
+  const d1 = SceneMod.deriveTerrainFromSeed(1944, 'weide');
+  const d2 = SceneMod.deriveTerrainFromSeed(1944, 'weide');
+  const d3 = SceneMod.deriveTerrainFromSeed(1945, 'weide');
+  assert.deepStrictEqual(d1, d2, 'slotTerrain-Determinismus: gleicher Seed liefert exakt identisches Raster (LAN-identisch)');
+  assert.notDeepStrictEqual(d1.slotTerrain, d3.slotTerrain, 'Verschiedene Seeds liefern unterschiedliche Geländeraster');
+  let totalSlots = 0;
+  SceneMod.SLOT_ZONES.forEach((z) => {
+    const keys = Object.keys(d1.slotTerrain[z] || {});
+    assert.strictEqual(keys.length, 9, 'Zone ' + z + ' hat exakt 9 Slots');
+    totalSlots += keys.length;
+  });
+  assert.strictEqual(totalSlots, 54, 'Gesamtraster deckt alle 54 Kartenpositionen ab');
+  checks++;
+
+  // setTerrainConfig mit verschachtelten & flachen slotTerrain-Keys + 2D-Merging prüfen
+  const mergedCfg = T3D.setTerrainConfig({
+    seed: 1944,
+    baseBiome: 'weide',
+    slotTerrain: {
+      'enemy:front': { L0: 'stadt', L1: 'stadt' },
+      'enemy:nml':   { L0: 'stadt', L1: 'stadt' },
+      'my:nml':      { L0: 'stadt', L1: 'stadt' },
+      'my:support:4': 'wald'
+    }
+  });
+  ok(mergedCfg && mergedCfg.slotTerrain['enemy:front'].L0 === 'stadt' && mergedCfg.slotTerrain['my:support']['4'] === 'wald',
+    'setTerrainConfig übernimmt verschachtelte und flache slotTerrain-Keys');
+  const gridAna = SceneMod.analyzeSlotGrid(mergedCfg.slotTerrain, mergedCfg.baseBiome);
+  // (row 2, col 0) = enemy:nml:L0 muss nach links/rechts (L1) UND nach Norden (enemy:front:L0) & Süden (my:nml:L0) verschmelzen!
+  ok(gridAna.info[2][0].sameR && gridAna.info[2][0].sameN && gridAna.info[2][0].sameS && gridAna.info[2][0].compSize >= 6,
+    '2D-Merging erkennt Nachbarn links/rechts und vorn/hinten über Gräben hinweg');
+
+  // Backwards-kompatibles sectionTerrain-Fallback
+  const fbCfg = T3D.setTerrainConfig({ seed: 1944, sectionTerrain: ['wald', 'stadt', 'krater'] });
+  ok(fbCfg.slotTerrain['enemy:nml'].L0 === 'wald' && fbCfg.slotTerrain['my:nml'].C1 === 'stadt' && fbCfg.slotTerrain['enemy:nml'].R2 === 'krater',
+    'Backwards-kompatibles sectionTerrain-Fallback belegt alle NML-Slots korrekt');
+  assert.ok(!JSON.stringify(mergedCfg).includes('GEHEIMPANZER'), 'slotTerrain leakt keine verdeckten Kartendaten');
+  checks++;
 
   /* 8. Teardown gibt WebGL-Kontext sauber frei */
   CAM.setMode('flat');

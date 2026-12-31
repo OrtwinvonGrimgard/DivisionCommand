@@ -235,16 +235,16 @@ try {
     ok('B1 (erstes Laden nach dem Update, noch alter SW): Menümusik bereit nach ' + tB1.toFixed(1) + ' s');
     // Der alte SW streamt Titelvideo und Musik selbst; solange diese Seite offen ist, wartet der neue SW (installed).
     // Wie beim Nutzer: Spiel schließen und neu öffnen – dann übernimmt der neue SW.
-    for (let i = 0; i < 60; i++) { const s = await swState(p); if (s.waiting || s.keys.includes('divcmd-alpha50j') && !s.keys.includes('divcmd-alpha49b')) break; await sleep(1000); }
+    for (let i = 0; i < 60; i++) { const s = await swState(p); if (s.waiting || s.keys.includes('divcmd-alpha50k') && !s.keys.includes('divcmd-alpha49b')) break; await sleep(1000); }
     if (w.errors.length) fail('B1: Fehler ' + w.errors.slice(0, 3).join(' | '));
     // v0.736: Der alte SW (v0.692) leitet große .wav/.mp4 über den Proxy und hält diese Streams auch nach dem
     // Schließen der Seite noch offen (fetch/cache.put). Solange er dadurch läuft, bleibt der neue SW
-    // (divcmd-alpha50j) trotz skipWaiting() im Zustand "waiting: installed", und die nächste Seite hängt sich
+    // (divcmd-alpha50k) trotz skipWaiting() im Zustand "waiting: installed", und die nächste Seite hängt sich
     // wieder an den alten SW. Deshalb: Medien anhalten, Seite schließen, restliche Proxy-Streams aus B1 abwarten
     // bzw. abbrechen und erst B2 öffnen, wenn höchstens noch ein Service Worker läuft.
     // v0.736: Nur die Seite zu schließen genügt nicht zuverlässig: Der alte SW (v0.692) kann noch Arbeit offen haben
     // (z. B. ein nicht abgeschlossenes cache.put() großer .wav/.mp4 aus B1). Dann aktiviert Chromium den wartenden
-    // neuen SW (divcmd-alpha50j) trotz skipWaiting() nicht, und die nächste Seite hängt sich wieder an den alten SW.
+    // neuen SW (divcmd-alpha50k) trotz skipWaiting() nicht, und die nächste Seite hängt sich wieder an den alten SW.
     // Deshalb wie bei einem echten Neustart den ganzen Browser-Kontext schließen und mit demselben persistenten
     // Profil neu starten: Der alte SW wird dabei sauber beendet, Registrierung und Caches bleiben erhalten.
     await stopMedia(p);
@@ -256,11 +256,11 @@ try {
     w = watch(p);
     await p.goto(BASE + '/', { waitUntil: 'commit', timeout: 120000 });
     // Hat doch noch der alte SW die neue Seite übernommen, dessen Medienstreams anhalten und begrenzt auf die
-    // Aktivierung des neuen SW warten (divcmd-alpha50j aktiv, kein wartender SW, alte Caches entfernt).
+    // Aktivierung des neuen SW warten (divcmd-alpha50k aktiv, kein wartender SW, alte Caches entfernt).
     // Aktiviert der neue SW nie, läuft die Schleife aus und die strenge B2-Prüfung unten schlägt fehl.
     for (let i = 0; i < 45; i++) {
       const s = await swState(p).catch(() => null);
-      if (s && s.ctrl && !s.waiting && !s.installing && s.keys.includes('divcmd-alpha50j') && !s.keys.some((k) => k.startsWith('divcmd-alpha49b'))) break;
+      if (s && s.ctrl && !s.waiting && !s.installing && s.keys.includes('divcmd-alpha50k') && !s.keys.some((k) => k.startsWith('divcmd-alpha49b'))) break;
       if (s && s.keys.includes('divcmd-alpha49b')) await stopMedia(p);
       await sleep(1000);
     }
@@ -271,8 +271,8 @@ try {
     const tB2 = await bgmReady(p, 60);
     if (tB2 < 0 || tB2 > 10) fail('B2: Menümusik nach dem Update nicht innerhalb 10 s bereit (' + tB2 + ')'); else ok('B2: Menümusik nach dem Update bereit nach ' + tB2.toFixed(1) + ' s');
     const b = await swState(p);
-    const stale = b.keys.filter((k) => !['divcmd-alpha50j', 'divcmd-thumbs-4', 'divcmd-cards-4'].includes(k));
-    if (!b.ctrl || !b.keys.includes('divcmd-alpha50j') || stale.length) fail('B2: Caches nach dem Update ' + JSON.stringify(b)); else ok('B2 (Spiel neu geöffnet): neuer SW aktiv, alte Caches gelöscht ' + JSON.stringify(b.keys));
+    const stale = b.keys.filter((k) => !['divcmd-alpha50k', 'divcmd-thumbs-4', 'divcmd-cards-4'].includes(k));
+    if (!b.ctrl || !b.keys.includes('divcmd-alpha50k') || stale.length) fail('B2: Caches nach dem Update ' + JSON.stringify(b)); else ok('B2 (Spiel neu geöffnet): neuer SW aktiv, alte Caches gelöscht ' + JSON.stringify(b.keys));
     await tour(p, 'B2', process.env.DC_MEDIA_LIB !== '0');
     await music(p, 'B2');
     const viaSw = w.media.filter((m) => m.startsWith('SW '));
@@ -291,7 +291,7 @@ try {
   const tC1 = await bgmReady(p, 60);
   if (tC1 < 0) fail('C1: Menümusik lädt nicht (' + tC1 + ')'); else ok('C1: Menümusik bereit nach ' + tC1.toFixed(1) + ' s');
   await tour(p, 'C1', false);
-  for (let i = 0; i < 30; i++) { const s = await swState(p); if (s.ctrl && s.keys.includes('divcmd-alpha50j')) break; await sleep(1000); }
+  for (let i = 0; i < 30; i++) { const s = await swState(p); if (s.ctrl && s.keys.includes('divcmd-alpha50k')) break; await sleep(1000); }
   await p.reload({ waitUntil: 'commit', timeout: 120000 });
   const tC2 = await bgmReady(p, 60);
   if (tC2 < 0 || tC2 > 10) fail('C2: Menümusik mit SW nicht innerhalb 10 s bereit (' + tC2 + ')'); else ok('C2: Menümusik mit SW bereit nach ' + tC2.toFixed(1) + ' s');

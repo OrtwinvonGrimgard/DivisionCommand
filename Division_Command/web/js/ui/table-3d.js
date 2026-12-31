@@ -9,20 +9,20 @@
   var LIMITS = {
     minYawDeg: -35,
     maxYawDeg: 35,
-    minPitchDeg: 26,
+    minPitchDeg: 36,
     maxPitchDeg: 74,
     minDistance: 6.2,
-    maxDistance: 16.5,
+    maxDistance: 19.8,
     minTargetX: -3.2,
     maxTargetX: 3.2,
     minTargetZ: -2.2,
-    maxTargetZ: 2.6
+    maxTargetZ: 3.2
   };
 
   var DEFAULT_CAM = {
     yawDeg: 0,
-    pitchDeg: 35,
-    distance: 14.8,
+    pitchDeg: 48,
+    distance: 16.5,
     targetX: 0,
     targetZ: -0.20
   };
@@ -36,14 +36,14 @@
     handH: 1.38,
     supportX0: -4.8,
     supportStep: 1.20,
-    enemySupportZ: -3.95,
-    enemyFrontZ: -2.20,
-    enemyNmlZ: -0.80,
-    myNmlZ: 0.20,
-    myFrontZ: 1.55,
-    mySupportZ: 3.18,
-    handZ: 4.72,
-    handY: 0.78,
+    enemySupportZ: -4.28,
+    enemyFrontZ: -2.55,
+    enemyNmlZ: -1.14,
+    myNmlZ: 0.54,
+    myFrontZ: 1.92,
+    mySupportZ: 3.48,
+    handZ: 5.18,
+    handY: 0.90,
     sectionX: { L: -3.65, C: 0, R: 3.65 },
     sectionSlotStep: 1.06,
     sectionHalfW: 1.62,
@@ -133,11 +133,55 @@
     return threePromise;
   }
 
+
+  /* ---------- Three.js Addons Lazy-Loader (nur im 3D-Modus) ---------- */
+  var addonsPromise = null;
+  function resolveAddonUrl(rel) {
+    try {
+      if (typeof document !== 'undefined' && document.baseURI) {
+        return new URL('js/vendor/three-addons/' + rel, document.baseURI).href;
+      }
+    } catch (e) {}
+    return './js/vendor/three-addons/' + rel;
+  }
+  function loadAddons() {
+    if (addonsPromise) return addonsPromise;
+    var list = [
+      ['GLTFLoader', 'loaders/GLTFLoader.js'],
+      ['RGBELoader', 'loaders/RGBELoader.js'],
+      ['EffectComposer', 'postprocessing/EffectComposer.js'],
+      ['RenderPass', 'postprocessing/RenderPass.js'],
+      ['SSAOPass', 'postprocessing/SSAOPass.js'],
+      ['UnrealBloomPass', 'postprocessing/UnrealBloomPass.js'],
+      ['ShaderPass', 'postprocessing/ShaderPass.js'],
+      ['OutputPass', 'postprocessing/OutputPass.js']
+    ];
+    addonsPromise = Promise.all(list.map(function (pair) {
+      return import(resolveAddonUrl(pair[1])).then(function (m) {
+        return [pair[0], m[pair[0]] || m.default || null];
+      }).catch(function () { return [pair[0], null]; });
+    })).then(function (entries) {
+      var out = {};
+      entries.forEach(function (e) { if (e[1]) out[e[0]] = e[1]; });
+      return out;
+    });
+    return addonsPromise;
+  }
+
   /* ---------- Zustand ---------- */
   var active = false;
   var mounting = false;
   var softwareMode = false;
   var mobileMode = false;
+  var qualityTier = 'high';
+  var addonsCache = {};
+  var composer = null;
+  var cinemaPass = null;
+  var loaderEl = null;
+  var assetsReady = false;
+  var fpsSamples = [];
+  var lastFps = 0;
+  var contactShadowTex = null;
   var THREE = null;
   var viewportEl = null;
   var canvasEl = null;
@@ -438,24 +482,108 @@
     interactables = [];
   }
 
+  function getContactShadowTexture() {
+    if (contactShadowTex || !THREE || typeof document === 'undefined') return contactShadowTex;
+    var c = document.createElement('canvas');
+    c.width = 64; c.height = 96;
+    var ctx = c.getContext('2d');
+    if (!ctx) return null;
+    var g = ctx.createRadialGradient(32, 48, 8, 32, 48, 34);
+    g.addColorStop(0, 'rgba(6, 3, 1, 0.68)');
+    g.addColorStop(0.62, 'rgba(8, 4, 2, 0.36)');
+    g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 64, 96);
+    contactShadowTex = new THREE.CanvasTexture(c);
+    return contactShadowTex;
+  }
+
+  function hashJitter(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return ((h >>> 0) % 1000) / 1000 - 0.5;
+  }
+
+  function groundY(x, z) {
+    return (envHandle && envHandle.getHeightAt) ? envHandle.getHeightAt(x, z) : 0;
+  }
+  function resolveTimeOfDay(pref, seed) {
+    if (pref === 'night') return 'night';
+    if (pref === 'auto') return ((Number(seed) || 1944) % 2 === 1) ? 'night' : 'day';
+    return 'day';
+  }
+  function readTimeOfDayPref() {
+    try {
+      var o = JSON.parse(localStorage.getItem('dc_settings') || '{}') || {};
+      return o.timeOfDay || 'day';
+    } catch (e) { return 'day'; }
+  }
+  function setTerrainConfig(cfg) {
+    if (envHandle && envHandle.setTerrainConfig) {
+      var res = envHandle.setTerrainConfig(cfg);
+      if (active) syncBoard();
+      return res;
+    }
+    return null;
+  }
+  function getTerrainConfig() {
+    return (envHandle && envHandle.getTerrainConfig) ? envHandle.getTerrainConfig() : null;
+  }
+  function setTimeOfDay(mode) {
+    var resolved = resolveTimeOfDay(mode, (getTerrainConfig() && getTerrainConfig().seed) || 1944);
+    if (envHandle && envHandle.setTimeOfDay) return envHandle.setTimeOfDay(resolved);
+    return resolved;
+  }
+  function getTimeOfDay() {
+    return (envHandle && envHandle.getTimeOfDay) ? envHandle.getTimeOfDay() : 'day';
+  }
+
   function createCardMesh(key, info, geo, pos, rot, domEl, meta) {
     var topTex = getCardTexture(info);
     var botTex = getBackTexture();
-    var edgeColor = info.picked ? 0xffcf5c : (info.targetable ? 0xff6b4a : 0x3b2d20);
-    var edgeMat = new THREE.MeshStandardMaterial({ color: edgeColor, roughness: 0.65, metalness: info.picked ? 0.5 : 0.1 });
-    var topMat = new THREE.MeshStandardMaterial({ map: topTex || null, color: 0xffffff, emissive: 0xffffff, emissiveMap: topTex || null, emissiveIntensity: 0.72, roughness: 0.52, metalness: 0.05 });
-    var botMat = new THREE.MeshStandardMaterial({ map: botTex || null, color: 0xffffff, roughness: 0.6, metalness: 0.05 });
+    var isPicked = !!info.picked;
+    var isTarget = !!info.targetable;
+    var edgeColor = isPicked ? 0xf5c85b : (isTarget ? 0xe85d3f : 0x352518);
+    var edgeEmissive = isPicked ? 0xd99b26 : (isTarget ? 0xb8351e : 0x000000);
+    var edgeMat = new THREE.MeshStandardMaterial({
+      color: edgeColor,
+      emissive: edgeEmissive,
+      emissiveIntensity: (isPicked || isTarget) ? 0.85 : 0.0,
+      roughness: (isPicked || isTarget) ? 0.28 : 0.62,
+      metalness: (isPicked || isTarget) ? 0.78 : 0.14
+    });
+    var topMat = new THREE.MeshStandardMaterial({
+      map: topTex || null,
+      color: 0xffffff,
+      emissive: 0xffffff,
+      emissiveMap: topTex || null,
+      emissiveIntensity: 0.42,
+      roughness: 0.64,
+      metalness: 0.06,
+      envMapIntensity: 0.45
+    });
+    var botMat = new THREE.MeshStandardMaterial({ map: botTex || null, color: 0xffffff, roughness: 0.66, metalness: 0.06 });
     /* BoxGeometry faces: +x, -x, +y (top), -y (bottom), +z, -z */
     var mesh = new THREE.Mesh(geo, [edgeMat, edgeMat, topMat, botMat, edgeMat, edgeMat]);
     mesh.position.set(pos.x, pos.y, pos.z);
-    mesh.rotation.set(rot.x || 0, rot.y || 0, rot.z || 0);
-    /* Einheiten auf dem Brett leicht zur Kamera aufrichten und etwas groesser,
-       damit Vorderseite (Bild, Name, ATK/DEF) in der Uebersicht lesbar bleibt. */
-    var boardKind = meta && (meta.kind === 'card' || meta.kind === 'support');
+    var boardKind = meta && (meta.kind === 'card' || meta.kind === 'support' || meta.kind === 'nml' || meta.kind === 'doctrine');
+    var jYaw = (meta && (meta.kind === 'card' || meta.kind === 'support')) ? hashJitter(key) * 0.022 : 0;
+    mesh.rotation.set(rot.x || 0, (rot.y || 0) + jYaw, rot.z || 0);
+    /* Alle Brettkarten liegen exakt plan & sauber auf ihrem ebenen Pad (kein Clipping, kein Z-Fighting) */
     if (boardKind) {
-      mesh.rotation.x = (rot.x || 0) + 0.46;
-      mesh.scale.set(1.16, 1, 1.16);
-      mesh.position.y = pos.y + 0.16;
+      mesh.rotation.x = 0;
+      mesh.rotation.z = 0;
+      mesh.scale.set(1.0, 1.0, 1.0);
+      var csTex = getContactShadowTexture();
+      if (csTex && sharedSlotGeo) {
+        var csMat = new THREE.MeshBasicMaterial({ map: csTex, transparent: true, opacity: 0.65, depthWrite: false });
+        var csMesh = new THREE.Mesh(sharedSlotGeo, csMat);
+        csMesh.rotation.x = -Math.PI * 0.5;
+        csMesh.rotation.z = -jYaw;
+        csMesh.scale.set(meta.kind === 'nml' ? 0.78 : 1.04, meta.kind === 'nml' ? 0.56 : 1.04, 1);
+        csMesh.position.set(pos.x + 0.02, groundY(pos.x, pos.z) + 0.014, pos.z + 0.02);
+        boardGroup.add(csMesh);
+      }
     }
     mesh.castShadow = !softwareMode;
     mesh.receiveShadow = !softwareMode;
@@ -497,38 +625,35 @@
     var ctx = c.getContext('2d');
     if (!ctx) return null;
     ctx.clearRect(0, 0, 128, 176);
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
-    ctx.lineWidth = 3.2;
-    var m = 8, L = 22;
-    // Dezente Bleistift-/Tusche-Eckwinkel
-    [[m, m, 1, 1], [128 - m, m, -1, 1], [m, 176 - m, 1, -1], [128 - m, 176 - m, -1, -1]].forEach(function (k) {
-      ctx.beginPath();
-      ctx.moveTo(k[0] + k[2] * L, k[1]);
-      ctx.lineTo(k[0], k[1]);
-      ctx.lineTo(k[0], k[1] + k[3] * L);
-      ctx.stroke();
-    });
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.32)';
-    ctx.lineWidth = 1.4;
-    ctx.setLineDash([6, 6]);
-    ctx.strokeRect(m + 2, m + 2, 128 - 2 * m - 4, 176 - 2 * m - 4);
+    // Sanfter goldener Stellungs-Glow (nur bei Hover/Drop/Ziel aktiv, sonst komplett unsichtbar)
+    var g = ctx.createRadialGradient(64, 88, 22, 64, 88, 86);
+    g.addColorStop(0.0, 'rgba(255, 228, 140, 0.14)');
+    g.addColorStop(0.72, 'rgba(255, 212, 102, 0.28)');
+    g.addColorStop(1.0, 'rgba(255, 198, 72, 0.0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(4, 4, 120, 168);
+    ctx.strokeStyle = 'rgba(255, 232, 148, 0.96)';
+    ctx.lineWidth = 4.2;
+    ctx.shadowColor = 'rgba(255, 200, 72, 0.95)';
+    ctx.shadowBlur = 10;
+    ctx.strokeRect(8, 8, 112, 160);
     slotInkTex = new THREE.CanvasTexture(c);
     return slotInkTex;
   }
 
   function createEmptySlotMesh(pos, domEl, meta) {
-    var highlight = domEl && (domEl.classList.contains('drop-ok') || domEl.classList.contains('valid-target') || domEl.classList.contains('targetable'));
+    var highlight = domEl && (domEl.classList.contains('drop-ok') || domEl.classList.contains('valid-target') || domEl.classList.contains('targetable') || domEl.classList.contains('hover'));
     var inkTex = getSlotInkTexture();
     var mat = new THREE.MeshBasicMaterial({
-      color: highlight ? 0xffcf5c : 0x3b2412,
+      color: 0xf7cf66,
       map: inkTex || null,
       transparent: true,
-      opacity: highlight ? 0.88 : 0.42,
+      opacity: highlight ? 0.88 : 0.0,
       depthWrite: false
     });
     var mesh = new THREE.Mesh(sharedSlotGeo, mat);
     mesh.rotation.x = -Math.PI * 0.5;
-    mesh.position.set(pos.x, 0.044, pos.z);
+    mesh.position.set(pos.x, groundY(pos.x, pos.z) + 0.020, pos.z);
     mesh.userData = {
       key: 'slot:' + meta.side + ':' + (meta.section || 'sup') + ':' + meta.row,
       kind: 'slot',
@@ -550,7 +675,7 @@
     var edgeMat = new THREE.MeshStandardMaterial({ color: 0xb59c72, roughness: 0.8 });
     var topMat = new THREE.MeshStandardMaterial({ map: getBackTexture(), roughness: 0.58 });
     var mesh = new THREE.Mesh(geo, [edgeMat, edgeMat, topMat, edgeMat, edgeMat, edgeMat]);
-    mesh.position.set(pos.x, 0.036 + height * 0.5, pos.z);
+    mesh.position.set(pos.x, groundY(pos.x, pos.z) + 0.022 + height * 0.5, pos.z);
     mesh.castShadow = !softwareMode;
     mesh.userData = {
       key: key,
@@ -570,6 +695,7 @@
     clearBoardMeshes();
 
     /* 1. Support / Stellung (Gegner & Spieler) */
+    var occupiedSupportSlots = [];
     [
       { id: 'enemy-support', mine: false, side: 'enemy', z: LAYOUT.enemySupportZ },
       { id: 'my-support', mine: true, side: 'my', z: LAYOUT.mySupportZ }
@@ -583,11 +709,12 @@
         var x = LAYOUT.supportX0 + i * LAYOUT.supportStep;
         if (el.classList.contains('filled') && el.getAttribute('data-uid')) {
           var info = readCardDomInfo(el, cfg.mine, 'support');
+          occupiedSupportSlots.push({ x: x, z: cfg.z });
           createCardMesh(
             'uid:' + info.uid,
             info,
             sharedCardGeo,
-            { x: x, y: 0.055, z: cfg.z },
+            { x: x, y: groundY(x, cfg.z) + 0.040 + LAYOUT.cardThick * 0.5, z: cfg.z },
             { x: 0, y: 0, z: 0 },
             el,
             { kind: 'card', side: cfg.side, section: 'support', row: i }
@@ -597,6 +724,8 @@
         }
       }
     });
+
+    if (envHandle && envHandle.syncOccupiedSupportSlots) envHandle.syncOccupiedSupportSlots(occupiedSupportSlots);
 
     /* 2. Frontabschnitte (L / C / R, Gegner & Spieler) */
     [
@@ -625,7 +754,7 @@
             'uid:' + info.uid,
             info,
             sharedCardGeo,
-            { x: x, y: 0.058 + subRow * 0.02, z: z },
+            { x: x, y: groundY(x, z) + 0.040 + LAYOUT.cardThick * 0.5 + subRow * 0.018, z: z },
             { x: 0, y: 0, z: 0 },
             el,
             { kind: 'card', side: cfg.side, section: sec, row: row }
@@ -637,6 +766,7 @@
     });
 
     /* 3. Niemandsland (Token / Minen / Hindernisse / Luft) */
+    var occupiedNml = [];
     [
       { id: 'enemy-nml', mine: false, side: 'enemy', z: LAYOUT.enemyNmlZ },
       { id: 'my-nml', mine: true, side: 'my', z: LAYOUT.myNmlZ }
@@ -651,17 +781,20 @@
         if (!LAYOUT.sectionX.hasOwnProperty(sec)) sec = 'C';
         var x = LAYOUT.sectionX[sec] + ((row % 3) - 1) * 0.92;
         var info = readCardDomInfo(el, cfg.mine, 'nml');
+        occupiedNml.push({ x: x, z: cfg.z });
         createCardMesh(
           'uid:' + info.uid,
           info,
           sharedNmlGeo,
-          { x: x, y: 0.056, z: cfg.z },
+          { x: x, y: groundY(x, cfg.z) + 0.040 + LAYOUT.cardThick * 0.7, z: cfg.z },
           { x: 0, y: 0, z: 0 },
           el,
           { kind: 'nml', side: cfg.side, section: sec, row: row }
         );
       }
     });
+
+    if (envHandle && envHandle.syncOccupiedNmlPads) envHandle.syncOccupiedNmlPads(occupiedNml);
 
     /* 4. Decks & Friedhöfe */
     var piles = [
@@ -692,8 +825,8 @@
           'doc:' + cfg.side + ':' + (info.uid || i),
           info,
           sharedCardGeo,
-          { x: LAYOUT.doctrineX, y: 0.08, z: cfg.zs[i] },
-          { x: 0.16, y: 0, z: 0 },
+          { x: LAYOUT.doctrineX, y: groundY(LAYOUT.doctrineX, cfg.zs[i]) + 0.040 + LAYOUT.cardThick * 0.5, z: cfg.zs[i] },
+          { x: 0, y: 0, z: 0 },
           el,
           { kind: 'doctrine', side: cfg.side, section: 'doctrine', row: i }
         );
@@ -1081,6 +1214,8 @@
     var dpr = (softwareMode || mobileMode) ? 1 : Math.min(global.devicePixelRatio || 1, 2);
     renderer.setPixelRatio(dpr);
     renderer.setSize(w, h, false);
+    if (composer) composer.setSize(w, h);
+    if (cinemaPass && cinemaPass.uniforms && cinemaPass.uniforms.uResolution) cinemaPass.uniforms.uResolution.value.set(w, h);
   }
 
   function resetView() {
@@ -1114,6 +1249,155 @@
     camera.lookAt(pos.targetX, pos.targetY, pos.targetZ);
   }
 
+  /* ---------- Post-Processing Pipeline (EffectComposer: SSAO, Bloom, Grade/Vignette/Grain/DoF) ---------- */
+  function disposeComposer() {
+    if (composer && composer.dispose) { try { composer.dispose(); } catch (e) {} }
+    composer = null;
+    cinemaPass = null;
+  }
+
+  function setupComposer(w, h) {
+    disposeComposer();
+    if (!renderer || !scene || !camera || !THREE) return;
+    if (qualityTier === 'low' || !addonsCache.EffectComposer || !addonsCache.RenderPass || !addonsCache.OutputPass) {
+      return;
+    }
+    try {
+      var comp = new addonsCache.EffectComposer(renderer);
+      comp.setSize(w, h);
+      comp.addPass(new addonsCache.RenderPass(scene, camera));
+
+      if (qualityTier === 'high' && addonsCache.SSAOPass) {
+        var ssao = new addonsCache.SSAOPass(scene, camera, w, h);
+        ssao.kernelRadius = 0.42;
+        ssao.minDistance = 0.002;
+        ssao.maxDistance = 0.055;
+        var origSsaoRender = ssao.render.bind(ssao);
+        ssao.render = function (r, wb, rb, dt, ma) {
+          if (envHandle && envHandle.setAuxVisible) envHandle.setAuxVisible(false);
+          try { origSsaoRender(r, wb, rb, dt, ma); } finally {
+            if (envHandle && envHandle.setAuxVisible) envHandle.setAuxVisible(true);
+          }
+        };
+        comp.addPass(ssao);
+      }
+
+      if (addonsCache.UnrealBloomPass) {
+        var bloom = new addonsCache.UnrealBloomPass(
+          new THREE.Vector2(w, h),
+          qualityTier === 'high' ? 0.24 : 0.20,
+          0.42,
+          0.88
+        );
+        comp.addPass(bloom);
+      }
+
+      if (addonsCache.ShaderPass) {
+        var CinemaShader = {
+          uniforms: {
+            tDiffuse: { value: null },
+            uTime: { value: 0 },
+            uResolution: { value: new THREE.Vector2(w, h) },
+            uDof: { value: qualityTier === 'high' ? 1.0 : 0.0 },
+            uGrain: { value: qualityTier === 'high' ? 0.022 : 0.012 }
+          },
+          vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+          fragmentShader: [
+            'uniform sampler2D tDiffuse; uniform float uTime; uniform vec2 uResolution; uniform float uDof; uniform float uGrain;',
+            'varying vec2 vUv;',
+            'float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }',
+            'void main() {',
+            '  vec4 base = texture2D(tDiffuse, vUv);',
+            '  vec3 col = base.rgb;',
+            '  if (uDof > 0.5) {',
+            '    float blurAmt = smoothstep(0.32, 0.52, abs(vUv.y - 0.52)) * 1.4;',
+            '    if (blurAmt > 0.05) {',
+            '      vec2 px = blurAmt / uResolution;',
+            '      vec3 b = (texture2D(tDiffuse, vUv + vec2(px.x, 0.0)).rgb + texture2D(tDiffuse, vUv - vec2(px.x, 0.0)).rgb + texture2D(tDiffuse, vUv + vec2(0.0, px.y)).rgb + texture2D(tDiffuse, vUv - vec2(0.0, px.y)).rgb) * 0.25;',
+            '      col = mix(col, b, 0.35);',
+            '    }',
+            '  }',
+            '  // Subtiles Film-Grading: kühle Schatten, warme Lichter',
+            '  float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));',
+            '  vec3 coolShadow = vec3(0.94, 0.98, 1.08);',
+            '  vec3 warmHi = vec3(1.05, 1.00, 0.94);',
+            '  col *= mix(coolShadow, warmHi, smoothstep(0.08, 0.65, lum));',
+            '  // Dezente Vignette',
+            '  float dist = length((vUv - vec2(0.5, 0.48)) * vec2(1.15, 1.0));',
+            '  col *= mix(1.0, smoothstep(1.28, 0.46, dist * 0.72 + 0.12), 0.26);',
+            '  // Subtiles Filmkorn',
+            '  float g = (hash(vUv * uResolution + fract(uTime) * 31.7) - 0.5) * uGrain;',
+            '  col = max(vec3(0.0), col + g);',
+            '  gl_FragColor = vec4(col, base.a);',
+            '}'
+          ].join('\n')
+        };
+        cinemaPass = new addonsCache.ShaderPass(CinemaShader);
+        comp.addPass(cinemaPass);
+      }
+
+      comp.addPass(new addonsCache.OutputPass());
+      composer = comp;
+    } catch (e) {
+      disposeComposer();
+    }
+  }
+
+  function setQuality(tier) {
+    if (tier !== 'high' && tier !== 'medium' && tier !== 'low') return qualityTier;
+    qualityTier = tier;
+    if (viewportEl) viewportEl.setAttribute('data-quality', qualityTier);
+    if (envHandle && envHandle.setQuality) envHandle.setQuality(qualityTier);
+    if (renderer && viewportEl) {
+      var w = Math.max(320, viewportEl.clientWidth || 1280);
+      var h = Math.max(240, viewportEl.clientHeight || 720);
+      var dprCap = qualityTier === 'high' ? 2 : (qualityTier === 'medium' ? 1.5 : 1);
+      renderer.setPixelRatio(Math.min(global.devicePixelRatio || 1, dprCap));
+      renderer.setSize(w, h, false);
+      setupComposer(w, h);
+    }
+    return qualityTier;
+  }
+
+  function getQuality() { return qualityTier; }
+  function getStats() {
+    return {
+      active: active,
+      quality: qualityTier,
+      software: softwareMode,
+      mobile: mobileMode,
+      assetsReady: assetsReady,
+      fps: Math.round(lastFps * 10) / 10,
+      composerActive: !!composer
+    };
+  }
+
+  function resolveRefWorldPos(refOrPos) {
+    if (!refOrPos) return { x: 0, y: 0.25, z: 0 };
+    if (typeof refOrPos === 'object' && typeof refOrPos.x === 'number') return refOrPos;
+    var s = String(refOrPos);
+    if (cardMeshes['uid:' + s]) {
+      var p = cardMeshes['uid:' + s].mesh.position;
+      return { x: p.x, y: p.y + 0.15, z: p.z };
+    }
+    var m = s.match(/^sec:(enemy|my):(L|C|R)$/i) || s.match(/^(enemy|my):(L|C|R)$/i);
+    if (m) {
+      var key = m[1].toLowerCase() + ':' + m[2].toUpperCase();
+      var b = sectionBounds[key];
+      if (b) return { x: b.cx, y: 0.25, z: b.cz };
+    }
+    if (s.indexOf('enemy') >= 0 && sectionBounds['enemy:support']) return { x: 0, y: 0.25, z: sectionBounds['enemy:support'].cz };
+    if (s.indexOf('my') >= 0 && sectionBounds['my:support']) return { x: 0, y: 0.25, z: sectionBounds['my:support'].cz };
+    return { x: 0, y: 0.25, z: 0 };
+  }
+
+  function spawnFx3D(kind, refOrPos, opts) {
+    if (!active || !envHandle || !envHandle.spawnFx3D) return false;
+    var pos = resolveRefWorldPos(refOrPos);
+    envHandle.spawnFx3D(kind, pos, opts);
+    return true;
+  }
+
   function loop(ts) {
     rafId = 0;
     if (!active || pausedHidden || !renderer || !scene || !camera) return;
@@ -1135,29 +1419,40 @@
     camCurrent.targetZ += (camTarget.targetZ - camCurrent.targetZ) * lerpK;
     applyCamera();
 
-    /* Karten-Hover sanft anheben & zur Kamera neigen */
+    /* Karten-Hover sanft anheben (unhovered: 100% plan auf Pad, hovered: sauber über dem Boden) */
     var keys = Object.keys(cardMeshes);
     for (var i = 0; i < keys.length; i++) {
       var k = keys[i];
       var cm = cardMeshes[k];
       var isHov = (k === hoveredKey);
-      var targetLift = isHov ? (cm.kind === 'hand' ? 0.48 : 0.34) : 0;
+      var targetLift = isHov ? (cm.kind === 'hand' ? 0.46 : 0.26) : 0;
       cm.curLift += (targetLift - cm.curLift) * lerpK;
-      cm.mesh.position.y = cm.basePos.y + ((cm.kind === 'card' || cm.kind === 'support') ? 0.16 : 0) + cm.curLift;
-      var sc = 1 + (cm.curLift > 0.01 ? (cm.kind === 'hand' ? 0.16 : 0.10) * (cm.curLift / (cm.kind === 'hand' ? 0.48 : 0.34)) : 0);
-      var baseSc = (cm.kind === 'card' || cm.kind === 'support') ? 1.16 : 1;
-      cm.mesh.scale.set(sc * baseSc, 1, sc * baseSc);
+      cm.mesh.position.y = cm.basePos.y + cm.curLift;
+      var liftFrac = targetLift > 0 ? Math.min(1, cm.curLift / targetLift) : (cm.curLift / 0.26);
+      var sc = 1 + (cm.curLift > 0.005 ? (cm.kind === 'hand' ? 0.14 : 0.08) * Math.min(1, liftFrac) : 0);
+      cm.mesh.scale.set(sc, 1, sc);
       if (cm.kind !== 'hand') {
-        var tilt = (cm.kind === 'card' || cm.kind === 'support') ? 0.46 : 0;
-        cm.mesh.rotation.x = cm.baseRot.x + tilt + (cm.curLift / 0.34) * 0.28;
+        cm.mesh.rotation.x = cm.baseRot.x + Math.min(1, cm.curLift / 0.26) * 0.18;
       }
     }
 
+    var instFps = dt > 0.0001 ? (1 / dt) : 60;
+    fpsSamples.push(instFps);
+    if (fpsSamples.length > 30) fpsSamples.shift();
+    var fpsSum = 0;
+    for (var fi = 0; fi < fpsSamples.length; fi++) fpsSum += fpsSamples[fi];
+    lastFps = fpsSum / fpsSamples.length;
+
+    var elapsedSec = (ts - startMs) / 1000;
     if (envHandle && envHandle.update) {
-      envHandle.update((ts - startMs) / 1000, rm);
+      envHandle.update(elapsedSec, rm, camera);
+    }
+    if (cinemaPass && cinemaPass.uniforms && cinemaPass.uniforms.uTime) {
+      cinemaPass.uniforms.uTime.value = elapsedSec;
     }
 
-    renderer.render(scene, camera);
+    if (composer) composer.render();
+    else renderer.render(scene, camera);
     rafId = requestAnimationFrame(loop);
   }
 
@@ -1182,8 +1477,9 @@
     mobileMode = isMobileViewport();
     mounting = true;
 
-    return loadThree().then(function (T) {
-      THREE = T;
+    return Promise.all([loadThree(), loadAddons()]).then(function (pair) {
+      THREE = pair[0];
+      addonsCache = pair[1] || {};
       mounting = false;
       var mainNow = document.querySelector('#app .table-main') || document.querySelector('.table-main');
       if (!mainNow) return { ok: false, reason: 'no-table' };
@@ -1209,6 +1505,19 @@
       hoverPillEl.hidden = true;
       viewportEl.appendChild(hoverPillEl);
 
+      loaderEl = document.createElement('div');
+      loaderEl.id = 'table3d-loader';
+      loaderEl.className = 'table3d-loader';
+      loaderEl.innerHTML =
+        '<div class="table3d-loader-box">' +
+        '<div class="table3d-loader-title">3D-Gefechtsstand wird geladen …</div>' +
+        '<div class="table3d-loader-bar"><div class="table3d-loader-fill" style="width:12%"></div></div>' +
+        '</div>';
+      viewportEl.appendChild(loaderEl);
+      assetsReady = false;
+      qualityTier = softwareMode ? 'low' : (mobileMode ? 'medium' : 'high');
+      viewportEl.setAttribute('data-quality', qualityTier);
+
       mainNow.insertBefore(viewportEl, mainNow.firstChild);
       document.body.classList.add('dc-3d');
 
@@ -1225,13 +1534,16 @@
         return { ok: false, fallback: 'cam', reason: 'renderer-failed' };
       }
 
+      if (THREE.SRGBColorSpace && renderer.outputColorSpace !== undefined) {
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+      }
       if (THREE.ACESFilmicToneMapping != null) {
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 0.96;
+        renderer.toneMappingExposure = 1.12;
       }
-      if (!softwareMode && !mobileMode && renderer.shadowMap) {
+      if (!softwareMode && renderer.shadowMap) {
         renderer.shadowMap.enabled = true;
-        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        if (THREE.PCFSoftShadowMap != null) renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       }
 
       scene = new THREE.Scene();
@@ -1247,13 +1559,37 @@
       sharedNmlGeo = new THREE.BoxGeometry(LAYOUT.cardW * 0.72, LAYOUT.cardThick * 1.4, LAYOUT.cardW * 0.72);
 
       initSectionBounds();
+      function hideLoader() {
+        assetsReady = true;
+        if (loaderEl) {
+          loaderEl.classList.add('is-done');
+          setTimeout(function () { if (loaderEl && loaderEl.parentNode) loaderEl.parentNode.removeChild(loaderEl); loaderEl = null; }, 350);
+        }
+      }
       if (global.DCTable3DScene && global.DCTable3DScene.buildEnvironment) {
         envHandle = global.DCTable3DScene.buildEnvironment(THREE, scene, {
-          software: softwareMode || mobileMode,
-          shadows: !softwareMode && !mobileMode,
-          assetBase: 'assets/'
+          layout: LAYOUT,
+          software: softwareMode,
+          quality: qualityTier,
+          renderer: renderer,
+          addons: addonsCache,
+          assetBase: 'assets/',
+          timeOfDay: resolveTimeOfDay(readTimeOfDayPref(), 1944),
+          onProgress: function (done, total) {
+            if (loaderEl) {
+              var fill = loaderEl.querySelector('.table3d-loader-fill');
+              if (fill) fill.style.width = Math.min(100, Math.round(12 + (done / Math.max(1, total)) * 88)) + '%';
+            }
+          },
+          onReady: hideLoader
         });
+      } else {
+        hideLoader();
       }
+      setTimeout(function () { if (!assetsReady) hideLoader(); }, 6000);
+      var initW = Math.max(320, viewportEl.clientWidth || 1280);
+      var initH = Math.max(240, viewportEl.clientHeight || 720);
+      setupComposer(initW, initH);
 
       active = true;
       resetView();
@@ -1317,6 +1653,11 @@
     backTex = null;
     if (slotInkTex && slotInkTex.dispose) { try { slotInkTex.dispose(); } catch (e) {} }
     slotInkTex = null;
+    if (contactShadowTex && contactShadowTex.dispose) { try { contactShadowTex.dispose(); } catch (e) {} }
+    contactShadowTex = null;
+    disposeComposer();
+    loaderEl = null;
+    assetsReady = false;
 
     if (envHandle && envHandle.dispose) {
       try { envHandle.dispose(); } catch (e) {}
@@ -1358,6 +1699,23 @@
     syncBoard: syncBoard,
     afterRender: afterRender,
     resetView: resetView,
+    setQuality: setQuality,
+    getQuality: getQuality,
+    getStats: getStats,
+    getScene: function () { return scene; },
+    addTerrainCrater: function (wx, wz, radius, hitSeed) { return (envHandle && envHandle.addTerrainCrater) ? envHandle.addTerrainCrater(wx, wz, radius, hitSeed) : null; },
+    applyDestructionHit: function (wx, wz, radius, hitSeed, opts) { return (envHandle && envHandle.applyDestructionHit) ? envHandle.applyDestructionHit(wx, wz, radius, hitSeed, opts) : null; },
+    getSupportClothDebug: function () { return (envHandle && envHandle.getSupportClothDebug) ? envHandle.getSupportClothDebug() : []; },
+    stepSupportClothFrames: function (n) { return (envHandle && envHandle.stepSupportClothFrames) ? envHandle.stepSupportClothFrames(n) : 0; },
+    setSupportWind: function (level) { return (envHandle && envHandle.setSupportWind) ? envHandle.setSupportWind(level) : null; },
+    getVegetationStats: function () { return (envHandle && envHandle.getVegetationStats) ? envHandle.getVegetationStats() : null; },
+    getDestructionState: function () { return (envHandle && envHandle.getDestructionState) ? envHandle.getDestructionState() : null; },
+    getScaleInfo: function () { return (envHandle && envHandle.getScaleInfo) ? envHandle.getScaleInfo() : null; },
+    spawnFx3D: spawnFx3D,
+    setTerrainConfig: setTerrainConfig,
+    getTerrainConfig: getTerrainConfig,
+    setTimeOfDay: setTimeOfDay,
+    getTimeOfDay: getTimeOfDay,
     resize: resize,
     isActive: function () { return active; },
     isSoftware: function () { return softwareMode; },
@@ -1366,6 +1724,126 @@
     getCardMesh: function (uid) { return cardMeshes['uid:' + uid] ? cardMeshes['uid:' + uid].mesh : null; },
     getCameraState: function () { return clampOrbit(camTarget); },
     setCameraState: function (o) { camTarget = clampOrbit(o); camCurrent = clampOrbit(o); applyCamera(); },
+    verifyCardClearance: function (poses) {
+      if (!active || !THREE || !camera || !scene) return { ok: false, reason: 'inactive' };
+      var savedTarget = clampOrbit(camTarget);
+      var savedCurrent = clampOrbit(camCurrent);
+      var poseList = Array.isArray(poses) && poses.length ? poses : [
+        { yawDeg: 0, pitchDeg: 48, distance: 16.5, targetX: 0, targetZ: -0.20 },
+        { yawDeg: -35, pitchDeg: 36, distance: 16.5, targetX: 0, targetZ: -0.20 },
+        { yawDeg: 35, pitchDeg: 36, distance: 16.5, targetX: 0, targetZ: -0.20 },
+        { yawDeg: 0, pitchDeg: 36, distance: 19.8, targetX: 0, targetZ: -0.20 },
+        { yawDeg: -35, pitchDeg: 74, distance: 8.5, targetX: 0, targetZ: -0.20 },
+        { yawDeg: 35, pitchDeg: 74, distance: 8.5, targetX: 0, targetZ: -0.20 }
+      ];
+
+      // Sammle alle Karten & Stapel, plus alle potenziellen Occluder aus der Welt (Terrain, Props, Bäume, Häuser, Sandsäcke)
+      var cards = [];
+      Object.keys(cardMeshes).forEach(function (k) { cards.push(cardMeshes[k]); });
+      var allRaycastTargets = [];
+      scene.traverse(function (obj) {
+        if (!obj || !obj.isMesh) return;
+        for (var anc = obj; anc; anc = anc.parent) { if (!anc.visible) return; }
+        // Transparente Kontakt-Schatten, Slot-Marken & Partikel ignorieren (keine Occluder)
+        if (obj.material && obj.material.transparent && obj.material.depthWrite === false) return;
+        allRaycastTargets.push(obj);
+      });
+
+      var ray = new THREE.Raycaster();
+      var violations = [];
+      var padViolations = [];
+      var checkedRays = 0;
+
+      // 1. Pad-Höhen- & Terrain-Vertex-Check für alle Brettkarten
+      var terrainMesh = (envHandle && envHandle.getTerrainMesh) ? envHandle.getTerrainMesh() : null;
+      var tPos = terrainMesh && terrainMesh.geometry && terrainMesh.geometry.attributes && terrainMesh.geometry.attributes.position;
+
+      cards.forEach(function (cm) {
+        if (cm.kind === 'hand') return;
+        var p = cm.mesh.position;
+        var padY = groundY(p.x, p.z);
+        var halfT = (cm.kind === 'nml' ? LAYOUT.cardThick * 0.7 : LAYOUT.cardThick * 0.5);
+        var cardBottom = p.y - halfT;
+        if (cardBottom < padY + 0.020 || cardBottom > padY + 0.095) {
+          padViolations.push({ key: cm.mesh.userData.key, reason: 'pad-height-mismatch', cardBottom: cardBottom, padY: padY });
+        }
+        if (Math.abs(cm.mesh.rotation.x) > 0.01 || Math.abs(cm.mesh.rotation.z) > 0.01) {
+          padViolations.push({ key: cm.mesh.userData.key, reason: 'card-tilted', rx: cm.mesh.rotation.x, rz: cm.mesh.rotation.z });
+        }
+        if (tPos) {
+          var hw = (cm.kind === 'nml' ? LAYOUT.cardW * 0.36 : LAYOUT.cardW * 0.48);
+          var hd = (cm.kind === 'nml' ? LAYOUT.cardW * 0.36 : LAYOUT.cardH * 0.48);
+          for (var vi = 0; vi < tPos.count; vi++) {
+            var vx = tPos.getX(vi), vz = tPos.getZ(vi), vy = tPos.getY(vi);
+            if (Math.abs(vx - p.x) <= hw && Math.abs(vz - p.z) <= hd) {
+              if (vy > padY + 0.008) {
+                padViolations.push({ key: cm.mesh.userData.key, reason: 'terrain-vertex-above-pad', vy: vy, padY: padY, vx: vx, vz: vz });
+                break;
+              }
+            }
+          }
+        }
+      });
+
+      // 2. Multi-Pose-Raycast-Okklusionscheck (alle 4 Ecken + Zentrum jeder Karte)
+      poseList.forEach(function (pose, pIdx) {
+        camCurrent = clampOrbit(pose);
+        camTarget = clampOrbit(pose);
+        applyCamera();
+        camera.updateMatrixWorld(true);
+        scene.updateMatrixWorld(true);
+
+        cards.forEach(function (cm) {
+          var m = cm.mesh;
+          var hw = (cm.kind === 'hand' ? LAYOUT.handW * 0.42 : (cm.kind === 'nml' ? LAYOUT.cardW * 0.30 : LAYOUT.cardW * 0.42));
+          var hd = (cm.kind === 'hand' ? LAYOUT.handH * 0.42 : (cm.kind === 'nml' ? LAYOUT.cardW * 0.30 : LAYOUT.cardH * 0.42));
+          var topY = (cm.kind === 'nml' ? LAYOUT.cardThick * 0.7 : LAYOUT.cardThick * 0.5) + 0.002;
+          var pts = [
+            new THREE.Vector3(0, topY, 0),
+            new THREE.Vector3(-hw, topY, -hd),
+            new THREE.Vector3( hw, topY, -hd),
+            new THREE.Vector3(-hw, topY,  hd),
+            new THREE.Vector3( hw, topY,  hd)
+          ];
+          pts.forEach(function (lp, ptIdx) {
+            var wp = lp.clone().applyMatrix4(m.matrixWorld);
+            var dir = wp.clone().sub(camera.position);
+            var dist = dir.length();
+            if (dist < 0.05) return;
+            dir.divideScalar(dist);
+            ray.set(camera.position, dir);
+            ray.far = dist + 0.5;
+            var hits = ray.intersectObjects(allRaycastTargets, false);
+            checkedRays++;
+            if (!hits.length || hits[0].object !== m) {
+              var firstObj = hits.length ? hits[0].object : null;
+              // Handkarten (Vordergrund-HUD) sind kein Gelände-/Bewuchs-Occluder!
+              if (firstObj && firstObj.userData && firstObj.userData.kind === 'hand') return;
+              violations.push({
+                poseIdx: pIdx,
+                pose: pose,
+                cardKey: m.userData.key,
+                pointIdx: ptIdx,
+                hitDist: hits.length ? hits[0].distance : null,
+                cardDist: dist,
+                occluder: firstObj ? ((firstObj.name || (firstObj.userData && firstObj.userData.key) || firstObj.type) + '@' + firstObj.position.x.toFixed(2) + ',' + firstObj.position.y.toFixed(2) + ',' + firstObj.position.z.toFixed(2) + ':' + (firstObj.geometry ? firstObj.geometry.type : '')) : 'none'
+              });
+            }
+          });
+        });
+      });
+
+      camTarget = savedTarget;
+      camCurrent = savedCurrent;
+      applyCamera();
+      return {
+        ok: violations.length === 0 && padViolations.length === 0,
+        cardCount: cards.length,
+        checkedRays: checkedRays,
+        violations: violations,
+        padViolations: padViolations
+      };
+    },
     detectWebGL: detectWebGL,
     _setWebGLDetector: function (fn) { customWebGLDetector = fn || null; },
     math: {
