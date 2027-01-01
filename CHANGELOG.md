@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 0.763 Alpha – 01.01.2027
+
+Scharfe Karten und Ambiente in der 3D-Ansicht „3D-Gelände“.
+
+- **Scharfe Karten:** Die Karten in der 3D-Ansicht sind die echten 2D-Karten, perspektivisch über der Szene auf dem Gelände; aus der Nähe so scharf wie in der 2D-Ansicht. Gelände und Objekte verdecken sie per `clip-path`. Auswählen per Klick und Ausspielen per Ziehen funktionieren; die unsichtbare 2D-Leiste fängt keine Klicks mehr ab.
+- **Schnellere Verdeckungsprüfung:** Die Prüfung, ob eine Karte verdeckt ist, braucht pro Bild etwa 4 ms statt etwa 540 ms.
+- **Ruhigeres Gelände:** Weniger Flimmern, einheitlichere Farben von Boden, Laub und Gebäuden; Bäume und Gras behalten aus der Nähe ihre Details.
+- **Ambiente:** Neues Modul `js/ui/table-3d-ambience.js` mit vereinzelten Granateinschlägen rund um das Spielfeld (nie auf dem Spielfeld, eigener Zufallsgenerator) sowie Laternen, Lichtkegeln am Boden und Leuchtkugeln bei Nacht. Die Lichtkegel folgen dem Gelände und werden nicht mehr abgeschnitten.
+- **Farbpalette und Look:** Abgestimmte Oliv- und Erdtöne, Farbkorrektur mit Tonwertkurve, Split-Toning und Vignette; die Nacht ist kühl blaugrün mit warmen Lichtern. Die Karten bleiben vom Shader unberührt.
+- **Tests:** Neuer Test `tests/test_table_3d_ambience.js`. Spielregeln unverändert. Offline-Cache `divcmd-alpha50l`.
+
 ## 0.762 Alpha – 31.12.2026
 
 Das 3D-Schlachtfeld ersetzt den bisherigen Kartentisch in der Ansicht „3D-Gelände“.

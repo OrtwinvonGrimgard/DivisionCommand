@@ -110,10 +110,21 @@
       if (mapTex) opts.map = mapTex;
       if (normTex) {
         opts.normalMap = normTex;
-        opts.normalScale = new THREE.Vector2(0.85, 0.85);
+        opts.normalScale = new THREE.Vector2(0.55, 0.55);
       }
       if (roughTex) opts.roughnessMap = roughTex;
       var m = new THREE.MeshStandardMaterial(opts);
+      m.onBeforeCompile = function (shader) {
+        shader.fragmentShader = shader.fragmentShader.replace(
+          '#include <color_fragment>',
+          [
+            '#include <color_fragment>',
+            'float houseLum = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));',
+            'vec3 houseWarm = houseLum * vec3(1.09, 1.00, 0.84);',
+            'diffuseColor.rgb = mix(diffuseColor.rgb, houseWarm, 0.38);'
+          ].join('\n')
+        );
+      };
       disposables.materials.push(m);
       return m;
     }

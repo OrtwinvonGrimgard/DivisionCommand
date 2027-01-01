@@ -700,7 +700,7 @@
     /* ---------- 1. PBR-TEXTUREN LADEN ---------- */
     var texLoader = new THREE.TextureLoader();
     var maxAniso = (opts.renderer && opts.renderer.capabilities && opts.renderer.capabilities.getMaxAnisotropy)
-      ? Math.min(8, opts.renderer.capabilities.getMaxAnisotropy()) : 4;
+      ? Math.min(16, opts.renderer.capabilities.getMaxAnisotropy()) : 4;
 
     function loadTex(rel, isSRGB, repX, repY) {
       if (typeof document === 'undefined' || typeof document.createElementNS !== 'function') return null;
@@ -764,7 +764,7 @@
       sunLight.shadow.camera.bottom = -d;
       sunLight.shadow.bias = -0.0004;
       sunLight.shadow.normalBias = 0.024;
-      sunLight.shadow.radius = 2.6;
+      sunLight.shadow.radius = 3.4;
     }
     scene.add(sunLight);
 
@@ -794,7 +794,7 @@
     var campLights = [];
     [[-5.0, 2.3], [5.0, 2.3], [-4.8, -2.2], [4.8, -2.2]].forEach(function (pos) {
       var cl = new THREE.PointLight(0xffa644, 0.0, 4.5, 1.8);
-      cl.position.set(pos[0], 0.9, pos[1]);
+      cl.position.set(pos[0], 0.9, pos[1]); cl.castShadow = false;
       scene.add(cl);
       campLights.push(cl);
     });
@@ -839,17 +839,18 @@
 
     function applyTimeOfDay(mode) {
       currentTod = (mode === 'night') ? 'night' : 'day';
+      if (typeof ambience !== 'undefined' && ambience) ambience.setTimeOfDay(currentTod);
       var isNight = currentTod === 'night';
       if (isNight) {
         scene.background = new THREE.Color(0x1f304a);
-        scene.fog = new THREE.FogExp2(0x1e2f48, 0.017);
+        scene.fog = new THREE.FogExp2(0x14243a, 0.009);
         scene.environment = null;
         sunLight.color.setHex(0xb8d4ff);
-        sunLight.intensity = 2.35;
+        sunLight.intensity = 2.05;
         sunLight.position.set(13, 13.5, -9);
         hemiLight.color.setHex(0x6c8fc4);
         hemiLight.groundColor.setHex(0x2a3548);
-        hemiLight.intensity = 1.45;
+        hemiLight.intensity = 1.15;
         rimLight.color.setHex(0x8cb2e8);
         rimLight.intensity = 0.78;
         stars.visible = true;
@@ -859,7 +860,7 @@
         campLights.forEach(function (l) { l.intensity = 2.6; });
       } else {
         scene.background = new THREE.Color(0x9fb3c4);
-        scene.fog = new THREE.FogExp2(0x9db0be, 0.018);
+        scene.fog = new THREE.FogExp2(0xa9b4b6, 0.0085);
         scene.environment = envMapDay || null;
         sunLight.color.setHex(0xffe4bc);
         sunLight.intensity = 2.95;
@@ -876,6 +877,60 @@
         campLights.forEach(function (l) { l.intensity = 0.0; });
       }
       return currentTod;
+    }
+
+    /* Bodennachtlicht wird direkt auf Gelände, Kratern und Gras berechnet,
+       ohne flache Lichtflächen, die das unebene Gelände schneiden. */
+    var groundLightUniforms = {
+      uGroundLights: { value: Array.from({ length: 32 }, function () { return new THREE.Vector4(0, 0, 1, 0); }) },
+      uGroundLightCount: { value: 0 },
+      uGroundLightEnabled: { value: 0 }
+    };
+    function attachGroundLights(material) {
+      var previous = material.onBeforeCompile;
+      var previousKey = material.customProgramCacheKey;
+      material.onBeforeCompile = function (shader, renderer) {
+        if (previous) previous.call(this, shader, renderer);
+        shader.uniforms.uGroundLights = groundLightUniforms.uGroundLights;
+        shader.uniforms.uGroundLightCount = groundLightUniforms.uGroundLightCount;
+        shader.uniforms.uGroundLightEnabled = groundLightUniforms.uGroundLightEnabled;
+        shader.vertexShader = 'varying vec2 vGroundLightXZ;\n' + shader.vertexShader;
+        shader.vertexShader = shader.vertexShader.replace('#include <project_vertex>', [
+          '#include <project_vertex>',
+          'vec4 groundLightWorld = vec4(transformed, 1.0);',
+          '#ifdef USE_INSTANCING',
+          'groundLightWorld = instanceMatrix * groundLightWorld;',
+          '#endif',
+          'vGroundLightXZ = (modelMatrix * groundLightWorld).xz;'
+        ].join('\n'));
+        shader.fragmentShader = [
+          'varying vec2 vGroundLightXZ;',
+          'uniform vec4 uGroundLights[32];',
+          'uniform int uGroundLightCount;',
+          'uniform float uGroundLightEnabled;',
+          ''
+        ].join('\n') + shader.fragmentShader;
+        shader.fragmentShader = shader.fragmentShader.replace('#include <emissivemap_fragment>', [
+          '#include <emissivemap_fragment>',
+          'if (uGroundLightEnabled > 0.5) {',
+          '  float groundLightSum = 0.0;',
+          '  for (int gi = 0; gi < 32; gi++) {',
+          '    if (gi >= uGroundLightCount) break;',
+          '    vec4 gl = uGroundLights[gi];',
+          '    vec2 gd = vGroundLightXZ - gl.xy;',
+          '    float gr = dot(gd, gd) / (gl.z * gl.z);',
+          '    if (gr < 1.0) {',
+          '      float gf = 1.0 - gr;',
+          '      groundLightSum += gl.w * gf * gf;',
+          '    }',
+          '  }',
+          '  totalEmissiveRadiance += vec3(1.0, 0.36, 0.075) * groundLightSum * (0.65 + min(diffuseColor.rgb * 2.0, vec3(0.65)));',
+          '}'
+        ].join('\n'));
+      };
+      material.customProgramCacheKey = function () {
+        return (previousKey ? previousKey.call(this) : '') + '|ground-lights-v1';
+      };
     }
 
     /* ---------- 3. MULTI-LAYER PBR BODEN-SPLAT-SHADER (2D Per-Slot + Anti-Tiling) ---------- */
@@ -990,7 +1045,7 @@
             var eW = (1.0 - op.edgeDist / 0.24) * oMask;
             wForest += eW * 2.40;
             wGrass *= (1.0 - eW * 0.55);
-            marginAo = eW * 0.24;
+            marginAo = eW * 0.10;
             outerTintR -= eW * 0.08;
             outerTintG -= eW * 0.03;
             outerTintB -= eW * 0.06;
@@ -1124,9 +1179,13 @@
         var fieldTintG = outerTintG + ackerWeight * 0.10 + furrowTint * 0.65 - waldWeight * 0.03 + stadtWeight * 0.06 - trenchW * 0.18 + bermW * 0.09;
         var fieldTintB = outerTintB - ackerWeight * 0.12 - waldWeight * 0.06 + stadtWeight * 0.05 - trenchW * 0.18 + bermW * 0.03;
         var warmShift = (nMacro - 0.5) * 0.035;
-        vcol[i * 3]     = Math.max(0.28, Math.min(1.18, (0.97 + warmShift + fieldTintR) * ao));
-        vcol[i * 3 + 1] = Math.max(0.26, Math.min(1.18, (1.05 + warmShift * 0.2 + fieldTintG) * ao));
-        vcol[i * 3 + 2] = Math.max(0.22, Math.min(1.08, (0.93 - warmShift * 0.2 + fieldTintB) * ao));
+        // Einheitliche Olivpalette: Felder und Stellungen bleiben erkennbar, Übergänge wirken ruhiger.
+        var coherentR = fieldTintR - outerTintR * 0.38 - ackerWeight * 0.08;
+        var coherentG = fieldTintG - outerTintG * 0.38 - ackerWeight * 0.03;
+        var coherentB = fieldTintB - outerTintB * 0.50 + ackerWeight * 0.06;
+        vcol[i * 3]     = Math.max(0.28, Math.min(1.18, (0.97 + warmShift * 0.6 + coherentR) * ao));
+        vcol[i * 3 + 1] = Math.max(0.26, Math.min(1.18, (1.05 + warmShift * 0.2 + coherentG) * ao));
+        vcol[i * 3 + 2] = Math.max(0.22, Math.min(1.08, (0.93 - warmShift * 0.2 + coherentB) * ao));
       }
 
       geo.setAttribute('aSplat', new THREE.BufferAttribute(splat, 4));
@@ -1138,7 +1197,7 @@
         color: 0xffffff,
         map: pbr.grass.albedo,
         normalMap: pbr.groundNormal || pbr.grass.normal,
-        normalScale: new THREE.Vector2(0.32, 0.32),
+        normalScale: new THREE.Vector2(0.16, 0.16),
         envMapIntensity: 0.16,
         roughness: 0.96,
         metalness: 0.02,
@@ -1187,16 +1246,36 @@
             'vec3 cF = sampleAntiTile(uForestMap, wp, 1.30) * vec3(0.72, 0.70, 0.46);',
             'vec3 cC = sampleAntiTile(uCobbleMap, wp, 2.35) * vec3(0.87, 0.84, 0.78);',
             'vec4 sw = vSplat / max(0.0001, vSplat.x + vSplat.y + vSplat.z + vSplat.w);',
-            'vec3 blended = cG * sw.x + cM * sw.y + cF * sw.z + cC * sw.w;',
+            'float terrainDist = length(cameraPosition - vWorldXZ);',
+            'float terrainFar = smoothstep(4.5, 14.0, terrainDist);',
+            'vec3 calmG = vec3(0.145, 0.181, 0.082);',
+            'vec3 calmM = vec3(0.151, 0.139, 0.087);',
+            'vec3 calmF = vec3(0.132, 0.158, 0.077);',
+            'vec3 calmC = vec3(0.184, 0.177, 0.126);',
+            'float detailG = clamp(dot(cG, vec3(0.299, 0.587, 0.114)) / 0.116, 0.45, 1.65) - 1.0;',
+            'float detailM = clamp(dot(cM, vec3(0.299, 0.587, 0.114)) / 0.056, 0.45, 1.65) - 1.0;',
+            'float detailF = clamp(dot(cF, vec3(0.299, 0.587, 0.114)) / 0.181, 0.45, 1.65) - 1.0;',
+            'float detailC = clamp(dot(cC, vec3(0.299, 0.587, 0.114)) / 0.127, 0.45, 1.65) - 1.0;',
+            'float detail = detailG * sw.x + detailM * sw.y + detailF * sw.z + detailC * sw.w;',
+            'vec3 palette = calmG * sw.x + calmM * sw.y + calmF * sw.z + calmC * sw.w;',
+            'float broad = sin(wp.x * 0.43 + sin(wp.y * 0.31) * 1.4) * sin(wp.y * 0.37 - wp.x * 0.16);',
+            'float detailAmount = mix(0.88, 0.25, terrainFar);',
+            'vec3 blended = palette * (1.0 + detail * detailAmount + broad * 0.035) * 1.04;',
             'diffuseColor.rgb *= blended;'
           ].join('\n'))
           .replace('#include <roughnessmap_fragment>', [
             '#include <roughnessmap_fragment>',
             'roughnessFactor = mix(0.96, 0.90, clamp(vSplat.y, 0.0, 1.0));'
+          ].join('\n'))
+          .replace('#include <normal_fragment_maps>', [
+            'vec3 terrainNormal = normal;',
+            '#include <normal_fragment_maps>',
+            'normal = normalize(mix(normal, terrainNormal, 0.75 * smoothstep(4.5, 14.0, length(cameraPosition - vWorldXZ))));'
           ].join('\n'));
       };
       disposables.materials.push(mat);
 
+      attachGroundLights(mat);
       var mesh = new THREE.Mesh(geo, mat);
       mesh.name = 'terrain';
       mesh.receiveShadow = true;
@@ -1224,7 +1303,7 @@
     scene.add(worldGroup);
     var dynamicCratersGroup = new THREE.Group();
     scene.add(dynamicCratersGroup);
-    var windUniforms = { uTime: { value: 0 } };
+    var windUniforms = { uTime: { value: 0 }, uGust: { value: 0 } };
     var spawnedTrees = []; // { group, crownAnchors, species, scale, rngSeed }
 
     // Clont ein CC0-Modell mit sauberer Farbtönung (für verschiedene Baumarten!)
@@ -1244,6 +1323,7 @@
             nm.roughness = Math.max(0.72, nm.roughness || 0.85);
             if (nm.alphaMap || (nm.map && key !== 'boulder' && key !== 'stump' && key !== 'crate')) {
               nm.alphaTest = 0.35;
+              nm.alphaToCoverage = true;
               nm.side = THREE.DoubleSide;
             }
             tintedMatCache[mKey] = nm;
@@ -1302,7 +1382,8 @@
       mat.onBeforeCompile = function (shader) {
         shader.uniforms.uTime = windUniforms.uTime;
         shader.uniforms.uFolSun = foliageSunDir;
-        shader.vertexShader = 'uniform float uTime;\nvarying vec3 vFolN;\nvarying vec3 vFolW;\n' + shader.vertexShader;
+        shader.uniforms.uGust = windUniforms.uGust;
+        shader.vertexShader = 'uniform float uTime;\nuniform float uGust;\nvarying vec3 vFolN;\nvarying vec3 vFolW;\n' + shader.vertexShader;
         shader.vertexShader = shader.vertexShader.replace(
           '#include <begin_vertex>',
           [
@@ -1313,7 +1394,7 @@
             '#endif',
             'float fFlex = clamp((transformed.y + 0.12) * 1.15, 0.0, 1.4);',
             'float fPhase = uTime * 1.35 + fWPos.x * 0.72 + fWPos.z * 0.58;',
-            'float fWave = (sin(fPhase) * 0.68 + sin(fPhase * 2.13 + fWPos.z * 0.9) * 0.32) * fFlex * ' + amp.toFixed(4) + ';',
+            'float fWave = (sin(fPhase) * 0.68 + sin(fPhase * 2.13 + fWPos.z * 0.9) * 0.32) * fFlex * ' + amp.toFixed(4) + ' * (1.0 + uGust);',
             'transformed.x += fWave;',
             'transformed.z += fWave * 0.55;',
          'vec3 fN = objectNormal;',
@@ -1335,11 +1416,16 @@
             '  float fSun = dot(fNw, uFolSun);',
             '  float fLit = smoothstep(-0.45, 0.70, fSun);',
             '  float fShade = 0.78 + 0.28 * fHemi + 0.46 * fLit;',
+            '  float fFar = smoothstep(5.0, 16.0, length(cameraPosition - vFolW));',
+            '  fShade = mix(fShade, 1.04, 0.18 + 0.42 * fFar);',
             '  gl_FragColor.rgb *= fShade;',
             '  vec3 fV = normalize(cameraPosition - vFolW);',
             '  float fBack = pow(clamp(dot(fV, -uFolSun), 0.0, 1.0), 2.0);',
             '  float fRim = pow(1.0 - abs(dot(fNw, fV)), 2.2);',
-            '  gl_FragColor.rgb += diffuseColor.rgb * (vec3(0.05, 0.058, 0.022) + vec3(0.20, 0.21, 0.08) * fBack * (0.35 + 0.65 * fRim));',
+            '  gl_FragColor.rgb += diffuseColor.rgb * (vec3(0.05, 0.058, 0.022) + vec3(0.20, 0.21, 0.08) * fBack * (0.35 + 0.65 * fRim) * (1.0 - 0.45 * fFar));',
+            '  float fLum = dot(gl_FragColor.rgb, vec3(0.299, 0.587, 0.114));',
+            '  vec3 fOlive = clamp(fLum * vec3(1.03, 1.08, 0.76), 0.0, 1.0);',
+            '  gl_FragColor.rgb = mix(gl_FragColor.rgb, fOlive, 0.12 + 0.30 * fFar);',
             '}',
             '#include <dithering_fragment>'
           ].join('\n')
@@ -1370,7 +1456,7 @@
       rtsFoliageVariants[spKey] = foliageBaseTints[spKey].map(function (hex) {
         var m = attachFoliageShader(new THREE.MeshStandardMaterial({
           map: tex,
-          alphaTest: spKey === 'pine' ? 0.30 : 0.32,
+          alphaTest: spKey === 'pine' ? 0.30 : 0.32, alphaToCoverage: true,
           side: THREE.DoubleSide,
           roughness: 0.92,
           metalness: 0.0,
@@ -1394,7 +1480,7 @@
     var hedgeBankMat = new THREE.MeshStandardMaterial({ color: 0x574c3b, map: pbr.mud.albedo, roughness: 0.97, metalness: 0.0, envMapIntensity: 0.04 });
     var hedgeBushMat = attachFoliageShader(new THREE.MeshStandardMaterial({
       map: foliageTextures.beech,
-      alphaTest: 0.36,
+      alphaTest: 0.36, alphaToCoverage: true,
       side: THREE.DoubleSide,
       roughness: 0.93,
       metalness: 0.0,
@@ -1871,7 +1957,7 @@
     };
     function fineLeafMat(texKey, tint, sway) {
       var m = attachFoliageShader(new THREE.MeshStandardMaterial({
-        map: fineLeafTex[texKey], alphaTest: 0.40, side: THREE.DoubleSide,
+        map: fineLeafTex[texKey], alphaTest: 0.40, alphaToCoverage: true, side: THREE.DoubleSide,
         roughness: 0.88, metalness: 0.0, envMapIntensity: 0.05, vertexColors: true, color: tint
       }), sway);
       disposables.materials.push(m);
@@ -2296,6 +2382,7 @@
           metalness: 0.0,
           envMapIntensity: 0.0
         });
+        attachGroundLights(sharedCraterEarthMat);
         disposables.materials.push(sharedCraterEarthMat, sharedCraterClodMat);
         disposables.geometries.push(sharedCraterClodGeo);
       }
@@ -2664,7 +2751,7 @@
           );
           verts.push(midX - dx1, midY, midZ - dz1,  midX + dx1, midY, midZ + dz1,  tipX, tipY, tipZ);
           norms.push(0, 1, 0,  0, 1, 0,  0, 1, 0);
-          cols.push(0.268, 0.324, 0.194,  0.268, 0.324, 0.194,  0.302, 0.362, 0.216);
+          cols.push(0.250, 0.302, 0.182,  0.250, 0.302, 0.182,  0.262, 0.316, 0.190);
         }
         tuftGeo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
         tuftGeo.setAttribute('normal', new THREE.Float32BufferAttribute(norms, 3));
@@ -2682,18 +2769,46 @@
         currentGrassMat = grassMat;
         grassMat.onBeforeCompile = function (shader) {
           shader.uniforms.uTime = windUniforms.uTime;
-          shader.vertexShader = 'uniform float uTime;\n' + shader.vertexShader;
+          shader.uniforms.uGust = windUniforms.uGust;
+          shader.vertexShader = 'uniform float uTime;\nuniform float uGust;\n' + shader.vertexShader;
           shader.vertexShader = shader.vertexShader.replace(
             '#include <begin_vertex>',
             [
               '#include <begin_vertex>',
               'vec4 gWorld = instanceMatrix * vec4(transformed, 1.0);',
-              'float gSway = sin(uTime * 1.65 + gWorld.x * 0.78 + gWorld.z * 0.62) * transformed.y * 0.26;',
+              'float gSway = sin(uTime * 1.65 + gWorld.x * 0.78 + gWorld.z * 0.62) * transformed.y * 0.26 * (1.0 + uGust);',
               'transformed.x += gSway;',
-              'transformed.z += gSway * 0.45;'
+              'transformed.z += gSway * 0.45;',
+              '#ifdef USE_INSTANCING',
+              'vec3 gRoot = (modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;',
+              'float gFar = smoothstep(5.0, 15.0, length(cameraPosition - gRoot));',
+              'transformed *= mix(1.0, 0.48, gFar);',
+              '#endif'
+            ].join('\n')
+          );
+          shader.vertexShader = 'varying float vGrassFar;\n' + shader.vertexShader;
+          shader.vertexShader = shader.vertexShader.replace(
+            '#include <project_vertex>',
+            [
+              '#include <project_vertex>',
+              'vec4 grassWorld = modelMatrix * vec4(transformed, 1.0);',
+              '#ifdef USE_INSTANCING',
+              'grassWorld = modelMatrix * instanceMatrix * vec4(transformed, 1.0);',
+              '#endif',
+              'vGrassFar = smoothstep(5.0, 15.0, length(cameraPosition - grassWorld.xyz));'
+            ].join('\n')
+          );
+          shader.fragmentShader = 'varying float vGrassFar;\n' + shader.fragmentShader;
+          shader.fragmentShader = shader.fragmentShader.replace(
+            '#include <color_fragment>',
+            [
+              '#include <color_fragment>',
+              'vec3 grassCalm = diffuse * vec3(0.282, 0.342, 0.164);',
+              'diffuseColor.rgb = mix(diffuseColor.rgb, grassCalm, vGrassFar * 0.72);'
             ].join('\n')
           );
         };
+        attachGroundLights(grassMat);
         disposables.materials.push(grassMat);
 
         var grassIM = new THREE.InstancedMesh(tuftGeo, grassMat, bladeCount);
@@ -2875,7 +2990,7 @@
         disposables.materials.push(flwMat);
         var flwIM = new THREE.InstancedMesh(flwGeo, flwMat, flwMax);
         flwIM.name = 'wildflowers';
-        var flwPalette = [0xb5a46b, 0xc8c0a6, 0x9b5446, 0xaa9c68, 0xbdb79f];
+        var flwPalette = [0x8d8a5c, 0x96936a, 0x7d6a52, 0x88845a, 0x918c64];
         var flwPlaced = 0;
         for (var fi = 0; fi < flwMax * 4 && flwPlaced < flwMax; fi++) {
           var fx = (rng() - 0.5) * 18.0;
@@ -4632,15 +4747,15 @@
       var bgCount = quality === 'low' ? 150 : (quality === 'medium' ? 280 : 420);
       var bgTrunkMat = new THREE.MeshStandardMaterial({ color: 0x473a2c, roughness: 0.95, metalness: 0.0, envMapIntensity: 0.04 });
       var bgBroadMat = attachFoliageShader(new THREE.MeshStandardMaterial({
-        map: foliageTextures.oak, alphaTest: 0.38, side: THREE.DoubleSide,
+        map: foliageTextures.oak, alphaTest: 0.38, alphaToCoverage: true, side: THREE.DoubleSide,
         roughness: 0.92, metalness: 0.0, envMapIntensity: 0.05, vertexColors: true, color: 0xffffff
       }), 0.024);
       var bgPineMat = attachFoliageShader(new THREE.MeshStandardMaterial({
-        map: foliageTextures.pine, alphaTest: 0.34, side: THREE.DoubleSide,
+        map: foliageTextures.pine, alphaTest: 0.34, alphaToCoverage: true, side: THREE.DoubleSide,
         roughness: 0.93, metalness: 0.0, envMapIntensity: 0.04, vertexColors: true, color: 0xffffff
       }), 0.016);
       var bgPoplarMat = attachFoliageShader(new THREE.MeshStandardMaterial({
-        map: foliageTextures.birch, alphaTest: 0.38, side: THREE.DoubleSide,
+        map: foliageTextures.birch, alphaTest: 0.38, alphaToCoverage: true, side: THREE.DoubleSide,
         roughness: 0.92, metalness: 0.0, envMapIntensity: 0.05, vertexColors: true, color: 0xffffff
       }), 0.032);
       disposables.materials.push(bgTrunkMat, bgBroadMat, bgPineMat, bgPoplarMat);
@@ -5184,10 +5299,23 @@
 
     var fx = createFx3DSystem(THREE, scene, disposables);
 
+    var ambience = null;
+    if (global.DCTable3DAmbience && typeof document !== 'undefined') {
+      try {
+        ambience = global.DCTable3DAmbience.create({
+          THREE: THREE, scene: scene, disposables: disposables, quality: quality, timeOfDay: currentTod,
+          getHeightAt: function (x, z) { return getHeightAt(x, z); },
+          scenerySites: scenerySites, windUniforms: windUniforms, groundLightUniforms: groundLightUniforms,
+          onBlast: function (x, z, r) { triggerSupportBlast(x, z, r); }
+        });
+      } catch (eAmb) { ambience = null; if (global.console) console.warn('ambience', eAmb); }
+    }
+
     var lastElapsed = 0;
     function update(elapsedSec, rm) {
       var el = typeof elapsedSec === 'number' ? elapsedSec : 0;
       var dt = Math.min(0.08, Math.max(0.004, el - lastElapsed || 0.016));
+      var ambienceDt = lastElapsed > 0 && el > lastElapsed ? el - lastElapsed : dt;
       lastElapsed = el;
       lastElapsedSec = el;
       if (activeDebris.length > 0) {
@@ -5228,6 +5356,21 @@
       windUniforms.uTime.value = rm ? 0.0 : el;
       updateSupportCloth(el, rm, arguments.length > 2 ? arguments[2] : null);
       fx.update(dt);
+      if (currentTod === 'night' && typeof campLights !== 'undefined') {
+        for (var cli = 0; cli < campLights.length; cli++) {
+          var camp = campLights[cli];
+          camp.position.y = getHeightAt(camp.position.x, camp.position.z) + 0.9;
+        }
+      }
+      if (ambience) {
+        var pxScale = 600;
+        if (opts.renderer && arguments.length > 2 && arguments[2]) {
+          var cam3 = arguments[2];
+          var vh = (opts.renderer.domElement && opts.renderer.domElement.height) || 760;
+          pxScale = vh / (2 * Math.tan(THREE.MathUtils.degToRad(cam3.fov || 44) / 2));
+        }
+        ambience.update(ambienceDt, rm, pxScale, arguments.length > 2 ? arguments[2] : null);
+      }
     }
     function spawnFx3D(kind, pos, fxOpts) {
       if (!pos) return;
@@ -6527,6 +6670,7 @@
         if (tier !== 'high' && tier !== 'medium' && tier !== 'low') return quality;
                 if (tier === quality) return quality;
         quality = tier;
+        if (ambience) ambience.setQuality(quality);
         buildWorld();
         return quality;
       },
@@ -6557,6 +6701,7 @@
         };
       },
       spawnExplosion: fx.spawnExplosion,
+      getAmbience: function () { return ambience; },
       spawnFx3D: spawnFx3D,
       setAuxVisible: function (v) { if (fx && fx.group) fx.group.visible = !!v; if (stars) stars.visible = !!v && currentTod === 'night'; }
     };

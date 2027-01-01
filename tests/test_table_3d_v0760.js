@@ -162,7 +162,7 @@ async function main() {
   ok(new RegExp('id="opt-table-view"[^>]*>[\\s\\S]*?<option value="3d">3D-Gelände</option>').test(html), 'Menü-Option 3D-Tisch vorhanden');
   ok(new RegExp('id="opt-table-view-ingame"[^>]*>[\\s\\S]*?<option value="3d">3D-Gelände</option>').test(html), 'Ingame-Option 3D-Tisch vorhanden');
   ok(html.includes('css/table-3d.css') && html.includes('js/ui/table-3d-scene.js') && html.includes('js/ui/table-3d.js'), '3D-Assets in index.html eingebunden');
-  ok(/const CACHE = 'divcmd-alpha50k'/.test(sw), 'SW-Cache divcmd-alpha50k');
+  ok(/const CACHE = 'divcmd-alpha50l'/.test(sw), 'SW-Cache divcmd-alpha50l');
   ['./css/table-3d.css', './js/vendor/three.module.min.js', './js/ui/table-3d-scene.js', './js/ui/table-3d.js'].forEach((a) => {
     ok(sw.includes("'" + a + "'"), 'SW-Asset ' + a);
   });

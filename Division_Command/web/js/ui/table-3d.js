@@ -176,6 +176,493 @@
   var qualityTier = 'high';
   var addonsCache = {};
   var composer = null;
+  /* Karten liegen auf Ebene 2 und werden nach dem Post-Processing noch einmal gezeichnet:
+     SSAO, Bloom, Farbkorrektur und Korn veraendern sie dann nicht mehr. */
+  var CARD_LAYER = 2;
+  function renderSharpCards() {
+    if (!renderer || !scene || !camera || !THREE) return;
+    var prevMask = camera.layers.mask;
+    var prevTone = renderer.toneMapping;
+    var prevAuto = renderer.autoClear;
+    var prevShadow = renderer.shadowMap ? renderer.shadowMap.autoUpdate : false;
+    var prevBg = scene.background;
+    try {
+      /* Hintergrundfarbe wuerde sonst den Farbpuffer loeschen und das Gelaende uebermalen. */
+      scene.background = null;
+      camera.layers.set(CARD_LAYER);
+      if (THREE.NoToneMapping != null) renderer.toneMapping = THREE.NoToneMapping;
+      renderer.autoClear = false;
+      if (renderer.shadowMap) renderer.shadowMap.autoUpdate = false;
+      renderer.clearDepth();
+      renderer.render(scene, camera);
+    } finally {
+      scene.background = prevBg;
+      camera.layers.mask = prevMask;
+      renderer.toneMapping = prevTone;
+      renderer.autoClear = prevAuto;
+      if (renderer.shadowMap) renderer.shadowMap.autoUpdate = prevShadow;
+    }
+  }
+
+  /* HTML-Karten: die echten 2D-Kartenelemente liegen perspektivisch ueber dem Canvas.
+     Verdeckende Szenenteile werden je Karte per clip-path ausgeschnitten (Raycast-Raster). */
+  /* HTML-Karten nur auf mittlerer/hoher Stufe; Software/niedrig nutzt den GL-Kartenpfad (renderSharpCards). */
+  var htmlCardsActive = false;
+  function htmlCardsWanted() { return qualityTier !== 'low'; }
+  var htmlLayerEl = null;
+  var htmlCameraEl = null;
+  var htmlCardNodes = {};
+  var _htmlMat = null;
+  var HTML_CARD_PX = 512;
+
+  function ensureHtmlLayer() {
+    if (htmlLayerEl || !viewportEl) return;
+    htmlLayerEl = document.createElement('div');
+    htmlLayerEl.className = 'table3d-html-cards';
+    htmlLayerEl.setAttribute('aria-hidden', 'true');
+    htmlCameraEl = document.createElement('div');
+    htmlCameraEl.className = 'table3d-html-camera';
+    htmlLayerEl.appendChild(htmlCameraEl);
+    viewportEl.insertBefore(htmlLayerEl, canvasEl);
+  }
+
+  function stripCloneIds(root) {
+    if (root.removeAttribute) root.removeAttribute('id');
+    var all = root.querySelectorAll ? root.querySelectorAll('[id]') : [];
+    for (var i = 0; i < all.length; i++) all[i].removeAttribute('id');
+    var focus = root.querySelectorAll ? root.querySelectorAll('[tabindex]') : [];
+    for (var j = 0; j < focus.length; j++) focus[j].removeAttribute('tabindex');
+  }
+
+  function buildHtmlCard(cm) {
+    var src = cm.domEl;
+    var wrap = document.createElement('div');
+    wrap.className = 'table3d-html-card';
+    var hiddenEnemy = !!(cm.facedown && !cm.mine);
+    if (src && !hiddenEnemy && typeof src.cloneNode === 'function') {
+      var clone = src.cloneNode(true);
+      stripCloneIds(clone);
+      clone.classList.add('table3d-html-clone');
+      if (clone.classList.contains('doctrine-card')) {
+        var motif = clone.querySelector('.table-motif');
+        if (motif) motif.style.setProperty('display', 'block', 'important');
+      }
+      if (cm.kind === 'hand') clone.classList.add('table3d-html-hand');
+      else clone.classList.add('table3d-html-slot');
+      wrap.appendChild(clone);
+    } else if (src && hiddenEnemy) {
+      var back = document.createElement('div');
+      back.className = 'table3d-html-back';
+      wrap.appendChild(back);
+    } else {
+      var img = document.createElement('img');
+      img.className = 'table3d-html-face';
+      img.alt = '';
+      img.src = CARD_BACK_SRC;
+      wrap.appendChild(img);
+    }
+    if (cm.facedown && cm.mine && cm.kind !== 'hand') {
+      /* eigene verdeckte Karte: Rueckseite zeigen, falls das Slot-DOM die Vorderseite enthaelt */
+    }
+    htmlCameraEl.appendChild(wrap);
+    return wrap;
+  }
+
+  function syncHtmlCards() {
+    htmlCardsActive = htmlCardsWanted();
+    if (!htmlCardsActive) {
+      if (htmlLayerEl) htmlLayerEl.style.display = 'none';
+      htmlCardNodes = {};
+      if (htmlCameraEl) htmlCameraEl.innerHTML = '';
+      return;
+    }
+    ensureHtmlLayer();
+    if (htmlLayerEl) htmlLayerEl.style.display = '';
+    if (!htmlCameraEl) return;
+    htmlCameraEl.innerHTML = '';
+    htmlCardNodes = {};
+    Object.keys(cardMeshes).forEach(function (k) {
+      var cm = cardMeshes[k];
+      if (cm.kind === 'pile') return;
+      var node = buildHtmlCard(cm);
+      node.setAttribute('data-key', k);
+      htmlCardNodes[k] = node;
+    });
+  }
+
+  function objectCssMat(m) {
+    var e = m.elements;
+    function n(v) { return Math.abs(v) < 1e-10 ? 0 : v; }
+    return 'matrix3d(' +
+      n(e[0]) + ',' + n(e[1]) + ',' + n(e[2]) + ',' + n(e[3]) + ',' +
+      n(-e[4]) + ',' + n(-e[5]) + ',' + n(-e[6]) + ',' + n(-e[7]) + ',' +
+      n(e[8]) + ',' + n(e[9]) + ',' + n(e[10]) + ',' + n(e[11]) + ',' +
+      n(e[12]) + ',' + n(e[13]) + ',' + n(e[14]) + ',' + n(e[15]) + ')';
+  }
+
+  function cssMat(m, cam) {
+    var e = m.elements;
+    function n(v) { return Math.abs(v) < 1e-10 ? 0 : v; }
+    var out = 'matrix3d(' +
+      n(e[0]) + ',' + n(-e[1]) + ',' + n(e[2]) + ',' + n(e[3]) + ',' +
+      n(e[4]) + ',' + n(-e[5]) + ',' + n(e[6]) + ',' + n(e[7]) + ',' +
+      n(e[8]) + ',' + n(-e[9]) + ',' + n(e[10]) + ',' + n(e[11]) + ',' +
+      n(e[12]) + ',' + n(-e[13]) + ',' + n(e[14]) + ',' + n(e[15]) + ')';
+    return out;
+  }
+
+
+  /* ---------- Verdeckung der HTML-Karten ---------- */
+  var occRay = null;
+  var occTargets = null;
+  var occTargetsAge = -1000;
+  var occFrame = 0;
+  var OCC_COLS = 6;
+  var OCC_ROWS = 8;
+  function getOccluderTargets() {
+    if (occTargets && (occFrame - occTargetsAge) < 30) return occTargets;
+    var list = [];
+    var cardSet = {};
+    Object.keys(cardMeshes).forEach(function (k) { if (cardMeshes[k].mesh) cardSet[cardMeshes[k].mesh.id] = true; });
+    scene.traverse(function (obj) {
+      if (!obj || !obj.isMesh) return;
+      if (cardSet[obj.id]) return;
+      for (var anc = obj; anc; anc = anc.parent) { if (!anc.visible) return; }
+      var mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+      var skip = mats.length > 0;
+      for (var mi = 0; mi < mats.length; mi++) {
+        var m = mats[mi];
+        if (!m || !(m.transparent && m.depthWrite === false)) { skip = false; break; }
+      }
+      if (skip) return;
+      list.push(obj);
+    });
+    occTargets = list;
+    occTargetsAge = occFrame;
+    return list;
+  }
+
+  function occNewBox() { return [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity]; }
+  function occAddBox(b, c) {
+    if (c[0] < b[0]) b[0] = c[0];
+    if (c[1] < b[1]) b[1] = c[1];
+    if (c[2] < b[2]) b[2] = c[2];
+    if (c[3] > b[3]) b[3] = c[3];
+    if (c[4] > b[4]) b[4] = c[4];
+    if (c[5] > b[5]) b[5] = c[5];
+  }
+  function occBuildTree(items, leafSize) {
+    if (!items.length) return null;
+    var b = occNewBox();
+    for (var i = 0; i < items.length; i++) occAddBox(b, items[i].b);
+    if (items.length <= leafSize) return { b: b, items: items };
+    var axis = 0;
+    if (b[4] - b[1] > b[3] - b[0]) axis = 1;
+    if (b[5] - b[2] > b[axis + 3] - b[axis]) axis = 2;
+    items.sort(function (p, q) { return (p.b[axis] + p.b[axis + 3]) - (q.b[axis] + q.b[axis + 3]); });
+    var mid = items.length >> 1;
+    return { b: b, l: occBuildTree(items.slice(0, mid), leafSize), r: occBuildTree(items.slice(mid), leafSize) };
+  }
+  function occTreeBoxHit(b, o, d, far) {
+    var lo = 0, hi = far, t1, t2, t;
+    if (d.x === 0) { if (o.x < b[0] || o.x > b[3]) return false; }
+    else {
+      t1 = (b[0] - o.x) / d.x; t2 = (b[3] - o.x) / d.x;
+      if (t1 > t2) { t = t1; t1 = t2; t2 = t; }
+      if (t1 > lo) lo = t1;
+      if (t2 < hi) hi = t2;
+      if (lo > hi) return false;
+    }
+    if (d.y === 0) { if (o.y < b[1] || o.y > b[4]) return false; }
+    else {
+      t1 = (b[1] - o.y) / d.y; t2 = (b[4] - o.y) / d.y;
+      if (t1 > t2) { t = t1; t1 = t2; t2 = t; }
+      if (t1 > lo) lo = t1;
+      if (t2 < hi) hi = t2;
+      if (lo > hi) return false;
+    }
+    if (d.z === 0) { if (o.z < b[2] || o.z > b[5]) return false; }
+    else {
+      t1 = (b[2] - o.z) / d.z; t2 = (b[5] - o.z) / d.z;
+      if (t1 > t2) { t = t1; t1 = t2; t2 = t; }
+      if (t1 > lo) lo = t1;
+      if (t2 < hi) hi = t2;
+      if (lo > hi) return false;
+    }
+    return true;
+  }
+  function occTransformBox(box, matrix) {
+    var tmp = box.clone().applyMatrix4(matrix);
+    if (tmp.isEmpty()) return [-Infinity, -Infinity, -Infinity, Infinity, Infinity, Infinity];
+    var e = 0.001;
+    return [tmp.min.x - e, tmp.min.y - e, tmp.min.z - e, tmp.max.x + e, tmp.max.y + e, tmp.max.z + e];
+  }
+  var occAccelCache = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
+  var occAccelTargets = null;
+  var occAccelTree = null;
+  var occAccelAge = -1000;
+
+  function occObjectEntry(o) {
+    var g = o.geometry;
+    var fallback = { o: o, b: [-Infinity, -Infinity, -Infinity, Infinity, Infinity, Infinity] };
+    if (!occAccelCache || !g || !g.attributes || !g.attributes.position) return fallback;
+    var pos = g.attributes.position;
+    var isInst = !!o.isInstancedMesh;
+    var standard = isInst ? o.raycast === THREE.InstancedMesh.prototype.raycast : o.raycast === THREE.Mesh.prototype.raycast;
+    if (!standard || o.isSkinnedMesh || o.morphTargetInfluences) return fallback;
+    try {
+      if (!g.boundingBox) g.computeBoundingBox();
+      if (!g.boundingBox || g.boundingBox.isEmpty()) return fallback;
+      var m = o.matrixWorld.elements;
+      var signature = m.join(',') + '|' + g.uuid + '|' + pos.version + '|' + (g.index ? g.index.version : '') + '|' +
+        (isInst ? o.instanceMatrix.version + '|' + o.count : '') + '|' + g.drawRange.start + ',' + g.drawRange.count;
+      var cached = occAccelCache.get(o);
+      if (cached && cached.signature === signature) return cached;
+      var entry = { o: o, signature: signature };
+      if (isInst) {
+        var instances = [];
+        var union = occNewBox();
+        var im = new THREE.Matrix4();
+        for (var i = 0; i < o.count; i++) {
+          o.getMatrixAt(i, im);
+          im.premultiply(o.matrixWorld);
+          var ib = occTransformBox(g.boundingBox, im);
+          instances.push({ b: ib, instance: i, matrix: im.clone() });
+          occAddBox(union, ib);
+        }
+        entry.b = instances.length ? union : [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
+        if (!instances.length) entry.b = [1e20, 1e20, 1e20, 1e20, 1e20, 1e20];
+        entry.instances = occBuildTree(instances, 8);
+        entry.proxy = new THREE.Mesh(g, o.material);
+        entry.proxy.matrixWorldAutoUpdate = false;
+      } else {
+        entry.b = occTransformBox(g.boundingBox, o.matrixWorld);
+        var count = g.index ? g.index.count : pos.count;
+        if (o.name === 'terrain' && count > 3000 && !Array.isArray(o.material) &&
+            g.drawRange.start === 0 && g.drawRange.count >= count) {
+          var tris = [];
+          var indices = g.index ? g.index.array : null;
+          for (var ti = 0; ti + 2 < count; ti += 3) {
+            var a = indices ? indices[ti] : ti, b = indices ? indices[ti + 1] : ti + 1, c = indices ? indices[ti + 2] : ti + 2;
+            tris.push({
+              a: a, v1: b, v2: c,
+              b: [
+                Math.min(pos.getX(a), pos.getX(b), pos.getX(c)),
+                Math.min(pos.getY(a), pos.getY(b), pos.getY(c)),
+                Math.min(pos.getZ(a), pos.getZ(b), pos.getZ(c)),
+                Math.max(pos.getX(a), pos.getX(b), pos.getX(c)),
+                Math.max(pos.getY(a), pos.getY(b), pos.getY(c)),
+                Math.max(pos.getZ(a), pos.getZ(b), pos.getZ(c))
+              ]
+            });
+          }
+          entry.triangles = occBuildTree(tris, 12);
+          entry.inverse = new THREE.Matrix4().copy(o.matrixWorld).invert();
+        }
+      }
+      occAccelCache.set(o, entry);
+      return entry;
+    } catch (err) {
+      return fallback;
+    }
+  }
+
+  var occCheckedFrame = -1;
+  function occCurrentTree() {
+    var targets = getOccluderTargets();
+    if (occAccelTree && occAccelTargets === targets && occCheckedFrame === occFrame) return occAccelTree;
+    occCheckedFrame = occFrame;
+    if (occAccelTree && occAccelTargets === targets && occFrame - occAccelAge < 30) {
+      // Rebuild only entries whose transform or geometry changed.
+      var changed = false;
+      var entries = occAccelTree.entries;
+      for (var i = 0; i < entries.length; i++) {
+        var old = entries[i], o = old.o;
+        if (!old.signature) continue;
+        var g = o.geometry, pos = g && g.attributes && g.attributes.position;
+        if (!pos) { changed = true; break; }
+        var sig = o.matrixWorld.elements.join(',') + '|' + g.uuid + '|' + pos.version + '|' + (g.index ? g.index.version : '') + '|' +
+          (o.isInstancedMesh ? o.instanceMatrix.version + '|' + o.count : '') + '|' + g.drawRange.start + ',' + g.drawRange.count;
+        if (sig !== old.signature) { changed = true; break; }
+      }
+      if (!changed) return occAccelTree;
+      entries = targets.map(occObjectEntry);
+      occAccelTree = occBuildTree(entries, 8);
+      if (occAccelTree) occAccelTree.entries = entries;
+      occAccelAge = occFrame;
+      return occAccelTree;
+    }
+    var list = targets.map(occObjectEntry);
+    occAccelTree = occBuildTree(list, 8);
+    if (occAccelTree) occAccelTree.entries = list;
+    occAccelTargets = targets;
+    occAccelAge = occFrame;
+    return occAccelTree;
+  }
+
+  var occScratch = null;
+  function occTerrainHit(entry) {
+    var o = entry.o, g = o.geometry, pos = g.attributes.position;
+    if (!occScratch) occScratch = {
+      ray: new THREE.Ray(), a: new THREE.Vector3(), b: new THREE.Vector3(), c: new THREE.Vector3(),
+      hit: new THREE.Vector3(), world: new THREE.Vector3()
+    };
+    var s = occScratch;
+    s.ray.copy(occRay.ray).applyMatrix4(entry.inverse);
+    var mat = o.material;
+    function visit(n) {
+      if (!n || !occTreeBoxHit(n.b, s.ray.origin, s.ray.direction, Infinity)) return false;
+      if (n.items) {
+        for (var i = 0; i < n.items.length; i++) {
+          var t = n.items[i];
+          s.a.fromBufferAttribute(pos, t.a);
+          s.b.fromBufferAttribute(pos, t.v1);
+          s.c.fromBufferAttribute(pos, t.v2);
+          var hit;
+          if (mat.side === THREE.BackSide) hit = s.ray.intersectTriangle(s.c, s.b, s.a, true, s.hit);
+          else hit = s.ray.intersectTriangle(s.a, s.b, s.c, mat.side === THREE.FrontSide, s.hit);
+          if (hit) {
+            s.world.copy(hit).applyMatrix4(o.matrixWorld);
+            var dist = occRay.ray.origin.distanceTo(s.world);
+            if (dist >= occRay.near && dist <= occRay.far) return true;
+          }
+        }
+        return false;
+      }
+      return visit(n.l) || visit(n.r);
+    }
+    return visit(entry.triangles);
+  }
+
+  function occFastBlocked(root) {
+    var origin = occRay.ray.origin, dir = occRay.ray.direction, far = occRay.far + 0.002;
+    function testEntry(e) {
+      var o = e.o;
+      if (o.userData && o.userData.kind === 'hand') return false;
+      if (!o.layers.test(occRay.layers)) return false;
+      if (!occTreeBoxHit(e.b, origin, dir, far)) return false;
+      if (e.triangles) return occTerrainHit(e);
+      if (e.instances || (o.isInstancedMesh && e.proxy)) {
+        if (!e.instances) return false;
+        var proxy = e.proxy;
+        proxy.geometry = o.geometry;
+        proxy.material = o.material;
+        proxy.layers.mask = o.layers.mask;
+        function visitInst(n) {
+          if (!n || !occTreeBoxHit(n.b, origin, dir, far)) return false;
+          if (n.items) {
+            for (var i = 0; i < n.items.length; i++) {
+              var item = n.items[i];
+              if (!occTreeBoxHit(item.b, origin, dir, far)) continue;
+              proxy.matrixWorld.copy(item.matrix);
+              if (occRay.intersectObject(proxy, false).length) return true;
+            }
+            return false;
+          }
+          return visitInst(n.l) || visitInst(n.r);
+        }
+        return visitInst(e.instances);
+      }
+      return occRay.intersectObject(o, false).length > 0;
+    }
+    function visit(n) {
+      if (!n || !occTreeBoxHit(n.b, origin, dir, far)) return false;
+      if (n.items) {
+        for (var i = 0; i < n.items.length; i++) if (testEntry(n.items[i])) return true;
+        return false;
+      }
+      return visit(n.l) || visit(n.r);
+    }
+    return visit(root);
+  }
+
+  function cardPointOccluded(lx, lz, topY, mesh, camPos, tmp) {
+    tmp.set(lx, topY, lz).applyMatrix4(mesh.matrixWorld);
+    var dir = tmp.clone().sub(camPos);
+    var dist = dir.length();
+    if (dist < 0.05) return false;
+    dir.divideScalar(dist);
+    occRay.set(camPos, dir);
+    occRay.near = 0;
+    occRay.far = dist - 0.012;
+    return occFastBlocked(occCurrentTree());
+  }
+
+  function updateCardOcclusion(cm, el, worldW, worldH, pxH) {
+    if (!occRay) occRay = new THREE.Raycaster();
+    var camPos = camera.position;
+    var tmp = new THREE.Vector3();
+    var hw = worldW * 0.5, hh = worldH * 0.5;
+    var topY = LAYOUT.cardThick * 0.5 + 0.004;
+    var probe = [[0, 0], [-0.98, -0.98], [0.98, -0.98], [-0.98, 0.98], [0.98, 0.98], [0, -0.98], [0, 0.98], [-0.98, 0], [0.98, 0]];
+    var blocked = 0;
+    for (var pi = 0; pi < probe.length; pi++) {
+      if (cardPointOccluded(probe[pi][0] * hw, probe[pi][1] * hh, topY, cm.mesh, camPos, tmp)) blocked++;
+    }
+    if (blocked === 0) {
+      if (el.style.clipPath) el.style.clipPath = '';
+      el.style.visibility = '';
+      return;
+    }
+    if (blocked === probe.length) {
+      el.style.visibility = 'hidden';
+      return;
+    }
+    el.style.visibility = '';
+    var d = '';
+    var cw = HTML_CARD_PX / OCC_COLS, ch = pxH / OCC_ROWS;
+    for (var r = 0; r < OCC_ROWS; r++) {
+      for (var c = 0; c < OCC_COLS; c++) {
+        var u = (c + 0.5) / OCC_COLS, v = (r + 0.5) / OCC_ROWS;
+        var lx = (u - 0.5) * worldW;
+        var lz = (v - 0.5) * worldH;
+        if (cardPointOccluded(lx, lz, topY, cm.mesh, camPos, tmp)) continue;
+        var x0 = (c * cw - 0.6).toFixed(1), y0 = (r * ch - 0.6).toFixed(1);
+        var x1 = ((c + 1) * cw + 0.6).toFixed(1), y1 = ((r + 1) * ch + 0.6).toFixed(1);
+        d += 'M' + x0 + ' ' + y0 + 'H' + x1 + 'V' + y1 + 'H' + x0 + 'Z';
+      }
+    }
+    if (!d) { el.style.visibility = 'hidden'; return; }
+    el.style.clipPath = "path('" + d + "')";
+  }
+
+  function updateHtmlCards() {
+    if (!htmlCardsActive || !htmlCameraEl || !camera || !viewportEl || !THREE) return;
+    var w = viewportEl.clientWidth || 1280;
+    var h = viewportEl.clientHeight || 720;
+    htmlLayerEl.style.width = w + 'px';
+    htmlLayerEl.style.height = h + 'px';
+    htmlCameraEl.style.width = w + 'px';
+    htmlCameraEl.style.height = h + 'px';
+    camera.updateMatrixWorld();
+    var fov = camera.projectionMatrix.elements[5] * (h / 2);
+    htmlCameraEl.style.transform = 'perspective(' + fov + 'px) translateZ(' + fov + 'px)' + cssMat(camera.matrixWorldInverse) + ' translate(' + (w / 2) + 'px,' + (h / 2) + 'px)';
+    if (!_htmlMat) _htmlMat = new THREE.Matrix4();
+    var face = new THREE.Matrix4().makeRotationX(-Math.PI / 2);
+    var lift = new THREE.Matrix4();
+    Object.keys(htmlCardNodes).forEach(function (k) {
+      var cm = cardMeshes[k];
+      var el = htmlCardNodes[k];
+      if (!cm || !el) { if (el) el.style.display = 'none'; return; }
+      el.style.display = '';
+      cm.mesh.updateMatrixWorld();
+      var worldW = (cm.kind === 'hand') ? LAYOUT.handW : ((cm.kind === 'nml') ? LAYOUT.cardW * 0.72 : LAYOUT.cardW);
+      var worldH = (cm.kind === 'hand') ? LAYOUT.handH : ((cm.kind === 'nml') ? LAYOUT.cardW * 0.72 : LAYOUT.cardH);
+      var pxH = HTML_CARD_PX * (worldH / worldW);
+      el.style.width = HTML_CARD_PX + 'px';
+      el.style.height = pxH + 'px';
+      var sx = worldW / HTML_CARD_PX;
+      var sy = worldH / pxH;
+      lift.makeTranslation(0, LAYOUT.cardThick * 0.5 + 0.0015, 0);
+      _htmlMat.copy(cm.mesh.matrixWorld).multiply(lift).multiply(face);
+      _htmlMat.scale(new THREE.Vector3(sx, sy, 1));
+      el.style.transform = 'translate(-50%,-50%)' + objectCssMat(_htmlMat);
+      if (cm.mesh.visible === false) { el.style.visibility = 'hidden'; return; }
+      updateCardOcclusion(cm, el, worldW, worldH, pxH);
+    });
+    occFrame++;
+  }
+
   var cinemaPass = null;
   var loaderEl = null;
   var assetsReady = false;
@@ -363,14 +850,22 @@
 
     if (texCache[sig]) return texCache[sig];
 
-    var cw = softwareMode ? 128 : 256;
-    var ch = softwareMode ? 180 : 360;
+    /* Volle Vorderseite (1024 x 1428) in hoher Aufloesung, damit die 3D-Karte so scharf wie die 2D-Karte ist. */
+    var cw = (softwareMode || qualityTier === 'low') ? 512 : (qualityTier === 'medium' ? 768 : 1024);
+    var ch = Math.round(cw * 1428 / 1024);
+    sig += '|r' + cw;
     var c = (typeof document !== 'undefined' && document.createElement) ? document.createElement('canvas') : null;
     if (!c) return null;
     c.width = cw; c.height = ch;
 
     var tex = new THREE.CanvasTexture(c);
     if (THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
+    tex.generateMipmaps = true;
+    tex.minFilter = THREE.LinearMipmapLinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    if (renderer && renderer.capabilities && renderer.capabilities.getMaxAnisotropy) {
+      tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    }
     texCache[sig] = tex;
 
     var srcToLoad = isHiddenEnemy ? CARD_BACK_SRC : (info.imgSrc || CARD_BACK_SRC);
@@ -552,17 +1047,9 @@
       roughness: (isPicked || isTarget) ? 0.28 : 0.62,
       metalness: (isPicked || isTarget) ? 0.78 : 0.14
     });
-    var topMat = new THREE.MeshStandardMaterial({
-      map: topTex || null,
-      color: 0xffffff,
-      emissive: 0xffffff,
-      emissiveMap: topTex || null,
-      emissiveIntensity: 0.42,
-      roughness: 0.64,
-      metalness: 0.06,
-      envMapIntensity: 0.45
-    });
-    var botMat = new THREE.MeshStandardMaterial({ map: botTex || null, color: 0xffffff, roughness: 0.66, metalness: 0.06 });
+    /* Unbeleuchtet: Kartenvorderseite zeigt die Originalfarben, ohne Licht, Schatten und ACES-Verschiebung. */
+    var topMat = new THREE.MeshBasicMaterial({ map: topTex || null, color: 0xffffff, toneMapped: false });
+    var botMat = new THREE.MeshBasicMaterial({ map: botTex || null, color: 0xffffff, toneMapped: false });
     /* BoxGeometry faces: +x, -x, +y (top), -y (bottom), +z, -z */
     var mesh = new THREE.Mesh(geo, [edgeMat, edgeMat, topMat, botMat, edgeMat, edgeMat]);
     mesh.position.set(pos.x, pos.y, pos.z);
@@ -586,7 +1073,8 @@
       }
     }
     mesh.castShadow = !softwareMode;
-    mesh.receiveShadow = !softwareMode;
+    mesh.receiveShadow = false;
+    mesh.layers.enable(CARD_LAYER);
     /* WICHTIG: Bei verdeckter Gegnerkarte keine sensiblen Daten in userData! */
     mesh.userData = {
       key: key,
@@ -673,10 +1161,11 @@
     var height = Math.max(0.04, Math.min(0.55, 0.03 + n * 0.008));
     var geo = new THREE.BoxGeometry(LAYOUT.cardW * 0.86, height, LAYOUT.cardH * 0.86);
     var edgeMat = new THREE.MeshStandardMaterial({ color: 0xb59c72, roughness: 0.8 });
-    var topMat = new THREE.MeshStandardMaterial({ map: getBackTexture(), roughness: 0.58 });
+    var topMat = new THREE.MeshBasicMaterial({ map: getBackTexture(), toneMapped: false });
     var mesh = new THREE.Mesh(geo, [edgeMat, edgeMat, topMat, edgeMat, edgeMat, edgeMat]);
     mesh.position.set(pos.x, groundY(pos.x, pos.z) + 0.022 + height * 0.5, pos.z);
     mesh.castShadow = !softwareMode;
+    mesh.layers.enable(CARD_LAYER);
     mesh.userData = {
       key: key,
       kind: 'pile',
@@ -860,6 +1349,7 @@
       }
     }
     if (boardGroup) boardGroup.updateMatrixWorld(true);
+    syncHtmlCards();
   }
 
   /* ---------- 3D -> 2D Bildschirmprojektion (für combat-fx.js Verankerung) ---------- */
@@ -1212,9 +1702,14 @@
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     var dpr = (softwareMode || mobileMode) ? 1 : Math.min(global.devicePixelRatio || 1, 2);
+    /* Hohe Stufe: mindestens 2x zeichnen und herunterrechnen, damit Karten und Kanten scharf bleiben. */
+    if (!softwareMode && !mobileMode && qualityTier === 'high') dpr = Math.max(dpr, 2);
     renderer.setPixelRatio(dpr);
     renderer.setSize(w, h, false);
-    if (composer) composer.setSize(w, h);
+    if (composer) {
+      composer.setPixelRatio(dpr);
+      composer.setSize(w, h);
+    }
     if (cinemaPass && cinemaPass.uniforms && cinemaPass.uniforms.uResolution) cinemaPass.uniforms.uResolution.value.set(w, h);
   }
 
@@ -1264,12 +1759,18 @@
     }
     try {
       var comp = new addonsCache.EffectComposer(renderer);
+      comp.setPixelRatio(renderer.getPixelRatio());
       comp.setSize(w, h);
+      /* MSAA im Composer: Das Standard-Renderziel hat sonst keine Mehrfachabtastung, Kanten und Blattwerk flimmern. */
+      if (!softwareMode && qualityTier !== 'low') {
+        comp.renderTarget1.samples = 4;
+        comp.renderTarget2.samples = 4;
+      }
       comp.addPass(new addonsCache.RenderPass(scene, camera));
 
       if (qualityTier === 'high' && addonsCache.SSAOPass) {
         var ssao = new addonsCache.SSAOPass(scene, camera, w, h);
-        ssao.kernelRadius = 0.42;
+        ssao.kernelRadius = 0.28;
         ssao.minDistance = 0.002;
         ssao.maxDistance = 0.055;
         var origSsaoRender = ssao.render.bind(ssao);
@@ -1285,9 +1786,9 @@
       if (addonsCache.UnrealBloomPass) {
         var bloom = new addonsCache.UnrealBloomPass(
           new THREE.Vector2(w, h),
-          qualityTier === 'high' ? 0.24 : 0.20,
-          0.42,
-          0.88
+          qualityTier === 'high' ? 0.10 : 0.08,
+          0.30,
+          0.94
         );
         comp.addPass(bloom);
       }
@@ -1296,47 +1797,105 @@
         var CinemaShader = {
           uniforms: {
             tDiffuse: { value: null },
-            uTime: { value: 0 },
+            uNight: { value: 0 },
             uResolution: { value: new THREE.Vector2(w, h) },
-            uDof: { value: qualityTier === 'high' ? 1.0 : 0.0 },
-            uGrain: { value: qualityTier === 'high' ? 0.022 : 0.012 }
+            uFxaa: { value: (!softwareMode && qualityTier !== 'low') ? 0.0 : 1.0 }
           },
           vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
           fragmentShader: [
-            'uniform sampler2D tDiffuse; uniform float uTime; uniform vec2 uResolution; uniform float uDof; uniform float uGrain;',
+            'uniform sampler2D tDiffuse; uniform float uNight; uniform vec2 uResolution; uniform float uFxaa;',
             'varying vec2 vUv;',
-            'float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }',
+            'float luma(vec3 c){ return dot(c, vec3(0.299, 0.587, 0.114)); }',
+            // Schlankes FXAA (nur wenn kein MSAA aktiv ist)
+            'vec3 fxaa(vec2 uv){',
+            '  vec2 px = 1.0 / uResolution;',
+            '  vec3 m = texture2D(tDiffuse, uv).rgb;',
+            '  vec3 nw = texture2D(tDiffuse, uv + vec2(-px.x, -px.y)).rgb;',
+            '  vec3 ne = texture2D(tDiffuse, uv + vec2( px.x, -px.y)).rgb;',
+            '  vec3 sw = texture2D(tDiffuse, uv + vec2(-px.x,  px.y)).rgb;',
+            '  vec3 se = texture2D(tDiffuse, uv + vec2( px.x,  px.y)).rgb;',
+            '  float lm = luma(m), lnw = luma(nw), lne = luma(ne), lsw = luma(sw), lse = luma(se);',
+            '  float lmin = min(lm, min(min(lnw, lne), min(lsw, lse)));',
+            '  float lmax = max(lm, max(max(lnw, lne), max(lsw, lse)));',
+            '  vec2 dir = vec2(-((lnw + lne) - (lsw + lse)), ((lnw + lsw) - (lne + lse)));',
+            '  float red = max((lnw + lne + lsw + lse) * 0.03125, 0.0078125);',
+            '  float rcp = 1.0 / (min(abs(dir.x), abs(dir.y)) + red);',
+            '  dir = clamp(dir * rcp, vec2(-6.0), vec2(6.0)) * px;',
+            '  vec3 a = 0.5 * (texture2D(tDiffuse, uv + dir * (1.0/3.0 - 0.5)).rgb + texture2D(tDiffuse, uv + dir * (2.0/3.0 - 0.5)).rgb);',
+            '  vec3 b = a * 0.5 + 0.25 * (texture2D(tDiffuse, uv + dir * -0.5).rgb + texture2D(tDiffuse, uv + dir * 0.5).rgb);',
+            '  float lb = luma(b);',
+            '  return (lb < lmin || lb > lmax) ? a : b;',
+            '}',
             'void main() {',
             '  vec4 base = texture2D(tDiffuse, vUv);',
-            '  vec3 col = base.rgb;',
-            '  if (uDof > 0.5) {',
-            '    float blurAmt = smoothstep(0.32, 0.52, abs(vUv.y - 0.52)) * 1.4;',
-            '    if (blurAmt > 0.05) {',
-            '      vec2 px = blurAmt / uResolution;',
-            '      vec3 b = (texture2D(tDiffuse, vUv + vec2(px.x, 0.0)).rgb + texture2D(tDiffuse, vUv - vec2(px.x, 0.0)).rgb + texture2D(tDiffuse, vUv + vec2(0.0, px.y)).rgb + texture2D(tDiffuse, vUv - vec2(0.0, px.y)).rgb) * 0.25;',
-            '      col = mix(col, b, 0.35);',
-            '    }',
-            '  }',
-            '  // Subtiles Film-Grading: kühle Schatten, warme Lichter',
-            '  float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));',
-            '  vec3 coolShadow = vec3(0.94, 0.98, 1.08);',
-            '  vec3 warmHi = vec3(1.05, 1.00, 0.94);',
-            '  col *= mix(coolShadow, warmHi, smoothstep(0.08, 0.65, lum));',
-            '  // Dezente Vignette',
-            '  float dist = length((vUv - vec2(0.5, 0.48)) * vec2(1.15, 1.0));',
-            '  col *= mix(1.0, smoothstep(1.28, 0.46, dist * 0.72 + 0.12), 0.26);',
-            '  // Subtiles Filmkorn',
-            '  float g = (hash(vUv * uResolution + fract(uTime) * 31.7) - 0.5) * uGrain;',
-            '  col = max(vec3(0.0), col + g);',
-            '  gl_FragColor = vec4(col, base.a);',
+            '  vec3 col = uFxaa > 0.5 ? fxaa(vUv) : base.rgb;',
+            '  col = clamp(col, 0.0, 1.0);',
+            '  // Schwarzpunkt absenken: nimmt den milchigen Grauschleier, Schatten bleiben tief, aber nicht abgesoffen',
+            '  float bp = mix(0.058, 0.050, uNight);',
+            '  col = max(col - bp, 0.0) / (1.0 - bp);',
+            '  // Kraeftige S-Kurve',
+            '  vec3 sc = col * col * (3.0 - 2.0 * col);',
+            '  col = mix(col, sc, mix(0.42, 0.45, uNight));',
+            '  col = clamp((col - 0.5) * mix(1.06, 1.08, uNight) + 0.5, 0.0, 1.0);',
+            '  // Lichter anheben, damit echte Highlights entstehen',
+            '  col = col + mix(0.30, 0.22, uNight) * col * col * (1.0 - col) * 2.0;',
+            '  vec3 hk = clamp((col - 0.42) / 0.58, 0.0, 1.0);',
+            '  col = col + mix(0.85, 0.45, uNight) * hk * hk * (1.0 - col);',
+            '  col = clamp(col * mix(1.10, 1.16, uNight), 0.0, 1.0);',
+            '  float lum = luma(col);',
+            '  // Tag: gedaempfte WWII-Palette, Oliv/Erdbraun, ockerfarbene Lichter',
+            '  vec3 dayLift = vec3(0.0, 0.0, 0.004);',
+            '  vec3 dayGamma = vec3(1.16, 1.15, 1.08);',
+            '  vec3 dayGain = vec3(1.00, 1.00, 1.14);',
+            '  float daySat = 1.02;',
+            '  // Nacht: kuehles, dunkles blaugruenes Mondlicht',
+            '  vec3 nightLift = vec3(-0.006, 0.000, 0.010);',
+            '  vec3 nightGamma = vec3(1.02, 0.98, 0.92);',
+            '  vec3 nightGain = vec3(0.86, 0.96, 1.02);',
+            '  float nightSat = 0.86;',
+            '  vec3 lift = mix(dayLift, nightLift, uNight);',
+            '  vec3 gam = mix(dayGamma, nightGamma, uNight);',
+            '  vec3 gain = mix(dayGain, nightGain, uNight);',
+            '  float sat = mix(daySat, nightSat, uNight);',
+            '  col = col * gain + lift * (1.0 - col);',
+            '  col = pow(max(col, 0.0), gam);',
+            '  lum = luma(col);',
+            '  col = mix(vec3(lum), col, sat);',
+            '  // Split-Toning: Schatten oliv/blau, Lichter ocker bzw. warmes Lampenlicht',
+            '  float sh = 1.0 - smoothstep(0.0, 0.42, lum);',
+            '  float hi = smoothstep(0.50, 1.0, lum);',
+            '  vec3 shTintDay = vec3(0.97, 1.00, 0.95);',
+            '  vec3 shTintNight = vec3(0.86, 0.97, 1.10);',
+            '  vec3 hiTintDay = vec3(1.02, 1.005, 0.98);',
+            '  vec3 hiTintNight = vec3(1.10, 1.00, 0.86);',
+            '  col *= mix(vec3(1.0), mix(shTintDay, shTintNight, uNight), sh);',
+            '  col *= mix(vec3(1.0), mix(hiTintDay, hiTintNight, uNight), hi);',
+            '  // Gruentoene Richtung entsaettigtes Oliv',
+            '  float greenness = clamp((col.g - max(col.r, col.b)) * 4.0, 0.0, 1.0);',
+            '  col.r += greenness * 0.03 * col.g;',
+            '  col.b += greenness * 0.01 * col.g;',
+            '  // Vignette',
+            '  float dist = length((vUv - vec2(0.5, 0.5)) * vec2(1.1, 1.0));',
+            '  float vig = smoothstep(0.95, 0.40, dist);',
+            '  col *= mix(1.0, vig, mix(0.22, 0.38, uNight));',
+            '  // Tag: Schwarzpunkt leicht tiefer, Lichter bis zu echten Highlights oeffnen',
+            '  float dbp = 0.010 * (1.0 - uNight);',
+            '  col = max(col - dbp, 0.0) / (1.0 - dbp);',
+            '  vec3 hk2 = clamp((col - 0.42) / 0.58, 0.0, 1.0);',
+            '  col = col + (1.0 - uNight) * 3.2 * hk2 * hk2 * (1.0 - col);',
+            '  col.b *= mix(1.03, 1.0, uNight);',
+            '  gl_FragColor = vec4(clamp(col, 0.0, 1.0), base.a);',
             '}'
           ].join('\n')
         };
-        cinemaPass = new addonsCache.ShaderPass(CinemaShader);
-        comp.addPass(cinemaPass);
       }
 
       comp.addPass(new addonsCache.OutputPass());
+      /* Farbkorrektur nach dem Tone-Mapping (AgX), im Ausgabefarbraum. HTML-Karten liegen als DOM darueber und bleiben unberuehrt. */
+      if (addonsCache.ShaderPass) {
+        cinemaPass = new addonsCache.ShaderPass(CinemaShader);
+        comp.addPass(cinemaPass);
+      }
       composer = comp;
     } catch (e) {
       disposeComposer();
@@ -1347,12 +1906,15 @@
     if (tier !== 'high' && tier !== 'medium' && tier !== 'low') return qualityTier;
     qualityTier = tier;
     if (viewportEl) viewportEl.setAttribute('data-quality', qualityTier);
+    if (active && htmlCardsWanted() !== htmlCardsActive) syncBoard();
     if (envHandle && envHandle.setQuality) envHandle.setQuality(qualityTier);
     if (renderer && viewportEl) {
       var w = Math.max(320, viewportEl.clientWidth || 1280);
       var h = Math.max(240, viewportEl.clientHeight || 720);
       var dprCap = qualityTier === 'high' ? 2 : (qualityTier === 'medium' ? 1.5 : 1);
-      renderer.setPixelRatio(Math.min(global.devicePixelRatio || 1, dprCap));
+      var qDpr = Math.min(global.devicePixelRatio || 1, dprCap);
+      if (!softwareMode && !mobileMode && qualityTier === 'high') qDpr = Math.max(qDpr, 2);
+      renderer.setPixelRatio(qDpr);
       renderer.setSize(w, h, false);
       setupComposer(w, h);
     }
@@ -1447,12 +2009,18 @@
     if (envHandle && envHandle.update) {
       envHandle.update(elapsedSec, rm, camera);
     }
-    if (cinemaPass && cinemaPass.uniforms && cinemaPass.uniforms.uTime) {
-      cinemaPass.uniforms.uTime.value = elapsedSec;
+    if (cinemaPass && cinemaPass.uniforms && cinemaPass.uniforms.uNight) {
+      var nightNow = (envHandle && envHandle.getTimeOfDay && envHandle.getTimeOfDay() === 'night') ? 1 : 0;
+      cinemaPass.uniforms.uNight.value += (nightNow - cinemaPass.uniforms.uNight.value) * Math.min(1, dt * 3.0);
     }
 
     if (composer) composer.render();
     else renderer.render(scene, camera);
+    if (htmlCardsActive) {
+      updateHtmlCards();
+    } else {
+      renderSharpCards();
+    }
     rafId = requestAnimationFrame(loop);
   }
 
@@ -1525,7 +2093,8 @@
         renderer = new THREE.WebGLRenderer({
           canvas: canvasEl,
           antialias: !softwareMode && !mobileMode,
-          alpha: false,
+          alpha: true,
+          preserveDrawingBuffer: false,
           powerPreference: softwareMode ? 'low-power' : 'high-performance'
         });
       } catch (eGl) {
@@ -1538,8 +2107,8 @@
         renderer.outputColorSpace = THREE.SRGBColorSpace;
       }
       if (THREE.ACESFilmicToneMapping != null) {
-        renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.12;
+        renderer.toneMapping = THREE.AgXToneMapping != null ? THREE.AgXToneMapping : THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.14;
       }
       if (!softwareMode && renderer.shadowMap) {
         renderer.shadowMap.enabled = true;
@@ -1619,7 +2188,7 @@
         rafId = requestAnimationFrame(loop);
       }
       return { ok: true, software: softwareMode };
-    }).catch(function () {
+    }).catch(function (errMount) {
       mounting = false;
       teardown();
       document.body.setAttribute('data-table3d-fallback', '1');
@@ -1629,6 +2198,13 @@
 
   function teardown() {
     active = false;
+    occTargets = null;
+    occTargetsAge = -1000;
+    occAccelTargets = null;
+    occAccelTree = null;
+    occAccelAge = -1000;
+    occCheckedFrame = -1;
+    if (occAccelCache) occAccelCache = new WeakMap();
     mounting = false;
     if (rafId && typeof cancelAnimationFrame === 'function') {
       try { cancelAnimationFrame(rafId); } catch (e) {}
@@ -1683,6 +2259,9 @@
     if (viewportEl && viewportEl.parentNode) viewportEl.parentNode.removeChild(viewportEl);
     viewportEl = null;
     canvasEl = null;
+    htmlLayerEl = null;
+    htmlCameraEl = null;
+    htmlCardNodes = {};
     hoverPillEl = null;
     if (typeof document !== 'undefined' && document.body) {
       document.body.classList.remove('dc-3d');
@@ -1711,6 +2290,7 @@
     getVegetationStats: function () { return (envHandle && envHandle.getVegetationStats) ? envHandle.getVegetationStats() : null; },
     getDestructionState: function () { return (envHandle && envHandle.getDestructionState) ? envHandle.getDestructionState() : null; },
     getScaleInfo: function () { return (envHandle && envHandle.getScaleInfo) ? envHandle.getScaleInfo() : null; },
+    getAmbience: function () { return (envHandle && envHandle.getAmbience) ? envHandle.getAmbience() : null; },
     spawnFx3D: spawnFx3D,
     setTerrainConfig: setTerrainConfig,
     getTerrainConfig: getTerrainConfig,

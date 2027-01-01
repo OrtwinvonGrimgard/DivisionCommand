@@ -185,3 +185,100 @@ body.dc-3d .table-main > .bottom-bar {
   background: linear-gradient(90deg, #b87a24, #f5cb66);
   transition: width 0.15s ease;
 }
+
+/* Echte 2D-Kartenelemente, perspektivisch ueber dem 3D-Canvas (Verdeckung per clip-path) */
+.table3d-html-cards {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  perspective-origin: 50% 50%;
+}
+.table3d-html-camera {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.table3d-html-card {
+  position: absolute;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  overflow: hidden;
+  background: #1a120c;
+}
+.table3d-canvas {
+  position: relative;
+  z-index: 1;
+}
+.table3d-html-card .table3d-html-clone {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  transform: none !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.table3d-html-card .table3d-html-hand img.art,
+.table3d-html-card .table3d-html-face {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: fill !important;
+}
+.table3d-html-card .table3d-html-hand .body { display: none !important; }
+.table3d-html-card .table3d-html-slot:not(.doctrine-card) > .table-motif,
+.table3d-html-card .table3d-html-slot > .unit-name { display: none !important; }
+.table3d-html-card .doctrine-card > .table-motif {
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+#app .table3d-html-card .doctrine-card .table-motif.doctrine-texture img.table-art,
+.table3d-html-card .doctrine-card img.table-art {
+  position: absolute !important;
+  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: fill !important;
+  object-position: center !important;
+}
+.table3d-html-card .table3d-html-slot > .slot-face {
+  display: flex !important;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+}
+.table3d-html-card .table3d-html-slot > .slot-face > .slot-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.table3d-html-card .table3d-html-slot img.slot-face-img {
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: fill !important;
+}
+.table3d-html-back {
+  position: absolute;
+  inset: 0;
+  background: #181412 url('../assets/cards/thumbs/rueckseite-schwarz.png') center / 100% 100% no-repeat;
+}
+
+/* Die unsichtbare 2D-Leiste darf keine Klicks auf die sichtbaren 3D-Karten abfangen. */
+body.dc-3d #app .table-main > .bottom-bar,
+body.dc-3d #app .table-main > .bottom-bar * {
+  pointer-events: none !important;
+}
