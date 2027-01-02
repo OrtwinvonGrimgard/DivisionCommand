@@ -1322,8 +1322,9 @@
       }
     });
 
-    /* 6. Handkarten des Spielers (gefächert am vorderen Tischrand, zur Kamera geneigt) */
-    var handCont = document.getElementById('hand');
+    /* 6. Handkarten des Spielers: seit v0.763 nicht mehr perspektivisch im 3D-Raum,
+       sondern als flache 2D-Leiste (.bottom-bar) am unteren Bildschirmrand wie in der 2D-Ansicht. */
+    var handCont = null;
     if (handCont) {
       var cards = handCont.querySelectorAll('[data-uid]');
       var total = cards.length;
@@ -2088,6 +2089,7 @@
 
       mainNow.insertBefore(viewportEl, mainNow.firstChild);
       document.body.classList.add('dc-3d');
+      watchHandBar();
 
       try {
         renderer = new THREE.WebGLRenderer({
@@ -2257,6 +2259,8 @@
     raycaster = null;
 
     if (viewportEl && viewportEl.parentNode) viewportEl.parentNode.removeChild(viewportEl);
+    if (handBarObserver) { try { handBarObserver.disconnect(); } catch (eOb) {} }
+    handBarObserver = null;
     viewportEl = null;
     canvasEl = null;
     htmlLayerEl = null;
@@ -2272,7 +2276,50 @@
     if (active) syncBoard();
   }
 
+  /* Trefferprüfung für das Ziehen aus der 2D-Handleiste auf ein 3D-Feld.
+     Liefert das zugehörige Slot-DOM-Element (leer oder belegt) oder null. */
+  function slotAt(clientX, clientY) {
+    if (!active) return null;
+    var hit = raycastAt(clientX, clientY);
+    if (!hit || !hit.domEl || hit.kind === 'hand' || hit.kind === 'pile') return null;
+    var el = hit.domEl;
+    if (el.classList && el.classList.contains('slot')) return el;
+    if (el.closest) {
+      var sl = el.closest('.slot');
+      if (sl) return sl;
+    }
+    return null;
+  }
+
+  /* Die 3D-Fläche endet oberhalb der sichtbaren Handleiste, damit die vorderste Reihe frei bleibt. */
+  var handBarObserver = null;
+  function fitViewportAboveHandBar() {
+    if (!viewportEl || typeof document === 'undefined') return;
+    var main = viewportEl.parentNode;
+    var bar = main && main.querySelector ? main.querySelector(':scope > .bottom-bar') : null;
+    var h = 0;
+    if (bar && main.getBoundingClientRect) {
+      var br = bar.getBoundingClientRect();
+      var mr = main.getBoundingClientRect();
+      if (br.height > 4) h = Math.max(0, Math.round(mr.bottom - br.top));
+    }
+    viewportEl.style.bottom = h + 'px';
+    resize();
+  }
+  function watchHandBar() {
+    fitViewportAboveHandBar();
+    if (typeof ResizeObserver === 'undefined' || !viewportEl) return;
+    var main = viewportEl.parentNode;
+    var bar = main && main.querySelector ? main.querySelector(':scope > .bottom-bar') : null;
+    try {
+      handBarObserver = new ResizeObserver(function () { fitViewportAboveHandBar(); });
+      if (bar) handBarObserver.observe(bar);
+      if (main) handBarObserver.observe(main);
+    } catch (e) { handBarObserver = null; }
+  }
+
   global.DCTable3D = {
+    slotAt: slotAt,
     ensure: ensure,
     teardown: teardown,
     syncBoard: syncBoard,

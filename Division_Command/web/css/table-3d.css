@@ -64,13 +64,19 @@ body.dc-3d .table-main > .top-bar .doc-window {
   pointer-events: auto;
 }
 
+/* Handleiste wie in der 2D-Ansicht: flach am unteren Bildschirmrand, pixelgenau und bedienbar. */
 body.dc-3d .table-main > .bottom-bar {
-  position: relative;
-  z-index: 6;
-  opacity: 0;
-  pointer-events: none;
-  max-height: 2px;
-  overflow: hidden;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 7;
+  opacity: 1;
+  pointer-events: auto;
+  max-height: none;
+  overflow: visible;
+  padding: 4px 10px 4px !important;
+  background: linear-gradient(180deg, rgba(16, 8, 6, 0) 0%, rgba(16, 8, 6, 0.72) 28%, rgba(12, 6, 4, 0.92) 100%);
 }
 
 /* Kamera-HUD oben rechts im 3D-Ansichtsfenster */
@@ -277,8 +283,7 @@ body.dc-3d .table-main > .bottom-bar {
   background: #181412 url('../assets/cards/thumbs/rueckseite-schwarz.png') center / 100% 100% no-repeat;
 }
 
-/* Die unsichtbare 2D-Leiste darf keine Klicks auf die sichtbaren 3D-Karten abfangen. */
-body.dc-3d #app .table-main > .bottom-bar,
-body.dc-3d #app .table-main > .bottom-bar * {
-  pointer-events: none !important;
+/* Die Handleiste liegt über der 3D-Fläche und nimmt ihre Klicks selbst entgegen. */
+body.dc-3d #app .table-main > .bottom-bar {
+  pointer-events: auto;
 }

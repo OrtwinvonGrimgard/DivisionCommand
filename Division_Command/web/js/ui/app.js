@@ -3754,7 +3754,13 @@ document.querySelectorAll('#my-front .slot.empty, #my-support .slot.empty').forE
     var ghost = document.getElementById('dc-ghost');
     if (ghost) ghost.style.display = 'none';
   }
+  function slotFromPoint3D(x, y) {
+    if (!document.body.classList.contains('dc-3d') || !window.DCTable3D || !DCTable3D.slotAt) return undefined;
+    try { return DCTable3D.slotAt(x, y) || null; } catch (e) { return null; }
+  }
   function slotFromPoint(x, y) {
+    var hit3d = slotFromPoint3D(x, y);
+    if (hit3d !== undefined) return hit3d;
     var stack = document.elementsFromPoint ? document.elementsFromPoint(x, y) : [];
     var i, n, s;
     for (i = 0; i < stack.length; i++) {
@@ -3772,6 +3778,12 @@ document.querySelectorAll('#my-front .slot.empty, #my-support .slot.empty').forE
     return null;
   }
   function zoneSlotAt(rootSel, x, y) {
+    var hit3d = slotFromPoint3D(x, y);
+    if (hit3d !== undefined) {
+      if (!hit3d) return null;
+      var host3d = document.querySelector(rootSel);
+      return (host3d && host3d.contains(hit3d)) ? hit3d : null;
+    }
     var host = document.querySelector(rootSel);
     if (!host) return null;
     var slots = host.querySelectorAll('.slot');
